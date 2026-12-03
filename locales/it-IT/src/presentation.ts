@@ -10,6 +10,9 @@ export default removeUndefinedLocaleResources({
   /** The status of the channel connection */
   'channel.status_reconnecting': 'Riconnessione in corso',
 
+  /** The text shown in the breadcrumb for a document without a title */
+  'document-breadcrumb.untitled.text': undefined, // 'Untitled'
+
   /** The title shown above the document list */
   'document-list-pane.document-list.title': 'Documenti in questa pagina',
   /** The text shown if the document list is unable to render */
@@ -63,8 +66,20 @@ export default removeUndefinedLocaleResources({
   'preview-frame.connection.error.text': "Impossibile connettersi all'anteprima",
   /** The text shown on the button for dismissing the error overlay after a timeout */
   'preview-frame.continue-button.text': 'Continua comunque',
+  /** The `aria-label` for the document panel toggle button */
+  'preview-frame.document-panel.toggle-button.aria-label': undefined, // 'Toggle document panel'
+  /** The tooltip text for the document panel toggle button */
+  'preview-frame.document-panel.toggle-button.tooltip': undefined, // 'Toggle document panel'
   /** The label for the loader's connection status */
   'preview-frame.loader.connection-status.label': 'Stato della connessione del loader',
+  /** The text shown on the button that dismisses the missing permissions card and shows the preview without draft content */
+  'preview-frame.missing-permissions.continue-button.text': undefined, // 'Continue without drafts'
+  /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
+  'preview-frame.missing-permissions.description': undefined, // 'You don\'t have permission to open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off. `roles` is a list of the user's role titles */
+  'preview-frame.missing-permissions.description_roles': undefined, // 'Your role ({{roles}}) can\'t open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  /** The title of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
+  'preview-frame.missing-permissions.title': undefined, // 'You don\'t have access to the preview'
   /** The `aria-label` for the navigator toggle button */
   'preview-frame.navigator.toggle-button.aria-label': 'Attiva/disattiva navigatore',
   /** The tooltip text for the navigator toggle button */
@@ -115,10 +130,6 @@ export default removeUndefinedLocaleResources({
     "Il router vuole navigare verso <Code>{{previewSearchParam}}</Code>, ma l'origine <Code>{{blockedOrigin}}</Code> non è consentita. Aggiorna la configurazione <Code>presentationTool.allowOrigins</Code> per consentirla.",
   /** The title of the error toast that shows when attempting to navigate to a preview URL origin that's not in the allow list. */
   'preview-search-param.configuration.error.title': 'URL di anteprima bloccato',
-
-  /** Error toast that notifies that URL Preview Secrets can't be generated as the user lacks ACL grants */
-  'preview-url-secret.missing-grants':
-    "Non hai il permesso di creare URL Preview Secrets. Questo probabilmente causerà un errore nel caricamento dell'anteprima.",
 
   /** Menu item in the share preview menu that allows copying the current preview URL, if sharing is enabled */
   'share-preview-menu.copy-url.text': 'Copia link di anteprima',
