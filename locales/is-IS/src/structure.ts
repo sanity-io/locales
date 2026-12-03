@@ -184,9 +184,10 @@ export default removeUndefinedLocaleResources({
   'banners.published-release.description':
     'Þú ert að skoða skjal sem er aðeins til lesturs og var birt sem hluti af <VersionBadge>{{title}}</VersionBadge>. Það er ekki hægt að breyta því',
   /** Action that switches from the published perspective to drafts */
-  'banners.published.see-draft.action': undefined, // 'View draft'
+  'banners.published.see-draft.action': 'Skoða uppkast',
   /** Banner shown for non-live-edit documents with a published sibling in the published perspective */
-  'banners.published.see-draft.text': undefined, // 'This is a published document. Switch to drafts to edit it.'
+  'banners.published.see-draft.text':
+    'Þetta er útgefið skjal. Skiptu yfir í uppkast til að breyta því.',
   /** The text for the reload button */
   'banners.reference-changed-banner.reason-changed.reload-button.text': 'Endurhlaða tilvísun',
   /** The text for the reference change banner if the reason is that the reference has been changed */
@@ -208,12 +209,12 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': 'Villa við að bæta skjali við útgáfu',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': undefined, // 'bundle'
+  'banners.release.lead.bundle': 'búnt',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': undefined, // 'release'
+  'banners.release.lead.release': 'útgáfa',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Skjalið er aðeins til í',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -236,9 +237,11 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document is not in the current global release */
   'banners.release.not-in-release': 'Ekki í <VersionBadge>{{title}}</VersionBadge> útgáfunni.',
   /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
-  'banners.release.not-in-release-scheduled': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge>.'
+  'banners.release.not-in-release-scheduled':
+    'Þetta skjal er ekki í <VersionBadge>{{title}}</VersionBadge>.',
   /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
-  'banners.release.not-in-release-yet': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge> yet.'
+  'banners.release.not-in-release-yet':
+    'Þetta skjal er ekki enn í <VersionBadge>{{title}}</VersionBadge>.',
   /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
   'banners.release.waiting.description':
     'Vinsamlegast bíddu á meðan skjalið er bætt við útgáfuna. Það ætti ekki að taka lengur en nokkrar sekúndur.',
@@ -259,11 +262,11 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Búa til afbrigði',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': undefined, // 'Back to Default'
+  'banners.variant.action.back-to-default': 'Til baka í sjálfgefið',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': undefined, // 'Open release'
+  'banners.variant.action.open-release': 'Opna útgáfu',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
-  'banners.variant.action.switch-to-drafts': undefined, // 'Switch to Drafts'
+  'banners.variant.action.switch-to-drafts': 'Skipta yfir í uppkast',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
    * @deprecated no longer in use
@@ -271,7 +274,7 @@ export default removeUndefinedLocaleResources({
   'banners.variant.definition-not-found':
     'Valið afbrigði <VariantName>{{name}}</VariantName> fannst ekki.',
   /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
-  'banners.variant.definition-not-found-unknown': undefined, // 'The selected variant no longer exists.'
+  'banners.variant.definition-not-found-unknown': 'Valda afbrigðið er ekki lengur til.',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description':
     'Villa kom upp þegar skjalið var bætt við afbrigðið: {{message}}',
@@ -281,9 +284,9 @@ export default removeUndefinedLocaleResources({
    * Added after the variant banner's sentence while the document inventory is open: the banner
    * drops its own Create variant action and points to the inventory's instead
    */
-  'banners.variant.finish-in-document-inventory': undefined, // 'Finish creating it in the document inventory.'
+  'banners.variant.finish-in-document-inventory': 'Ljúktu við að búa það til í skjalaskránni.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
-  'banners.variant.lead.variant': undefined, // 'variant'
+  'banners.variant.lead.variant': 'afbrigði',
   /**
    * The text for the banner that appears when a document is not in the selected variant
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
@@ -295,28 +298,38 @@ export default removeUndefinedLocaleResources({
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
    */
-  'banners.variant.not-in-variant-drafts': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-drafts':
+    'Þetta skjal er ekki enn með uppkast fyrir <VariantBadge>{{variantTitle}}</VariantBadge>. Búðu til uppkast til að hefja breytingar.',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
-  'banners.variant.not-in-variant-locked-release': undefined, // 'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.'
+  'banners.variant.not-in-variant-locked-release':
+    'Tímasetta <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> er læst. Afturkallaðu tímasetninguna til að bæta við útgáfu fyrir <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
-  'banners.variant.not-in-variant-published': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-published':
+    'Þetta skjal er ekki enn með útgefna útgáfu fyrir <VariantBadge>{{variantTitle}}</VariantBadge>. Búðu til eina til að hefja breytingar.',
   /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
-  'banners.variant.not-in-variant-published-create-in-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.'
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    'Þetta skjal er ekki enn með útgefna útgáfu fyrir <VariantBadge>{{variantTitle}}</VariantBadge>. Búðu til eina í <DraftsBadge>{{draftsTitle}}</DraftsBadge> til að hefja breytingar.',
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
-  'banners.variant.not-in-variant-published-switch-to-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.'
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    'Þetta skjal er ekki enn með útgefna útgáfu fyrir <VariantBadge>{{variantTitle}}</VariantBadge>. Uppkastið þess er í <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the pointer to the
    * document inventory while the inventory is open
    */
-  'banners.variant.statement.no-draft': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-draft':
+    'Þetta skjal er ekki enn með uppkast fyrir <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner's sentence in Published without its instruction, followed by the pointer to the document inventory while the inventory is open */
-  'banners.variant.statement.no-published-version': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-published-version':
+    'Þetta skjal er ekki enn með útgefna útgáfu fyrir <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in an open release (at a time, not yet scheduled): its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version':
+    'Þetta skjal er ekki enn með útgáfu fyrir <VariantBadge>{{variantTitle}}</VariantBadge> í <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner in an ASAP release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-asap':
+    'Þetta skjal er ekki enn með útgáfu fyrir <VariantBadge>{{variantTitle}}</VariantBadge> í ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner in an undecided release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-undecided':
+    'Þetta skjal er ekki enn með útgáfu fyrir <VariantBadge>{{variantTitle}}</VariantBadge> í óákveðnu <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'Vinsamlegast bíddu á meðan skjalinu er bætt við afbrigðið. Þetta ætti ekki að taka meira en nokkrar sekúndur.',
@@ -549,68 +562,70 @@ export default removeUndefinedLocaleResources({
   'document-inspector.view-mode.raw-json': 'Hrátt JSON',
 
   /** Placeholder of the filter input in the variants and releases menus of the document header */
-  'document-panel-navigation.filter-placeholder': undefined, // 'Find'
+  'document-panel-navigation.filter-placeholder': 'Finna',
   /** Label of the releases menu trigger in the document header when no release is selected */
-  'document-panel-navigation.releases.button.text': undefined, // 'Releases'
+  'document-panel-navigation.releases.button.text': 'Útgáfur',
   /** Placeholder of the search field in the releases menu of the document header */
-  'document-panel-navigation.releases.filter-placeholder': undefined, // 'Search releases…'
+  'document-panel-navigation.releases.filter-placeholder': 'Leita í útgáfum…',
   /** A scheduled release in the releases menu of the document header: its title and publish date */
-  'document-panel-navigation.releases.item.title-with-date': undefined, // '{{title}} · {{date}}'
+  'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
   /** Section header listing the releases the document can be added to, when it is in none yet */
-  'document-panel-navigation.releases.section.add-to': undefined, // 'Add this document to'
+  'document-panel-navigation.releases.section.add-to': 'Bæta þessu skjali við',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
-  'document-panel-navigation.releases.section.add-to-more': undefined, // 'Add to more releases'
+  'document-panel-navigation.releases.section.add-to-more': 'Bæta við fleiri útgáfum',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_one': undefined, // 'In {{count}} release'
+  'document-panel-navigation.releases.section.in-releases_one': 'Í {{count}} útgáfu',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_other': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_other': 'Í {{count}} útgáfum',
   /**
    * Tooltip on the "In 0 releases" section header of the releases menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.no-releases-tooltip': undefined, // 'This document isn\'t in any release yet. Pick one below to add it.'
+  'document-panel-navigation.releases.section.no-releases-tooltip':
+    'Þetta skjal er ekki í neinni útgáfu ennþá. Veldu útgáfu hér að neðan til að bæta því við.',
   /**
    * Section header listing the releases the document has no version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.other': undefined, // 'Other releases'
+  'document-panel-navigation.releases.section.other': 'Aðrar útgáfur',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
-  'document-panel-navigation.scheduled-drafts.button.text': undefined, // 'Scheduled drafts'
+  'document-panel-navigation.scheduled-drafts.button.text': 'Tímasett drög',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
-  'document-panel-navigation.scheduled-drafts.filter-placeholder': undefined, // 'Search scheduled drafts…'
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Leita í tímasettum drögum…',
   /** Section header listing the dates the scheduled drafts of the document go out */
-  'document-panel-navigation.scheduled-drafts.section.scheduled-for': undefined, // 'Scheduled for'
+  'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Tímasett fyrir',
   /** Label of the variants menu trigger in the document header when no variant is selected */
-  'document-panel-navigation.variants.button.text': undefined, // 'Variants'
+  'document-panel-navigation.variants.button.text': 'Afbrigði',
   /** Placeholder of the search field in the variants menu of the document header */
-  'document-panel-navigation.variants.filter-placeholder': undefined, // 'Search variant definitions…'
+  'document-panel-navigation.variants.filter-placeholder': 'Leita í skilgreiningum afbrigða…',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_one': undefined, // 'Has {{count}} variant'
+  'document-panel-navigation.variants.section.has-variants_one': 'Hefur {{count}} afbrigði',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_other': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_other': 'Hefur {{count}} afbrigði',
   /**
    * Tooltip on the "Has no variants" section header of the variants menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.no-variants-tooltip': undefined, // 'This document doesn\'t have any variants yet. Pick one below to create a variant'
+  'document-panel-navigation.variants.section.no-variants-tooltip':
+    'Þetta skjal hefur engin afbrigði ennþá. Veldu afbrigði hér að neðan til að búa það til',
   /** Section header listing the variants the document has no version in */
-  'document-panel-navigation.variants.section.other': undefined, // 'Other variants'
+  'document-panel-navigation.variants.section.other': 'Önnur afbrigði',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_one': undefined, // '{{count}} version: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_one': '{{count}} útgáfa: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_other': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_other': '{{count}} útgáfur: {{bundles}}',
 
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'Þetta eyðublað er falið',
@@ -644,9 +659,10 @@ export default removeUndefinedLocaleResources({
   /** The description for the document unfavorite action */
   'document.favorites.remove-from-favorites': 'Fjarlægja úr uppáhöldum',
   /** Details about a singleton document */
-  'document.singleton.details': undefined, // 'This is a singleton document with id "{{documentGroupId}}"'
+  'document.singleton.details':
+    'Þetta er stakskjal (singleton) með auðkenninu "{{documentGroupId}}"',
   /** The label describing singleton documents */
-  'document.singleton.label': undefined, // 'Singleton'
+  'document.singleton.label': 'Stakskjal',
 
   /** The description for the events inspector when we can't load the document so we default to compare with published */
   'events.compare-with-published.description':
@@ -857,7 +873,7 @@ export default removeUndefinedLocaleResources({
   /** Default message shown while resolving the structure definition for an asynchronous node */
   'panes.resolving.default-message': 'Hleður…',
   /** Message shown in place of the structure while a document opened from a link is being found in it */
-  'panes.resolving.finding-document-message': undefined, // 'Finding the document in the structure…'
+  'panes.resolving.finding-document-message': 'Leita að skjalinu í uppbyggingunni…',
   /** Message shown while resolving the structure definition for an asynchronous node and it is taking a while (more than 5s) */
   'panes.resolving.slow-resolve-message': 'Enn að hlaða…',
   /** The text to display when type is missing */
