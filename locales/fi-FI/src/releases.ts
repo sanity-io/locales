@@ -215,15 +215,17 @@ export default removeUndefinedLocaleResources({
   'discard-version-dialog.title-release': 'Poista julkaisusta',
 
   /** Preview title for a scheduled draft whose document could not be loaded */
-  'document-preview.error': undefined, // 'The document could not be loaded'
+  'document-preview.error': 'Dokumenttia ei voitu ladata',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
-  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  'document-preview.history-unavailable':
+    'Tämän dokumentin historia ei ole enää saatavilla säilytyskäytännön vuoksi. Julkaistuun dokumenttiin tämä ei vaikuta',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
-  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  'document-preview.history-unavailable.no-published-document':
+    'Tämän dokumentin historia ei ole enää saatavilla säilytyskäytännön vuoksi',
   /** Preview title for a scheduled draft that has no document */
-  'document-preview.no-document': undefined, // 'No document in this release'
+  'document-preview.no-document': 'Ei dokumenttia tässä julkaisussa',
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
-  'document-preview.no-published-document': undefined, // 'No published document'
+  'document-preview.no-published-document': 'Ei julkaistua dokumenttia',
 
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} vahvistusvirhe',
