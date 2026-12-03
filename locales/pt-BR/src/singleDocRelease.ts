@@ -15,7 +15,10 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for when schedule publish is disabled due to validation errors */
   'action.schedule-publish.disabled.validation-issues':
     'Não é possível agendar o rascunho devido a erros de validação no rascunho atual.',
-  /** Tooltip text for when schedule publish is disabled because a variant is selected */
+  /**
+   * Tooltip text for when schedule publish is disabled because a variant is selected
+   * @deprecated no longer in use
+   */
   'action.schedule-publish.disabled.variant':
     'O agendamento ainda não está disponível para variantes.',
 

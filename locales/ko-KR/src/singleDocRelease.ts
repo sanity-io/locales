@@ -15,7 +15,10 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for when schedule publish is disabled due to validation errors */
   'action.schedule-publish.disabled.validation-issues':
     '현재 초안의 유효성 검사 오류로 인해 초안을 예약할 수 없습니다.',
-  /** Tooltip text for when schedule publish is disabled because a variant is selected */
+  /**
+   * Tooltip text for when schedule publish is disabled because a variant is selected
+   * @deprecated no longer in use
+   */
   'action.schedule-publish.disabled.variant': '변형에는 아직 예약 기능을 사용할 수 없습니다.',
 
   /** Empty state action documentation for scheduled drafts */

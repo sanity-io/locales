@@ -15,7 +15,10 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for when schedule publish is disabled due to validation errors */
   'action.schedule-publish.disabled.validation-issues':
     'Kan ikkje planleggje utkast på grunn av valideringsfeil i det gjeldande utkastet.',
-  /** Tooltip text for when schedule publish is disabled because a variant is selected */
+  /**
+   * Tooltip text for when schedule publish is disabled because a variant is selected
+   * @deprecated no longer in use
+   */
   'action.schedule-publish.disabled.variant':
     'Planlegging er enno ikkje tilgjengeleg for variantar.',
 

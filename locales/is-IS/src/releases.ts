@@ -215,6 +215,17 @@ export default removeUndefinedLocaleResources({
   /** Title for dialog for discarding a version of a document */
   'discard-version-dialog.title-release': 'Fjarlægja úr útgáfu',
 
+  /** Preview title for a scheduled draft whose document could not be loaded */
+  'document-preview.error': undefined, // 'The document could not be loaded'
+  /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
+  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
+  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  /** Preview title for a scheduled draft that has no document */
+  'document-preview.no-document': undefined, // 'No document in this release'
+  /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
+  'document-preview.no-published-document': undefined, // 'No published document'
+
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} villulegt gildi',
   /** Label for when a document in a release has multiple validation warnings */
@@ -332,12 +343,6 @@ export default removeUndefinedLocaleResources({
   /** Tooltip label when the user doesn't have permission for unpublishing a document */
   'permissions.error.unpublish': 'Þú hefur ekki leyfi til að taka þetta skjal úr birtingu',
 
-  /** Tooltip text for when one user is editing a document in a release */
-  'presence.tooltip.one':
-    '{{displayName}} er að breyta þessu skjali í útgáfunni „{{releaseTitle}}" núna',
-  /** Tooltip text for when one user is editing a published or draft document */
-  'presence.tooltip.one-without-release': '{{displayName}} er að breyta þessu skjali núna',
-
   /** Tooltip text for publish release action when there are no documents */
   'publish-action.validation.no-documents': 'Engin skjöl eru til að birta',
 
@@ -377,10 +382,28 @@ export default removeUndefinedLocaleResources({
   /** Description for the dialog confirming the revert of a release with multiple documents */
   'revert-dialog.confirm-revert-description_other':
     'Þetta mun snúa við {{releaseDocumentsLength}} skjalaútgáfum.',
+  /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
+  'revert-dialog.confirm-revert.history-unavailable-card_one': undefined, // 'The previous state of {{count}} document is no longer available in the document history, so the release cannot be reverted.'
+  /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
+  'revert-dialog.confirm-revert.history-unavailable-card_other': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
+  /** Shown in the revert dialog while the previous state of each document is being looked up */
+  'revert-dialog.confirm-revert.resolving': undefined, // 'Checking document history…'
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'Snúa við útgáfunni strax',
+  /** Revert dialog summary line for documents that will be restored to a previous revision */
+  'revert-dialog.confirm-revert.summary-restore_one': undefined, // '{{count}} document will be restored to its last published revision from before this release.'
+  /** Revert dialog summary line for documents that will be restored to a previous revision */
+  'revert-dialog.confirm-revert.summary-restore_other': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
+  'revert-dialog.confirm-revert.summary-unpublish_one': undefined, // '{{count}} document will be unpublished because it was not published before this release.'
+  /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
+  'revert-dialog.confirm-revert.summary-unpublish_other': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': "Ertu viss um að þú viljir snúa við útgáfunni '{{title}}'?",
+  /** Error card in the revert dialog when the previous state of some documents could not be determined */
+  'revert-dialog.confirm-revert.unresolved-card_one': undefined, // 'The previous state of {{count}} document could not be determined, so the release cannot be reverted.'
+  /** Error card in the revert dialog when the previous state of some documents could not be determined */
+  'revert-dialog.confirm-revert.unresolved-card_other': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     'Breytingar voru gerðar á skjölum í þessari útgáfu eftir að þau voru birt. Ef snúið er við mun það skrifa yfir þessar breytingar.',

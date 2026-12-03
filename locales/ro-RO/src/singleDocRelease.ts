@@ -15,7 +15,10 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for when schedule publish is disabled due to validation errors */
   'action.schedule-publish.disabled.validation-issues':
     'Nu se poate programa draft-ul din cauza erorilor de validare din draft-ul curent.',
-  /** Tooltip text for when schedule publish is disabled because a variant is selected */
+  /**
+   * Tooltip text for when schedule publish is disabled because a variant is selected
+   * @deprecated no longer in use
+   */
   'action.schedule-publish.disabled.variant':
     'Programarea nu este încă disponibilă pentru variante.',
 

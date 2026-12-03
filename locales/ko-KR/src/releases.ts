@@ -206,6 +206,17 @@ export default removeUndefinedLocaleResources({
   /** Title for dialog for discarding a version of a document */
   'discard-version-dialog.title-release': '릴리스에서 제거',
 
+  /** Preview title for a scheduled draft whose document could not be loaded */
+  'document-preview.error': undefined, // 'The document could not be loaded'
+  /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
+  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
+  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  /** Preview title for a scheduled draft that has no document */
+  'document-preview.no-document': undefined, // 'No document in this release'
+  /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
+  'document-preview.no-published-document': undefined, // 'No published document'
+
   /** Label for when a document in a release has multiple validation warnings */
   'document-validation.error_other': '유효성 검사 오류 {{count}}개',
   /** Tooltip for the validation status when a document has no errors (the "ready" state) */

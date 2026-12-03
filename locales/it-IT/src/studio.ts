@@ -2380,10 +2380,18 @@ export default removeUndefinedLocaleResources({
     'Il fuso orario selezionato cambierà il modo in cui le date sono rappresentate nelle pianificazioni.',
   'time-zone.local-time': 'ora locale',
   'time-zone.time-zone': 'Fuso orario',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-content-releases':
     'Visualizzazione delle release in {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Visualizzazione di <em>{{title}}</em> in {{alternativeName}} GMT{{offset}}',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Visualizzazione delle pianificazioni in {{alternativeName}} GMT{{offset}}',
 

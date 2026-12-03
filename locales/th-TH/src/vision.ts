@@ -3,59 +3,120 @@ import {removeUndefinedLocaleResources} from 'sanity'
 export default removeUndefinedLocaleResources({
   /** Label for action "Copy to clipboard", tied to the "Query URL" field. Also used for accessibility purposes on button */
   'action.copy-url-to-clipboard': 'คัดลอกไปยังคลิปบอร์ด',
-  /** Label for deleting a query */
+  /**
+   * Label for deleting a query
+   * @deprecated no longer in use
+   */
   'action.delete': 'ลบ',
-  /** Label for editing a query's title */
+  /**
+   * Label for editing a query's title
+   * @deprecated no longer in use
+   */
   'action.edit-title': 'แก้ไขชื่อ',
-  /** Label for stopping an ongoing listen operation */
+  /**
+   * Label for stopping an ongoing listen operation
+   * @deprecated no longer in use
+   */
   'action.listen-cancel': 'หยุด',
-  /** Label for setting up a listener */
+  /**
+   * Label for setting up a listener
+   * @deprecated no longer in use
+   */
   'action.listen-execute': 'ฟัง',
-  /** Label for query loading table */
+  /**
+   * Label for query loading table
+   * @deprecated no longer in use
+   */
   'action.load-queries': 'โหลดคิวรี',
-  /** Label for loading a query */
+  /**
+   * Label for loading a query
+   * @deprecated no longer in use
+   */
   'action.load-query': 'โหลดคิวรี',
   /** Label for cancelling an ongoing query */
   'action.query-cancel': 'ยกเลิก',
   /** Label for executing the query, eg doing a fetch */
   'action.query-execute': 'ดึงข้อมูล',
-  /** Label for saving a query */
+  /**
+   * Label for saving a query
+   * @deprecated no longer in use
+   */
   'action.save-personal-copy': 'บันทึกสำเนาส่วนตัว',
-  /** Label for saving a personal query */
+  /**
+   * Label for saving a personal query
+   * @deprecated no longer in use
+   */
   'action.save-personal-query': 'บันทึกเป็นส่วนตัว',
-  /** Label for saving a query */
+  /**
+   * Label for saving a query
+   * @deprecated no longer in use
+   */
   'action.save-query': 'บันทึกคิวรี',
-  /** Label for saving a shared query */
+  /**
+   * Label for saving a shared query
+   * @deprecated no longer in use
+   */
   'action.save-shared-query': 'บันทึกเป็นแบบแชร์',
-  /** Label for unsharing a query */
+  /**
+   * Label for unsharing a query
+   * @deprecated no longer in use
+   */
   'action.unshare': 'ยกเลิกการแชร์',
-  /** Label for updating a query */
+  /**
+   * Label for updating a query
+   * @deprecated no longer in use
+   */
   'action.update': 'อัปเดต',
 
-  /** Label for actions user can take */
+  /**
+   * Label for actions user can take
+   * @deprecated no longer in use
+   */
   'label.actions': 'การกระทำ',
-  /** Label for all saved queries */
+  /**
+   * Label for all saved queries
+   * @deprecated no longer in use
+   */
   'label.all': 'ทั้งหมด',
-  /** Label for saved queries that have been edited */
+  /**
+   * Label for saved queries that have been edited
+   * @deprecated no longer in use
+   */
   'label.edited': 'ที่แก้ไขแล้ว',
   /**
    * Some features has a "New" label indicating that the feature was recently introduced.
    * This defines what the text of that label is. Keep it short and sweet.
+   * @deprecated no longer in use
    */
   'label.new': 'ใหม่',
-  /** Label for query type "personal" */
+  /**
+   * Label for query type "personal"
+   * @deprecated no longer in use
+   */
   'label.personal': 'ส่วนตัว',
-  /** Label for savedAt date */
+  /**
+   * Label for savedAt date
+   * @deprecated no longer in use
+   */
   'label.saved-at': 'บันทึกเมื่อ',
-  /** Saved queries */
+  /**
+   * Saved queries
+   * @deprecated no longer in use
+   */
   'label.saved-queries': 'คิวรีที่บันทึกไว้',
   /** Search queries */
   'label.search-queries': 'ค้นหาคิวรี',
   /** Share query */
   'label.share': 'แชร์',
-  /** Label for query type "shared" */
+  /**
+   * Label for query type "shared"
+   * @deprecated no longer in use
+   */
   'label.shared': 'แชร์แล้ว',
-  /** Label for saved query type "team" */
+  /**
+   * Label for saved query type "team"
+   * @deprecated no longer in use
+   */
   'label.team': 'ทีม',
   /** Label for untitled query fallback */
   'label.untitled-query': 'ไม่มีชื่อ',
@@ -88,7 +149,10 @@ export default removeUndefinedLocaleResources({
   'result.label': 'ผลลัพธ์',
   /** Tooltip text shown when the query result is not encodable as CSV */
   'result.save-result-as-csv.not-csv-encodable': 'ไม่สามารถเข้ารหัสผลลัพธ์เป็น CSV',
-  /** Label for "Save result as" result action */
+  /**
+   * Label for "Save result as" result action
+   * @deprecated no longer in use
+   */
   'result.save-result-as-format': 'บันทึกผลลัพธ์เป็น <SaveResultButtons/>',
   /**
    * "Not applicable" message for when there is no Execution time or End to End time information
@@ -96,20 +160,35 @@ export default removeUndefinedLocaleResources({
    */
   'result.timing-not-applicable': 'ไม่มีข้อมูล',
 
-  /** Query already saved error label */
+  /**
+   * Query already saved error label
+   * @deprecated no longer in use
+   */
   'save-query.already-saved': 'คิวรีถูกบันทึกไว้แล้ว',
   /** Save error label */
   'save-query.error': 'เกิดข้อผิดพลาดในการบันทึกคิวรี',
-  /** Save personal copy success label */
+  /**
+   * Save personal copy success label
+   * @deprecated no longer in use
+   */
   'save-query.personal-copy-success': 'บันทึกสำเนาส่วนตัวแล้ว',
   /** Warning displayed before sharing a query */
   'save-query.share-warning':
     'คิวรีที่แชร์จะถูกจัดเก็บเป็นเอกสารใน dataset ของคุณ และนับรวมในโควตาเอกสารของคุณ',
-  /** Save shared query success label */
+  /**
+   * Save shared query success label
+   * @deprecated no longer in use
+   */
   'save-query.shared-success': 'บันทึกคิวรีที่แชร์แล้ว',
-  /** Save success label */
+  /**
+   * Save success label
+   * @deprecated no longer in use
+   */
   'save-query.success': 'คิวรีถูกบันทึกแล้ว',
-  /** Save unshared query success label */
+  /**
+   * Save unshared query success label
+   * @deprecated no longer in use
+   */
   'save-query.unshared-success': 'ย้ายคิวรีไปยังส่วนตัวแล้ว',
 
   /** Label for the "API version" dropdown in settings */
@@ -117,39 +196,65 @@ export default removeUndefinedLocaleResources({
   /** Tooltip shown when the API version selector is locked because a variant is selected */
   'settings.api-version-locked-for-variant':
     'เมื่อเลือก variant แล้ว เวอร์ชัน API จะต้องเป็น {{apiVersion}}',
-  /** Label for the "Custom API version" input in settings, shown when "other" is chosen as API version */
+  /**
+   * Label for the "Custom API version" input in settings, shown when "other" is chosen as API version
+   * @deprecated no longer in use
+   */
   'settings.custom-api-version-label': 'เวอร์ชัน API ที่กำหนดเอง',
   /** Label for the "Dataset" dropdown in vision settings */
   'settings.dataset-label': 'Dataset',
   /** Error label for when the API version in 'Custom API version' input is invalid */
   'settings.error.invalid-api-version': 'เวอร์ชัน API ไม่ถูกต้อง',
-  /** Label for the "other" versions within the "API version" dropdown */
+  /**
+   * Label for the "other" versions within the "API version" dropdown
+   * @deprecated no longer in use
+   */
   'settings.other-api-version-label': 'อื่นๆ',
   /**
    * Label for the "Perspective" dropdown in vision settings
    * @see {@link https://www.sanity.io/docs/perspectives}
    */
   'settings.perspective-label': 'Perspective',
-  /** Notification about previewDrafts to drafts rename */
+  /**
+   * Notification about previewDrafts to drafts rename
+   * @deprecated no longer in use
+   */
   'settings.perspective.preview-drafts-renamed-to-drafts.description':
     'perspective "<code>previewDrafts</code>" ได้เปลี่ยนชื่อเป็น "<code>drafts</code>" และเลิกใช้งานแล้ว การเปลี่ยนแปลงนี้มีผลกับทุกเวอร์ชันที่รองรับ perspective (>= v2021-03-25)',
-  /** Call to action to read the docs related to "Perspectives" */
+  /**
+   * Call to action to read the docs related to "Perspectives"
+   * @deprecated no longer in use
+   */
   'settings.perspectives.action.docs-link': 'อ่านเอกสาร',
   /** Option for selecting default perspective */
   'settings.perspectives.default': 'ไม่มี perspective (ค่าเริ่มต้นของ API)',
-  /** Description for popover that explains what "Perspectives" are */
+  /**
+   * Description for popover that explains what "Perspectives" are
+   * @deprecated no longer in use
+   */
   'settings.perspectives.description':
     'Perspectives ช่วยให้คุณสามารถทำคิวรีกับ "มุมมอง" ที่แตกต่างกันของเนื้อหาใน dataset ของคุณ',
-  /** Description for upcoming default perspective change */
+  /**
+   * Description for upcoming default perspective change
+   * @deprecated no longer in use
+   */
   'settings.perspectives.new-default.description':
     'perspective เริ่มต้นจะเปลี่ยนจาก "<code>raw</code>" เป็น "<code>published</code>" ในเวอร์ชัน API ที่จะมาถึง โปรดดูรายละเอียดเพิ่มเติมในเอกสาร',
-  /** Label for the pinned release perspective */
+  /**
+   * Label for the pinned release perspective
+   * @deprecated no longer in use
+   */
   'settings.perspectives.pinned-release-label': 'ปักหมุดรีลีส',
   /** Label for the scheduled drafts perspective */
   'settings.perspectives.scheduled-drafts': 'แบบร่างที่กำหนดการไว้',
-  /** Title for popover that explains what "Perspectives" are */
+  /**
+   * Title for popover that explains what "Perspectives" are
+   * @deprecated no longer in use
+   */
   'settings.perspectives.title': 'Perspectives',
 
+  /** Tooltip and accessible label of the `…` buttons that open a menu of more actions */
+  'vision.actions.more': undefined, // 'More actions'
   /** Tooltip line of every control that calls Sanity Agent Actions, which bills AI credits */
   'vision.agent-actions.credits': 'ใช้เครดิต AI หนึ่งหน่วยต่อคำขอ',
   /** Under an Agent Actions control: the organization's AI credits balance this month */
@@ -163,12 +268,18 @@ export default removeUndefinedLocaleResources({
   /** Body of the out-of-credits card when the usage and the quota are unknown */
   'vision.ai-credits.limit.description-unknown':
     'องค์กรของคุณถึงวงเงินการใช้จ่ายเครดิต AI แล้ว ดังนั้น Sanity Agent Actions จึงถูกระงับไว้จนถึงเดือนถัดไป หรือจนกว่าจะมีการปรับเพิ่มวงเงิน',
+  /** Body of the out-of-credits card where a bigger plan comes with more credits */
+  'vision.ai-credits.limit.description-upgrade': undefined, // 'Your organization has used {{used}} of the {{quota}} AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  /** Body of the out-of-credits card where a bigger plan comes with more credits, when the usage and the quota are unknown */
+  'vision.ai-credits.limit.description-upgrade-unknown': undefined, // 'Your organization has used all the AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
   /** Link in the out-of-credits card to the documentation of AI credits */
   'vision.ai-credits.limit.learn-more': 'เครดิต AI ทำงานอย่างไร',
   /** Button in the out-of-credits card leading to the organization's spending limits in Manage */
   'vision.ai-credits.limit.manage': 'จัดการเครดิต AI',
   /** Title of the card shown where the organization is out of AI credits */
   'vision.ai-credits.limit.title': 'เครดิต AI หมด',
+  /** Button in the out-of-credits card opening the upsell dialog for a plan with more AI credits */
+  'vision.ai-credits.limit.upgrade': undefined, // 'Upgrade plan'
   /** Link after the AI credits note, to the organization's AI usage in Manage */
   'vision.ai-credits.usage': 'การใช้งาน AI',
   /** Under an Agent Actions control: the credits used, on a plan without a quota */
@@ -195,6 +306,16 @@ export default removeUndefinedLocaleResources({
     'เวอร์ชัน API ในตัวเลือกยังไม่สมบูรณ์ จึงไม่สามารถดึงข้อมูลได้จนกว่าจะกรอกให้ครบถ้วน',
   /** Tooltip of the API version button while a selected variant forces the variants API version */
   'vision.api-version.tooltip-locked': 'คิวรีรันกับ API เวอร์ชัน {{version}} ซึ่ง variant ที่เลือกต้องการ',
+  /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
+  'vision.closed-tabs.closed-at': undefined, // 'Closed {{date}}'
+  /** Menu item deleting a tab from the Restore tabs drawer for good */
+  'vision.closed-tabs.delete': undefined, // 'Delete permanently'
+  /** Empty state of the Restore tabs drawer */
+  'vision.closed-tabs.empty': undefined, // 'No closed tabs. Tabs you close are kept here for 30 days.'
+  /** Menu item reopening a tab from the Restore tabs drawer */
+  'vision.closed-tabs.restore': undefined, // 'Restore tab'
+  /** Copy button of a pane header, for a moment after it copied */
+  'vision.copied': undefined, // 'Copied'
   /** Label of the document after the change in the Delta panel */
   'vision.delta.after': 'หลัง',
   /** Label of the document before the change in the Delta panel */
@@ -232,15 +353,45 @@ export default removeUndefinedLocaleResources({
   'vision.delta.revision.option': '{{time}} · {{revision}}',
   /** Accessible label for the button that closes the sidebar drawer */
   'vision.drawer.close': 'ปิดแผง',
+  /** Button under the query editor that opens the bar changing the query as described */
+  'vision.edit.button': undefined, // 'Edit'
+  /** Explanation under the edit query field */
+  'vision.edit.description': undefined, // 'Sanity Agent Actions change the GROQ as you describe, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  /** Shown when the query could not be changed, above the reason */
+  'vision.edit.failed': undefined, // 'The query could not be changed'
+  /** Accessible label of the description field in the edit query bar */
+  'vision.edit.label': undefined, // 'How should the query change?'
+  /** Placeholder of the description field in the edit query bar */
+  'vision.edit.placeholder': undefined, // 'Also fetch the author’s name, and only show published posts'
+  /** Shown while the first attempt at the changed query is written */
+  'vision.edit.progress': undefined, // 'Changing the query…'
+  /** Button changing the query */
+  'vision.edit.submit': undefined, // 'Edit'
+  /** The Copy button in the corner of the query and params editors, for a few seconds after a copy */
+  'vision.editor.copied': undefined, // 'Copied'
+  /** Button in the corner of the query and params editors that reformats their text */
+  'vision.editor.format': undefined, // 'Format'
   /** Explanation at the top of the Explain panel */
   'vision.explain.description':
     'แผนการ query คือวิธีที่ Content Lake รัน query นั้น ได้แก่ สิ่งที่อ่าน กรอง และจัดเรียงระหว่างการอ่าน และสิ่งที่เหลือไว้สำหรับขั้นตอนถัดไป ปุ่ม Explain this to me จะให้ Sanity Agent Actions อธิบาย query และแผนการของมันด้วยถ้อยคำง่ายๆ ซึ่งจะใช้เครดิต AI หนึ่งหน่วย',
+  /** Explanation at the top of the Explain panel when the AI explanation is switched off */
+  'vision.explain.description-plan': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps.'
+  /** Toggle under the explanation showing how the query plan runs the query, step by step */
+  'vision.explain.details': undefined, // 'How it runs, in detail'
   /** Shown in the Explain panel while there is no valid query to explain */
   'vision.explain.empty': 'เขียนคิวรีเพื่ออธิบาย',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
   'vision.explain.explain': 'อธิบายให้ฉันฟัง',
   /** Shown when the explanation could not be written */
   'vision.explain.failed': 'ไม่สามารถอธิบายคิวรีได้: {{message}}',
+  /** Button under the explanation's suggestions that has Agent Actions make them to the query */
+  'vision.explain.improve': undefined, // 'Improve query'
+  /** Explanation under the Improve query button */
+  'vision.explain.improve.description': undefined, // 'Sanity Agent Actions make these changes to the GROQ, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  /** Shown when the query could not be improved, above the reason */
+  'vision.explain.improve.failed': undefined, // 'The query could not be improved'
+  /** Shown while the first attempt at the improved query is written */
+  'vision.explain.improve.progress': undefined, // 'Improving the query…'
   /** A count the index computes without reading the documents */
   'vision.explain.insight.aggregate': 'นับจากดัชนีโดยไม่ต้องอ่านเอกสาร',
   /** A subquery the plan runs once for all documents */
@@ -249,14 +400,20 @@ export default removeUndefinedLocaleResources({
   /** Part of the filter runs in memory; the expression follows */
   'vision.explain.insight.filter-in-memory':
     'ตัวกรองบางส่วนทำงานในหน่วยความจำหลังการอ่าน: เอกสารทุกฉบับที่ดัชนีปล่อยผ่านจะถูกอ่านก่อน ซึ่งจะช้าลงเมื่อชุดข้อมูลมีขนาดใหญ่ การ join (->) และฟังก์ชันในตัวกรองไม่สามารถใช้ดัชนีได้',
+  /** The in-memory filter when the verdict is that the query cannot be faster */
+  'vision.explain.insight.filter-in-memory.cannot-improve': undefined, // 'Part of the filter runs in memory, after the documents are read. That is the work this data takes, and there isn’t a faster way.'
   /** The index sorts and limits while reading */
   'vision.explain.insight.index-sort-limit': 'ดัชนีจะจัดเรียงและจำกัดจำนวนเอกสารระหว่างการอ่าน',
   /** The plan slices in memory */
   'vision.explain.insight.slice-in-memory':
     'การตัดส่วนข้อมูล (slice) ทำในหน่วยความจำหลังการอ่าน ไม่ใช่เป็นการจำกัดระหว่างการอ่าน',
+  /** The in-memory slice when the verdict is that the query cannot be faster */
+  'vision.explain.insight.slice-in-memory.cannot-improve': undefined, // 'The slice is taken in memory, after reading. That is the work this data takes, and there isn’t a faster way.'
   /** The plan sorts in memory */
   'vision.explain.insight.sort-in-memory':
     'การจัดเรียงเกิดขึ้นในหน่วยความจำหลังจากอ่านทุกรายการที่ตรงกันแล้ว ควรจัดเรียงตามแอตทริบิวต์ที่ดัชนีสามารถจัดเรียงได้',
+  /** The in-memory sort when the verdict is that the query cannot be faster */
+  'vision.explain.insight.sort-in-memory.cannot-improve': undefined, // 'Sorting happens in memory, after reading every match. That is the work this data takes, and there isn’t a faster way.'
   /** Link under the plan insights to the guide on fast queries */
   'vision.explain.insights.guide': 'GROQ ประสิทธิภาพสูง',
   /** Heading of the plan insights in the Explain panel */
@@ -267,10 +424,22 @@ export default removeUndefinedLocaleResources({
   'vision.explain.plan-failed': 'ไม่สามารถดึงแผนการคิวรีได้: {{message}}',
   /** Heading of the query plan in the Explain panel */
   'vision.explain.plan-title': 'แผนการคิวรี',
+  /** Heading of the explanation's list of changes that would make the query faster */
+  'vision.explain.suggestions.title': undefined, // 'Here are ways you can improve your query'
+  /** Verdict of an explanation: the query does slow work, but there is no faster way to get its data */
+  'vision.explain.verdict.cannot-improve': undefined, // 'This query takes some work, but there isn’t really a faster way to get this data'
+  /** Verdict of an explanation: a change to the query would make it faster */
+  'vision.explain.verdict.improvable': undefined, // 'This query can be faster'
+  /** Verdict of an explanation: the query runs well as it is */
+  'vision.explain.verdict.performant': undefined, // 'This is a good, fast query'
   /** Toast shown after a code snippet was copied */
   'vision.export-query.copied': 'คัดลอกโค้ดตัวอย่างไปยังคลิปบอร์ดแล้ว',
   /** Label for the button that copies a code snippet */
   'vision.export-query.copy': 'คัดลอกโค้ดตัวอย่าง',
+  /** Label for the button that copies every file of a code snippet, each under a comment with its path */
+  'vision.export-query.copy-all': undefined, // 'Copy all files'
+  /** Accessible label and tooltip of the icon button in a file's header that copies that file */
+  'vision.export-query.copy-file': undefined, // 'Copy file'
   /** Explanation at the top of the export query dialog */
   'vision.export-query.description': 'เรียกใช้คิวรีนี้นอก studio ด้วยโค้ดตัวอย่างใดตัวอย่างหนึ่งต่อไปนี้',
   /** Note under the curl snippet when the query is sent as a request body rather than in the URL */
@@ -278,17 +447,16 @@ export default removeUndefinedLocaleResources({
     'คิวรีและพารามิเตอร์มีความยาว {{size}} ตัวอักษรในรูปแบบ search params; เมื่อถึง {{limit}} ตัวอักษรขึ้นไป @sanity/client จะส่งข้อมูลเหล่านี้เป็น JSON body แทนที่จะใส่ใน URL ดังนั้นโค้ดตัวอย่างจึงทำแบบเดียวกัน',
   /** Title of the dialog that exports the query as code snippets */
   'vision.export-query.title': 'ส่งออกคิวรี',
-  /** Note about authentication in the export query dialog */
-  'vision.export-query.token-note':
-    'ชุดข้อมูล (dataset) ส่วนตัวต้องใช้ API token ส่วนชุดข้อมูลสาธารณะสามารถตัด Authorization header ออกได้',
+  /** Note under a snippet that reads an API token, because its perspective includes drafts or releases */
+  'vision.export-query.token-env-note': undefined, // 'The {{perspective}} perspective returns drafts or release versions, which only an authenticated request can read. Set SANITY_API_TOKEN to a token with read access, on the server only.'
   /** Toast shown after the generated code was copied */
   'vision.export-types.copied': 'คัดลอกโค้ดไปยังคลิปบอร์ดแล้ว',
   /** Label for the button that copies the generated code */
   'vision.export-types.copy': 'คัดลอกโค้ด',
   /** Shown in the types dialog when there is neither a schema evaluation nor a result */
   'vision.export-types.empty': 'โปรดเรียกใช้คิวรีก่อนเพื่อให้มีผลลัพธ์สำหรับใช้สร้างชนิดข้อมูล',
-  /** Why the workspace schema could not be used for the types; shown with the result fallback */
-  'vision.export-types.schema-error': 'การประเมินสคีมาล้มเหลว: {{message}}',
+  /** Why the workspace schema could not be used for the types; shown under the result fallback note */
+  'vision.export-types.schema-unavailable': undefined, // 'The workspace schema could not be used for this query: {{message}}'
   /** Note shown when the types were derived from the fetched result instead of the schema */
   'vision.export-types.source.result':
     'อนุมานจากผลลัพธ์ที่ดึงมา เนื่องจากไม่สามารถประเมินคิวรีกับสคีมาของพื้นที่ทำงานได้',
@@ -369,6 +537,20 @@ export default removeUndefinedLocaleResources({
   'vision.generate.progress-retry': 'กำลังแก้ไขคิวรี (ความพยายามที่ {{attempt}} จาก {{max}})…',
   /** Button generating the query */
   'vision.generate.submit': 'สร้าง',
+  /** Link at the bottom of a help popover, to the docs page about what it explains */
+  'vision.help.read-docs': undefined, // 'Read docs'
+  /** Heading of the explanation summary an AI improvement of the query followed, in the history */
+  'vision.history.ai.explanation': undefined, // 'Explanation'
+  /** In a history entry, what the AI was asked when it fitted the query to the document list */
+  'vision.history.ai.fit-document-list': undefined, // 'Asked to change the query so the Documents view can list its result'
+  /** Heading of the lint findings Fix with AI was asked to fix, in the history */
+  'vision.history.ai.lint-findings': undefined, // 'Lint findings'
+  /** Where a lint finding Fix with AI was asked to fix is, in the history */
+  'vision.history.ai.lint-location': undefined, // 'Line {{line}}, column {{column}}'
+  /** Heading of the description the user wrote for Generate query or Edit with AI, in the history */
+  'vision.history.ai.prompt': undefined, // 'Prompt'
+  /** Heading of the explanation's suggestions an AI improvement made, in the history */
+  'vision.history.ai.suggestions': undefined, // 'Suggestions'
   /** Badge on a history entry the API CDN answered */
   'vision.history.cdn': 'API CDN',
   /** Badge on a history entry the API CDN answered from its cache */
@@ -386,6 +568,11 @@ export default removeUndefinedLocaleResources({
   'vision.history.changes-retry': 'ลองใหม่',
   /** Above the changes of a history entry: the fetch they are compared with */
   'vision.history.compared-with': 'เปรียบเทียบกับการดึงข้อมูลเมื่อ {{time}}',
+  /**
+   * Label of the diff of the GROQ query in the changes of a history entry an AI action wrote: the
+   * query the action started from, and the one it wrote
+   */
+  'vision.history.diff.ai-query': undefined, // 'Query before and after AI'
   /** Label of the diff of the GROQ params in a history entry's changes */
   'vision.history.diff.params': 'พารามิเตอร์',
   /** Label of the diff of the GROQ query in a history entry's changes */
@@ -409,6 +596,16 @@ export default removeUndefinedLocaleResources({
   'vision.history.hiding': 'กำลังซ่อน {{fields}}',
   /** A history entry whose result only differs from the previous one in hidden fields */
   'vision.history.only-hidden-changed': 'มีการเปลี่ยนแปลงเฉพาะฟิลด์ที่ซ่อนอยู่เท่านั้น',
+  /** History reason: Edit with AI changed the tab's query as the user described, and ran it */
+  'vision.history.reason.ai.edit': undefined, // 'Edited with AI'
+  /** History reason: AI rewrote the query so its result lists documents, and ran it */
+  'vision.history.reason.ai.fit-document-list': undefined, // 'Updated for the document list with AI'
+  /** History reason: Fix with AI in the Lint panel fixed the query's lint findings, and ran it */
+  'vision.history.reason.ai.fix-lint': undefined, // 'Lint issues fixed with AI'
+  /** History reason: Generate query wrote a query from the user's description, and ran it */
+  'vision.history.reason.ai.generate': undefined, // 'Generated with AI'
+  /** History reason: Improve query made the explanation's suggestions to the query, and ran it */
+  'vision.history.reason.ai.improve': undefined, // 'Improved with AI from the explanation'
   /** History reason: a tab opened with a generated query fetched it */
   'vision.history.reason.generated': 'คิวรีที่สร้างขึ้น',
   /** History reason: a link to the tool named a query URL, which opened in a tab and ran */
@@ -417,17 +614,10 @@ export default removeUndefinedLocaleResources({
   'vision.history.reason.live': 'อัปเดตแบบเรียลไทม์',
   /** History reason: the live connection asked every client to refetch */
   'vision.history.reason.live-restart': 'การเชื่อมต่อแบบเรียลไทม์เริ่มต้นใหม่',
-  /**
-   * History reason: the Live fetch button was pressed, which fetches and then refetches
-   * automatically
-   */
-  'vision.history.reason.live-start': 'เริ่มการดึงข้อมูลแบบเรียลไทม์',
   /** History reason: a saved query was loaded into a tab that refetches automatically */
   'vision.history.reason.load': 'โหลดคิวรีแล้ว',
   /** History reason: the fetch button was pressed */
   'vision.history.reason.manual': 'ปุ่มดึงข้อมูล',
-  /** History reason: mutations were applied from the Mutate panel */
-  'vision.history.reason.mutation': 'มีการใช้การเปลี่ยนแปลงข้อมูล (Mutations)',
   /** History reason: dataset, API version or perspective changed while refetching automatically */
   'vision.history.reason.options': 'ตัวเลือกมีการเปลี่ยนแปลง',
   /** History reason: a query URL was pasted into the tab, which runs it */
@@ -449,8 +639,20 @@ export default removeUndefinedLocaleResources({
   /** Shown in the Lint panel while the query has no lint findings */
   'vision.lint.empty':
     'ไม่พบปัญหาจากการตรวจสอบ ปัญหาที่ GROQ linter ตรวจพบในคิวรีจะแสดงที่นี่ขณะที่คุณพิมพ์ เลือกรายการใดรายการหนึ่งเพื่อเลือกในตัวแก้ไข',
+  /** Button in the Lint panel that fixes the listed problems with Agent Actions */
+  'vision.lint.fix': undefined, // 'Fix with AI'
+  /** Shown when the lint problems could not be fixed, above the reason */
+  'vision.lint.fix.failed': undefined, // 'The problems could not be fixed'
+  /** Opens the last rejected fix, without running it, to finish by hand */
+  'vision.lint.fix.open-anyway': undefined, // 'Open the last attempt'
+  /** Shown while the fixed query is written */
+  'vision.lint.fix.progress': undefined, // 'Fixing the query…'
+  /** Button in the Lint panel when every listed problem has a suggestion, which it writes in place without Agent Actions */
+  'vision.lint.fix.suggestions': undefined, // 'Apply suggestions'
   /** Where a lint finding sits in the query, shown under its message */
   'vision.lint.position': 'บรรทัดที่ {{line}} คอลัมน์ที่ {{column}}',
+  /** Where a lint finding caused by a param's value is: the param, and the item in it (`type`, `types[1]`) */
+  'vision.lint.position-param': undefined, // 'Params · {{param}}'
   /** Severity badge of a lint finding */
   'vision.lint.severity.error': 'ข้อผิดพลาด',
   /** Severity badge of a lint finding */
@@ -461,9 +663,7 @@ export default removeUndefinedLocaleResources({
   'vision.lint.severity.warning': 'คำเตือน',
   /** Lint action writing the type, field or operator a schema finding suggests */
   'vision.lint.use-suggestion': 'ใช้ {{suggestion}}',
-  /** Badge shown while a tab refetches automatically */
-  'vision.live.active': 'สด',
-  /** Button in the request column's action bar that fetches and then refetches automatically */
+  /** Button in the request column's action bar that refetches automatically */
   'vision.live.button': 'ดึงข้อมูลแบบสด',
   /** Tooltip of the Live button while automatic refetching is off */
   'vision.live.button.start': 'ดึงข้อมูล จากนั้นดึงข้อมูลอีกครั้งเมื่อเอกสารในผลลัพธ์มีการเปลี่ยนแปลง',
@@ -556,7 +756,7 @@ export default removeUndefinedLocaleResources({
     'mutations ชุดข้อมูล หรือตัวเลือกมีการเปลี่ยนแปลงหลังจากการทดลองรันนี้ กรุณารันอีกครั้งเพื่อนำไปใช้',
   /** How many documents the dry run changes and leaves as they are */
   'vision.mutate.summary': 'เปลี่ยนแปลง: {{changed}} · ไม่เปลี่ยนแปลง: {{unchanged}}',
-  /** In the Network panel: whether a cache answered the query */
+  /** In the Response panel: whether a cache answered the query */
   'vision.network.cache': 'แคช',
   /** The API CDN answered from its cache */
   'vision.network.cache.hit': 'พบในแคช',
@@ -566,15 +766,13 @@ export default removeUndefinedLocaleResources({
   'vision.network.cache.miss': 'ไม่พบในแคช เท่าที่เซสชันนี้ตรวจพบได้',
   /** The API answered, which caches nothing */
   'vision.network.cache.none': 'ไม่มีการแคช เนื่องจาก API ตอบกลับทุกคำขอด้วยเนื้อหาใหม่เสมอ',
-  /** Shown in the Network panel while there is no response */
-  'vision.network.empty': 'ดึงข้อมูลคิวรีเพื่อดูว่าปลายทางใดตอบกลับ ตอบจากแคชหรือไม่ และรันที่ไหน',
-  /** In the Network panel: the endpoint that answered */
+  /** In the Response panel: the endpoint that answered */
   'vision.network.endpoint': 'ตอบกลับโดย',
   /** The live API answered */
   'vision.network.endpoint.api': 'API',
   /** The API CDN answered */
   'vision.network.endpoint.cdn': 'API CDN',
-  /** In the Network panel: the HTTP method the query was sent with */
+  /** In the Response panel: the HTTP method the query was sent with */
   'vision.network.method': 'วิธีการ',
   /** The query and its params went in the URL */
   'vision.network.method.get': 'GET โดยมีคิวรีและพารามิเตอร์อยู่ใน URL',
@@ -583,38 +781,73 @@ export default removeUndefinedLocaleResources({
   /** Under the method of a POST request: why the query was not sent in the URL */
   'vision.network.method.post-explained':
     'คิวรีและพารามิเตอร์มีความยาว {{size}} อักขระในรูปแบบ search params; ตั้งแต่ {{limit}} เป็นต้นไป @sanity/client จะส่งเป็น JSON body แทน เนื่องจาก API จำกัดความยาวของ URL ส่วนตัวเลือกยังคงอยู่ใน URL',
-  /** In the Network panel: the region the query ran in */
+  /** In the Response panel: the region the query ran in */
   'vision.network.region': 'คิวรีรันที่',
   /** The response did not say where the query ran */
   'vision.network.region.unknown': 'ไม่มีการรายงาน',
-  /** In the Network panel: the round trip and the time on the server */
+  /** In the Response panel: the round trip and the time on the server */
   'vision.network.timing': 'เวลา',
-  /** The round trip and the server's time for the query, in milliseconds */
-  'vision.network.timing.value': 'ใช้เวลาไปกลับ {{e2e}}ms, ใช้เวลาบนเซิร์ฟเวอร์ {{server}}ms',
-  /** In the Network panel: the trace of the request, for Sanity support */
+  /** In the Response panel: the trace of the request, for Sanity support */
   'vision.network.trace': 'รหัสการติดตาม (Trace ID)',
-  /** Hint in the Network panel while queries go to the API */
+  /** Tooltip next to the endpoint in the Response panel while queries go to the API */
   'vision.network.use-cdn-hint': 'เปิดใช้งาน Use the API CDN ในตัวเลือก เพื่อส่งคำสั่งสืบค้นผ่าน CDN',
-  /** Label of the browser's marker on the Network panel's globe, placed from its time zone */
+  /** Names the info button that shows how to send queries through the API CDN */
+  'vision.network.use-cdn-hint.label': undefined, // 'About the API CDN'
+  /** Label of the browser's marker on the Response panel's globe, placed from its time zone */
   'vision.network.you': 'คุณ',
-  /** Hint under the dataset field while the tab follows the workspace's dataset */
-  'vision.options.dataset.follows-workspace': 'ตามพื้นที่ทำงาน (workspace)',
-  /** Button that pins the current dataset so the tab stops following the workspace */
-  'vision.options.dataset.pin': 'ปักหมุดชุดข้อมูล (dataset)',
-  /** Hint under the dataset field while a dataset is pinned */
-  'vision.options.dataset.pinned': 'ปักหมุดแล้ว; พื้นที่ทำงานอาจใช้ชุดข้อมูลอื่น',
-  /** Button that makes the tab follow the workspace's dataset again */
-  'vision.options.dataset.use-workspace': 'ใช้ชุดข้อมูลของพื้นที่ทำงาน',
+  /** Heading of the API version list's dated versions, below its Today option */
+  'vision.options.api-version.dated': undefined, // 'Dated versions'
+  /** Under vX in the API version list */
+  'vision.options.api-version.experimental': undefined, // 'Experimental'
+  /** Under v1 in the API version list */
+  'vision.options.api-version.legacy': undefined, // 'Legacy, not recommended'
+  /** Under the first option of the API version list, which is today's date */
+  'vision.options.api-version.today': undefined, // 'Today'
+  /** Under the API version content variants need, in the API version list */
+  'vision.options.api-version.variants': undefined, // 'Required for variants'
+  /** The first and default option of the dataset, perspective and variant menus, which follows the workspace and navbar */
+  'vision.options.auto': undefined, // 'Auto'
+  /** What a picker's button shows while Auto is selected; the name is what Auto resolves to */
+  'vision.options.auto.button': undefined, // 'Auto ({{name}})'
+  /** Label of the Options field that holds the API CDN switch */
+  'vision.options.caching-label': undefined, // 'Caching'
+  /** Under the dataset menu's Auto option: the workspace's dataset, which it follows */
+  'vision.options.dataset.auto.subtitle': undefined, // 'Workspace dataset: {{dataset}}'
+  /** Shown in the dataset menu when the search matches no dataset */
+  'vision.options.dataset.no-matches': undefined, // 'No datasets match'
+  /** Heading of the dataset menu's datasets no workspace of this project uses */
+  'vision.options.dataset.other-datasets': undefined, // 'Other datasets'
+  /** Placeholder of the search field at the top of the dataset menu */
+  'vision.options.dataset.search-placeholder': undefined, // 'Search datasets'
+  /** Heading of the dataset menu's datasets the other workspaces of this project use */
+  'vision.options.dataset.workspace-datasets': undefined, // 'Workspace datasets'
   /** Label for the "Include content source map" switch */
   'vision.options.include-source-map': 'รวม content source map',
-  /** Description for the "Include content source map" switch */
+  /** Description for the "Include content source map" switch, in its info tooltip */
   'vision.options.include-source-map.description':
     'เพิ่ม resultSourceMap ในการตอบกลับ ซึ่งแสดงในแท็บ Content Source Map',
-  /** Perspective option following the studio navbar; the name is the release, published or drafts */
-  'vision.options.perspective.global': 'Global ({{name}})',
+  /** Under the perspective menu's Auto option; the name is the navbar's perspective */
+  'vision.options.perspective.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  /** Under the perspective menu's API default option while the API version does not parse */
+  'vision.options.perspective.default.subtitle': undefined, // 'Whatever the API version defaults to'
+  /**
+   * Under the perspective menu's API default option: the perspective the API applies to a query
+   * without one, for the selected API version
+   */
+  'vision.options.perspective.default.subtitle-for-version': undefined, // 'Defaults to {{perspective}} on API version {{apiVersion}}'
+  /** Names the help button beside the perspective menu, which explains perspectives */
+  'vision.options.perspective.help': undefined, // 'About perspectives'
+  /** Heading of the perspective menu's group of perspectives only Vision offers */
+  'vision.options.perspective.more': undefined, // 'More perspectives'
+  /** Shown in the perspective menu when the search matches no perspective */
+  'vision.options.perspective.no-matches': undefined, // 'No perspectives match'
+  /** Under the perspective menu's raw option */
+  'vision.options.perspective.raw.subtitle': undefined, // 'Every document as stored, drafts and versions included'
+  /** Placeholder of the search field at the top of the perspective menu */
+  'vision.options.perspective.search-placeholder': undefined, // 'Search perspectives'
   /** Label of the switch that sends queries to the API CDN */
   'vision.options.use-cdn': 'ใช้ API CDN',
-  /** Note under the API CDN switch while the studio signs in with a cookie */
+  /** Note in the API CDN switch's info tooltip while the studio signs in with a cookie */
   'vision.options.use-cdn.anonymous':
     'สตูดิโอนี้ลงชื่อเข้าใช้คุณด้วยคุกกี้ ซึ่ง API CDN จะไม่ได้รับข้อมูลนี้เลย: มันจะตอบกลับเหมือนกับผู้เยี่ยมชมที่ไม่ระบุตัวตน ด้วยสิ่งที่ชุดข้อมูลสาธารณะแสดง',
   /**
@@ -625,19 +858,41 @@ export default removeUndefinedLocaleResources({
     'API CDN ไม่ให้บริการ drafts หรือ releases ดังนั้นคิวรีที่ใช้ perspective {{perspective}} จะถูกส่งไปยัง API ส่วนคิวรีที่ใช้ published หรือ raw จะใช้ CDN',
   /** Heading of the notice shown while the perspective keeps queries off the API CDN */
   'vision.options.use-cdn.blocked.title': 'คิวรีถูกส่งไปยัง API ไม่ใช่ CDN',
-  /** Description of the API CDN switch */
+  /** Description of the API CDN switch, in its info tooltip */
   'vision.options.use-cdn.description':
     'ส่งคิวรีไปยัง API CDN เช่นเดียวกับ useCdn: true ใน @sanity/client โดยใช้ perspective แบบ published และ raw: ส่วน drafts และ releases จะถูกส่งไปยัง API เสมอ คำตอบจะถูกแคชไว้นานสูงสุดหนึ่งนาที; แผงเครือข่าย (Network panel) จะแสดงเมื่อคำตอบมาจากแคช',
+  /** The short line under the API CDN switch; the rest is in its tooltip */
+  'vision.options.use-cdn.summary': undefined, // 'Cached responses, for published and raw'
   /** Button in the API CDN notice switching the tab to the published perspective */
   'vision.options.use-cdn.use-published': 'ใช้ perspective แบบ published',
   /** Label of the variant field */
   'vision.options.variant-label': 'Variant',
-  /** Variant option sending the navbar's variant, named */
-  'vision.options.variant.global': 'Global ({{name}})',
-  /** Variant option sending the navbar's variant while none is selected there */
-  'vision.options.variant.global-none': 'Global (ไม่ได้เลือก)',
+  /** Under the variant menu's Auto option; the name is the navbar's variant */
+  'vision.options.variant.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  /** Under the variant menu's Auto option while the navbar has no variant selected */
+  'vision.options.variant.auto.subtitle-none': undefined, // 'Follows the studio, which has none selected'
   /** Variant option sending no variant */
   'vision.options.variant.none': 'ไม่มี',
+  /** Under the variant menu's None option */
+  'vision.options.variant.none.subtitle': undefined, // 'Queries without a variant'
+  /**
+   * Accessible name of the chip in the request column's action bar while the tab queries another
+   * dataset than the workspace; the chip shows a database icon and the dataset name
+   */
+  'vision.overrides.dataset.button': undefined, // 'Dataset {{dataset}}'
+  /** Tooltip of the dataset override chip */
+  'vision.overrides.dataset.tooltip': undefined, // 'Dataset {{dataset}} differs from the workspace dataset {{workspaceDataset}}. Select to change it in Options.'
+  /**
+   * Accessible name of the chip in the request column's action bar while the tab's perspective
+   * differs from the navbar's; the chip shows the perspective menu's icon and the perspective name
+   */
+  'vision.overrides.perspective.button': undefined, // 'Perspective {{perspective}}'
+  /** Tooltip of the perspective override chip; both names as the perspective select shows them */
+  'vision.overrides.perspective.tooltip': undefined, // 'Perspective {{perspective}} differs from the global perspective {{globalPerspective}}. Select to change it in Options.'
+  /** Chip in the request column's action bar while the tab sends no variant but the navbar has one */
+  'vision.overrides.variant.button': undefined, // 'No variant'
+  /** Tooltip of the variant override chip */
+  'vision.overrides.variant.tooltip': undefined, // 'Queries send no variant, which differs from the global variant {{variant}}. Select to change it in Options.'
   /** Accessible label for collapsing a bottom panel */
   'vision.panel.collapse': 'ยุบแผง',
   /** Label of the Delta tab in the response panel, which tests the query in delta mode */
@@ -646,16 +901,14 @@ export default removeUndefinedLocaleResources({
   'vision.panel.expand': 'ขยายแผง',
   /** Label of the "Explain" tab in the response panel: the query plan and an explanation */
   'vision.panel.explain': 'อธิบาย',
-  /** Label of the Functions tab in the response panel */
+  /** Label of the Functions tab in the request panel */
   'vision.panel.functions': 'ฟังก์ชัน',
   /** Label of the "History" tab in the response panel */
   'vision.panel.history': 'ประวัติ',
-  /** Label of the "Lint" tab in the response panel, listing the query's lint findings */
+  /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
   'vision.panel.lint': 'Lint',
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
   'vision.panel.mutate': 'Mutate',
-  /** Label of the Network tab in the response panel */
-  'vision.panel.network': 'เครือข่าย',
   /** Label of the "Options" panel in the request column */
   'vision.panel.options': 'ตัวเลือก',
   /** Label of the "Response" tab in the response panel */
@@ -666,6 +919,10 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.add-item': 'เพิ่มรายการ',
   /** Placeholder of a params form field that takes any JSON value */
   'vision.params-form.any-placeholder': 'ค่า JSON ใดๆ ข้อความอื่นจะถูกส่งเป็นสตริง',
+  /** Accessible label of the button setting a param the query treats as optional to null */
+  'vision.params-form.clear': undefined, // 'Set ${{name}} to null'
+  /** Accessible label of the info icon showing a params form field's type and usages */
+  'vision.params-form.details': undefined, // 'About ${{name}}'
   /** Shown in the params form when the query uses no params */
   'vision.params-form.empty': 'คิวรีนี้ไม่ได้ใช้พารามิเตอร์ใดๆ แต่ละ $name ในคิวรีจะมีช่องให้กรอกที่นี่',
   /** Shown in the params form while the params JSON cannot be parsed */
@@ -674,10 +931,14 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.invalid.boolean': 'ไม่ใช่ true หรือ false; ถูกส่งเป็น {{value}}',
   /** A document type param's value is not a document type of the workspace; it is sent anyway */
   'vision.params-form.invalid.document-type': 'ไม่ใช่ประเภทเอกสารในพื้นที่ทำงานนี้; ส่งไปอยู่ดี',
-  /** A whole number param (a slice bound) holds a fraction */
+  /** A whole number param (a slice bound, a count, a field of whole numbers) holds a fraction */
   'vision.params-form.invalid.integer': 'ไม่ใช่จำนวนเต็ม ซึ่ง slice ต้องการ',
   /** A list param's value is not a list; it is sent anyway */
   'vision.params-form.invalid.list': 'ไม่ใช่รายการ; ถูกส่งเป็น {{value}}',
+  /** A number param's value is above the largest value the query or the schema takes */
+  'vision.params-form.invalid.max': undefined, // 'More than {{max}}; sent anyway'
+  /** A number param's value is below the smallest value the query or the schema takes */
+  'vision.params-form.invalid.min': undefined, // 'Less than {{min}}; sent anyway'
   /** A number param's value is not a number; it is sent anyway */
   'vision.params-form.invalid.number': 'ไม่ใช่ตัวเลข; ถูกส่งเป็นข้อความ',
   /** A param's value is not one of the values the schema allows; it is sent anyway */
@@ -688,20 +949,28 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.item-label': '${{name}}, รายการที่ {{index}}',
   /** Placeholder of an item input of a list param in the params form */
   'vision.params-form.item-placeholder': 'รายการ',
-  /** Under a params form field whose param has no value */
-  'vision.params-form.missing': 'ยังไม่ได้ตั้งค่า: คิวรีจะล้มเหลวจนกว่าจะมีค่า',
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema': 'ประเภทข้อมูลมาจากคิวรีเพียงอย่างเดียว: ไม่สามารถอ่านสคีมาของพื้นที่ทำงานได้',
-  /** Placeholder of a params form field without a value, and the unset choice of a boolean */
+  /** Placeholder of a params form field without a value, and the state of an unset boolean */
   'vision.params-form.not-set': 'ยังไม่ได้ตั้งค่า',
-  /** Button setting a date and time param to the current time */
-  'vision.params-form.now': 'ตอนนี้',
+  /** Placeholder of a params form field whose param is null; typing sends text instead */
+  'vision.params-form.null': undefined, // 'null'
+  /** Accessible label of the preview of an object param, which opens a dialog to edit its keys */
+  'vision.params-form.object.edit': undefined, // 'Edit {{name}}'
+  /** In the dialog of an object param whose keys are neither read by the query nor set */
+  'vision.params-form.object.empty': undefined, // 'The query reads no keys of this param. Use the params JSON to add some.'
   /** Button removing a param the query does not use from the params */
   'vision.params-form.remove': 'ลบ',
+  /** Button removing every param the query does not use from the params */
+  'vision.params-form.remove-all': undefined, // 'Remove all'
   /** Accessible label of the button removing an item from a list param */
   'vision.params-form.remove-item': 'ลบรายการ',
+  /** Tooltip of the alert icon of a params form field whose param has no value */
+  'vision.params-form.required': undefined, // 'The query fails until this param has a value'
   /** Shown in the params form when the query does not parse */
   'vision.params-form.syntax-error': 'คิวรีนี้ไม่สามารถแยกวิเคราะห์ได้ พารามิเตอร์จึงถูกแสดงโดยไม่มีประเภท',
+  /** In the details tooltip of a params form field: the type of value the query expects */
+  'vision.params-form.type-detail': undefined, // 'type: {{type}}'
   /** Type hint of a params form field: any JSON value */
   'vision.params-form.type.any': 'ค่า JSON ใดก็ได้',
   /** Type hint of a params form field: true or false */
@@ -716,24 +985,53 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.type.integer': 'จำนวนเต็ม',
   /** Type hint of a params form field: a list of values */
   'vision.params-form.type.list': 'รายการ แต่ละ {{type}}',
+  /** Type hint of a params form field: a number with a largest value */
+  'vision.params-form.type.max': undefined, // '{{type}}, at most {{max}}'
+  /** Type hint of a params form field: a number with a smallest value */
+  'vision.params-form.type.min': undefined, // '{{type}}, at least {{min}}'
   /** Type hint of a params form field: a number */
   'vision.params-form.type.number': 'ตัวเลข',
+  /** Type hint of a params form field: an object whose keys the query reads */
+  'vision.params-form.type.object': undefined, // 'object'
+  /** Type hint of a params form field: a number between a smallest and a largest value */
+  'vision.params-form.type.range': undefined, // '{{type}}, from {{min}} to {{max}}'
   /** Type hint of a params form field: text */
   'vision.params-form.type.string': 'ข้อความ',
+  /** Accessible label of the info icon by the unused params heading, about where types come from */
+  'vision.params-form.types-details': undefined, // 'About the param types'
   /** Heading of the params the query does not use, listed in the params form */
   'vision.params-form.unused': 'ไม่ได้ใช้โดยคิวรี',
   /** Before the expressions that use a param, in the params form */
   'vision.params-form.used-in': 'ใช้ใน',
-  /** Value announced for the params resize handle while the panel sizes itself to its content */
-  'vision.params.fit-height': 'ปรับขนาดตามเนื้อหา {{height}} พิกเซล',
-  /** Accessible label and tooltip of the handle for resizing the params panel */
-  'vision.params.resize':
-    'ปรับขนาดพารามิเตอร์: ลากหรือใช้ปุ่มลูกศร; ดับเบิลคลิกหรือกด Enter เพื่อปรับขนาดให้พอดีกับเนื้อหาอีกครั้ง',
-  /** Tab showing the params as a form inferred from the query */
+  /** Accessible label of the `…` menu next to the params view tabs */
+  'vision.params.actions': undefined, // 'Params actions'
+  /** Accessible label of the button next to the params view tabs that copies the params */
+  'vision.params.copy': undefined, // 'Copy params'
+  /** Menu item in the params `…` menu exporting TypeScript types for the params */
+  'vision.params.export-typescript': undefined, // 'Export TypeScript…'
+  /** Tooltip of the params export menu items when the query uses no params */
+  'vision.params.export-unavailable': undefined, // 'The query uses no params to export types for'
+  /** Menu item in the params `…` menu exporting a Zod schema for the params */
+  'vision.params.export-zod': undefined, // 'Export Zod…'
+  /** Note at the top of the dialog exporting types for the params */
+  'vision.params.export.source': undefined, // 'Inferred from how the query uses each param, against the workspace schema, the same way the params form types them.'
+  /** Shown in the params export dialog when the workspace schema could not be read */
+  'vision.params.export.source-no-schema': undefined, // 'Inferred from how the query uses each param. The workspace schema could not be read, so params compared with fields are typed only as far as the query tells.'
+  /** Caution in the params export dialog when the query does not parse */
+  'vision.params.export.syntax-error': undefined, // 'The query does not parse, so its params are typed as unknown until it does.'
+  /** Title of the dialog exporting TypeScript types for the params */
+  'vision.params.export.title-typescript': undefined, // 'Export params as TypeScript'
+  /** Title of the dialog exporting a Zod schema for the params */
+  'vision.params.export.title-zod': undefined, // 'Export params as Zod'
+  /** Accessible label of the button next to the params view menu that reformats the params JSON */
+  'vision.params.format': undefined, // 'Format params'
+  /** Accessible label of the params view dropdown, with the view it shows such as JSON */
+  'vision.params.view.button': undefined, // 'Edit params as: {{view}}'
+  /** Menu item editing the params as a form inferred from the query */
   'vision.params.view.form': 'ฟอร์ม',
-  /** Tab showing the params as JSON */
+  /** Menu item editing the params as JSON */
   'vision.params.view.json': 'JSON',
-  /** Accessible label of the tabs switching how the params are edited */
+  /** Accessible label of the menu switching how the params are edited */
   'vision.params.view.label': 'แก้ไขพารามิเตอร์เป็น',
   /** Toast shown after a query URL was pasted and loaded into the tab */
   'vision.paste.parsed': 'โหลดคิวรีจาก URL ที่วางแล้ว',
@@ -755,41 +1053,27 @@ export default removeUndefinedLocaleResources({
   /** Tooltip when automatic refetching is not available for the API version */
   'vision.query.auto-refetch.unsupported':
     'การดึงข้อมูลซ้ำโดยอัตโนมัติต้องใช้ API เวอร์ชัน v2021-03-25 หรือใหม่กว่า',
-  /** Toast shown after the query was copied */
-  'vision.query.copied': 'คัดลอกคิวรีไปยังคลิปบอร์ดแล้ว',
-  /** Menu item copying the query text */
+  /** Accessible label of the button in the query editor's corner that copies the query */
   'vision.query.copy': 'คัดลอกคิวรี',
   /** Menu item opening the export query dialog */
   'vision.query.export': 'ส่งออกคิวรี…',
-  /** Menu item reformatting the query */
-  'vision.query.prettify': 'จัดรูปแบบคิวรีให้สวยงาม',
+  /** Accessible label of the button in the query editor's corner that reformats the query */
+  'vision.query.format': undefined, // 'Format query'
   /** Toast shown when the query could not be reformatted */
   'vision.query.prettify.failed': 'ไม่สามารถจัดรูปแบบคิวรีได้',
-  /** Menu item saving the query to the personal saved queries */
-  'vision.query.save': 'บันทึกคิวรี',
   /** The Fetch button while a fetch is running, stopping it; paired with Stop live */
   'vision.query.stop': 'หยุด',
   /** Tooltip and accessible label of the Stop button, which stops the running fetch only */
   'vision.query.stop.description': 'หยุดการดึงข้อมูล',
-  /** Explanation in the settings section about the redesigned experience */
-  'vision.redesign.settings.description':
-    'คุณกำลังใช้เครื่องมือ Vision ที่ออกแบบใหม่ การเปลี่ยนกลับจะยังคงแท็บและการตั้งค่าของคุณไว้ในเบราว์เซอร์นี้สำหรับครั้งต่อไปที่คุณลองใช้',
-  /** Title of the settings section about the redesigned experience */
-  'vision.redesign.settings.title': 'Vision ที่ออกแบบใหม่ (เบต้า)',
-  /** Sidebar item and settings button that return to the classic Vision tool */
-  'vision.redesign.switch-to-classic': 'เปลี่ยนกลับไปใช้ Vision แบบดั้งเดิม',
-  /** Toast button that switches to the redesigned tool */
-  'vision.redesign.toast.accept': 'ลองใช้เลย',
-  /** Body of the toast inviting users of the classic tool to try the redesign */
-  'vision.redesign.toast.description':
-    'แท็บคิวรี การดึงข้อมูลแบบสด รายละเอียดการตอบกลับ และการส่งออก คุณสามารถเปลี่ยนกลับได้ทุกเมื่อ',
-  /** Toast button that hides the invitation */
-  'vision.redesign.toast.dismiss': 'ไม่ใช่ตอนนี้',
-  /** Title of the toast inviting users of the classic tool to try the redesign */
-  'vision.redesign.toast.title': 'ลองใช้ Vision ที่ออกแบบใหม่',
-  /** Button next to Fetch in the classic tool that switches to the redesigned one */
+  /**
+   * Button next to Fetch in the classic tool that switches to the redesigned one
+   * @deprecated no longer in use
+   */
   'vision.redesign.try': 'ลองใช้แบบออกแบบใหม่',
-  /** Tooltip of the button next to Fetch in the classic tool that switches to the redesign */
+  /**
+   * Tooltip of the button next to Fetch in the classic tool that switches to the redesign
+   * @deprecated no longer in use
+   */
   'vision.redesign.try.description':
     'เปลี่ยนไปใช้ Vision ที่ออกแบบใหม่ ซึ่งอยู่ในช่วงเบต้า คุณสามารถเปลี่ยนกลับได้ทุกเมื่อจากแถบด้านข้างของมัน',
   /** Empty state of the response panel before anything was fetched */
@@ -800,24 +1084,61 @@ export default removeUndefinedLocaleResources({
   'vision.response.sync-tags': 'แท็กการซิงค์',
   /** Shown when the response carried no sync tags */
   'vision.response.sync-tags.none': 'ไม่มีแท็กการซิงค์ในการตอบกลับ',
+  /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
+  'vision.response.sync-tags.other-dataset': undefined, // 'This tag covers the whole of the dataset “{{dataset}}”, read through a cross-dataset reference. With Sanity Live or live fetch, any change in that dataset triggers a refetch.'
+  /** Under the sync tags when looking up what they stand for failed */
+  'vision.response.sync-tags.resolve-failed': undefined, // 'Could not resolve the sync tags: {{message}}'
+  /** Under the sync tags while the lookup of what they stand for is running */
+  'vision.response.sync-tags.resolving': undefined, // 'Resolving sync tags…'
+  /** Tooltip of the Sync tags label while it shows what the tags stand for */
+  'vision.response.sync-tags.show-raw': undefined, // 'Show the sync tags as they came'
+  /** Tooltip of the Sync tags label while it shows the tags as they came */
+  'vision.response.sync-tags.show-resolved': undefined, // 'Show what the sync tags stand for'
+  /** Tooltip of a sync tag the lookup could not resolve */
+  'vision.response.sync-tags.unresolved': undefined, // 'Not resolved: no type, slug, document or dataset the query compares or reads answered with this tag within the lookup’s {{budget}} probes.'
+  /** Tooltip of the sync tag that stands for the whole dataset, the `*` or `ALL` tag */
+  'vision.response.sync-tags.wildcard': undefined, // 'This tag covers the whole dataset. With Sanity Live or live fetch, any change in the dataset triggers a refetch.'
   /** Under the query URL when the request went out as a POST body rather than that URL */
   'vision.response.url.sent-as-post':
     'ส่งเป็น POST body: คิวรีและพารามิเตอร์ยาวเกินไปสำหรับ URL ดังนั้น @sanity/client จึงส่งเป็น JSON แทน การวาง URL นี้ลงใน Vision ยังคงโหลดคิวรีได้ตามปกติ',
-  /** Accessible label for the result actions menu */
-  'vision.result.actions': 'การดำเนินการของผลลัพธ์',
-  /** Toast shown after the result was copied */
+  /** Toast shown after the whole result was copied from the result tree or graph */
   'vision.result.copied': 'คัดลอกผลลัพธ์ไปยังคลิปบอร์ดแล้ว',
   /** Toast shown after a value in the result was copied, with its path such as [0].author.name */
   'vision.result.copied-value': 'คัดลอก {{path}} แล้ว',
-  /** Menu item and button copying the result as JSON */
+  /**
+   * Button in the result's action bar copying the result as JSON
+   * @deprecated no longer in use
+   */
   'vision.result.copy': 'คัดลอกผลลัพธ์',
   /** Button next to each property in the result tree, copying its value */
   'vision.result.copy-value': 'คัดลอกค่า',
+  /** Toast confirming the document list copied a document's ID */
+  'vision.result.documents.copied-id': undefined, // 'Copied {{id}}'
+  /** Button on a row of the document list copying the document's ID */
+  'vision.result.documents.copy-id': undefined, // 'Copy ID'
+  /** Empty state of a document list whose result lists no documents */
+  'vision.result.documents.empty': undefined, // 'The result lists no documents'
+  /** Button in the document list that has Agent Actions change the query for the list to show it */
+  'vision.result.documents.fit': undefined, // 'Update query with AI'
+  /** Shown beside the button over a list whose rows lack attributes the list shows, which it names */
+  'vision.result.documents.fit.description': undefined, // 'These rows have no {{fields}}. Agent Actions can add them to the query, keeping its filter and comments; every attempt uses one AI credit.'
+  /** Shown under the expected shape when the result is not a document list */
+  'vision.result.documents.fit.description-invalid': undefined, // 'Agent Actions can change the query to list documents, keeping its filter and comments; every attempt uses one AI credit.'
+  /** Shown when the query could not be changed for the document list, above the reason */
+  'vision.result.documents.fit.failed': undefined, // 'The query could not be updated'
+  /** Shown while the first attempt at the query for the document list is written */
+  'vision.result.documents.fit.progress': undefined, // 'Updating the query for the list…'
+  /** Shown when the result is not an array, so Documents cannot list it */
+  'vision.result.documents.invalid.not-array': undefined, // 'This result is not an array, so Documents cannot list it. _id is required. _type, title, subtitle and media are optional. Expected shape:'
+  /** Button on a row of the document list opening the document in a new browser tab */
+  'vision.result.documents.open-new-tab': undefined, // 'Open in new tab'
+  /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
+  'vision.result.edit-document': undefined, // 'Edit document'
   /** Empty state of the result view */
   'vision.result.empty': 'เรียกใช้คิวรีเพื่อดูผลลัพธ์ที่นี่',
-  /** Button exporting the result as CSV */
+  /** Menu item saving the result as a CSV file */
   'vision.result.export-csv': 'ส่งออก CSV',
-  /** Button exporting the result as JSON */
+  /** Menu item saving the result as a JSON file */
   'vision.result.export-json': 'ส่งออก JSON',
   /** Menu item opening the TypeScript export dialog */
   'vision.result.export-typescript': 'ส่งออก TypeScript…',
@@ -847,35 +1168,75 @@ export default removeUndefinedLocaleResources({
   'vision.result.graph.zoom-in': 'ซูมเข้า',
   /** Button zooming out of the graph */
   'vision.result.graph.zoom-out': 'ซูมออก',
-  /** Tab showing the result as a graph of its objects and arrays */
+  /** Tooltip and accessible label of the result header's menu of export and save options */
+  'vision.result.more-actions': undefined, // 'More actions'
+  /** Accessible label of the result view dropdown, with the view it shows such as JSON */
+  'vision.result.view.button': undefined, // 'Result view: {{view}}'
+  /** View listing a result shaped `*[]{_id, _type, title?, subtitle?, media?}` as document previews */
+  'vision.result.view.documents': undefined, // 'Documents'
+  /** View showing the result as a graph of its objects and arrays */
   'vision.result.view.graph': 'กราฟ',
-  /** Tab showing the result as indented JSON text, to select and copy from */
+  /** View showing the result as indented JSON text, to select and copy from */
   'vision.result.view.json': 'JSON',
-  /** Accessible label of the tabs that switch how the result shows */
+  /** Accessible label of the menu that switches how the result shows */
   'vision.result.view.label': 'มุมมองผลลัพธ์',
-  /** Tab showing the result as a tree to browse */
+  /** View showing the result as a tree to browse */
   'vision.result.view.tree': 'ต้นไม้',
-  /** Empty state of the saved queries panel */
-  'vision.saved.empty': 'ยังไม่มีคิวรีที่บันทึกไว้ บันทึกคิวรีปัจจุบันด้วยปุ่ม +',
-  /** Empty state of a query list when the search matches nothing */
+  /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
   'vision.saved.empty-search': 'ไม่พบคิวรีที่ตรงกับการค้นหาของคุณ',
-  /** Menu item loading a saved query into the active tab */
+  /** Menu item loading a shared tab into the active tab */
   'vision.saved.load-in-current-tab': 'โหลดเข้าแท็บปัจจุบัน',
-  /** Menu item opening a saved query in a new tab */
+  /** Menu item opening a shared tab in a new tab */
   'vision.saved.open-in-new-tab': 'เปิดในแท็บใหม่',
-  /** Menu item renaming a saved query */
+  /** Menu item renaming a shared tab */
   'vision.saved.rename': 'เปลี่ยนชื่อ',
-  /** Accessible label for the button saving the current query */
-  'vision.saved.save-current': 'บันทึกคิวรีปัจจุบัน',
-  /** Toast shown when an opened saved query used a content variant the tab does not send */
+  /** Toast shown when an opened shared tab used a content variant the tab does not send */
   'vision.saved.unavailable-variant':
     'คิวรีที่บันทึกไว้นี้ใช้ variant "{{variant}}" โปรดเลือกใน navbar เพื่อรันคิวรีด้วย variant นี้',
-  /** Toast shown when an opened saved query names a dataset that is not available here */
+  /** Toast shown when an opened shared tab names a dataset that is not available here */
   'vision.saved.unknown-dataset':
     'ชุดข้อมูล "{{dataset}}" ของคิวรีที่บันทึกไว้นี้ไม่พร้อมใช้งานที่นี่ จึงยังคงใช้ชุดข้อมูลปัจจุบัน',
-  /** Toast shown when an opened saved query used a content variant, but this workspace has variants switched off */
+  /** Toast shown when an opened shared tab used a content variant, but this workspace has variants switched off */
   'vision.saved.variants-disabled':
     'คิวรีที่บันทึกไว้นี้ใช้ variant "{{variant}}" แต่พื้นที่ทำงานนี้ปิดใช้งาน variant ไว้ คิวรีจึงรันโดยไม่มี variant นี้',
+  /** Completion detail of a document type name without a title, in `_type == "…"` */
+  'vision.schema.editor.document-type': undefined, // 'Document type'
+  /** Under a field's type in its completion info and hover: the schema types that declare it */
+  'vision.schema.editor.field-of': undefined, // 'Field of {{types}}'
+  /** Link at the end of an operator's hover documentation in the query editor */
+  'vision.schema.editor.operator-reference': undefined, // 'GROQ operators reference'
+  /** Under a param's type in its hover, when the params give it no value yet */
+  'vision.schema.editor.param-not-set': undefined, // 'No value in the params yet; expected from how the query uses it'
+  /** Under a param's type in its hover: the type is its value in the params */
+  'vision.schema.editor.param-value': undefined, // 'Its value in the params'
+  /** Completion detail of the fields every document or reference has (`_id`, `_ref`) */
+  'vision.schema.editor.system-field': undefined, // 'System field'
+  /** Explains the settings that switch Vision's AI features off */
+  'vision.settings.ai.description': undefined, // 'These features write with Sanity Agent Actions and use your organization\'s AI credits. Switch off the ones you do not want; the choice is saved in this browser.'
+  /** Switch in the settings for editing queries with Agent Actions */
+  'vision.settings.ai.edit-query': undefined, // 'Edit queries'
+  /** Description of the switch for editing queries with Agent Actions */
+  'vision.settings.ai.edit-query.description': undefined, // 'Edit changes the query as you describe.'
+  /** Switch in the settings that turns every AI feature on or off */
+  'vision.settings.ai.enabled': undefined, // 'Use AI features'
+  /** Switch in the settings for explaining queries with Agent Actions */
+  'vision.settings.ai.explain-query': undefined, // 'Explain queries'
+  /** Description of the switch for explaining queries with Agent Actions */
+  'vision.settings.ai.explain-query.description': undefined, // 'Explain this to me in the Explain panel. The query plan stays available.'
+  /** Switch in the settings for fixing lint problems with Agent Actions */
+  'vision.settings.ai.fix-lint': undefined, // 'Fix lint problems'
+  /** Description of the switch for fixing lint problems with Agent Actions */
+  'vision.settings.ai.fix-lint.description': undefined, // 'Fix with AI in the Lint panel fixes the problems the linter found.'
+  /** Switch in the settings for generating mutations with Agent Actions */
+  'vision.settings.ai.generate-mutations': undefined, // 'Generate mutations'
+  /** Description of the switch for generating mutations with Agent Actions */
+  'vision.settings.ai.generate-mutations.description': undefined, // 'Generate in the Mutate panel writes mutations from a description.'
+  /** Switch in the settings for generating queries with Agent Actions */
+  'vision.settings.ai.generate-query': undefined, // 'Generate queries'
+  /** Description of the switch for generating queries with Agent Actions */
+  'vision.settings.ai.generate-query.description': undefined, // 'Generate writes the query from a description.'
+  /** Title of the settings that switch Vision's AI features off */
+  'vision.settings.ai.title': undefined, // 'AI features'
   /** Button in the settings dialog that clears the stored state */
   'vision.settings.clear-storage': 'ล้างพื้นที่จัดเก็บข้อมูล',
   /** Confirmation button for clearing the storage */
@@ -883,12 +1244,26 @@ export default removeUndefinedLocaleResources({
   /** Explanation of what clearing the storage does */
   'vision.settings.clear-storage.description':
     'ลบคิวรีที่บันทึกไว้ส่วนตัวของคุณและคลังฟังก์ชัน รีเซ็ตแท็บที่เปิดอยู่และค่าเริ่มต้นเหล่านี้ในเบราว์เซอร์นี้ และกลับไปใช้เครื่องมือ Vision แบบคลาสสิก คิวรีที่แชร์ไว้จะยังคงอยู่',
-  /** Toast shown when the saved queries could not be cleared */
-  'vision.settings.clear-storage.error': 'ไม่สามารถล้างคิวรีที่บันทึกไว้ได้',
   /** Toast shown after the storage was cleared */
   'vision.settings.clear-storage.success': 'ล้างพื้นที่จัดเก็บข้อมูลแล้ว',
   /** Explanation at the top of the settings dialog */
   'vision.settings.description': 'ค่าเริ่มต้นสำหรับแท็บใหม่ แท็บที่เปิดอยู่จะยังคงใช้ตัวเลือกของตนเอง',
+  /** Switch in the settings that reformats a prettified query when the query editor is resized */
+  'vision.settings.editor.auto-format-on-resize': undefined, // 'Auto-format GROQ on resize'
+  /** Description of the switch that reformats a prettified query when the query editor is resized */
+  'vision.settings.editor.auto-format-on-resize.description': undefined, // 'When the query editor gets wider or narrower, a query laid out by Prettify is laid out again for the new width. Queries you formatted yourself are left as they are.'
+  /** Title of the settings section about the query editor */
+  'vision.settings.editor.title': undefined, // 'Query editor'
+  /** Explains the settings that pick the snippets of the Export query dialog and their order */
+  'vision.settings.export-snippets.description': undefined, // 'The snippets the Export query dialog offers, as its tabs in this order. Switch off the ones you do not use; the choice is saved in this browser.'
+  /** Accessible label of the button that moves an export snippet one tab later */
+  'vision.settings.export-snippets.move-down': undefined, // 'Move {{snippet}} down'
+  /** Accessible label of the button that moves an export snippet one tab earlier */
+  'vision.settings.export-snippets.move-up': undefined, // 'Move {{snippet}} up'
+  /** Button that shows every export snippet again, in the default order */
+  'vision.settings.export-snippets.reset': undefined, // 'Reset to defaults'
+  /** Title of the settings that pick the snippets of the Export query dialog */
+  'vision.settings.export-snippets.title': undefined, // 'Export snippets'
   /** Explains the setting listing the fields left out of History diffs */
   'vision.settings.history-diff.description':
     'หนึ่งเส้นทางฟิลด์ต่อบรรทัด เส้นทางจะจับคู่ที่ระดับความลึกใดก็ได้ของผลลัพธ์ ดังนั้น _rev จะซ่อนการแก้ไขของทุกเอกสารในนั้น แต่ละ diff ยังสามารถแสดงได้อยู่',
@@ -896,57 +1271,129 @@ export default removeUndefinedLocaleResources({
   'vision.settings.history-diff.reset': 'รีเซ็ตเป็นค่าเริ่มต้น',
   /** Label of the setting listing the fields left out of History diffs */
   'vision.settings.history-diff.title': 'ฟิลด์ที่ซ่อนจาก History diffs',
+  /** Switch in the settings that lets the Sync tags row show what each tag stands for */
+  'vision.settings.response.resolve-sync-tags': undefined, // 'Resolve sync tags'
+  /** Description of the switch that lets the Sync tags row show what each tag stands for */
+  'vision.settings.response.resolve-sync-tags.description': undefined, // 'Show the documents each sync tag in the Response panel stands for: every document, a type, an id or a slug. Click Sync tags to switch to the tags as they came. Finding the documents sends a few extra queries to the dataset the response came from.'
+  /** Title of the settings section about the Response panel */
+  'vision.settings.response.title': undefined, // 'Response panel'
+  /** Switch in the settings that turns the Content Source Map features on */
+  'vision.settings.source-map.enabled': undefined, // 'Content Source Map features'
+  /** Description of the switch in the settings that turns the Content Source Map features on */
+  'vision.settings.source-map.enabled.description': undefined, // 'Shows the "Include content source map" option and the Content Source Map tab. While off, queries and Export query snippets never ask for a source map.'
+  /** Label of the setting picking the `resultSourceMap` value queries send */
+  'vision.settings.source-map.format': undefined, // 'Source map format'
+  /** Option of the content source map format setting: `resultSourceMap: true` */
+  'vision.settings.source-map.format.default': undefined, // 'Standard (true)'
+  /** Description of the setting picking the `resultSourceMap` value queries send */
+  'vision.settings.source-map.format.description': undefined, // 'The resultSourceMap value sent whenever a query asks for a source map: with "Include content source map" on, from Fetch source map, and in the Export query snippets.'
+  /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
+  'vision.settings.source-map.format.with-key-array-selector': undefined, // 'Array items by _key (withKeyArraySelector)'
+  /** Title of the settings section about Content Source Maps */
+  'vision.settings.source-map.title': undefined, // 'Content Source Map'
   /** Title of the settings dialog */
   'vision.settings.title': 'การตั้งค่า',
-  /** Empty state of the shared queries panel */
+  /** Empty state of the shared tabs panel */
   'vision.shared.empty': 'ยังไม่มีคิวรีที่แชร์ แชร์คิวรีที่บันทึกไว้เพื่อให้ทุกคนที่ใช้ชุดข้อมูลนี้สามารถใช้งานได้',
   /** Shortcut description: close dialogs and menus */
   'vision.shortcuts.close': 'ปิดกล่องโต้ตอบและเมนู',
+  /** Shortcut description: close the query tab that is showing */
+  'vision.shortcuts.close-tab': undefined, // 'Close the current tab'
   /** Shortcut that lists the functions matching the name being typed in the query editor */
   'vision.shortcuts.complete': 'เติมชื่อฟังก์ชันให้สมบูรณ์',
-  /** Shortcut description: copy the query */
+  /** Shortcut description: copy the query, or the params while they have focus */
   'vision.shortcuts.copy-query': 'คัดลอกคิวรี',
   /** Shortcut that turns the selected projection, or the one around the cursor, into a custom function */
   'vision.shortcuts.extract-function': 'แยก projection ที่ตำแหน่งเคอร์เซอร์ออกเป็นฟังก์ชัน',
   /** Shortcut description: run the query */
   'vision.shortcuts.fetch': 'ดึงข้อมูลคิวรี',
+  /** Shortcut description: open a new query tab */
+  'vision.shortcuts.new-tab': undefined, // 'Open a new tab'
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
   'vision.shortcuts.next-finding': 'ไปยังผลการตรวจ lint ถัดไป',
-  /** Shortcut description: reformat the query */
+  /** Shortcut description: show the query tab after the current one, the first after the last */
+  'vision.shortcuts.next-tab': undefined, // 'Go to the next tab'
+  /** Shortcut description: reformat the query, or the params JSON while it has focus */
   'vision.shortcuts.prettify': 'จัดรูปแบบคิวรีให้สวยงาม',
+  /** Shortcut description: show the query tab before the current one, the last before the first */
+  'vision.shortcuts.previous-tab': undefined, // 'Go to the previous tab'
+  /**
+   * Note under the tab shortcuts in the keyboard shortcuts dialog. Browsers keep VS Code's keys
+   * for their own tabs, except in an app window, which has none; `keys` lists them, eg "⌘+N, ⌘+W"
+   */
+  'vision.shortcuts.tabs-app-window': undefined, // 'VS Code’s own keys for tabs work in an installed app window too: {{keys}}'
   /** Title of the keyboard shortcuts dialog */
   'vision.shortcuts.title': 'แป้นพิมพ์ลัด',
+  /** Sidebar item and drawer title for the tabs closed in the last 30 days, which can be reopened */
+  'vision.sidebar.closed-tabs': undefined, // 'Restore tabs'
   /** Sidebar toggle: show icons only */
   'vision.sidebar.collapse': 'ย่อแถบด้านข้าง',
   /** Sidebar toggle: show labels next to the icons */
   'vision.sidebar.expand': 'ขยายแถบด้านข้าง',
   /** Accessible label for the sidebar navigation */
   'vision.sidebar.label': 'แถบด้านข้างของ Vision',
-  /** Sidebar item and drawer title for personal saved queries */
-  'vision.sidebar.saved-queries': 'คิวรีที่บันทึกไว้',
   /** Sidebar item opening the settings dialog */
   'vision.sidebar.settings': 'การตั้งค่า',
-  /** Sidebar item and drawer title for shared queries */
+  /** Sidebar item and drawer title for shared tabs, the tabs stored as shared queries */
   'vision.sidebar.shared-queries': 'คิวรีที่แชร์',
   /** Sidebar item opening the keyboard shortcuts dialog */
   'vision.sidebar.shortcuts': 'แป้นพิมพ์ลัด',
   /** Empty state of the content source map panel */
   'vision.source-map.empty':
     'ไม่มีแผนที่แหล่งที่มาเนื้อหาในการตอบกลับ เปิด "รวมแผนที่แหล่งที่มาเนื้อหา" ภายใต้ตัวเลือก แล้วดึงข้อมูลอีกครั้ง',
+  /** Empty state of the content source map panel after "Fetch source map" came back without one */
+  'vision.source-map.empty-after-fetch': undefined, // 'The query came back without a content source map.'
+  /** Button in the content source map panel that runs the query once with a source map */
+  'vision.source-map.fetch': undefined, // 'Fetch source map'
+  /** Explains the "Fetch source map" button */
+  'vision.source-map.fetch.description': undefined, // 'Runs the query once with a source map, just for this tab. The result and your options stay as they are.'
+  /** Shown when "Fetch source map" failed; `message` is the error */
+  'vision.source-map.fetch.error': undefined, // 'Could not fetch the source map: {{message}}'
+  /** Explains the "Include content source map" option, next to the button that shows it */
+  'vision.source-map.include-hint': undefined, // 'To get a source map with every fetch, turn on "Include content source map" in Options. The Export query snippets then ask for one too.'
+  /** Beside the content source map's view menu, when the map came from "Fetch source map" */
+  'vision.source-map.one-off': undefined, // 'Fetched once, until the next fetch'
+  /** Button in the content source map panel that opens Options on "Include content source map" */
+  'vision.source-map.show-option': undefined, // 'Show option'
   /** Accessible label of the divider between the result and the response details panel */
   'vision.split.bottom-panel':
     'ปรับขนาดแผงรายละเอียดการตอบกลับ: ลากหรือใช้ปุ่มลูกศร; Home และ End ไปยังขอบเขต, Enter รีเซ็ต',
+  /** Accessible label of the divider between the query editor and the params */
+  'vision.split.query-params': undefined, // 'Resize the query and params: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
   /** Accessible label of the divider between the request and response panes */
   'vision.split.request-response':
     'ปรับขนาดแผงคำขอและการตอบกลับ: ลากหรือใช้ปุ่มลูกศร; Home และ End ไปยังขอบเขต, Enter รีเซ็ต',
+  /** Toast shown when the tab being shared is the same query as one already shared */
+  'vision.tabs.already-shared': undefined, // 'This tab is already shared'
   /** Accessible label for the button closing a query tab */
   'vision.tabs.close-tab': 'ปิดแท็บ',
   /** Accessible label for the list of query tabs */
   'vision.tabs.label': 'แท็บคิวรี',
   /** Accessible label for the button opening a new query tab */
   'vision.tabs.new-tab': 'แท็บใหม่',
+  /**
+   * Menu item sharing a tab with everyone using the dataset, or sharing a shared tab again after
+   * it changed, and the title of the dialog confirming a first share
+   */
+  'vision.tabs.share': undefined, // 'Share tab'
+  /** Toast shown when sharing a tab failed */
+  'vision.tabs.share-failed': undefined, // 'Could not share the tab'
+  /** Toast shown when a tab was shared */
+  'vision.tabs.share-success': undefined, // 'Tab shared'
+  /** Toast shown when a shared tab was shared again, replacing what was shared */
+  'vision.tabs.share-update-success': undefined, // 'Shared tab updated'
+  /** Accessible label of the icon marking a tab the user shared */
+  'vision.tabs.shared': undefined, // 'Shared tab'
+  /** Toast shown when edits to a shared tab could not be saved, so they are undone */
+  'vision.tabs.sync-failed': undefined, // 'Could not save your edits to the shared tab'
   /** Placeholder of the input renaming a tab */
   'vision.tabs.title-placeholder': 'ชื่อแท็บ',
+  /** Menu item that stops sharing a tab: the tab stays open, only for the user who shared it */
+  'vision.tabs.unshare': undefined, // 'Unshare tab'
+  /** Toast shown when unsharing a tab failed */
+  'vision.tabs.unshare-failed': undefined, // 'Could not unshare the tab'
+  /** Toast shown when a tab was unshared */
+  'vision.tabs.unshare-success': undefined, // 'Tab unshared'
   /** Title of a tab whose query is still empty */
   'vision.tabs.untitled': 'คิวรีที่ไม่มีชื่อ',
   /** Title the browser shows for the WebMCP tool that lints a query */

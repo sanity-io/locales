@@ -80,6 +80,8 @@ export default removeUndefinedLocaleResources({
   /** The text in the tasks sidebar, in the subscribed tab, under the open details, when it's empty.*/
   'empty-state.status.list.open.subscribed.text': 'Úkoly, na které jste přihlášeni, se zobrazí zde',
 
+  /** Text used in the assignee menu for the option that removes the assignee */
+  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'Nepřiřazeno',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -106,6 +108,10 @@ export default removeUndefinedLocaleResources({
   'form.input.description.placeholder': 'Přidat popis',
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'Změnit stav',
+  /** The label for the closed status in the status menu */
+  'form.input.status.closed.text': undefined, // 'Done'
+  /** The label for the open status in the status menu */
+  'form.input.status.open.text': undefined, // 'To Do'
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'Odstranit cílový obsah',
   /** The text used in the target input when encountering a schema error */
@@ -114,6 +120,8 @@ export default removeUndefinedLocaleResources({
   'form.input.target.search.placeholder': 'Vyberte cílový dokument',
   /** The placeholder text for the title input */
   'form.input.title.placeholder': 'Název úkolu',
+  /** The status error message presented when creating a task did not complete in time */
+  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': 'Název je vyžadován',
   /** The status message upon successful creation of a task */
@@ -149,10 +157,14 @@ export default removeUndefinedLocaleResources({
   'panel.create.title': 'Vytvořit',
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'Koncepty',
+  /** The title used in the drafts pulldown for a draft task that has no title */
+  'panel.drafts.untitled': undefined, // 'Untitled'
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'Otevřít úkoly',
   /** Title of the Tasks panel   */
   'panel.title': 'Úkoly',
+  /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
+  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': 'Přiřazeno',

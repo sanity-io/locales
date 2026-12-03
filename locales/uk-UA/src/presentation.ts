@@ -10,6 +10,9 @@ export default removeUndefinedLocaleResources({
   /** The status of the channel connection */
   'channel.status_reconnecting': 'Перепідключення',
 
+  /** The text shown in the breadcrumb for a document without a title */
+  'document-breadcrumb.untitled.text': undefined, // 'Untitled'
+
   /** The title shown above the document list */
   'document-list-pane.document-list.title': 'Документи на цій сторінці',
   /** The text shown if the document list is unable to render */
@@ -60,8 +63,20 @@ export default removeUndefinedLocaleResources({
   'preview-frame.connection.error.text': 'Не вдалося підключитися до попереднього перегляду',
   /** The text shown on the button for dismissing the error overlay after a timeout */
   'preview-frame.continue-button.text': 'Продовжити все одно',
+  /** The `aria-label` for the document panel toggle button */
+  'preview-frame.document-panel.toggle-button.aria-label': undefined, // 'Toggle document panel'
+  /** The tooltip text for the document panel toggle button */
+  'preview-frame.document-panel.toggle-button.tooltip': undefined, // 'Toggle document panel'
   /** The label for the loader's connection status */
   'preview-frame.loader.connection-status.label': 'Статус підключення loader',
+  /** The text shown on the button that dismisses the missing permissions card and shows the preview without draft content */
+  'preview-frame.missing-permissions.continue-button.text': undefined, // 'Continue without drafts'
+  /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
+  'preview-frame.missing-permissions.description': undefined, // 'You don\'t have permission to open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off. `roles` is a list of the user's role titles */
+  'preview-frame.missing-permissions.description_roles': undefined, // 'Your role ({{roles}}) can\'t open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  /** The title of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
+  'preview-frame.missing-permissions.title': undefined, // 'You don\'t have access to the preview'
   /** The `aria-label` for the navigator toggle button */
   'preview-frame.navigator.toggle-button.aria-label': 'Перемкнути навігатор',
   /** The tooltip text for the navigator toggle button */
@@ -111,10 +126,6 @@ export default removeUndefinedLocaleResources({
     'Маршрутизатор намагається перейти до <Code>{{previewSearchParam}}</Code>, але джерело <Code>{{blockedOrigin}}</Code> не дозволено. Оновіть конфігурацію <Code>presentationTool.allowOrigins</Code>, щоб дозволити його.',
   /** The title of the error toast that shows when attempting to navigate to a preview URL origin that's not in the allow list. */
   'preview-search-param.configuration.error.title': 'Заблокований URL попереднього перегляду',
-
-  /** Error toast that notifies that URL Preview Secrets can't be generated as the user lacks ACL grants */
-  'preview-url-secret.missing-grants':
-    'У вас немає дозволу на створення секретів URL попереднього перегляду. Це, ймовірно, призведе до помилки завантаження попереднього перегляду.',
 
   /** Menu item in the share preview menu that allows copying the current preview URL, if sharing is enabled */
   'share-preview-menu.copy-url.text': 'Копіювати посилання для попереднього перегляду',
