@@ -46,11 +46,11 @@ export default removeUndefinedLocaleResources({
   'number.non-integer': 'Tam sayı olmalıdır',
 
   /** Asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted': undefined, // 'File type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted': '"{{mimeType}}" dosya türü kabul edilmiyor',
   /** File asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_file': undefined, // 'File type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted_file': '"{{mimeType}}" dosya türü kabul edilmiyor',
   /** Image asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_image': undefined, // 'Image type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted_image': '"{{mimeType}}" görsel türü kabul edilmiyor',
   /** Object is missing a reference to an asset document in its `asset` field */
   'object.asset-required': 'Varlık gerekli',
   /** Object is missing a reference to a file asset document in its `asset` field */
@@ -66,7 +66,8 @@ export default removeUndefinedLocaleResources({
   /** Object references a document which is not published */
   'object.reference-not-published': 'Referans verilen belge yayınlanmış olmalıdır',
   /** Reference target type is not among the types declared by the reference field */
-  'object.reference-target-type-mismatch': undefined, // 'Referenced document has type "{{actualType}}"; expected one of: {{allowedTypes}}'
+  'object.reference-target-type-mismatch':
+    'Başvurulan belgenin türü "{{actualType}}"; şunlardan biri bekleniyordu: {{allowedTypes}}',
 
   /** Accessibility label for closing the validation panel */
   'panel.close-button-aria-label': 'Doğrulama panelini kapat',
