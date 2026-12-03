@@ -81,7 +81,8 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'Yorumlar yüklenirken bir hata oluştu',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text':
+    'Yorumlar şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': '{{field}} alanına git',
@@ -120,9 +121,9 @@ export default removeUndefinedLocaleResources({
   /** The aria label for the comments menu button to open the actions menu */
   'list-item.open-menu-aria-label': 'Yorum işlemleri menüsünü aç',
   /** Badge shown when a comment was created on the draft but is viewed elsewhere */
-  'list-item.origin.draft': undefined, // 'From draft'
+  'list-item.origin.draft': 'Taslaktan',
   /** Badge shown when a comment was created on the published document but is viewed elsewhere */
-  'list-item.origin.published': undefined, // 'From published'
+  'list-item.origin.published': 'Yayımlanmış sürümden',
   /** The button text to re-open a resolved comment  */
   'list-item.re-open-resolved': 'Yeniden aç',
   /** The button aria label to re-open a comment that is resolved */
