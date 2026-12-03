@@ -238,7 +238,7 @@ const registry: LocaleRegistry = [
     id: 'zh-Hans',
     name: '简体中文',
     englishName: 'Chinese (Simplified)',
-    maintainers: [],
+    maintainers: ['LeonShaoBuilds'],
     contributors: [],
     weekInfo: {
       firstDay: 1,

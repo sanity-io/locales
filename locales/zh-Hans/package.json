@@ -15,7 +15,12 @@
     "url": "https://github.com/sanity-io/locales/issues"
   },
   "license": "MIT",
-  "contributors": [],
+  "contributors": [
+    {
+      "name": "LeonShaoBuilds",
+      "url": "https://github.com/LeonShaoBuilds"
+    }
+  ],
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/sanity-io/locales.git",
