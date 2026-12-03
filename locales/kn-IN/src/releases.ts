@@ -213,15 +213,17 @@ export default removeUndefinedLocaleResources({
   'discard-version-dialog.title-release': 'release ನಿಂದ ತೆಗೆದುಹಾಕಿ',
 
   /** Preview title for a scheduled draft whose document could not be loaded */
-  'document-preview.error': undefined, // 'The document could not be loaded'
+  'document-preview.error': 'ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
-  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  'document-preview.history-unavailable':
+    'ಉಳಿಸಿಕೊಳ್ಳುವ ನೀತಿಯ ಕಾರಣದಿಂದ ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ನ ಇತಿಹಾಸ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ, ಪ್ರಕಟಿತ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ ಯಾವುದೇ ಪರಿಣಾಮ ಇಲ್ಲ',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
-  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  'document-preview.history-unavailable.no-published-document':
+    'ಉಳಿಸಿಕೊಳ್ಳುವ ನೀತಿಯ ಕಾರಣದಿಂದ ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ನ ಇತಿಹಾಸ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ',
   /** Preview title for a scheduled draft that has no document */
-  'document-preview.no-document': undefined, // 'No document in this release'
+  'document-preview.no-document': 'ಈ ರಿಲೀಸ್‌ನಲ್ಲಿ ಯಾವುದೇ ಡಾಕ್ಯುಮೆಂಟ್ ಇಲ್ಲ',
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
-  'document-preview.no-published-document': undefined, // 'No published document'
+  'document-preview.no-published-document': 'ಪ್ರಕಟಿತ ಡಾಕ್ಯುಮೆಂಟ್ ಇಲ್ಲ',
 
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} ಮೌಲ್ಯೀಕರಣ ದೋಷ',
@@ -380,27 +382,35 @@ export default removeUndefinedLocaleResources({
   'revert-dialog.confirm-revert-description_other':
     'ಇದು {{releaseDocumentsLength}} ದಾಖಲೆ ಆವೃತ್ತಿಗಳನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_one': undefined, // 'The previous state of {{count}} document is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_one':
+    '{{count}} ಡಾಕ್ಯುಮೆಂಟ್‌ನ ಹಿಂದಿನ ಸ್ಥಿತಿ ಡಾಕ್ಯುಮೆಂಟ್ ಇತಿಹಾಸದಲ್ಲಿ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ ರಿಲೀಸ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_other': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_other':
+    '{{count}} ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳ ಹಿಂದಿನ ಸ್ಥಿತಿ ಡಾಕ್ಯುಮೆಂಟ್ ಇತಿಹಾಸದಲ್ಲಿ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ ರಿಲೀಸ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.',
   /** Shown in the revert dialog while the previous state of each document is being looked up */
-  'revert-dialog.confirm-revert.resolving': undefined, // 'Checking document history…'
+  'revert-dialog.confirm-revert.resolving': 'ಡಾಕ್ಯುಮೆಂಟ್ ಇತಿಹಾಸವನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…',
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'release ಅನ್ನು ತಕ್ಷಣವೇ ಹಿಂತಿರುಗಿಸಿ',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_one': undefined, // '{{count}} document will be restored to its last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_one':
+    '{{count}} ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಈ ರಿಲೀಸ್‌ಗಿಂತ ಮೊದಲಿನ ಅದರ ಕೊನೆಯ ಪ್ರಕಟಿತ ಪರಿಷ್ಕರಣೆಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತದೆ.',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_other': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_other':
+    '{{count}} ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಈ ರಿಲೀಸ್‌ಗಿಂತ ಮೊದಲಿನ ಅವುಗಳ ಕೊನೆಯ ಪ್ರಕಟಿತ ಪರಿಷ್ಕರಣೆಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತದೆ.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_one': undefined, // '{{count}} document will be unpublished because it was not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_one':
+    '{{count}} ಡಾಕ್ಯುಮೆಂಟ್ ಈ ರಿಲೀಸ್‌ಗಿಂತ ಮೊದಲು ಪ್ರಕಟವಾಗಿಲ್ಲದ ಕಾರಣ ಅದನ್ನು ಅಪ್ರಕಟಿಸಲಾಗುತ್ತದೆ.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_other': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_other':
+    '{{count}} ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು ಈ ರಿಲೀಸ್‌ಗಿಂತ ಮೊದಲು ಪ್ರಕಟವಾಗಿಲ್ಲದ ಕಾರಣ ಅವುಗಳನ್ನು ಅಪ್ರಕಟಿಸಲಾಗುತ್ತದೆ.',
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': "ನೀವು '{{title}}' release ಅನ್ನು ಹಿಂತಿರುಗಿಸಲು ಖಚಿತವಾಗಿ ಬಯಸುತ್ತೀರಾ?",
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_one': undefined, // 'The previous state of {{count}} document could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_one':
+    '{{count}} ಡಾಕ್ಯುಮೆಂಟ್‌ನ ಹಿಂದಿನ ಸ್ಥಿತಿಯನ್ನು ನಿರ್ಧರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ರಿಲೀಸ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.',
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_other': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_other':
+    '{{count}} ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳ ಹಿಂದಿನ ಸ್ಥಿತಿಯನ್ನು ನಿರ್ಧರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ರಿಲೀಸ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.',
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     'ಈ release ನಲ್ಲಿನ ದಾಖಲೆಗಳಿಗೆ ಅವು ಪ್ರಕಟಿಸಲ್ಪಟ್ಟ ನಂತರ ಬದಲಾವಣೆಗಳನ್ನು ಮಾಡಲಾಗಿದೆ. ಹಿಂತಿರುಗಿಸುವುದರಿಂದ ಈ ಬದಲಾವಣೆಗಳನ್ನು ತಿದ್ದಿ ಬರೆಯಲಾಗುತ್ತದೆ.',

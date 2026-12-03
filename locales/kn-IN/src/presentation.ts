@@ -11,7 +11,7 @@ export default removeUndefinedLocaleResources({
   'channel.status_reconnecting': 'ಮರು-ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ',
 
   /** The text shown in the breadcrumb for a document without a title */
-  'document-breadcrumb.untitled.text': undefined, // 'Untitled'
+  'document-breadcrumb.untitled.text': 'ಶೀರ್ಷಿಕೆರಹಿತ',
 
   /** The title shown above the document list */
   'document-list-pane.document-list.title': 'ಈ ಪುಟದಲ್ಲಿರುವ ದಾಖಲೆಗಳು',
@@ -66,19 +66,21 @@ export default removeUndefinedLocaleResources({
   /** The text shown on the button for dismissing the error overlay after a timeout */
   'preview-frame.continue-button.text': 'ಹೇಗಿದ್ದರೂ ಮುಂದುವರಿಯಿರಿ',
   /** The `aria-label` for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.aria-label': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.aria-label': 'ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ಯಾನೆಲ್ ಟಾಗಲ್ ಮಾಡಿ',
   /** The tooltip text for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.tooltip': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.tooltip': 'ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ಯಾನೆಲ್ ಟಾಗಲ್ ಮಾಡಿ',
   /** The label for the loader's connection status */
   'preview-frame.loader.connection-status.label': 'Loader ಸಂಪರ್ಕ ಸ್ಥಿತಿ',
   /** The text shown on the button that dismisses the missing permissions card and shows the preview without draft content */
-  'preview-frame.missing-permissions.continue-button.text': undefined, // 'Continue without drafts'
+  'preview-frame.missing-permissions.continue-button.text': 'ಡ್ರಾಫ್ಟ್‌ಗಳಿಲ್ಲದೆ ಮುಂದುವರಿಸಿ',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.description': undefined, // 'You don\'t have permission to open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description':
+    'ಡ್ರಾಫ್ಟ್ ವಿಷಯದೊಂದಿಗೆ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ತೆರೆಯಲು ನಿಮಗೆ ಅನುಮತಿ ಇಲ್ಲ. ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಸಂಪಾದಿಸಬಲ್ಲ ಪಾತ್ರಕ್ಕಾಗಿ ಅಥವಾ ಈ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳುವಂತೆ ಪ್ರಾಜೆಕ್ಟ್ ನಿರ್ವಾಹಕರನ್ನು ಕೇಳಿ.',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off. `roles` is a list of the user's role titles */
-  'preview-frame.missing-permissions.description_roles': undefined, // 'Your role ({{roles}}) can\'t open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description_roles':
+    'ನಿಮ್ಮ ಪಾತ್ರ ({{roles}}) ಡ್ರಾಫ್ಟ್ ವಿಷಯದೊಂದಿಗೆ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಸಂಪಾದಿಸಬಲ್ಲ ಪಾತ್ರಕ್ಕಾಗಿ ಅಥವಾ ಈ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳುವಂತೆ ಪ್ರಾಜೆಕ್ಟ್ ನಿರ್ವಾಹಕರನ್ನು ಕೇಳಿ.',
   /** The title of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.title': undefined, // 'You don\'t have access to the preview'
+  'preview-frame.missing-permissions.title': 'ಪೂರ್ವವೀಕ್ಷಣೆಗೆ ನಿಮಗೆ ಪ್ರವೇಶವಿಲ್ಲ',
   /** The `aria-label` for the navigator toggle button */
   'preview-frame.navigator.toggle-button.aria-label': 'Navigator ಅನ್ನು ಟಾಗಲ್ ಮಾಡಿ',
   /** The tooltip text for the navigator toggle button */

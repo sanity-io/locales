@@ -81,7 +81,7 @@ export default removeUndefinedLocaleResources({
   'empty-state.status.list.open.subscribed.text': 'ನೀವು ಚಂದಾದಾರರಾಗಿರುವ ಕಾರ್ಯಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': 'ಯಾವುದೇ ನಿಯೋಜಿತರಿಲ್ಲ',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'ನಿಯೋಜಿಸಲಾಗಿಲ್ಲ',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -109,9 +109,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'ಸ್ಥಿತಿ ಬದಲಿಸಿ',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': 'ಮುಗಿದಿದೆ',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': 'ಮಾಡಬೇಕಾದದ್ದು',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'ಗುರಿಯಾದ ವಿಷಯವನ್ನು ತೆಗೆದುಹಾಕಿ',
   /** The text used in the target input when encountering a schema error */
@@ -121,7 +121,7 @@ export default removeUndefinedLocaleResources({
   /** The placeholder text for the title input */
   'form.input.title.placeholder': 'ಕಾರ್ಯದ ಶೀರ್ಷಿಕೆ',
   /** The status error message presented when creating a task did not complete in time */
-  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
+  'form.status.error.creation-failed': 'ಕಾರ್ಯವನ್ನು ರಚಿಸಲು ವಿಫಲವಾಗಿದೆ, ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': 'ಶೀರ್ಷಿಕೆ ಅಗತ್ಯವಿದೆ',
   /** The status message upon successful creation of a task */
@@ -158,13 +158,13 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'ಮುಸದ್ದುಗಳು',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': 'ಶೀರ್ಷಿಕೆರಹಿತ',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'ಕಾರ್ಯಗಳನ್ನು ತೆರೆಯಿರಿ',
   /** Title of the Tasks panel   */
   'panel.title': 'ಕಾರ್ಯಗಳು',
   /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
-  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
+  'panel.unavailable.text': 'ಕಾರ್ಯಗಳು ಈಗ ಲಭ್ಯವಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': 'ನಿಯೋಜಿಸಲಾಗಿದೆ',

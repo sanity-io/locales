@@ -46,11 +46,11 @@ export default removeUndefinedLocaleResources({
   'number.non-integer': 'ಪೂರ್ಣಾಂಕ ಇರಬೇಕು',
 
   /** Asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted': undefined, // 'File type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted': 'ಫೈಲ್ ಪ್ರಕಾರ "{{mimeType}}" ಅನ್ನು ಸ್ವೀಕರಿಸಲಾಗುವುದಿಲ್ಲ',
   /** File asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_file': undefined, // 'File type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted_file': 'ಫೈಲ್ ಪ್ರಕಾರ "{{mimeType}}" ಅನ್ನು ಸ್ವೀಕರಿಸಲಾಗುವುದಿಲ್ಲ',
   /** Image asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_image': undefined, // 'Image type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted_image': 'ಚಿತ್ರ ಪ್ರಕಾರ "{{mimeType}}" ಅನ್ನು ಸ್ವೀಕರಿಸಲಾಗುವುದಿಲ್ಲ',
   /** Object is missing a reference to an asset document in its `asset` field */
   'object.asset-required': 'ಆಸ್ತಿ ಅಗತ್ಯವಿದೆ',
   /** Object is missing a reference to a file asset document in its `asset` field */
@@ -66,7 +66,8 @@ export default removeUndefinedLocaleResources({
   /** Object references a document which is not published */
   'object.reference-not-published': 'ಉಲ್ಲೇಖಿತ ದಾಖಲೆ ಪ್ರಕಟಿಸಲಾಗಿರಬೇಕು',
   /** Reference target type is not among the types declared by the reference field */
-  'object.reference-target-type-mismatch': undefined, // 'Referenced document has type "{{actualType}}"; expected one of: {{allowedTypes}}'
+  'object.reference-target-type-mismatch':
+    'ಉಲ್ಲೇಖಿತ ಡಾಕ್ಯುಮೆಂಟ್‌ನ ಪ್ರಕಾರ "{{actualType}}" ಆಗಿದೆ; ಇವುಗಳಲ್ಲಿ ಒಂದು ನಿರೀಕ್ಷಿಸಲಾಗಿದೆ: {{allowedTypes}}',
 
   /** Accessibility label for closing the validation panel */
   'panel.close-button-aria-label': 'ಪರಿಶೀಲನೆ ಮುಚ್ಚಲು',
