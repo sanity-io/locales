@@ -1,7 +1,8 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Box, Button, Card, Container, Flex, Heading, Spinner, Stack, Text} from '@sanity/ui'
 import {forwardRef, useCallback, useEffect, useState} from 'react'
-import {Translate, useClient, useDataset, useDocumentStore, useTranslation} from 'sanity'
+import {useClient, useDataset, useDocumentStore} from 'sanity'
+import {Translate, useTranslation} from 'sanity/i18n'
 import type {UserComponent} from 'sanity/structure'
 
 import {i18nNamespace} from '../i18n'
