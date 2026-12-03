@@ -11,7 +11,7 @@ export default removeUndefinedLocaleResources({
   'channel.status_reconnecting': '重新連線中',
 
   /** The text shown in the breadcrumb for a document without a title */
-  'document-breadcrumb.untitled.text': undefined, // 'Untitled'
+  'document-breadcrumb.untitled.text': '未命名',
 
   /** The title shown above the document list */
   'document-list-pane.document-list.title': '此頁面上的文件',
@@ -64,19 +64,21 @@ export default removeUndefinedLocaleResources({
   /** The text shown on the button for dismissing the error overlay after a timeout */
   'preview-frame.continue-button.text': '仍然繼續',
   /** The `aria-label` for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.aria-label': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.aria-label': '切換文件面板',
   /** The tooltip text for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.tooltip': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.tooltip': '切換文件面板',
   /** The label for the loader's connection status */
   'preview-frame.loader.connection-status.label': 'Loader 連線狀態',
   /** The text shown on the button that dismisses the missing permissions card and shows the preview without draft content */
-  'preview-frame.missing-permissions.continue-button.text': undefined, // 'Continue without drafts'
+  'preview-frame.missing-permissions.continue-button.text': '不含草稿繼續',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.description': undefined, // 'You don\'t have permission to open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description':
+    '您沒有權限開啟含草稿內容的預覽。請向專案管理員申請可編輯文件的角色,或請其分享此預覽。',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off. `roles` is a list of the user's role titles */
-  'preview-frame.missing-permissions.description_roles': undefined, // 'Your role ({{roles}}) can\'t open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description_roles':
+    '您的角色({{roles}})無法開啟含草稿內容的預覽。請向專案管理員申請可編輯文件的角色,或請其分享此預覽。',
   /** The title of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.title': undefined, // 'You don\'t have access to the preview'
+  'preview-frame.missing-permissions.title': '您沒有預覽的存取權限',
   /** The `aria-label` for the navigator toggle button */
   'preview-frame.navigator.toggle-button.aria-label': '切換導覽器',
   /** The tooltip text for the navigator toggle button */

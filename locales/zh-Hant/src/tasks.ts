@@ -75,7 +75,7 @@ export default removeUndefinedLocaleResources({
   'empty-state.status.list.open.subscribed.text': '您訂閱的任務將顯示在這裡',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': '無指派對象',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': '未分配',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -103,9 +103,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': '更改狀態',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': '已完成',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': '待辦',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': '移除目標內容',
   /** The text used in the target input when encountering a schema error */
@@ -115,7 +115,7 @@ export default removeUndefinedLocaleResources({
   /** The placeholder text for the title input */
   'form.input.title.placeholder': '任務標題',
   /** The status error message presented when creating a task did not complete in time */
-  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
+  'form.status.error.creation-failed': '建立任務失敗，請再試一次',
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': '標題為必填',
   /** The status message upon successful creation of a task */
@@ -152,13 +152,13 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': '草稿',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': '無標題',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': '打開任務',
   /** Title of the Tasks panel   */
   'panel.title': '任務',
   /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
-  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
+  'panel.unavailable.text': '目前無法使用任務功能。請稍後再試。',
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': '已分配',
