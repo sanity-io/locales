@@ -76,7 +76,7 @@ export default removeUndefinedLocaleResources({
   'empty-state.status.list.open.subscribed.text': 'งานที่คุณติดตามจะปรากฏที่นี่',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': 'ไม่มีผู้รับผิดชอบ',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'ไม่ได้มอบหมาย',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -104,9 +104,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'เปลี่ยนสถานะ',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': 'เสร็จแล้ว',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': 'ที่ต้องทำ',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'ลบเนื้อหาเป้าหมาย',
   /** The text used in the target input when encountering a schema error */
@@ -153,7 +153,7 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'ร่าง',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': 'ไม่มีชื่อ',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'เปิดงาน',
   /** Title of the Tasks panel   */
