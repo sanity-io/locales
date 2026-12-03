@@ -184,12 +184,12 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': '添加文档到发布时出错',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': undefined, // 'bundle'
+  'banners.release.lead.bundle': 'bundle',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': undefined, // 'release'
+  'banners.release.lead.release': '发布',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': '该文档仅存在于',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -206,9 +206,10 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document is not in the current global release */
   'banners.release.not-in-release': '不在 <VersionBadge>{{title}}</VersionBadge> 发布中。',
   /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
-  'banners.release.not-in-release-scheduled': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge>.'
+  'banners.release.not-in-release-scheduled':
+    '此文档不在<VersionBadge>{{title}}</VersionBadge>中。',
   /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
-  'banners.release.not-in-release-yet': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge> yet.'
+  'banners.release.not-in-release-yet': '此文档尚未加入<VersionBadge>{{title}}</VersionBadge>。',
   /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
   'banners.release.waiting.description': '请耐心等待，文档正在添加到发布中。这通常不会超过几秒钟。',
   /** Title of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
@@ -228,18 +229,18 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': '创建变体',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': undefined, // 'Back to Default'
+  'banners.variant.action.back-to-default': '返回默认',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': undefined, // 'Open release'
+  'banners.variant.action.open-release': '打开发布',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
-  'banners.variant.action.switch-to-drafts': undefined, // 'Switch to Drafts'
+  'banners.variant.action.switch-to-drafts': '切换到草稿',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
    * @deprecated no longer in use
    */
   'banners.variant.definition-not-found': '找不到所选变体 <VariantName>{{name}}</VariantName>。',
   /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
-  'banners.variant.definition-not-found-unknown': undefined, // 'The selected variant no longer exists.'
+  'banners.variant.definition-not-found-unknown': '所选变体已不存在。',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description': '将文档添加到变体时发生错误：{{message}}',
   /** Toast title in case an error occurs when adding a document to a variant */
@@ -248,9 +249,9 @@ export default removeUndefinedLocaleResources({
    * Added after the variant banner's sentence while the document inventory is open: the banner
    * drops its own Create variant action and points to the inventory's instead
    */
-  'banners.variant.finish-in-document-inventory': undefined, // 'Finish creating it in the document inventory.'
+  'banners.variant.finish-in-document-inventory': '请在文档清单中完成创建。',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
-  'banners.variant.lead.variant': undefined, // 'variant'
+  'banners.variant.lead.variant': '变体',
   /**
    * The text for the banner that appears when a document is not in the selected variant
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
@@ -262,28 +263,38 @@ export default removeUndefinedLocaleResources({
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
    */
-  'banners.variant.not-in-variant-drafts': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-drafts':
+    '此文档尚无<VariantBadge>{{variantTitle}}</VariantBadge>的草稿。请创建一个以开始编辑。',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
-  'banners.variant.not-in-variant-locked-release': undefined, // 'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.'
+  'banners.variant.not-in-variant-locked-release':
+    '已排期的<ReleaseBadge>{{releaseTitle}}</ReleaseBadge>已锁定。请取消排期,以便为<VariantBadge>{{variantTitle}}</VariantBadge>添加版本。',
   /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
-  'banners.variant.not-in-variant-published': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-published':
+    '此文档尚无<VariantBadge>{{variantTitle}}</VariantBadge>的已发布版本。请创建一个以开始编辑。',
   /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
-  'banners.variant.not-in-variant-published-create-in-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.'
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    '此文档尚无<VariantBadge>{{variantTitle}}</VariantBadge>的已发布版本。请在<DraftsBadge>{{draftsTitle}}</DraftsBadge>中创建一个以开始编辑。',
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
-  'banners.variant.not-in-variant-published-switch-to-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.'
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    '此文档尚无<VariantBadge>{{variantTitle}}</VariantBadge>的已发布版本。其草稿位于<DraftsBadge>{{draftsTitle}}</DraftsBadge>中。',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the pointer to the
    * document inventory while the inventory is open
    */
-  'banners.variant.statement.no-draft': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-draft':
+    '此文档尚无<VariantBadge>{{variantTitle}}</VariantBadge>的草稿。',
   /** The variant banner's sentence in Published without its instruction, followed by the pointer to the document inventory while the inventory is open */
-  'banners.variant.statement.no-published-version': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-published-version':
+    '此文档尚无<VariantBadge>{{variantTitle}}</VariantBadge>的已发布版本。',
   /** The variant banner in an open release (at a time, not yet scheduled): its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version':
+    '此文档在<ReleaseBadge>{{releaseTitle}}</ReleaseBadge>中尚无<VariantBadge>{{variantTitle}}</VariantBadge>的版本。',
   /** The variant banner in an ASAP release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-asap':
+    '此文档在尽快(ASAP)<ReleaseBadge>{{releaseTitle}}</ReleaseBadge>中尚无<VariantBadge>{{variantTitle}}</VariantBadge>的版本。',
   /** The variant banner in an undecided release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-undecided':
+    '此文档在未确定的<ReleaseBadge>{{releaseTitle}}</ReleaseBadge>中尚无<VariantBadge>{{variantTitle}}</VariantBadge>的版本。',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description': '请稍候，文档正在添加到变体中，此过程不会超过几秒钟。',
   /** Title of toast that will appear while the document is added to the variant */
@@ -491,13 +502,13 @@ export default removeUndefinedLocaleResources({
   /** Label of the releases menu trigger in the document header when no release is selected */
   'document-panel-navigation.releases.button.text': '发行版',
   /** Placeholder of the search field in the releases menu of the document header */
-  'document-panel-navigation.releases.filter-placeholder': undefined, // 'Search releases…'
+  'document-panel-navigation.releases.filter-placeholder': '搜索发布…',
   /** A scheduled release in the releases menu of the document header: its title and publish date */
   'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
   /** Section header listing the releases the document can be added to, when it is in none yet */
-  'document-panel-navigation.releases.section.add-to': undefined, // 'Add this document to'
+  'document-panel-navigation.releases.section.add-to': '将此文档添加到',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
-  'document-panel-navigation.releases.section.add-to-more': undefined, // 'Add to more releases'
+  'document-panel-navigation.releases.section.add-to-more': '添加到更多发布',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
@@ -517,13 +528,13 @@ export default removeUndefinedLocaleResources({
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': '计划草稿',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
-  'document-panel-navigation.scheduled-drafts.filter-placeholder': undefined, // 'Search scheduled drafts…'
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': '搜索已排期草稿…',
   /** Section header listing the dates the scheduled drafts of the document go out */
   'document-panel-navigation.scheduled-drafts.section.scheduled-for': '计划发布时间：',
   /** Label of the variants menu trigger in the document header when no variant is selected */
   'document-panel-navigation.variants.button.text': '变体',
   /** Placeholder of the search field in the variants menu of the document header */
-  'document-panel-navigation.variants.filter-placeholder': undefined, // 'Search variant definitions…'
+  'document-panel-navigation.variants.filter-placeholder': '搜索变体定义…',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use

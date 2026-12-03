@@ -75,7 +75,7 @@ export default removeUndefinedLocaleResources({
   'empty-state.status.list.open.subscribed.text': '您订阅的任务将显示在这里',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': '无负责人',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': '未分配',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -103,9 +103,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': '更改状态',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': '已完成',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': '待办',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': '移除目标内容',
   /** The text used in the target input when encountering a schema error */
@@ -152,7 +152,7 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': '草稿',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': '无标题',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': '打开任务',
   /** Title of the Tasks panel   */

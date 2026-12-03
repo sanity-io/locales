@@ -251,7 +251,7 @@ export default removeUndefinedLocaleResources({
   'settings.perspectives.title': '视角',
 
   /** Tooltip and accessible label of the `…` buttons that open a menu of more actions */
-  'vision.actions.more': undefined, // 'More actions'
+  'vision.actions.more': '更多操作',
   /** Tooltip line of every control that calls Sanity Agent Actions, which bills AI credits */
   'vision.agent-actions.credits': '每次请求消耗一个 AI 额度',
   /** Under an Agent Actions control: the organization's AI credits balance this month */
@@ -266,9 +266,11 @@ export default removeUndefinedLocaleResources({
   'vision.ai-credits.limit.description-unknown':
     '您的组织已达到其 AI 额度支出限额,因此 Sanity Agent Actions 已暂停,直到下个月或提高限额为止。',
   /** Body of the out-of-credits card where a bigger plan comes with more credits */
-  'vision.ai-credits.limit.description-upgrade': undefined, // 'Your organization has used {{used}} of the {{quota}} AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade':
+    '您的组织本月已使用套餐包含的 {{quota}} 个 AI 额度中的 {{used}} 个,因此 Sanity Agent Actions 已暂停,将在下月或套餐升级后恢复。',
   /** Body of the out-of-credits card where a bigger plan comes with more credits, when the usage and the quota are unknown */
-  'vision.ai-credits.limit.description-upgrade-unknown': undefined, // 'Your organization has used all the AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade-unknown':
+    '您的组织本月已用完套餐包含的所有 AI 额度,因此 Sanity Agent Actions 已暂停,将在下月或套餐升级后恢复。',
   /** Link in the out-of-credits card to the documentation of AI credits */
   'vision.ai-credits.limit.learn-more': '了解 AI 额度的运作方式',
   /** Button in the out-of-credits card leading to the organization's spending limits in Manage */
@@ -276,7 +278,7 @@ export default removeUndefinedLocaleResources({
   /** Title of the card shown where the organization is out of AI credits */
   'vision.ai-credits.limit.title': 'AI 额度已用尽',
   /** Button in the out-of-credits card opening the upsell dialog for a plan with more AI credits */
-  'vision.ai-credits.limit.upgrade': undefined, // 'Upgrade plan'
+  'vision.ai-credits.limit.upgrade': '升级套餐',
   /** Link after the AI credits note, to the organization's AI usage in Manage */
   'vision.ai-credits.usage': 'AI 使用情况',
   /** Under an Agent Actions control: the credits used, on a plan without a quota */
@@ -305,15 +307,15 @@ export default removeUndefinedLocaleResources({
   'vision.api-version.tooltip-locked':
     '查询将针对 API 版本 {{version}} 运行,这是所选变体所需的版本。',
   /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
-  'vision.closed-tabs.closed-at': undefined, // 'Closed {{date}}'
+  'vision.closed-tabs.closed-at': '关闭于 {{date}}',
   /** Menu item deleting a tab from the Restore tabs drawer for good */
-  'vision.closed-tabs.delete': undefined, // 'Delete permanently'
+  'vision.closed-tabs.delete': '永久删除',
   /** Empty state of the Restore tabs drawer */
-  'vision.closed-tabs.empty': undefined, // 'No closed tabs. Tabs you close are kept here for 30 days.'
+  'vision.closed-tabs.empty': '没有已关闭的标签页。您关闭的标签页会在此保留 30 天。',
   /** Menu item reopening a tab from the Restore tabs drawer */
-  'vision.closed-tabs.restore': undefined, // 'Restore tab'
+  'vision.closed-tabs.restore': '恢复标签页',
   /** Copy button of a pane header, for a moment after it copied */
-  'vision.copied': undefined, // 'Copied'
+  'vision.copied': '已复制',
   /** Label of the document after the change in the Delta panel */
   'vision.delta.after': '之后',
   /** Label of the document before the change in the Delta panel */
@@ -352,30 +354,32 @@ export default removeUndefinedLocaleResources({
   /** Accessible label for the button that closes the sidebar drawer */
   'vision.drawer.close': '关闭面板',
   /** Button under the query editor that opens the bar changing the query as described */
-  'vision.edit.button': undefined, // 'Edit'
+  'vision.edit.button': '编辑',
   /** Explanation under the edit query field */
-  'vision.edit.description': undefined, // 'Sanity Agent Actions change the GROQ as you describe, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.edit.description':
+    'Sanity Agent Actions 会根据您的描述结合文档类型修改 GROQ,并由 Content Lake 检查每次尝试;每次尝试消耗一个 AI 额度。它会替换此标签页的查询并运行;在编辑器中撤销可恢复之前的查询。',
   /** Shown when the query could not be changed, above the reason */
-  'vision.edit.failed': undefined, // 'The query could not be changed'
+  'vision.edit.failed': '无法修改查询',
   /** Accessible label of the description field in the edit query bar */
-  'vision.edit.label': undefined, // 'How should the query change?'
+  'vision.edit.label': '查询应如何修改?',
   /** Placeholder of the description field in the edit query bar */
-  'vision.edit.placeholder': undefined, // 'Also fetch the author’s name, and only show published posts'
+  'vision.edit.placeholder': '同时获取作者的姓名,并且只显示已发布的文章',
   /** Shown while the first attempt at the changed query is written */
-  'vision.edit.progress': undefined, // 'Changing the query…'
+  'vision.edit.progress': '正在修改查询…',
   /** Button changing the query */
-  'vision.edit.submit': undefined, // 'Edit'
+  'vision.edit.submit': '编辑',
   /** The Copy button in the corner of the query and params editors, for a few seconds after a copy */
-  'vision.editor.copied': undefined, // 'Copied'
+  'vision.editor.copied': '已复制',
   /** Button in the corner of the query and params editors that reformats their text */
-  'vision.editor.format': undefined, // 'Format'
+  'vision.editor.format': '格式化',
   /** Explanation at the top of the Explain panel */
   'vision.explain.description':
     '查询计划是 Content Lake 运行查询的方式：它在读取时读取、过滤和排序的内容，以及留给后续步骤处理的内容。“向我解释这个”会让 Sanity Agent Actions 用通俗的语言描述该查询及其计划，这会消耗一个 AI 额度。',
   /** Explanation at the top of the Explain panel when the AI explanation is switched off */
-  'vision.explain.description-plan': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps.'
+  'vision.explain.description-plan':
+    '查询计划describes Content Lake 运行查询的方式:读取什么、在读取时过滤和排序什么,以及留给后续步骤的内容。',
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
-  'vision.explain.details': undefined, // 'How it runs, in detail'
+  'vision.explain.details': '运行方式详解',
   /** Shown in the Explain panel while there is no valid query to explain */
   'vision.explain.empty': '编写一个查询以进行解释。',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
@@ -383,13 +387,14 @@ export default removeUndefinedLocaleResources({
   /** Shown when the explanation could not be written */
   'vision.explain.failed': '无法解释该查询：{{message}}',
   /** Button under the explanation's suggestions that has Agent Actions make them to the query */
-  'vision.explain.improve': undefined, // 'Improve query'
+  'vision.explain.improve': '改进查询',
   /** Explanation under the Improve query button */
-  'vision.explain.improve.description': undefined, // 'Sanity Agent Actions make these changes to the GROQ, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.explain.improve.description':
+    'Sanity Agent Actions 会结合文档类型对 GROQ 做出这些更改,并由 Content Lake 检查每次尝试;每次尝试消耗一个 AI 额度。它会替换此标签页的查询并运行;在编辑器中撤销可恢复之前的查询。',
   /** Shown when the query could not be improved, above the reason */
-  'vision.explain.improve.failed': undefined, // 'The query could not be improved'
+  'vision.explain.improve.failed': '无法改进查询',
   /** Shown while the first attempt at the improved query is written */
-  'vision.explain.improve.progress': undefined, // 'Improving the query…'
+  'vision.explain.improve.progress': '正在改进查询…',
   /** A count the index computes without reading the documents */
   'vision.explain.insight.aggregate': '在索引中计数，无需读取文档。',
   /** A subquery the plan runs once for all documents */
@@ -399,19 +404,22 @@ export default removeUndefinedLocaleResources({
   'vision.explain.insight.filter-in-memory':
     '部分过滤条件在读取后于内存中运行：索引放行的每个文档都会先被读取，这在大型数据集上会变慢。联接（->）和过滤条件中的函数无法使用索引。',
   /** The in-memory filter when the verdict is that the query cannot be faster */
-  'vision.explain.insight.filter-in-memory.cannot-improve': undefined, // 'Part of the filter runs in memory, after the documents are read. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.filter-in-memory.cannot-improve':
+    '部分过滤在文档读取之后于内存中运行。这是这些数据所需的工作,没有更快的方式。',
   /** The index sorts and limits while reading */
   'vision.explain.insight.index-sort-limit': '索引在读取文档的同时对其进行排序和限制。',
   /** The plan slices in memory */
   'vision.explain.insight.slice-in-memory':
     '切片是在读取后于内存中进行的，而不是作为读取时的限制。',
   /** The in-memory slice when the verdict is that the query cannot be faster */
-  'vision.explain.insight.slice-in-memory.cannot-improve': undefined, // 'The slice is taken in memory, after reading. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.slice-in-memory.cannot-improve':
+    '切片操作在读取之后于内存中进行。这是这些数据所需的工作量，没有更快的方法。',
   /** The plan sorts in memory */
   'vision.explain.insight.sort-in-memory':
     '排序是在读取完所有匹配项后于内存中进行的。请按索引可以排序的属性进行排序。',
   /** The in-memory sort when the verdict is that the query cannot be faster */
-  'vision.explain.insight.sort-in-memory.cannot-improve': undefined, // 'Sorting happens in memory, after reading every match. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.sort-in-memory.cannot-improve':
+    '排序在读取所有匹配项之后于内存中进行。这是这些数据所需的工作量，没有更快的方法。',
   /** Link under the plan insights to the guide on fast queries */
   'vision.explain.insights.guide': '高性能 GROQ',
   /** Heading of the plan insights in the Explain panel */
@@ -423,21 +431,22 @@ export default removeUndefinedLocaleResources({
   /** Heading of the query plan in the Explain panel */
   'vision.explain.plan-title': '查询计划',
   /** Heading of the explanation's list of changes that would make the query faster */
-  'vision.explain.suggestions.title': undefined, // 'Here are ways you can improve your query'
+  'vision.explain.suggestions.title': '以下是优化查询的方法',
   /** Verdict of an explanation: the query does slow work, but there is no faster way to get its data */
-  'vision.explain.verdict.cannot-improve': undefined, // 'This query takes some work, but there isn’t really a faster way to get this data'
+  'vision.explain.verdict.cannot-improve':
+    '此查询需要一定的工作量，但获取这些数据实际上没有更快的方法',
   /** Verdict of an explanation: a change to the query would make it faster */
-  'vision.explain.verdict.improvable': undefined, // 'This query can be faster'
+  'vision.explain.verdict.improvable': '此查询可以更快',
   /** Verdict of an explanation: the query runs well as it is */
-  'vision.explain.verdict.performant': undefined, // 'This is a good, fast query'
+  'vision.explain.verdict.performant': '这是一个良好且快速的查询',
   /** Toast shown after a code snippet was copied */
   'vision.export-query.copied': '代码片段已复制到剪贴板',
   /** Label for the button that copies a code snippet */
   'vision.export-query.copy': '复制代码片段',
   /** Label for the button that copies every file of a code snippet, each under a comment with its path */
-  'vision.export-query.copy-all': undefined, // 'Copy all files'
+  'vision.export-query.copy-all': '复制所有文件',
   /** Accessible label and tooltip of the icon button in a file's header that copies that file */
-  'vision.export-query.copy-file': undefined, // 'Copy file'
+  'vision.export-query.copy-file': '复制文件',
   /** Explanation at the top of the export query dialog */
   'vision.export-query.description': '使用以下代码片段之一在工作室之外运行此查询。',
   /** Note under the curl snippet when the query is sent as a request body rather than in the URL */
@@ -446,7 +455,8 @@ export default removeUndefinedLocaleResources({
   /** Title of the dialog that exports the query as code snippets */
   'vision.export-query.title': '导出查询',
   /** Note under a snippet that reads an API token, because its perspective includes drafts or releases */
-  'vision.export-query.token-env-note': undefined, // 'The {{perspective}} perspective returns drafts or release versions, which only an authenticated request can read. Set SANITY_API_TOKEN to a token with read access, on the server only.'
+  'vision.export-query.token-env-note':
+    '{{perspective}} perspective 会返回草稿或发布版本，只有经过身份验证的请求才能读取。请仅在服务器端将 SANITY_API_TOKEN 设置为具有读取权限的令牌。',
   /** Toast shown after the generated code was copied */
   'vision.export-types.copied': '代码已复制到剪贴板',
   /** Label for the button that copies the generated code */
@@ -454,7 +464,7 @@ export default removeUndefinedLocaleResources({
   /** Shown in the types dialog when there is neither a schema evaluation nor a result */
   'vision.export-types.empty': '请先获取查询结果，以便从中推导类型。',
   /** Why the workspace schema could not be used for the types; shown under the result fallback note */
-  'vision.export-types.schema-unavailable': undefined, // 'The workspace schema could not be used for this query: {{message}}'
+  'vision.export-types.schema-unavailable': '无法将工作区 schema 用于此查询：{{message}}',
   /** Note shown when the types were derived from the fetched result instead of the schema */
   'vision.export-types.source.result':
     '由于无法根据工作区模式评估该查询，类型是从获取的结果中推断出来的。',
@@ -536,19 +546,19 @@ export default removeUndefinedLocaleResources({
   /** Button generating the query */
   'vision.generate.submit': '生成',
   /** Link at the bottom of a help popover, to the docs page about what it explains */
-  'vision.help.read-docs': undefined, // 'Read docs'
+  'vision.help.read-docs': '阅读文档',
   /** Heading of the explanation summary an AI improvement of the query followed, in the history */
-  'vision.history.ai.explanation': undefined, // 'Explanation'
+  'vision.history.ai.explanation': '说明',
   /** In a history entry, what the AI was asked when it fitted the query to the document list */
-  'vision.history.ai.fit-document-list': undefined, // 'Asked to change the query so the Documents view can list its result'
+  'vision.history.ai.fit-document-list': '要求修改查询，使 Documents 视图能够列出其结果',
   /** Heading of the lint findings Fix with AI was asked to fix, in the history */
-  'vision.history.ai.lint-findings': undefined, // 'Lint findings'
+  'vision.history.ai.lint-findings': 'Lint 发现的问题',
   /** Where a lint finding Fix with AI was asked to fix is, in the history */
-  'vision.history.ai.lint-location': undefined, // 'Line {{line}}, column {{column}}'
+  'vision.history.ai.lint-location': '第 {{line}} 行，第 {{column}} 列',
   /** Heading of the description the user wrote for Generate query or Edit with AI, in the history */
-  'vision.history.ai.prompt': undefined, // 'Prompt'
+  'vision.history.ai.prompt': '提示词',
   /** Heading of the explanation's suggestions an AI improvement made, in the history */
-  'vision.history.ai.suggestions': undefined, // 'Suggestions'
+  'vision.history.ai.suggestions': '建议',
   /** Badge on a history entry the API CDN answered */
   'vision.history.cdn': 'API CDN',
   /** Badge on a history entry the API CDN answered from its cache */
@@ -570,7 +580,7 @@ export default removeUndefinedLocaleResources({
    * Label of the diff of the GROQ query in the changes of a history entry an AI action wrote: the
    * query the action started from, and the one it wrote
    */
-  'vision.history.diff.ai-query': undefined, // 'Query before and after AI'
+  'vision.history.diff.ai-query': 'AI 处理前后的查询',
   /** Label of the diff of the GROQ params in a history entry's changes */
   'vision.history.diff.params': '参数',
   /** Label of the diff of the GROQ query in a history entry's changes */
@@ -595,15 +605,15 @@ export default removeUndefinedLocaleResources({
   /** A history entry whose result only differs from the previous one in hidden fields */
   'vision.history.only-hidden-changed': '仅隐藏字段发生了更改',
   /** History reason: Edit with AI changed the tab's query as the user described, and ran it */
-  'vision.history.reason.ai.edit': undefined, // 'Edited with AI'
+  'vision.history.reason.ai.edit': '已使用 AI 编辑',
   /** History reason: AI rewrote the query so its result lists documents, and ran it */
-  'vision.history.reason.ai.fit-document-list': undefined, // 'Updated for the document list with AI'
+  'vision.history.reason.ai.fit-document-list': '已使用 AI 针对文档列表进行更新',
   /** History reason: Fix with AI in the Lint panel fixed the query's lint findings, and ran it */
-  'vision.history.reason.ai.fix-lint': undefined, // 'Lint issues fixed with AI'
+  'vision.history.reason.ai.fix-lint': '已使用 AI 修复 Lint 问题',
   /** History reason: Generate query wrote a query from the user's description, and ran it */
-  'vision.history.reason.ai.generate': undefined, // 'Generated with AI'
+  'vision.history.reason.ai.generate': '由 AI 生成',
   /** History reason: Improve query made the explanation's suggestions to the query, and ran it */
-  'vision.history.reason.ai.improve': undefined, // 'Improved with AI from the explanation'
+  'vision.history.reason.ai.improve': '已根据说明使用 AI 优化',
   /** History reason: a tab opened with a generated query fetched it */
   'vision.history.reason.generated': '已生成查询',
   /** History reason: a link to the tool named a query URL, which opened in a tab and ran */
@@ -638,19 +648,19 @@ export default removeUndefinedLocaleResources({
   'vision.lint.empty':
     '没有 lint 结果。GROQ 检查器在查询中发现的问题会在您输入时列在此处；选择一个即可在编辑器中选中它。',
   /** Button in the Lint panel that fixes the listed problems with Agent Actions */
-  'vision.lint.fix': undefined, // 'Fix with AI'
+  'vision.lint.fix': '使用 AI 修复',
   /** Shown when the lint problems could not be fixed, above the reason */
-  'vision.lint.fix.failed': undefined, // 'The problems could not be fixed'
+  'vision.lint.fix.failed': '无法修复这些问题',
   /** Opens the last rejected fix, without running it, to finish by hand */
-  'vision.lint.fix.open-anyway': undefined, // 'Open the last attempt'
+  'vision.lint.fix.open-anyway': '打开上一次尝试',
   /** Shown while the fixed query is written */
-  'vision.lint.fix.progress': undefined, // 'Fixing the query…'
+  'vision.lint.fix.progress': '正在修复查询…',
   /** Button in the Lint panel when every listed problem has a suggestion, which it writes in place without Agent Actions */
-  'vision.lint.fix.suggestions': undefined, // 'Apply suggestions'
+  'vision.lint.fix.suggestions': '应用建议',
   /** Where a lint finding sits in the query, shown under its message */
   'vision.lint.position': '第 {{line}} 行，第 {{column}} 列',
   /** Where a lint finding caused by a param's value is: the param, and the item in it (`type`, `types[1]`) */
-  'vision.lint.position-param': undefined, // 'Params · {{param}}'
+  'vision.lint.position-param': '参数 · {{param}}',
   /** Severity badge of a lint finding */
   'vision.lint.severity.error': '错误',
   /** Severity badge of a lint finding */
@@ -791,59 +801,60 @@ export default removeUndefinedLocaleResources({
   /** Tooltip next to the endpoint in the Response panel while queries go to the API */
   'vision.network.use-cdn-hint': '在选项中启用“使用 API CDN”，以通过 CDN 发送查询。',
   /** Names the info button that shows how to send queries through the API CDN */
-  'vision.network.use-cdn-hint.label': undefined, // 'About the API CDN'
+  'vision.network.use-cdn-hint.label': '关于 API CDN',
   /** Label of the browser's marker on the Response panel's globe, placed from its time zone */
   'vision.network.you': '你',
   /** Heading of the API version list's dated versions, below its Today option */
-  'vision.options.api-version.dated': undefined, // 'Dated versions'
+  'vision.options.api-version.dated': '带日期的版本',
   /** Under vX in the API version list */
-  'vision.options.api-version.experimental': undefined, // 'Experimental'
+  'vision.options.api-version.experimental': '实验性',
   /** Under v1 in the API version list */
-  'vision.options.api-version.legacy': undefined, // 'Legacy, not recommended'
+  'vision.options.api-version.legacy': '旧版,不推荐',
   /** Under the first option of the API version list, which is today's date */
-  'vision.options.api-version.today': undefined, // 'Today'
+  'vision.options.api-version.today': '今天',
   /** Under the API version content variants need, in the API version list */
-  'vision.options.api-version.variants': undefined, // 'Required for variants'
+  'vision.options.api-version.variants': '变体所需',
   /** The first and default option of the dataset, perspective and variant menus, which follows the workspace and navbar */
-  'vision.options.auto': undefined, // 'Auto'
+  'vision.options.auto': '自动',
   /** What a picker's button shows while Auto is selected; the name is what Auto resolves to */
-  'vision.options.auto.button': undefined, // 'Auto ({{name}})'
+  'vision.options.auto.button': '自动({{name}})',
   /** Label of the Options field that holds the API CDN switch */
-  'vision.options.caching-label': undefined, // 'Caching'
+  'vision.options.caching-label': '缓存',
   /** Under the dataset menu's Auto option: the workspace's dataset, which it follows */
-  'vision.options.dataset.auto.subtitle': undefined, // 'Workspace dataset: {{dataset}}'
+  'vision.options.dataset.auto.subtitle': '工作区 dataset:{{dataset}}',
   /** Shown in the dataset menu when the search matches no dataset */
-  'vision.options.dataset.no-matches': undefined, // 'No datasets match'
+  'vision.options.dataset.no-matches': '没有匹配的 dataset',
   /** Heading of the dataset menu's datasets no workspace of this project uses */
-  'vision.options.dataset.other-datasets': undefined, // 'Other datasets'
+  'vision.options.dataset.other-datasets': '其他 dataset',
   /** Placeholder of the search field at the top of the dataset menu */
-  'vision.options.dataset.search-placeholder': undefined, // 'Search datasets'
+  'vision.options.dataset.search-placeholder': '搜索 dataset',
   /** Heading of the dataset menu's datasets the other workspaces of this project use */
-  'vision.options.dataset.workspace-datasets': undefined, // 'Workspace datasets'
+  'vision.options.dataset.workspace-datasets': '工作区 dataset',
   /** Label for the "Include content source map" switch */
   'vision.options.include-source-map': '包含内容源映射',
   /** Description for the "Include content source map" switch, in its info tooltip */
   'vision.options.include-source-map.description':
     '在响应中添加 resultSourceMap，显示在“内容源映射”标签页中。',
   /** Under the perspective menu's Auto option; the name is the navbar's perspective */
-  'vision.options.perspective.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.perspective.auto.subtitle': '跟随 Studio:{{name}}',
   /** Under the perspective menu's API default option while the API version does not parse */
-  'vision.options.perspective.default.subtitle': undefined, // 'Whatever the API version defaults to'
+  'vision.options.perspective.default.subtitle': '以 API 版本的默认值为准',
   /**
    * Under the perspective menu's API default option: the perspective the API applies to a query
    * without one, for the selected API version
    */
-  'vision.options.perspective.default.subtitle-for-version': undefined, // 'Defaults to {{perspective}} on API version {{apiVersion}}'
+  'vision.options.perspective.default.subtitle-for-version':
+    '在 API 版本 {{apiVersion}} 上默认为 {{perspective}}',
   /** Names the help button beside the perspective menu, which explains perspectives */
-  'vision.options.perspective.help': undefined, // 'About perspectives'
+  'vision.options.perspective.help': '关于 perspective',
   /** Heading of the perspective menu's group of perspectives only Vision offers */
-  'vision.options.perspective.more': undefined, // 'More perspectives'
+  'vision.options.perspective.more': '更多 perspective',
   /** Shown in the perspective menu when the search matches no perspective */
-  'vision.options.perspective.no-matches': undefined, // 'No perspectives match'
+  'vision.options.perspective.no-matches': '没有匹配的 perspective',
   /** Under the perspective menu's raw option */
-  'vision.options.perspective.raw.subtitle': undefined, // 'Every document as stored, drafts and versions included'
+  'vision.options.perspective.raw.subtitle': '所有文档均按存储原样显示,包括草稿和版本',
   /** Placeholder of the search field at the top of the perspective menu */
-  'vision.options.perspective.search-placeholder': undefined, // 'Search perspectives'
+  'vision.options.perspective.search-placeholder': '搜索 perspective',
   /** Label of the switch that sends queries to the API CDN */
   'vision.options.use-cdn': '使用 API CDN',
   /** Note in the API CDN switch's info tooltip while the studio signs in with a cookie */
@@ -861,37 +872,40 @@ export default removeUndefinedLocaleResources({
   'vision.options.use-cdn.description':
     '将查询发送到 API CDN，类似于 @sanity/client 中的 useCdn: true，适用于已发布和原始视角：草稿和发行版始终发送到 API。其响应会被缓存最多一分钟；网络面板会显示响应是否来自缓存。',
   /** The short line under the API CDN switch; the rest is in its tooltip */
-  'vision.options.use-cdn.summary': undefined, // 'Cached responses, for published and raw'
+  'vision.options.use-cdn.summary': '缓存响应,适用于已发布和原始内容',
   /** Button in the API CDN notice switching the tab to the published perspective */
   'vision.options.use-cdn.use-published': '使用已发布视角',
   /** Label of the variant field */
   'vision.options.variant-label': '变体',
   /** Under the variant menu's Auto option; the name is the navbar's variant */
-  'vision.options.variant.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.variant.auto.subtitle': '跟随 studio:{{name}}',
   /** Under the variant menu's Auto option while the navbar has no variant selected */
-  'vision.options.variant.auto.subtitle-none': undefined, // 'Follows the studio, which has none selected'
+  'vision.options.variant.auto.subtitle-none': '跟随 studio,但其未选择任何变体',
   /** Variant option sending no variant */
   'vision.options.variant.none': '无',
   /** Under the variant menu's None option */
-  'vision.options.variant.none.subtitle': undefined, // 'Queries without a variant'
+  'vision.options.variant.none.subtitle': '不带变体的查询',
   /**
    * Accessible name of the chip in the request column's action bar while the tab queries another
    * dataset than the workspace; the chip shows a database icon and the dataset name
    */
-  'vision.overrides.dataset.button': undefined, // 'Dataset {{dataset}}'
+  'vision.overrides.dataset.button': 'Dataset {{dataset}}',
   /** Tooltip of the dataset override chip */
-  'vision.overrides.dataset.tooltip': undefined, // 'Dataset {{dataset}} differs from the workspace dataset {{workspaceDataset}}. Select to change it in Options.'
+  'vision.overrides.dataset.tooltip':
+    'Dataset {{dataset}} 与工作区 dataset {{workspaceDataset}} 不同。选择以在“选项”中更改。',
   /**
    * Accessible name of the chip in the request column's action bar while the tab's perspective
    * differs from the navbar's; the chip shows the perspective menu's icon and the perspective name
    */
-  'vision.overrides.perspective.button': undefined, // 'Perspective {{perspective}}'
+  'vision.overrides.perspective.button': 'Perspective {{perspective}}',
   /** Tooltip of the perspective override chip; both names as the perspective select shows them */
-  'vision.overrides.perspective.tooltip': undefined, // 'Perspective {{perspective}} differs from the global perspective {{globalPerspective}}. Select to change it in Options.'
+  'vision.overrides.perspective.tooltip':
+    'Perspective {{perspective}} 与全局 perspective {{globalPerspective}} 不同。选择以在“选项”中更改。',
   /** Chip in the request column's action bar while the tab sends no variant but the navbar has one */
-  'vision.overrides.variant.button': undefined, // 'No variant'
+  'vision.overrides.variant.button': '无变体',
   /** Tooltip of the variant override chip */
-  'vision.overrides.variant.tooltip': undefined, // 'Queries send no variant, which differs from the global variant {{variant}}. Select to change it in Options.'
+  'vision.overrides.variant.tooltip':
+    '查询不发送变体,这与全局变体 {{variant}} 不同。选择以在“选项”中更改。',
   /** Accessible label for collapsing a bottom panel */
   'vision.panel.collapse': '折叠面板',
   /** Label of the Delta tab in the response panel, which tests the query in delta mode */
@@ -919,9 +933,9 @@ export default removeUndefinedLocaleResources({
   /** Placeholder of a params form field that takes any JSON value */
   'vision.params-form.any-placeholder': '任意 JSON 值；其他文本将作为字符串发送',
   /** Accessible label of the button setting a param the query treats as optional to null */
-  'vision.params-form.clear': undefined, // 'Set ${{name}} to null'
+  'vision.params-form.clear': '将 ${{name}} 设为 null',
   /** Accessible label of the info icon showing a params form field's type and usages */
-  'vision.params-form.details': undefined, // 'About ${{name}}'
+  'vision.params-form.details': '关于 ${{name}}',
   /** Shown in the params form when the query uses no params */
   'vision.params-form.empty': '该查询未使用任何参数。其中的每个 $name 都会在此处生成一个字段。',
   /** Shown in the params form while the params JSON cannot be parsed */
@@ -935,9 +949,9 @@ export default removeUndefinedLocaleResources({
   /** A list param's value is not a list; it is sent anyway */
   'vision.params-form.invalid.list': '不是列表；仍将以 {{value}} 发送',
   /** A number param's value is above the largest value the query or the schema takes */
-  'vision.params-form.invalid.max': undefined, // 'More than {{max}}; sent anyway'
+  'vision.params-form.invalid.max': '大于 {{max}};仍会发送',
   /** A number param's value is below the smallest value the query or the schema takes */
-  'vision.params-form.invalid.min': undefined, // 'Less than {{min}}; sent anyway'
+  'vision.params-form.invalid.min': '小于 {{min}};仍会发送',
   /** A number param's value is not a number; it is sent anyway */
   'vision.params-form.invalid.number': '不是数字；将以文本形式发送',
   /** A param's value is not one of the values the schema allows; it is sent anyway */
@@ -953,23 +967,23 @@ export default removeUndefinedLocaleResources({
   /** Placeholder of a params form field without a value, and the state of an unset boolean */
   'vision.params-form.not-set': '未设置',
   /** Placeholder of a params form field whose param is null; typing sends text instead */
-  'vision.params-form.null': undefined, // 'null'
+  'vision.params-form.null': 'null',
   /** Accessible label of the preview of an object param, which opens a dialog to edit its keys */
-  'vision.params-form.object.edit': undefined, // 'Edit {{name}}'
+  'vision.params-form.object.edit': '编辑 {{name}}',
   /** In the dialog of an object param whose keys are neither read by the query nor set */
-  'vision.params-form.object.empty': undefined, // 'The query reads no keys of this param. Use the params JSON to add some.'
+  'vision.params-form.object.empty': '查询未读取此参数的任何键。请使用参数 JSON 添加。',
   /** Button removing a param the query does not use from the params */
   'vision.params-form.remove': '移除',
   /** Button removing every param the query does not use from the params */
-  'vision.params-form.remove-all': undefined, // 'Remove all'
+  'vision.params-form.remove-all': '全部移除',
   /** Accessible label of the button removing an item from a list param */
   'vision.params-form.remove-item': '移除项',
   /** Tooltip of the alert icon of a params form field whose param has no value */
-  'vision.params-form.required': undefined, // 'The query fails until this param has a value'
+  'vision.params-form.required': '在此参数有值之前,查询会失败',
   /** Shown in the params form when the query does not parse */
   'vision.params-form.syntax-error': '该查询无法解析，因此其参数列出时不含类型。',
   /** In the details tooltip of a params form field: the type of value the query expects */
-  'vision.params-form.type-detail': undefined, // 'type: {{type}}'
+  'vision.params-form.type-detail': '类型:{{type}}',
   /** Type hint of a params form field: any JSON value */
   'vision.params-form.type.any': '任意 JSON 值',
   /** Type hint of a params form field: true or false */
@@ -985,47 +999,49 @@ export default removeUndefinedLocaleResources({
   /** Type hint of a params form field: a list of values */
   'vision.params-form.type.list': '列表，每项为 {{type}}',
   /** Type hint of a params form field: a number with a largest value */
-  'vision.params-form.type.max': undefined, // '{{type}}, at most {{max}}'
+  'vision.params-form.type.max': '{{type}},最大为 {{max}}',
   /** Type hint of a params form field: a number with a smallest value */
-  'vision.params-form.type.min': undefined, // '{{type}}, at least {{min}}'
+  'vision.params-form.type.min': '{{type}},最小为 {{min}}',
   /** Type hint of a params form field: a number */
   'vision.params-form.type.number': '数字',
   /** Type hint of a params form field: an object whose keys the query reads */
-  'vision.params-form.type.object': undefined, // 'object'
+  'vision.params-form.type.object': '对象',
   /** Type hint of a params form field: a number between a smallest and a largest value */
-  'vision.params-form.type.range': undefined, // '{{type}}, from {{min}} to {{max}}'
+  'vision.params-form.type.range': '{{type}},范围从 {{min}} 到 {{max}}',
   /** Type hint of a params form field: text */
   'vision.params-form.type.string': '文本',
   /** Accessible label of the info icon by the unused params heading, about where types come from */
-  'vision.params-form.types-details': undefined, // 'About the param types'
+  'vision.params-form.types-details': '关于参数类型',
   /** Heading of the params the query does not use, listed in the params form */
   'vision.params-form.unused': '查询未使用',
   /** Before the expressions that use a param, in the params form */
   'vision.params-form.used-in': '用于',
   /** Accessible label of the `…` menu next to the params view tabs */
-  'vision.params.actions': undefined, // 'Params actions'
+  'vision.params.actions': '参数操作',
   /** Accessible label of the button next to the params view tabs that copies the params */
-  'vision.params.copy': undefined, // 'Copy params'
+  'vision.params.copy': '复制参数',
   /** Menu item in the params `…` menu exporting TypeScript types for the params */
-  'vision.params.export-typescript': undefined, // 'Export TypeScript…'
+  'vision.params.export-typescript': '导出 TypeScript…',
   /** Tooltip of the params export menu items when the query uses no params */
-  'vision.params.export-unavailable': undefined, // 'The query uses no params to export types for'
+  'vision.params.export-unavailable': '该查询未使用任何可导出类型的参数',
   /** Menu item in the params `…` menu exporting a Zod schema for the params */
-  'vision.params.export-zod': undefined, // 'Export Zod…'
+  'vision.params.export-zod': '导出 Zod…',
   /** Note at the top of the dialog exporting types for the params */
-  'vision.params.export.source': undefined, // 'Inferred from how the query uses each param, against the workspace schema, the same way the params form types them.'
+  'vision.params.export.source':
+    '根据查询使用每个参数的方式,并对照工作区 schema 推断,与参数表单确定类型的方式相同。',
   /** Shown in the params export dialog when the workspace schema could not be read */
-  'vision.params.export.source-no-schema': undefined, // 'Inferred from how the query uses each param. The workspace schema could not be read, so params compared with fields are typed only as far as the query tells.'
+  'vision.params.export.source-no-schema':
+    '根据查询使用每个参数的方式推断。无法读取工作区 schema,因此与字段比较的参数仅按查询所能提供的信息确定类型。',
   /** Caution in the params export dialog when the query does not parse */
-  'vision.params.export.syntax-error': undefined, // 'The query does not parse, so its params are typed as unknown until it does.'
+  'vision.params.export.syntax-error': '该查询无法解析,因此在可解析之前,其参数的类型为 unknown。',
   /** Title of the dialog exporting TypeScript types for the params */
-  'vision.params.export.title-typescript': undefined, // 'Export params as TypeScript'
+  'vision.params.export.title-typescript': '将参数导出为 TypeScript',
   /** Title of the dialog exporting a Zod schema for the params */
-  'vision.params.export.title-zod': undefined, // 'Export params as Zod'
+  'vision.params.export.title-zod': '将参数导出为 Zod',
   /** Accessible label of the button next to the params view menu that reformats the params JSON */
-  'vision.params.format': undefined, // 'Format params'
+  'vision.params.format': '格式化参数',
   /** Accessible label of the params view dropdown, with the view it shows such as JSON */
-  'vision.params.view.button': undefined, // 'Edit params as: {{view}}'
+  'vision.params.view.button': '参数编辑方式:{{view}}',
   /** Menu item editing the params as a form inferred from the query */
   'vision.params.view.form': '表单',
   /** Menu item editing the params as JSON */
@@ -1056,7 +1072,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item opening the export query dialog */
   'vision.query.export': '导出查询…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
-  'vision.query.format': undefined, // 'Format query'
+  'vision.query.format': '格式化查询',
   /** Toast shown when the query could not be reformatted */
   'vision.query.prettify.failed': '无法美化查询',
   /** The Fetch button while a fetch is running, stopping it; paired with Stop live */
@@ -1083,19 +1099,22 @@ export default removeUndefinedLocaleResources({
   /** Shown when the response carried no sync tags */
   'vision.response.sync-tags.none': '响应中没有同步标签',
   /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
-  'vision.response.sync-tags.other-dataset': undefined, // 'This tag covers the whole of the dataset “{{dataset}}”, read through a cross-dataset reference. With Sanity Live or live fetch, any change in that dataset triggers a refetch.'
+  'vision.response.sync-tags.other-dataset':
+    '此标签涵盖 dataset “{{dataset}}” 的全部内容,通过跨 dataset 引用读取。使用 Sanity Live 或实时获取时,该 dataset 中的任何更改都会触发重新获取。',
   /** Under the sync tags when looking up what they stand for failed */
-  'vision.response.sync-tags.resolve-failed': undefined, // 'Could not resolve the sync tags: {{message}}'
+  'vision.response.sync-tags.resolve-failed': '无法解析同步标签:{{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */
-  'vision.response.sync-tags.resolving': undefined, // 'Resolving sync tags…'
+  'vision.response.sync-tags.resolving': '正在解析同步标签…',
   /** Tooltip of the Sync tags label while it shows what the tags stand for */
-  'vision.response.sync-tags.show-raw': undefined, // 'Show the sync tags as they came'
+  'vision.response.sync-tags.show-raw': '显示原始同步标签',
   /** Tooltip of the Sync tags label while it shows the tags as they came */
-  'vision.response.sync-tags.show-resolved': undefined, // 'Show what the sync tags stand for'
+  'vision.response.sync-tags.show-resolved': '显示同步标签所代表的内容',
   /** Tooltip of a sync tag the lookup could not resolve */
-  'vision.response.sync-tags.unresolved': undefined, // 'Not resolved: no type, slug, document or dataset the query compares or reads answered with this tag within the lookup’s {{budget}} probes.'
+  'vision.response.sync-tags.unresolved':
+    '未解析:在查找的 {{budget}} 次探测内,查询所比较或读取的类型、slug、文档或 dataset 均未对应此标签。',
   /** Tooltip of the sync tag that stands for the whole dataset, the `*` or `ALL` tag */
-  'vision.response.sync-tags.wildcard': undefined, // 'This tag covers the whole dataset. With Sanity Live or live fetch, any change in the dataset triggers a refetch.'
+  'vision.response.sync-tags.wildcard':
+    '此标签涵盖整个 dataset。使用 Sanity Live 或实时获取时,dataset 中的任何更改都会触发重新获取。',
   /** Under the query URL when the request went out as a POST body rather than that URL */
   'vision.response.url.sent-as-post':
     '以 POST 正文形式发送：查询和参数对 URL 来说太长了，因此 @sanity/client 将其以 JSON 形式发送。将此 URL 粘贴到 Vision 中仍可加载该查询。',
@@ -1111,27 +1130,30 @@ export default removeUndefinedLocaleResources({
   /** Button next to each property in the result tree, copying its value */
   'vision.result.copy-value': '复制值',
   /** Toast confirming the document list copied a document's ID */
-  'vision.result.documents.copied-id': undefined, // 'Copied {{id}}'
+  'vision.result.documents.copied-id': '已复制 {{id}}',
   /** Button on a row of the document list copying the document's ID */
-  'vision.result.documents.copy-id': undefined, // 'Copy ID'
+  'vision.result.documents.copy-id': '复制 ID',
   /** Empty state of a document list whose result lists no documents */
-  'vision.result.documents.empty': undefined, // 'The result lists no documents'
+  'vision.result.documents.empty': '结果中没有文档',
   /** Button in the document list that has Agent Actions change the query for the list to show it */
-  'vision.result.documents.fit': undefined, // 'Update query with AI'
+  'vision.result.documents.fit': '使用 AI 更新查询',
   /** Shown beside the button over a list whose rows lack attributes the list shows, which it names */
-  'vision.result.documents.fit.description': undefined, // 'These rows have no {{fields}}. Agent Actions can add them to the query, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description':
+    '这些行没有 {{fields}}。Agent Actions 可以将它们添加到查询中,并保留其筛选条件和注释;每次尝试会消耗 1 个 AI 额度。',
   /** Shown under the expected shape when the result is not a document list */
-  'vision.result.documents.fit.description-invalid': undefined, // 'Agent Actions can change the query to list documents, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description-invalid':
+    'Agent Actions 可以修改查询以列出文档,并保留其筛选条件和注释;每次尝试会消耗 1 个 AI 额度。',
   /** Shown when the query could not be changed for the document list, above the reason */
-  'vision.result.documents.fit.failed': undefined, // 'The query could not be updated'
+  'vision.result.documents.fit.failed': '无法更新查询',
   /** Shown while the first attempt at the query for the document list is written */
-  'vision.result.documents.fit.progress': undefined, // 'Updating the query for the list…'
+  'vision.result.documents.fit.progress': '正在为列表更新查询…',
   /** Shown when the result is not an array, so Documents cannot list it */
-  'vision.result.documents.invalid.not-array': undefined, // 'This result is not an array, so Documents cannot list it. _id is required. _type, title, subtitle and media are optional. Expected shape:'
+  'vision.result.documents.invalid.not-array':
+    '此结果不是数组,因此 Documents 无法列出它。_id 为必填项。_type、title、subtitle 和 media 为可选项。预期结构:',
   /** Button on a row of the document list opening the document in a new browser tab */
-  'vision.result.documents.open-new-tab': undefined, // 'Open in new tab'
+  'vision.result.documents.open-new-tab': '在新标签页中打开',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
-  'vision.result.edit-document': undefined, // 'Edit document'
+  'vision.result.edit-document': '编辑文档',
   /** Empty state of the result view */
   'vision.result.empty': '运行查询以在此处查看结果',
   /** Menu item saving the result as a CSV file */
@@ -1167,11 +1189,11 @@ export default removeUndefinedLocaleResources({
   /** Button zooming out of the graph */
   'vision.result.graph.zoom-out': '缩小',
   /** Tooltip and accessible label of the result header's menu of export and save options */
-  'vision.result.more-actions': undefined, // 'More actions'
+  'vision.result.more-actions': '更多操作',
   /** Accessible label of the result view dropdown, with the view it shows such as JSON */
-  'vision.result.view.button': undefined, // 'Result view: {{view}}'
+  'vision.result.view.button': '结果视图:{{view}}',
   /** View listing a result shaped `*[]{_id, _type, title?, subtitle?, media?}` as document previews */
-  'vision.result.view.documents': undefined, // 'Documents'
+  'vision.result.view.documents': 'Documents',
   /** View showing the result as a graph of its objects and arrays */
   'vision.result.view.graph': '图形',
   /** View showing the result as indented JSON text, to select and copy from */
@@ -1198,43 +1220,46 @@ export default removeUndefinedLocaleResources({
   'vision.saved.variants-disabled':
     '此已保存查询使用了“{{variant}}”变体；此工作区已关闭变体功能，因此查询将在没有该变体的情况下运行。',
   /** Completion detail of a document type name without a title, in `_type == "…"` */
-  'vision.schema.editor.document-type': undefined, // 'Document type'
+  'vision.schema.editor.document-type': '文档类型',
   /** Under a field's type in its completion info and hover: the schema types that declare it */
-  'vision.schema.editor.field-of': undefined, // 'Field of {{types}}'
+  'vision.schema.editor.field-of': '{{types}} 的字段',
   /** Link at the end of an operator's hover documentation in the query editor */
-  'vision.schema.editor.operator-reference': undefined, // 'GROQ operators reference'
+  'vision.schema.editor.operator-reference': 'GROQ 运算符参考',
   /** Under a param's type in its hover, when the params give it no value yet */
-  'vision.schema.editor.param-not-set': undefined, // 'No value in the params yet; expected from how the query uses it'
+  'vision.schema.editor.param-not-set': '参数中尚无值;根据查询的使用方式推断',
   /** Under a param's type in its hover: the type is its value in the params */
-  'vision.schema.editor.param-value': undefined, // 'Its value in the params'
+  'vision.schema.editor.param-value': '其在参数中的值',
   /** Completion detail of the fields every document or reference has (`_id`, `_ref`) */
-  'vision.schema.editor.system-field': undefined, // 'System field'
+  'vision.schema.editor.system-field': '系统字段',
   /** Explains the settings that switch Vision's AI features off */
-  'vision.settings.ai.description': undefined, // 'These features write with Sanity Agent Actions and use your organization\'s AI credits. Switch off the ones you do not want; the choice is saved in this browser.'
+  'vision.settings.ai.description':
+    '这些功能通过 Sanity Agent Actions 撰写内容,并使用您组织的 AI 额度。请关闭不需要的功能;该选择会保存在此浏览器中。',
   /** Switch in the settings for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query': undefined, // 'Edit queries'
+  'vision.settings.ai.edit-query': '编辑查询',
   /** Description of the switch for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query.description': undefined, // 'Edit changes the query as you describe.'
+  'vision.settings.ai.edit-query.description': '“编辑”会按您的描述修改查询。',
   /** Switch in the settings that turns every AI feature on or off */
-  'vision.settings.ai.enabled': undefined, // 'Use AI features'
+  'vision.settings.ai.enabled': '使用 AI 功能',
   /** Switch in the settings for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query': undefined, // 'Explain queries'
+  'vision.settings.ai.explain-query': '解释查询',
   /** Description of the switch for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query.description': undefined, // 'Explain this to me in the Explain panel. The query plan stays available.'
+  'vision.settings.ai.explain-query.description': '在“解释”面板中向我解释。查询计划仍然可用。',
   /** Switch in the settings for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint': undefined, // 'Fix lint problems'
+  'vision.settings.ai.fix-lint': '修复 lint 问题',
   /** Description of the switch for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint.description': undefined, // 'Fix with AI in the Lint panel fixes the problems the linter found.'
+  'vision.settings.ai.fix-lint.description':
+    'Lint 面板中的“使用 AI 修复”会修复 linter 发现的问题。',
   /** Switch in the settings for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations': undefined, // 'Generate mutations'
+  'vision.settings.ai.generate-mutations': '生成 mutation',
   /** Description of the switch for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations.description': undefined, // 'Generate in the Mutate panel writes mutations from a description.'
+  'vision.settings.ai.generate-mutations.description':
+    '在 Mutate 面板中,“生成”会根据描述编写 mutation。',
   /** Switch in the settings for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query': undefined, // 'Generate queries'
+  'vision.settings.ai.generate-query': '生成查询',
   /** Description of the switch for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query.description': undefined, // 'Generate writes the query from a description.'
+  'vision.settings.ai.generate-query.description': '“生成”会根据描述编写查询。',
   /** Title of the settings that switch Vision's AI features off */
-  'vision.settings.ai.title': undefined, // 'AI features'
+  'vision.settings.ai.title': 'AI 功能',
   /** Button in the settings dialog that clears the stored state */
   'vision.settings.clear-storage': '清除存储',
   /** Confirmation button for clearing the storage */
@@ -1247,21 +1272,23 @@ export default removeUndefinedLocaleResources({
   /** Explanation at the top of the settings dialog */
   'vision.settings.description': '新标签页的默认设置。已打开的标签页将保留各自的选项。',
   /** Switch in the settings that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize': undefined, // 'Auto-format GROQ on resize'
+  'vision.settings.editor.auto-format-on-resize': '调整大小时自动格式化 GROQ',
   /** Description of the switch that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize.description': undefined, // 'When the query editor gets wider or narrower, a query laid out by Prettify is laid out again for the new width. Queries you formatted yourself are left as they are.'
+  'vision.settings.editor.auto-format-on-resize.description':
+    '当查询编辑器变宽或变窄时,通过 Prettify 排版的查询会按新的宽度重新排版。您自行格式化的查询将保持不变。',
   /** Title of the settings section about the query editor */
-  'vision.settings.editor.title': undefined, // 'Query editor'
+  'vision.settings.editor.title': '查询编辑器',
   /** Explains the settings that pick the snippets of the Export query dialog and their order */
-  'vision.settings.export-snippets.description': undefined, // 'The snippets the Export query dialog offers, as its tabs in this order. Switch off the ones you do not use; the choice is saved in this browser.'
+  'vision.settings.export-snippets.description':
+    '“导出查询”对话框提供的代码片段,按此顺序显示为标签页。请关闭您不使用的片段;该选择会保存在此浏览器中。',
   /** Accessible label of the button that moves an export snippet one tab later */
-  'vision.settings.export-snippets.move-down': undefined, // 'Move {{snippet}} down'
+  'vision.settings.export-snippets.move-down': '下移 {{snippet}}',
   /** Accessible label of the button that moves an export snippet one tab earlier */
-  'vision.settings.export-snippets.move-up': undefined, // 'Move {{snippet}} up'
+  'vision.settings.export-snippets.move-up': '上移 {{snippet}}',
   /** Button that shows every export snippet again, in the default order */
-  'vision.settings.export-snippets.reset': undefined, // 'Reset to defaults'
+  'vision.settings.export-snippets.reset': '重置为默认值',
   /** Title of the settings that pick the snippets of the Export query dialog */
-  'vision.settings.export-snippets.title': undefined, // 'Export snippets'
+  'vision.settings.export-snippets.title': '导出代码片段',
   /** Explains the setting listing the fields left out of History diffs */
   'vision.settings.history-diff.description':
     '每行一个字段路径。路径会匹配结果中任意深度的字段，因此 _rev 会隐藏其中每个文档的修订版本。每个差异对比仍可以显示它们。',
@@ -1270,25 +1297,29 @@ export default removeUndefinedLocaleResources({
   /** Label of the setting listing the fields left out of History diffs */
   'vision.settings.history-diff.title': '在历史记录差异对比中隐藏的字段',
   /** Switch in the settings that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags': undefined, // 'Resolve sync tags'
+  'vision.settings.response.resolve-sync-tags': '解析同步标签',
   /** Description of the switch that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags.description': undefined, // 'Show the documents each sync tag in the Response panel stands for: every document, a type, an id or a slug. Click Sync tags to switch to the tags as they came. Finding the documents sends a few extra queries to the dataset the response came from.'
+  'vision.settings.response.resolve-sync-tags.description':
+    '显示响应面板中每个同步标签所代表的文档:所有文档、某个类型、某个 id 或某个 slug。点击“同步标签”可切换为原始标签。查找文档时,会向响应所来自的 dataset 额外发送几个查询。',
   /** Title of the settings section about the Response panel */
-  'vision.settings.response.title': undefined, // 'Response panel'
+  'vision.settings.response.title': '响应面板',
   /** Switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled': undefined, // 'Content Source Map features'
+  'vision.settings.source-map.enabled': 'Content Source Map 功能',
   /** Description of the switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled.description': undefined, // 'Shows the "Include content source map" option and the Content Source Map tab. While off, queries and Export query snippets never ask for a source map.'
+  'vision.settings.source-map.enabled.description':
+    '显示“包含 content source map”选项和 Content Source Map 标签页。关闭时,查询和导出查询代码片段都不会请求 source map。',
   /** Label of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format': undefined, // 'Source map format'
+  'vision.settings.source-map.format': 'Source map 格式',
   /** Option of the content source map format setting: `resultSourceMap: true` */
-  'vision.settings.source-map.format.default': undefined, // 'Standard (true)'
+  'vision.settings.source-map.format.default': '标准 (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format.description': undefined, // 'The resultSourceMap value sent whenever a query asks for a source map: with "Include content source map" on, from Fetch source map, and in the Export query snippets.'
+  'vision.settings.source-map.format.description':
+    '每当查询请求 source map 时发送的 resultSourceMap 值:包括开启“包含 content source map”时、通过“获取 source map”以及在导出查询代码片段中。',
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
-  'vision.settings.source-map.format.with-key-array-selector': undefined, // 'Array items by _key (withKeyArraySelector)'
+  'vision.settings.source-map.format.with-key-array-selector':
+    '按 _key 标识数组项 (withKeyArraySelector)',
   /** Title of the settings section about Content Source Maps */
-  'vision.settings.source-map.title': undefined, // 'Content Source Map'
+  'vision.settings.source-map.title': 'Content Source Map',
   /** Title of the settings dialog */
   'vision.settings.title': '设置',
   /** Empty state of the shared tabs panel */
@@ -1296,7 +1327,7 @@ export default removeUndefinedLocaleResources({
   /** Shortcut description: close dialogs and menus */
   'vision.shortcuts.close': '关闭对话框和菜单',
   /** Shortcut description: close the query tab that is showing */
-  'vision.shortcuts.close-tab': undefined, // 'Close the current tab'
+  'vision.shortcuts.close-tab': '关闭当前标签页',
   /** Shortcut that lists the functions matching the name being typed in the query editor */
   'vision.shortcuts.complete': '补全函数名称',
   /** Shortcut description: copy the query, or the params while they have focus */
@@ -1306,24 +1337,25 @@ export default removeUndefinedLocaleResources({
   /** Shortcut description: run the query */
   'vision.shortcuts.fetch': '获取查询',
   /** Shortcut description: open a new query tab */
-  'vision.shortcuts.new-tab': undefined, // 'Open a new tab'
+  'vision.shortcuts.new-tab': '打开新标签页',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
   'vision.shortcuts.next-finding': '跳转到下一个检查结果',
   /** Shortcut description: show the query tab after the current one, the first after the last */
-  'vision.shortcuts.next-tab': undefined, // 'Go to the next tab'
+  'vision.shortcuts.next-tab': '转到下一个标签页',
   /** Shortcut description: reformat the query, or the params JSON while it has focus */
   'vision.shortcuts.prettify': '美化查询',
   /** Shortcut description: show the query tab before the current one, the last before the first */
-  'vision.shortcuts.previous-tab': undefined, // 'Go to the previous tab'
+  'vision.shortcuts.previous-tab': '转到上一个标签页',
   /**
    * Note under the tab shortcuts in the keyboard shortcuts dialog. Browsers keep VS Code's keys
    * for their own tabs, except in an app window, which has none; `keys` lists them, eg "⌘+N, ⌘+W"
    */
-  'vision.shortcuts.tabs-app-window': undefined, // 'VS Code’s own keys for tabs work in an installed app window too: {{keys}}'
+  'vision.shortcuts.tabs-app-window':
+    'VS Code 自带的标签页快捷键在已安装的应用窗口中同样有效：{{keys}}',
   /** Title of the keyboard shortcuts dialog */
   'vision.shortcuts.title': '键盘快捷键',
   /** Sidebar item and drawer title for the tabs closed in the last 30 days, which can be reopened */
-  'vision.sidebar.closed-tabs': undefined, // 'Restore tabs'
+  'vision.sidebar.closed-tabs': '恢复标签页',
   /** Sidebar toggle: show icons only */
   'vision.sidebar.collapse': '收起侧边栏',
   /** Sidebar toggle: show labels next to the icons */
@@ -1340,29 +1372,32 @@ export default removeUndefinedLocaleResources({
   'vision.source-map.empty':
     '响应中没有内容来源映射。请在“选项”中打开“包含内容来源映射”后重新获取。',
   /** Empty state of the content source map panel after "Fetch source map" came back without one */
-  'vision.source-map.empty-after-fetch': undefined, // 'The query came back without a content source map.'
+  'vision.source-map.empty-after-fetch': '查询返回的结果不包含内容源映射（content source map）。',
   /** Button in the content source map panel that runs the query once with a source map */
-  'vision.source-map.fetch': undefined, // 'Fetch source map'
+  'vision.source-map.fetch': '获取源映射',
   /** Explains the "Fetch source map" button */
-  'vision.source-map.fetch.description': undefined, // 'Runs the query once with a source map, just for this tab. The result and your options stay as they are.'
+  'vision.source-map.fetch.description':
+    '仅为此标签页使用源映射运行一次查询。结果和您的选项保持不变。',
   /** Shown when "Fetch source map" failed; `message` is the error */
-  'vision.source-map.fetch.error': undefined, // 'Could not fetch the source map: {{message}}'
+  'vision.source-map.fetch.error': '无法获取源映射：{{message}}',
   /** Explains the "Include content source map" option, next to the button that shows it */
-  'vision.source-map.include-hint': undefined, // 'To get a source map with every fetch, turn on "Include content source map" in Options. The Export query snippets then ask for one too.'
+  'vision.source-map.include-hint':
+    '若要在每次获取时都获得源映射，请在“选项”中开启“Include content source map”。导出查询代码片段时也会请求源映射。',
   /** Beside the content source map's view menu, when the map came from "Fetch source map" */
-  'vision.source-map.one-off': undefined, // 'Fetched once, until the next fetch'
+  'vision.source-map.one-off': '已获取一次，直到下次获取',
   /** Button in the content source map panel that opens Options on "Include content source map" */
-  'vision.source-map.show-option': undefined, // 'Show option'
+  'vision.source-map.show-option': '显示选项',
   /** Accessible label of the divider between the result and the response details panel */
   'vision.split.bottom-panel':
     '调整响应详情面板大小：拖动或使用方向键；Home 和 End 可到达边界，Enter 可重置',
   /** Accessible label of the divider between the query editor and the params */
-  'vision.split.query-params': undefined, // 'Resize the query and params: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.query-params':
+    '调整查询和参数的大小：拖动或使用方向键；Home 和 End 跳到边界，Enter 重置',
   /** Accessible label of the divider between the request and response panes */
   'vision.split.request-response':
     '调整请求和响应面板大小：拖动或使用方向键；Home 和 End 可到达边界，Enter 可重置',
   /** Toast shown when the tab being shared is the same query as one already shared */
-  'vision.tabs.already-shared': undefined, // 'This tab is already shared'
+  'vision.tabs.already-shared': '此标签页已被共享',
   /** Accessible label for the button closing a query tab */
   'vision.tabs.close-tab': '关闭标签页',
   /** Accessible label for the list of query tabs */
@@ -1373,25 +1408,25 @@ export default removeUndefinedLocaleResources({
    * Menu item sharing a tab with everyone using the dataset, or sharing a shared tab again after
    * it changed, and the title of the dialog confirming a first share
    */
-  'vision.tabs.share': undefined, // 'Share tab'
+  'vision.tabs.share': '共享标签页',
   /** Toast shown when sharing a tab failed */
-  'vision.tabs.share-failed': undefined, // 'Could not share the tab'
+  'vision.tabs.share-failed': '无法共享标签页',
   /** Toast shown when a tab was shared */
-  'vision.tabs.share-success': undefined, // 'Tab shared'
+  'vision.tabs.share-success': '标签页已共享',
   /** Toast shown when a shared tab was shared again, replacing what was shared */
-  'vision.tabs.share-update-success': undefined, // 'Shared tab updated'
+  'vision.tabs.share-update-success': '共享标签页已更新',
   /** Accessible label of the icon marking a tab the user shared */
-  'vision.tabs.shared': undefined, // 'Shared tab'
+  'vision.tabs.shared': '共享标签页',
   /** Toast shown when edits to a shared tab could not be saved, so they are undone */
-  'vision.tabs.sync-failed': undefined, // 'Could not save your edits to the shared tab'
+  'vision.tabs.sync-failed': '无法保存您对共享标签页的编辑',
   /** Placeholder of the input renaming a tab */
   'vision.tabs.title-placeholder': '标签页标题',
   /** Menu item that stops sharing a tab: the tab stays open, only for the user who shared it */
-  'vision.tabs.unshare': undefined, // 'Unshare tab'
+  'vision.tabs.unshare': '取消共享标签页',
   /** Toast shown when unsharing a tab failed */
-  'vision.tabs.unshare-failed': undefined, // 'Could not unshare the tab'
+  'vision.tabs.unshare-failed': '无法取消共享标签页',
   /** Toast shown when a tab was unshared */
-  'vision.tabs.unshare-success': undefined, // 'Tab unshared'
+  'vision.tabs.unshare-success': '标签页已取消共享',
   /** Title of a tab whose query is still empty */
   'vision.tabs.untitled': '未命名查询',
   /** Title the browser shows for the WebMCP tool that lints a query */
