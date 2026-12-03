@@ -4,7 +4,13 @@ packages:
   - 'locales/*'
 
 catalog:
-  sanity: ^6.23.0
+  '@sanity/vision': ^6.27.0
+  sanity: ^6.27.0
+
+catalogs:
+  # SIX SEVEN ¯\_(ツ)_/¯
+  peer:
+    sanity: ^3.22.0 || ^4.0.0-0 || ^5.0.0-0 || ^6.0.0-0 || ^7.0.0-0
 
 allowBuilds:
   esbuild: false
@@ -21,6 +27,12 @@ minimumReleaseAgeExclude:
   - js-yaml@4.3.0 || 4.3.1
   # Renovate dependency updates can temporarily require a new get-it release
   - get-it
+  - '@vitejs/plugin-react@6.3.1'
+  - vite@8.4.1
 
 overrides:
-  sanity: 'catalog:'
+  # Move back to overriding to catalog once v7 is reached GA 7.0.0 on the `@latest` dist tag
+  # '@sanity/vision': 'catalog:'
+  # sanity: 'catalog:'
+  '@sanity/vision': ^7.0.0-0
+  sanity: ^7.0.0-0
