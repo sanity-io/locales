@@ -131,9 +131,11 @@ export default removeUndefinedLocaleResources({
   /** Label for 'Line' indicator when there is an error within the query */
   'query.error.line': 'ಸಾಲು',
   /** Extra explanation when a 400 is returned for a release perspective on an old API version */
-  'query.error.unsupported-release-perspective': undefined, // 'This API version does not support complex perspectives. Use {{apiVersion}} or later.'
+  'query.error.unsupported-release-perspective':
+    'ಈ API ಆವೃತ್ತಿಯು ಸಂಕೀರ್ಣ perspective ಗಳನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ. {{apiVersion}} ಅಥವಾ ನಂತರದ ಆವೃತ್ತಿಯನ್ನು ಬಳಸಿ.',
   /** Extra explanation when a 400 is returned for a variant on an incompatible API version */
-  'query.error.unsupported-variant': undefined, // 'This API version does not support content variants. Use {{apiVersion}} or later.'
+  'query.error.unsupported-variant':
+    'ಈ API ಆವೃತ್ತಿಯು ಕಂಟೆಂಟ್ ವೇರಿಯಂಟ್‌ಗಳನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ. {{apiVersion}} ಅಥವಾ ನಂತರದ ಆವೃತ್ತಿಯನ್ನು ಬಳಸಿ.',
   /** Label for "Query" editor/input */
   'query.label': 'ಪ್ರಶ್ನೆ',
   /** Label for the "Query URL" field, shown after executing a query, and allows for copying */
@@ -251,1113 +253,1206 @@ export default removeUndefinedLocaleResources({
   'settings.perspectives.title': 'ಪರ್ಸ್ಪೆಕ್ಟಿವ್‌ಗಳು',
 
   /** Tooltip and accessible label of the `…` buttons that open a menu of more actions */
-  'vision.actions.more': undefined, // 'More actions'
+  'vision.actions.more': 'ಇನ್ನಷ್ಟು ಕ್ರಿಯೆಗಳು',
   /** Tooltip line of every control that calls Sanity Agent Actions, which bills AI credits */
-  'vision.agent-actions.credits': undefined, // 'Uses one AI credit per request'
+  'vision.agent-actions.credits': 'ಪ್ರತಿ ವಿನಂತಿಗೆ ಒಂದು AI ಕ್ರೆಡಿಟ್ ಬಳಸುತ್ತದೆ',
   /** Under an Agent Actions control: the organization's AI credits balance this month */
-  'vision.ai-credits.balance': undefined, // '{{balance}} of {{quota}} AI credits left this month.'
+  'vision.ai-credits.balance': 'ಈ ತಿಂಗಳು {{quota}} ರಲ್ಲಿ {{balance}} AI ಕ್ರೆಡಿಟ್‌ಗಳು ಉಳಿದಿವೆ.',
   /** Under an Agent Actions control: the credits used beyond the plan's monthly quota */
-  'vision.ai-credits.deficit': undefined, // '{{used}} AI credits used this month, {{deficit}} more than the {{quota}} included.'
+  'vision.ai-credits.deficit':
+    'ಈ ತಿಂಗಳು {{used}} AI ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಬಳಸಲಾಗಿದೆ, ಒಳಗೊಂಡಿರುವ {{quota}} ಗಿಂತ {{deficit}} ಹೆಚ್ಚು.',
   /** Body of the out-of-credits card, with the credits used and the plan's monthly quota */
-  'vision.ai-credits.limit.description': undefined, // 'Your organization has used {{used}} of its {{quota}} AI credits this month, so Sanity Agent Actions are paused until next month or until its spending limit is raised.'
+  'vision.ai-credits.limit.description':
+    'ನಿಮ್ಮ ಸಂಸ್ಥೆಯು ಈ ತಿಂಗಳ {{quota}} AI ಕ್ರೆಡಿಟ್‌ಗಳಲ್ಲಿ {{used}} ಬಳಸಿದೆ, ಆದ್ದರಿಂದ ಮುಂದಿನ ತಿಂಗಳವರೆಗೆ ಅಥವಾ ಖರ್ಚಿನ ಮಿತಿಯನ್ನು ಹೆಚ್ಚಿಸುವವರೆಗೆ Sanity Agent Actions ಅನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ.',
   /** Body of the out-of-credits card when the usage and the quota are unknown */
-  'vision.ai-credits.limit.description-unknown': undefined, // 'Your organization has reached its AI credits spending limit, so Sanity Agent Actions are paused until next month or until the limit is raised.'
+  'vision.ai-credits.limit.description-unknown':
+    'ನಿಮ್ಮ ಸಂಸ್ಥೆಯು AI ಕ್ರೆಡಿಟ್ ಖರ್ಚಿನ ಮಿತಿಯನ್ನು ತಲುಪಿದೆ, ಆದ್ದರಿಂದ ಮುಂದಿನ ತಿಂಗಳವರೆಗೆ ಅಥವಾ ಮಿತಿಯನ್ನು ಹೆಚ್ಚಿಸುವವರೆಗೆ Sanity Agent Actions ಅನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ.',
   /** Body of the out-of-credits card where a bigger plan comes with more credits */
-  'vision.ai-credits.limit.description-upgrade': undefined, // 'Your organization has used {{used}} of the {{quota}} AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade':
+    'ನಿಮ್ಮ ಸಂಸ್ಥೆಯು ತನ್ನ ಪ್ಲಾನ್ ಒಳಗೊಂಡಿರುವ ಈ ತಿಂಗಳ {{quota}} AI ಕ್ರೆಡಿಟ್‌ಗಳಲ್ಲಿ {{used}} ಬಳಸಿದೆ, ಆದ್ದರಿಂದ ಮುಂದಿನ ತಿಂಗಳವರೆಗೆ ಅಥವಾ ಪ್ಲಾನ್ ಅನ್ನು ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡುವವರೆಗೆ Sanity Agent Actions ಅನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ.',
   /** Body of the out-of-credits card where a bigger plan comes with more credits, when the usage and the quota are unknown */
-  'vision.ai-credits.limit.description-upgrade-unknown': undefined, // 'Your organization has used all the AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade-unknown':
+    'ನಿಮ್ಮ ಸಂಸ್ಥೆಯು ತನ್ನ ಪ್ಲಾನ್ ಒಳಗೊಂಡಿರುವ ಈ ತಿಂಗಳ ಎಲ್ಲಾ AI ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಬಳಸಿದೆ, ಆದ್ದರಿಂದ ಮುಂದಿನ ತಿಂಗಳವರೆಗೆ ಅಥವಾ ಪ್ಲಾನ್ ಅನ್ನು ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡುವವರೆಗೆ Sanity Agent Actions ಅನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ.',
   /** Link in the out-of-credits card to the documentation of AI credits */
-  'vision.ai-credits.limit.learn-more': undefined, // 'How AI credits work'
+  'vision.ai-credits.limit.learn-more': 'AI ಕ್ರೆಡಿಟ್‌ಗಳು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ',
   /** Button in the out-of-credits card leading to the organization's spending limits in Manage */
-  'vision.ai-credits.limit.manage': undefined, // 'Manage AI credits'
+  'vision.ai-credits.limit.manage': 'AI ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ',
   /** Title of the card shown where the organization is out of AI credits */
-  'vision.ai-credits.limit.title': undefined, // 'Out of AI credits'
+  'vision.ai-credits.limit.title': 'AI ಕ್ರೆಡಿಟ್‌ಗಳು ಖಾಲಿಯಾಗಿವೆ',
   /** Button in the out-of-credits card opening the upsell dialog for a plan with more AI credits */
-  'vision.ai-credits.limit.upgrade': undefined, // 'Upgrade plan'
+  'vision.ai-credits.limit.upgrade': 'ಪ್ಲಾನ್ ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ',
   /** Link after the AI credits note, to the organization's AI usage in Manage */
-  'vision.ai-credits.usage': undefined, // 'AI usage'
+  'vision.ai-credits.usage': 'AI ಬಳಕೆ',
   /** Under an Agent Actions control: the credits used, on a plan without a quota */
-  'vision.ai-credits.used': undefined, // '{{used}} AI credits used this month.'
+  'vision.ai-credits.used': 'ಈ ತಿಂಗಳು {{used}} AI ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಬಳಸಲಾಗಿದೆ.',
   /** Button in the request column's action bar naming the API version requests go out with */
-  'vision.api-version.button': undefined, // 'API {{version}}'
+  'vision.api-version.button': 'API {{version}}',
   /** The API version button while queries go through the API CDN */
-  'vision.api-version.button-cdn': undefined, // 'API CDN {{version}}'
+  'vision.api-version.button-cdn': 'API CDN {{version}}',
   /** The API version button while the "Other" API version input holds an unfinished version */
-  'vision.api-version.button-invalid': undefined, // 'Unfinished API version'
+  'vision.api-version.button-invalid': 'ಅಪೂರ್ಣ API ಆವೃತ್ತಿ',
   /** Tooltip of the API version button */
-  'vision.api-version.tooltip': undefined, // 'Queries run against API version {{version}}. Select to change it in Options.'
+  'vision.api-version.tooltip': 'ಕ್ವೆರಿಗಳು API ಆವೃತ್ತಿ {{version}} ವಿರುದ್ಧ ಚಲಿಸುತ್ತವೆ. ಬದಲಾಯಿಸಲು ಆಯ್ಕೆಗಳಲ್ಲಿ ಆರಿಸಿ.',
   /** Tooltip of the API version button while queries go through the API CDN */
-  'vision.api-version.tooltip-cdn': undefined, // 'Queries run against the API CDN with API version {{version}}. Select to change it in Options.'
+  'vision.api-version.tooltip-cdn':
+    'ಕ್ವೆರಿಗಳು API ಆವೃತ್ತಿ {{version}} ಯೊಂದಿಗೆ API CDN ವಿರುದ್ಧ ಚಲಿಸುತ್ತವೆ. ಬದಲಾಯಿಸಲು ಆಯ್ಕೆಗಳಲ್ಲಿ ಆರಿಸಿ.',
   /**
    * Tooltip of the API version button while the API CDN is asked for but the perspective, as the
    * perspective select names it, keeps queries on the API
    */
-  'vision.api-version.tooltip-cdn-blocked': undefined, // 'Queries run against the API with API version {{version}}, not the API CDN: it does not serve the {{perspective}} perspective. Select to change it in Options.'
+  'vision.api-version.tooltip-cdn-blocked':
+    'ಕ್ವೆರಿಗಳು API CDN ಅಲ್ಲ, API ಆವೃತ್ತಿ {{version}} ಯೊಂದಿಗೆ API ವಿರುದ್ಧ ಚಲಿಸುತ್ತವೆ: ಅದು {{perspective}} perspective ಅನ್ನು ಒದಗಿಸುವುದಿಲ್ಲ. ಬದಲಾಯಿಸಲು ಆಯ್ಕೆಗಳಲ್ಲಿ ಆರಿಸಿ.',
   /** Tooltip of the API version button while the "Other" input holds an unfinished version */
-  'vision.api-version.tooltip-invalid': undefined, // 'The API version in Options is unfinished, so nothing can be fetched until it is complete.'
+  'vision.api-version.tooltip-invalid':
+    'ಆಯ್ಕೆಗಳಲ್ಲಿನ API ಆವೃತ್ತಿ ಅಪೂರ್ಣವಾಗಿದೆ, ಆದ್ದರಿಂದ ಅದು ಪೂರ್ಣಗೊಳ್ಳುವವರೆಗೆ ಏನನ್ನೂ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ.',
   /** Tooltip of the API version button while a selected variant forces the variants API version */
-  'vision.api-version.tooltip-locked': undefined, // 'Queries run against API version {{version}}, which the selected variant needs.'
+  'vision.api-version.tooltip-locked':
+    'ಕ್ವೆರಿಗಳು API ಆವೃತ್ತಿ {{version}} ವಿರುದ್ಧ ಚಲಿಸುತ್ತವೆ, ಇದು ಆಯ್ದ ವೇರಿಯಂಟ್‌ಗೆ ಅಗತ್ಯವಿದೆ.',
   /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
-  'vision.closed-tabs.closed-at': undefined, // 'Closed {{date}}'
+  'vision.closed-tabs.closed-at': '{{date}} ರಂದು ಮುಚ್ಚಲಾಗಿದೆ',
   /** Menu item deleting a tab from the Restore tabs drawer for good */
-  'vision.closed-tabs.delete': undefined, // 'Delete permanently'
+  'vision.closed-tabs.delete': 'ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ',
   /** Empty state of the Restore tabs drawer */
-  'vision.closed-tabs.empty': undefined, // 'No closed tabs. Tabs you close are kept here for 30 days.'
+  'vision.closed-tabs.empty': 'ಮುಚ್ಚಿದ ಟ್ಯಾಬ್‌ಗಳಿಲ್ಲ. ನೀವು ಮುಚ್ಚುವ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಇಲ್ಲಿ 30 ದಿನಗಳವರೆಗೆ ಇಡಲಾಗುತ್ತದೆ.',
   /** Menu item reopening a tab from the Restore tabs drawer */
-  'vision.closed-tabs.restore': undefined, // 'Restore tab'
+  'vision.closed-tabs.restore': 'ಟ್ಯಾಬ್ ಮರುಸ್ಥಾಪಿಸಿ',
   /** Copy button of a pane header, for a moment after it copied */
-  'vision.copied': undefined, // 'Copied'
+  'vision.copied': 'ನಕಲಿಸಲಾಗಿದೆ',
   /** Label of the document after the change in the Delta panel */
-  'vision.delta.after': undefined, // 'After'
+  'vision.delta.after': 'ನಂತರ',
   /** Label of the document before the change in the Delta panel */
-  'vision.delta.before': undefined, // 'Before'
+  'vision.delta.before': 'ಮೊದಲು',
   /** What the Delta panel does */
-  'vision.delta.description': undefined, // 'Runs the query in delta mode, as GROQ-powered webhooks, listeners and Sanity Functions do: before() and after() are a document before and after a change, @ is the document after it, and delta::changedAny() compares them. It runs in the browser with groq-js. An empty side means no document: the change creates or deletes it.'
+  'vision.delta.description':
+    'ಕ್ವೆರಿಯನ್ನು ಡೆಲ್ಟಾ ಮೋಡ್‌ನಲ್ಲಿ ಚಲಾಯಿಸುತ್ತದೆ, GROQ-ಆಧಾರಿತ webhook‌ಗಳು, ಲಿಸನರ್‌ಗಳು ಮತ್ತು Sanity Functions ಮಾಡುವಂತೆ: before() ಮತ್ತು after() ಎಂದರೆ ಬದಲಾವಣೆಯ ಮೊದಲಿನ ಮತ್ತು ನಂತರದ ಡಾಕ್ಯುಮೆಂಟ್, @ ಎಂದರೆ ನಂತರದ ಡಾಕ್ಯುಮೆಂಟ್, ಮತ್ತು delta::changedAny() ಅವುಗಳನ್ನು ಹೋಲಿಸುತ್ತದೆ. ಇದು ಬ್ರೌಸರ್‌ನಲ್ಲಿ groq-js ಬಳಸಿ ಚಲಿಸುತ್ತದೆ. ಖಾಲಿ ಬದಿ ಎಂದರೆ ಡಾಕ್ಯುಮೆಂಟ್ ಇಲ್ಲ: ಬದಲಾವಣೆಯು ಅದನ್ನು ರಚಿಸುತ್ತದೆ ಅಥವಾ ಅಳಿಸುತ್ತದೆ.',
   /** Label of the document ID field in the Delta panel */
-  'vision.delta.document-id': undefined, // 'Document ID'
+  'vision.delta.document-id': 'ಡಾಕ್ಯುಮೆಂಟ್ ID',
   /** Shown when there is a query but no documents to compare */
-  'vision.delta.empty': undefined, // 'Load a document’s history, or write the documents into Before and After.'
+  'vision.delta.empty':
+    'ಡಾಕ್ಯುಮೆಂಟ್‌ನ ಇತಿಹಾಸವನ್ನು ಲೋಡ್ ಮಾಡಿ, ಅಥವಾ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಮೊದಲು ಮತ್ತು ನಂತರ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಬರೆಯಿರಿ.',
   /** Shown when the query fails in delta mode */
-  'vision.delta.failed': undefined, // 'The query could not be run in delta mode: {{message}}'
+  'vision.delta.failed': 'ಕ್ವೆರಿಯನ್ನು ಡೆಲ್ಟಾ ಮೋಡ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {{message}}',
   /** Shown when the After document is not valid JSON */
-  'vision.delta.invalid-after': undefined, // 'After is not valid JSON: {{message}}'
+  'vision.delta.invalid-after': 'ನಂತರ ಮಾನ್ಯ JSON ಅಲ್ಲ: {{message}}',
   /** Shown when the Before document is not valid JSON */
-  'vision.delta.invalid-before': undefined, // 'Before is not valid JSON: {{message}}'
+  'vision.delta.invalid-before': 'ಮೊದಲು ಮಾನ್ಯ JSON ಅಲ್ಲ: {{message}}',
   /** Button loading the document's revisions from the History API */
-  'vision.delta.load': undefined, // 'Load history'
+  'vision.delta.load': 'ಇತಿಹಾಸ ಲೋಡ್ ಮಾಡಿ',
   /** Shown when the history could not be loaded */
-  'vision.delta.load-failed': undefined, // 'The history could not be loaded: {{message}}'
+  'vision.delta.load-failed': 'ಇತಿಹಾಸವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {{message}}',
   /** A delta filter that is true for the change */
-  'vision.delta.matches': undefined, // 'Matches: a webhook or function with this filter runs for this change.'
+  'vision.delta.matches': 'ಹೊಂದುತ್ತದೆ: ಈ ಫಿಲ್ಟರ್ ಹೊಂದಿರುವ webhook ಅಥವಾ ಫಂಕ್ಷನ್ ಈ ಬದಲಾವಣೆಗೆ ಚಲಿಸುತ್ತದೆ.',
   /** A delta filter that is false for the change */
-  'vision.delta.no-match': undefined, // 'Does not match: a webhook or function with this filter does not run for this change.'
+  'vision.delta.no-match': 'ಹೊಂದುವುದಿಲ್ಲ: ಈ ಫಿಲ್ಟರ್ ಹೊಂದಿರುವ webhook ಅಥವಾ ಫಂಕ್ಷನ್ ಈ ಬದಲಾವಣೆಗೆ ಚಲಿಸುವುದಿಲ್ಲ.',
   /** Shown while the query or its params cannot be sent */
-  'vision.delta.no-request': undefined, // 'Fix the query and its params to run it in delta mode.'
+  'vision.delta.no-request': 'ಡೆಲ್ಟಾ ಮೋಡ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಲು ಕ್ವೆರಿ ಮತ್ತು ಅದರ ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು ಸರಿಪಡಿಸಿ.',
   /** Heading of the delta result */
-  'vision.delta.result': undefined, // 'Result'
+  'vision.delta.result': 'ಫಲಿತಾಂಶ',
   /** The After choice for a change that deletes the document */
-  'vision.delta.revision.none-after': undefined, // 'Nothing: the change deletes the document'
+  'vision.delta.revision.none-after': 'ಏನೂ ಇಲ್ಲ: ಬದಲಾವಣೆಯು ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಅಳಿಸುತ್ತದೆ',
   /** The Before choice for a change that creates the document */
-  'vision.delta.revision.none-before': undefined, // 'Nothing: the change creates the document'
+  'vision.delta.revision.none-before': 'ಏನೂ ಇಲ್ಲ: ಬದಲಾವಣೆಯು ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ರಚಿಸುತ್ತದೆ',
   /** A revision in the Before and After lists */
-  'vision.delta.revision.option': undefined, // '{{time}} · {{revision}}'
+  'vision.delta.revision.option': '{{time}} · {{revision}}',
   /** Accessible label for the button that closes the sidebar drawer */
-  'vision.drawer.close': undefined, // 'Close panel'
+  'vision.drawer.close': 'ಪ್ಯಾನೆಲ್ ಮುಚ್ಚಿ',
   /** Button under the query editor that opens the bar changing the query as described */
-  'vision.edit.button': undefined, // 'Edit'
+  'vision.edit.button': 'ಸಂಪಾದಿಸಿ',
   /** Explanation under the edit query field */
-  'vision.edit.description': undefined, // 'Sanity Agent Actions change the GROQ as you describe, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.edit.description':
+    'Sanity Agent Actions ನೀವು ವಿವರಿಸಿದಂತೆ GROQ ಅನ್ನು ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ರಕಾರಗಳೊಂದಿಗೆ ಬದಲಾಯಿಸುತ್ತವೆ, ಮತ್ತು Content Lake ಪ್ರತಿ ಪ್ರಯತ್ನವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ; ಪ್ರತಿ ಪ್ರಯತ್ನಕ್ಕೆ ಒಂದು AI ಕ್ರೆಡಿಟ್ ಬಳಕೆಯಾಗುತ್ತದೆ. ಇದು ಈ ಟ್ಯಾಬ್‌ನ ಕ್ವೆರಿಯನ್ನು ಬದಲಾಯಿಸಿ ಚಲಾಯಿಸುತ್ತದೆ; ಎಡಿಟರ್‌ನಲ್ಲಿ ರದ್ದುಗೊಳಿಸಿದರೆ ಹಿಂದಿನ ಕ್ವೆರಿ ಮರಳುತ್ತದೆ.',
   /** Shown when the query could not be changed, above the reason */
-  'vision.edit.failed': undefined, // 'The query could not be changed'
+  'vision.edit.failed': 'ಕ್ವೆರಿಯನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** Accessible label of the description field in the edit query bar */
-  'vision.edit.label': undefined, // 'How should the query change?'
+  'vision.edit.label': 'ಕ್ವೆರಿ ಹೇಗೆ ಬದಲಾಗಬೇಕು?',
   /** Placeholder of the description field in the edit query bar */
-  'vision.edit.placeholder': undefined, // 'Also fetch the author’s name, and only show published posts'
+  'vision.edit.placeholder': 'ಲೇಖಕರ ಹೆಸರನ್ನೂ ಪಡೆಯಿರಿ, ಮತ್ತು ಪ್ರಕಟಿತ ಪೋಸ್ಟ್‌ಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಿ',
   /** Shown while the first attempt at the changed query is written */
-  'vision.edit.progress': undefined, // 'Changing the query…'
+  'vision.edit.progress': 'ಕ್ವೆರಿಯನ್ನು ಬದಲಾಯಿಸಲಾಗುತ್ತಿದೆ…',
   /** Button changing the query */
-  'vision.edit.submit': undefined, // 'Edit'
+  'vision.edit.submit': 'ಸಂಪಾದಿಸಿ',
   /** The Copy button in the corner of the query and params editors, for a few seconds after a copy */
-  'vision.editor.copied': undefined, // 'Copied'
+  'vision.editor.copied': 'ನಕಲಿಸಲಾಗಿದೆ',
   /** Button in the corner of the query and params editors that reformats their text */
-  'vision.editor.format': undefined, // 'Format'
+  'vision.editor.format': 'ಫಾರ್ಮ್ಯಾಟ್',
   /** Explanation at the top of the Explain panel */
-  'vision.explain.description': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps. Explain this to me has Sanity Agent Actions describe the query in plain words, say whether it runs well and suggest how to improve it, which uses one AI credit.'
+  'vision.explain.description':
+    'ಕ್ವೆರಿ ಪ್ಲಾನ್ ಎಂದರೆ Content Lake ಕ್ವೆರಿಯನ್ನು ಹೇಗೆ ಚಲಾಯಿಸುತ್ತದೆ ಎಂಬುದು: ಅದು ಏನನ್ನು ಓದುತ್ತದೆ, ಓದುವಾಗ ಏನನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ ವಿಂಗಡಿಸುತ್ತದೆ, ಮತ್ತು ನಂತರದ ಹಂತಗಳಿಗೆ ಏನು ಉಳಿಯುತ್ತದೆ. "ಇದನ್ನು ನನಗೆ ವಿವರಿಸಿ" ಎಂಬುದು Sanity Agent Actions ಮೂಲಕ ಕ್ವೆರಿಯನ್ನು ಸರಳ ಮಾತುಗಳಲ್ಲಿ ವಿವರಿಸಿ, ಅದು ಚೆನ್ನಾಗಿ ಚಲಿಸುತ್ತದೆಯೇ ಎಂದು ತಿಳಿಸಿ, ಸುಧಾರಿಸುವ ಸಲಹೆಗಳನ್ನು ನೀಡುತ್ತದೆ; ಇದಕ್ಕೆ ಒಂದು AI ಕ್ರೆಡಿಟ್ ಬಳಕೆಯಾಗುತ್ತದೆ.',
   /** Explanation at the top of the Explain panel when the AI explanation is switched off */
-  'vision.explain.description-plan': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps.'
+  'vision.explain.description-plan':
+    'ಕ್ವೆರಿ ಪ್ಲಾನ್ ಎಂದರೆ Content Lake ಕ್ವೆರಿಯನ್ನು ಹೇಗೆ ಚಲಾಯಿಸುತ್ತದೆ ಎಂಬುದು: ಅದು ಏನನ್ನು ಓದುತ್ತದೆ, ಓದುವಾಗ ಏನನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ ವಿಂಗಡಿಸುತ್ತದೆ, ಮತ್ತು ನಂತರದ ಹಂತಗಳಿಗೆ ಏನು ಉಳಿಯುತ್ತದೆ.',
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
-  'vision.explain.details': undefined, // 'How it runs, in detail'
+  'vision.explain.details': 'ಇದು ಹೇಗೆ ಚಲಿಸುತ್ತದೆ, ವಿವರವಾಗಿ',
   /** Shown in the Explain panel while there is no valid query to explain */
-  'vision.explain.empty': undefined, // 'Write a query to explain it.'
+  'vision.explain.empty': 'ವಿವರಿಸಲು ಒಂದು ಕ್ವೆರಿ ಬರೆಯಿರಿ.',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
-  'vision.explain.explain': undefined, // 'Explain this to me'
+  'vision.explain.explain': 'ಇದನ್ನು ನನಗೆ ವಿವರಿಸಿ',
   /** Shown when the explanation could not be written */
-  'vision.explain.failed': undefined, // 'The query could not be explained: {{message}}'
+  'vision.explain.failed': 'ಕ್ವೆರಿಯನ್ನು ವಿವರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {{message}}',
   /** Button under the explanation's suggestions that has Agent Actions make them to the query */
-  'vision.explain.improve': undefined, // 'Improve query'
+  'vision.explain.improve': 'ಕ್ವೆರಿ ಸುಧಾರಿಸಿ',
   /** Explanation under the Improve query button */
-  'vision.explain.improve.description': undefined, // 'Sanity Agent Actions make these changes to the GROQ, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.explain.improve.description':
+    'Sanity Agent Actions ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ರಕಾರಗಳೊಂದಿಗೆ GROQ ಗೆ ಈ ಬದಲಾವಣೆಗಳನ್ನು ಮಾಡುತ್ತದೆ, ಮತ್ತು Content Lake ಪ್ರತಿ ಪ್ರಯತ್ನವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ; ಪ್ರತಿ ಪ್ರಯತ್ನಕ್ಕೆ ಒಂದು AI ಕ್ರೆಡಿಟ್ ಬಳಕೆಯಾಗುತ್ತದೆ. ಇದು ಈ ಟ್ಯಾಬ್‌ನ ಕ್ವೆರಿಯನ್ನು ಬದಲಾಯಿಸಿ ಚಲಾಯಿಸುತ್ತದೆ; ಎಡಿಟರ್‌ನಲ್ಲಿ ರದ್ದುಗೊಳಿಸಿದರೆ ಹಿಂದಿನ ಕ್ವೆರಿ ಮರಳುತ್ತದೆ.',
   /** Shown when the query could not be improved, above the reason */
-  'vision.explain.improve.failed': undefined, // 'The query could not be improved'
+  'vision.explain.improve.failed': 'ಕ್ವೆರಿಯನ್ನು ಸುಧಾರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** Shown while the first attempt at the improved query is written */
-  'vision.explain.improve.progress': undefined, // 'Improving the query…'
+  'vision.explain.improve.progress': 'ಕ್ವೆರಿಯನ್ನು ಸುಧಾರಿಸಲಾಗುತ್ತಿದೆ…',
   /** A count the index computes without reading the documents */
-  'vision.explain.insight.aggregate': undefined, // 'Counted in the index, without reading the documents.'
+  'vision.explain.insight.aggregate': 'ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಓದದೆ, ಇಂಡೆಕ್ಸ್‌ನಲ್ಲೇ ಎಣಿಸಲಾಗಿದೆ.',
   /** A subquery the plan runs once for all documents */
-  'vision.explain.insight.batched-subquery': undefined, // 'The subquery runs once for all the documents, in a single batched fetch, not once per document.'
+  'vision.explain.insight.batched-subquery':
+    'ಸಬ್‌ಕ್ವೆರಿ ಪ್ರತಿ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ ಒಂದೊಂದು ಬಾರಿ ಅಲ್ಲ, ಎಲ್ಲಾ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳಿಗೆ ಒಂದೇ ಬ್ಯಾಚ್ ಫೆಚ್‌ನಲ್ಲಿ ಒಮ್ಮೆ ಚಲಿಸುತ್ತದೆ.',
   /** Part of the filter runs in memory; the expression follows */
-  'vision.explain.insight.filter-in-memory': undefined, // 'Part of the filter runs in memory, after reading: every document the index lets through is read first, which gets slow on large datasets. Joins (->) and functions in a filter cannot use the index.'
+  'vision.explain.insight.filter-in-memory':
+    'ಫಿಲ್ಟರ್‌ನ ಒಂದು ಭಾಗ ಓದಿದ ನಂತರ ಮೆಮೊರಿಯಲ್ಲಿ ಚಲಿಸುತ್ತದೆ: ಇಂಡೆಕ್ಸ್ ಬಿಡುವ ಪ್ರತಿ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಮೊದಲು ಓದಲಾಗುತ್ತದೆ, ಇದು ದೊಡ್ಡ dataset ಗಳಲ್ಲಿ ನಿಧಾನವಾಗುತ್ತದೆ. ಫಿಲ್ಟರ್‌ನಲ್ಲಿರುವ ಜೋಡಣೆಗಳು (->) ಮತ್ತು ಫಂಕ್ಷನ್‌ಗಳು ಇಂಡೆಕ್ಸ್ ಬಳಸಲಾಗುವುದಿಲ್ಲ.',
   /** The in-memory filter when the verdict is that the query cannot be faster */
-  'vision.explain.insight.filter-in-memory.cannot-improve': undefined, // 'Part of the filter runs in memory, after the documents are read. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.filter-in-memory.cannot-improve':
+    'ಫಿಲ್ಟರ್‌ನ ಒಂದು ಭಾಗ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಓದಿದ ನಂತರ ಮೆಮೊರಿಯಲ್ಲಿ ಚಲಿಸುತ್ತದೆ. ಈ ಡೇಟಾಗೆ ಬೇಕಾದ ಕೆಲಸ ಅದು, ಇದಕ್ಕಿಂತ ವೇಗದ ಮಾರ್ಗವಿಲ್ಲ.',
   /** The index sorts and limits while reading */
-  'vision.explain.insight.index-sort-limit': undefined, // 'The index sorts and limits the documents while reading them.'
+  'vision.explain.insight.index-sort-limit': 'ಇಂಡೆಕ್ಸ್ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಓದುವಾಗಲೇ ವಿಂಗಡಿಸಿ ಮಿತಿಗೊಳಿಸುತ್ತದೆ.',
   /** The plan slices in memory */
-  'vision.explain.insight.slice-in-memory': undefined, // 'The slice is taken in memory after reading, not as a limit while reading.'
+  'vision.explain.insight.slice-in-memory':
+    'ಸ್ಲೈಸ್ ಅನ್ನು ಓದುವಾಗ ಮಿತಿಯಾಗಿ ಅಲ್ಲ, ಓದಿದ ನಂತರ ಮೆಮೊರಿಯಲ್ಲಿ ತೆಗೆದುಕೊಳ್ಳಲಾಗುತ್ತದೆ.',
   /** The in-memory slice when the verdict is that the query cannot be faster */
-  'vision.explain.insight.slice-in-memory.cannot-improve': undefined, // 'The slice is taken in memory, after reading. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.slice-in-memory.cannot-improve':
+    'ಸ್ಲೈಸ್ ಅನ್ನು ಓದಿದ ನಂತರ ಮೆಮೊರಿಯಲ್ಲಿ ತೆಗೆದುಕೊಳ್ಳಲಾಗುತ್ತದೆ. ಈ ಡೇಟಾಗೆ ಬೇಕಾದ ಕೆಲಸ ಅದು, ಇದಕ್ಕಿಂತ ವೇಗದ ಮಾರ್ಗವಿಲ್ಲ.',
   /** The plan sorts in memory */
-  'vision.explain.insight.sort-in-memory': undefined, // 'Sorting happens in memory, after reading every match. Sort by attributes the index can sort by.'
+  'vision.explain.insight.sort-in-memory':
+    'ಪ್ರತಿ ಹೊಂದಾಣಿಕೆಯನ್ನು ಓದಿದ ನಂತರ ವಿಂಗಡಣೆ ಮೆಮೊರಿಯಲ್ಲಿ ನಡೆಯುತ್ತದೆ. ಇಂಡೆಕ್ಸ್ ವಿಂಗಡಿಸಬಲ್ಲ ಗುಣಲಕ್ಷಣಗಳ ಮೂಲಕ ವಿಂಗಡಿಸಿ.',
   /** The in-memory sort when the verdict is that the query cannot be faster */
-  'vision.explain.insight.sort-in-memory.cannot-improve': undefined, // 'Sorting happens in memory, after reading every match. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.sort-in-memory.cannot-improve':
+    'ಪ್ರತಿ ಹೊಂದಾಣಿಕೆಯನ್ನು ಓದಿದ ನಂತರ ವಿಂಗಡಣೆ ಮೆಮೊರಿಯಲ್ಲಿ ನಡೆಯುತ್ತದೆ. ಈ ಡೇಟಾಗೆ ಬೇಕಾದ ಕೆಲಸ ಅದು, ಇದಕ್ಕಿಂತ ವೇಗದ ಮಾರ್ಗವಿಲ್ಲ.',
   /** Link under the plan insights to the guide on fast queries */
-  'vision.explain.insights.guide': undefined, // 'High performance GROQ'
+  'vision.explain.insights.guide': 'ಹೆಚ್ಚಿನ ಕಾರ್ಯಕ್ಷಮತೆಯ GROQ',
   /** Heading of the plan insights in the Explain panel */
-  'vision.explain.insights.title': undefined, // 'What stands out'
+  'vision.explain.insights.title': 'ಗಮನ ಸೆಳೆಯುವ ಅಂಶಗಳು',
   /** Button in the Explain panel fetching the query plan */
-  'vision.explain.plan': undefined, // 'Show the query plan'
+  'vision.explain.plan': 'ಕ್ವೆರಿ ಯೋಜನೆಯನ್ನು ತೋರಿಸಿ',
   /** Shown when the query plan could not be fetched */
-  'vision.explain.plan-failed': undefined, // 'The query plan could not be fetched: {{message}}'
+  'vision.explain.plan-failed': 'ಕ್ವೆರಿ ಯೋಜನೆಯನ್ನು ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {{message}}',
   /** Heading of the query plan in the Explain panel */
-  'vision.explain.plan-title': undefined, // 'Query plan'
+  'vision.explain.plan-title': 'ಕ್ವೆರಿ ಯೋಜನೆ',
   /** Heading of the explanation's list of changes that would make the query faster */
-  'vision.explain.suggestions.title': undefined, // 'Here are ways you can improve your query'
+  'vision.explain.suggestions.title': 'ನಿಮ್ಮ ಕ್ವೆರಿಯನ್ನು ಸುಧಾರಿಸಲು ಇಲ್ಲಿ ಕೆಲವು ಮಾರ್ಗಗಳಿವೆ',
   /** Verdict of an explanation: the query does slow work, but there is no faster way to get its data */
-  'vision.explain.verdict.cannot-improve': undefined, // 'This query takes some work, but there isn’t really a faster way to get this data'
+  'vision.explain.verdict.cannot-improve':
+    'ಈ ಕ್ವೆರಿಗೆ ಸ್ವಲ್ಪ ಕೆಲಸ ಬೇಕಾಗುತ್ತದೆ, ಆದರೆ ಈ ಡೇಟಾವನ್ನು ಪಡೆಯಲು ನಿಜವಾಗಿಯೂ ವೇಗವಾದ ಮಾರ್ಗವಿಲ್ಲ',
   /** Verdict of an explanation: a change to the query would make it faster */
-  'vision.explain.verdict.improvable': undefined, // 'This query can be faster'
+  'vision.explain.verdict.improvable': 'ಈ ಕ್ವೆರಿಯನ್ನು ಇನ್ನಷ್ಟು ವೇಗವಾಗಿಸಬಹುದು',
   /** Verdict of an explanation: the query runs well as it is */
-  'vision.explain.verdict.performant': undefined, // 'This is a good, fast query'
+  'vision.explain.verdict.performant': 'ಇದು ಉತ್ತಮ, ವೇಗದ ಕ್ವೆರಿ',
   /** Toast shown after a code snippet was copied */
-  'vision.export-query.copied': undefined, // 'Snippet copied to clipboard'
+  'vision.export-query.copied': 'ಸ್ನಿಪ್ಪೆಟ್ ಅನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ',
   /** Label for the button that copies a code snippet */
-  'vision.export-query.copy': undefined, // 'Copy snippet'
+  'vision.export-query.copy': 'ಸ್ನಿಪ್ಪೆಟ್ ನಕಲಿಸಿ',
   /** Label for the button that copies every file of a code snippet, each under a comment with its path */
-  'vision.export-query.copy-all': undefined, // 'Copy all files'
+  'vision.export-query.copy-all': 'ಎಲ್ಲಾ ಫೈಲ್‌ಗಳನ್ನು ನಕಲಿಸಿ',
   /** Accessible label and tooltip of the icon button in a file's header that copies that file */
-  'vision.export-query.copy-file': undefined, // 'Copy file'
+  'vision.export-query.copy-file': 'ಫೈಲ್ ನಕಲಿಸಿ',
   /** Explanation at the top of the export query dialog */
-  'vision.export-query.description': undefined, // 'Run this query outside of the studio with one of these snippets.'
+  'vision.export-query.description': 'ಈ ಸ್ನಿಪ್ಪೆಟ್‌ಗಳಲ್ಲಿ ಒಂದರೊಂದಿಗೆ ಈ ಕ್ವೆರಿಯನ್ನು ಸ್ಟುಡಿಯೋ ಹೊರಗೆ ಚಲಾಯಿಸಿ.',
   /** Note under the curl snippet when the query is sent as a request body rather than in the URL */
-  'vision.export-query.post-body-note': undefined, // 'The query and params come to {{size}} characters as search params; from {{limit}} on, @sanity/client sends them as a JSON body rather than in the URL, so the snippet does the same.'
+  'vision.export-query.post-body-note':
+    'ಕ್ವೆರಿ ಮತ್ತು ಪ್ಯಾರಾಮ್‌ಗಳು ಸರ್ಚ್ ಪ್ಯಾರಾಮ್‌ಗಳಾಗಿ {{size}} ಅಕ್ಷರಗಳಾಗುತ್ತವೆ; {{limit}} ರಿಂದ ಮುಂದೆ, @sanity/client ಅವುಗಳನ್ನು URL ನಲ್ಲಿ ಅಲ್ಲ, JSON ಬಾಡಿಯಾಗಿ ಕಳುಹಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಸ್ನಿಪ್ಪೆಟ್ ಕೂಡ ಹಾಗೆಯೇ ಮಾಡುತ್ತದೆ.',
   /** Title of the dialog that exports the query as code snippets */
-  'vision.export-query.title': undefined, // 'Export query'
+  'vision.export-query.title': 'ಕ್ವೆರಿ ರಫ್ತು ಮಾಡಿ',
   /** Note under a snippet that reads an API token, because its perspective includes drafts or releases */
-  'vision.export-query.token-env-note': undefined, // 'The {{perspective}} perspective returns drafts or release versions, which only an authenticated request can read. Set SANITY_API_TOKEN to a token with read access, on the server only.'
+  'vision.export-query.token-env-note':
+    '{{perspective}} perspective ಡ್ರಾಫ್ಟ್‌ಗಳು ಅಥವಾ ರಿಲೀಸ್ ಆವೃತ್ತಿಗಳನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ, ಇವುಗಳನ್ನು ಪ್ರಮಾಣೀಕೃತ ವಿನಂತಿಯಿಂದ ಮಾತ್ರ ಓದಬಹುದು. SANITY_API_TOKEN ಅನ್ನು ಓದುವ ಪ್ರವೇಶವಿರುವ ಟೋಕನ್‌ಗೆ ಹೊಂದಿಸಿ, ಸರ್ವರ್‌ನಲ್ಲಿ ಮಾತ್ರ.',
   /** Toast shown after the generated code was copied */
-  'vision.export-types.copied': undefined, // 'Code copied to clipboard'
+  'vision.export-types.copied': 'ಕೋಡ್ ಅನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ',
   /** Label for the button that copies the generated code */
-  'vision.export-types.copy': undefined, // 'Copy code'
+  'vision.export-types.copy': 'ಕೋಡ್ ನಕಲಿಸಿ',
   /** Shown in the types dialog when there is neither a schema evaluation nor a result */
-  'vision.export-types.empty': undefined, // 'Fetch the query first so there is a result to derive types from.'
+  'vision.export-types.empty': 'ಟೈಪ್‌ಗಳನ್ನು ಪಡೆಯಲು ಫಲಿತಾಂಶ ಇರುವಂತೆ ಮೊದಲು ಕ್ವೆರಿಯನ್ನು ಪಡೆಯಿರಿ.',
   /** Why the workspace schema could not be used for the types; shown under the result fallback note */
-  'vision.export-types.schema-unavailable': undefined, // 'The workspace schema could not be used for this query: {{message}}'
+  'vision.export-types.schema-unavailable': 'ಈ ಕ್ವೆರಿಗೆ ವರ್ಕ್‌ಸ್ಪೇಸ್ ಸ್ಕೀಮಾವನ್ನು ಬಳಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {{message}}',
   /** Note shown when the types were derived from the fetched result instead of the schema */
-  'vision.export-types.source.result': undefined, // 'Inferred from the fetched result, since the query could not be evaluated against the workspace schema.'
+  'vision.export-types.source.result':
+    'ವರ್ಕ್‌ಸ್ಪೇಸ್ ಸ್ಕೀಮಾ ವಿರುದ್ಧ ಕ್ವೆರಿಯನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಲು ಸಾಧ್ಯವಾಗದ ಕಾರಣ, ಪಡೆದ ಫಲಿತಾಂಶದಿಂದ ಊಹಿಸಲಾಗಿದೆ.',
   /** Note shown when the types were derived from the workspace schema */
-  'vision.export-types.source.schema': undefined, // 'Inferred from the workspace schema, the same way sanity typegen does it.'
+  'vision.export-types.source.schema': 'sanity typegen ಮಾಡುವ ರೀತಿಯಲ್ಲೇ, ವರ್ಕ್‌ಸ್ಪೇಸ್ ಸ್ಕೀಮಾದಿಂದ ಊಹಿಸಲಾಗಿದೆ.',
   /** Shown when the schema cannot be evaluated and the shown result belongs to an older query */
-  'vision.export-types.stale-result': undefined, // 'The result shown was fetched for a different query or params. Fetch the current query first so there is a result to derive types from.'
+  'vision.export-types.stale-result':
+    'ತೋರಿಸಿದ ಫಲಿತಾಂಶವನ್ನು ಬೇರೆ ಕ್ವೆರಿ ಅಥವಾ ಪ್ಯಾರಾಮ್‌ಗಳಿಗೆ ಪಡೆಯಲಾಗಿದೆ. ಟೈಪ್‌ಗಳನ್ನು ಪಡೆಯಲು ಫಲಿತಾಂಶ ಇರುವಂತೆ ಮೊದಲು ಪ್ರಸ್ತುತ ಕ್ವೆರಿಯನ್ನು ಪಡೆಯಿರಿ.',
   /** Title of the dialog exporting TypeScript types for the result */
-  'vision.export-types.title-typescript': undefined, // 'Export TypeScript'
+  'vision.export-types.title-typescript': 'TypeScript ರಫ್ತು ಮಾಡಿ',
   /** Title of the dialog exporting a Zod schema for the result */
-  'vision.export-types.title-zod': undefined, // 'Export Zod'
+  'vision.export-types.title-zod': 'Zod ರಫ್ತು ಮಾಡಿ',
   /** Button of a library function the query does not declare, which declares it at the top */
-  'vision.functions.add': undefined, // 'Add to query'
+  'vision.functions.add': 'ಕ್ವೆರಿಗೆ ಸೇರಿಸಿ',
   /** Shown on a library function the query declares the same way */
-  'vision.functions.declared': undefined, // 'In this query'
+  'vision.functions.declared': 'ಈ ಕ್ವೆರಿಯಲ್ಲಿ',
   /** Lint action on a call of a library function the query does not declare */
-  'vision.functions.editor.add-from-library': undefined, // 'Declare it'
+  'vision.functions.editor.add-from-library': 'ಇದನ್ನು ಘೋಷಿಸಿ',
   /** Note in a function's hover documentation: the API version it needs */
-  'vision.functions.editor.api-version': undefined, // 'Needs API version {{version}} or later'
+  'vision.functions.editor.api-version': 'API ಆವೃತ್ತಿ {{version}} ಅಥವಾ ನಂತರದ್ದು ಅಗತ್ಯ',
   /** Detail of a completion for a custom function the query declares */
-  'vision.functions.editor.completion-declared': undefined, // 'in this query'
+  'vision.functions.editor.completion-declared': 'ಈ ಕ್ವೆರಿಯಲ್ಲಿ',
   /** Detail of a completion for a library function, which declares it too */
-  'vision.functions.editor.completion-library': undefined, // 'from your library'
+  'vision.functions.editor.completion-library': 'ನಿಮ್ಮ ಲೈಬ್ರರಿಯಿಂದ',
   /** Note in the hover documentation of a custom function the query declares */
-  'vision.functions.editor.declared-on': undefined, // 'Custom function, declared on line {{line}}'
+  'vision.functions.editor.declared-on': 'ಕಸ್ಟಮ್ ಫಂಕ್ಷನ್, ಸಾಲು {{line}} ರಲ್ಲಿ ಘೋಷಿಸಲಾಗಿದೆ',
   /** Note in the hover documentation of the functions that only work in delta mode */
-  'vision.functions.editor.delta-only': undefined, // 'Only works in delta mode, where webhooks and Sanity Functions run their filters'
+  'vision.functions.editor.delta-only':
+    'ಡೆಲ್ಟಾ ಮೋಡ್‌ನಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಅಲ್ಲಿ webhooks ಮತ್ತು Sanity Functions ತಮ್ಮ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಚಲಾಯಿಸುತ್ತವೆ',
   /** Button over a selected projection in the query editor, turning it into a custom function */
-  'vision.functions.editor.extract': undefined, // 'Extract to function'
+  'vision.functions.editor.extract': 'ಫಂಕ್ಷನ್‌ಗೆ ಹೊರತೆಗೆಯಿರಿ',
   /** Note in the hover documentation of a library function the query does not declare */
-  'vision.functions.editor.in-library': undefined, // 'In your functions library, not declared in this query'
+  'vision.functions.editor.in-library': 'ನಿಮ್ಮ ಫಂಕ್ಷನ್‌ಗಳ ಲೈಬ್ರರಿಯಲ್ಲಿದೆ, ಈ ಕ್ವೆರಿಯಲ್ಲಿ ಘೋಷಿಸಿಲ್ಲ',
   /** Link at the end of a built-in function's hover documentation */
-  'vision.functions.editor.reference': undefined, // 'GROQ functions reference'
+  'vision.functions.editor.reference': 'GROQ ಫಂಕ್ಷನ್‌ಗಳ ಉಲ್ಲೇಖ',
   /** Explanation under the library heading in the Functions panel */
-  'vision.functions.library.description': undefined, // 'Kept in this browser for every dataset of the project. Completions offer these functions, and lint offers to declare one a query calls.'
+  'vision.functions.library.description':
+    'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಪ್ರಾಜೆಕ್ಟ್‌ನ ಪ್ರತಿ dataset ಗೂ ಉಳಿಸಲಾಗುತ್ತದೆ. ಪೂರ್ಣಗೊಳಿಸುವಿಕೆಗಳು ಈ ಫಂಕ್ಷನ್‌ಗಳನ್ನು ಸೂಚಿಸುತ್ತವೆ, ಮತ್ತು ಕ್ವೆರಿ ಕರೆಯುವ ಫಂಕ್ಷನ್ ಅನ್ನು ಘೋಷಿಸಲು ಲಿಂಟ್ ಸೂಚಿಸುತ್ತದೆ.',
   /** Shown in the Functions panel while the library is empty */
-  'vision.functions.library.empty': undefined, // 'Save a function the query declares to use it in other queries.'
+  'vision.functions.library.empty': 'ಇತರ ಕ್ವೆರಿಗಳಲ್ಲಿ ಬಳಸಲು ಕ್ವೆರಿ ಘೋಷಿಸಿದ ಫಂಕ್ಷನ್ ಅನ್ನು ಉಳಿಸಿ.',
   /** Heading of the functions library in the Functions panel */
-  'vision.functions.library.title': undefined, // 'Library'
+  'vision.functions.library.title': 'ಲೈಬ್ರರಿ',
   /** Shown in the Functions panel while the query declares no custom functions */
-  'vision.functions.query.empty': undefined, // 'Declare custom functions at the top of the query, or put the cursor in a projection, like author->{name}, and press the extract button over the editor ({{shortcut}}).'
+  'vision.functions.query.empty':
+    'ಕ್ವೆರಿಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಕಸ್ಟಮ್ ಫಂಕ್ಷನ್‌ಗಳನ್ನು ಘೋಷಿಸಿ, ಅಥವಾ author->{name} ನಂತಹ ಪ್ರೊಜೆಕ್ಷನ್‌ನಲ್ಲಿ ಕರ್ಸರ್ ಇರಿಸಿ ಮತ್ತು ಎಡಿಟರ್ ಮೇಲಿನ ಹೊರತೆಗೆಯುವ ಬಟನ್ ಒತ್ತಿ ({{shortcut}}).',
   /** Heading of the functions the query declares in the Functions panel */
-  'vision.functions.query.title': undefined, // 'In this query'
+  'vision.functions.query.title': 'ಈ ಕ್ವೆರಿಯಲ್ಲಿ',
   /** Removes a function from the library */
-  'vision.functions.remove': undefined, // 'Remove from the library'
+  'vision.functions.remove': 'ಲೈಬ್ರರಿಯಿಂದ ತೆಗೆದುಹಾಕಿ',
   /** Button of a library function the query declares differently, which puts the library's version in */
-  'vision.functions.replace': undefined, // 'Replace in query'
+  'vision.functions.replace': 'ಕ್ವೆರಿಯಲ್ಲಿ ಬದಲಾಯಿಸಿ',
   /** Accessible name of a declared function in the Functions panel, which selects it in the editor */
-  'vision.functions.reveal': undefined, // 'Show {{name}} in the editor'
+  'vision.functions.reveal': 'ಎಡಿಟರ್‌ನಲ್ಲಿ {{name}} ತೋರಿಸಿ',
   /** Button of a function the query declares that is not in the library yet */
-  'vision.functions.save': undefined, // 'Save to library'
+  'vision.functions.save': 'ಲೈಬ್ರರಿಗೆ ಉಳಿಸಿ',
   /** Shown on a function the query declares the way the library has it */
-  'vision.functions.saved': undefined, // 'Saved'
+  'vision.functions.saved': 'ಉಳಿಸಲಾಗಿದೆ',
   /** Button of a function the query declares differently from the library's version */
-  'vision.functions.update': undefined, // 'Update library'
+  'vision.functions.update': 'ಲೈಬ್ರರಿ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ',
   /** Button over the query editor that opens the bar writing a query from a description */
-  'vision.generate.button': undefined, // 'Generate'
+  'vision.generate.button': 'ರಚಿಸಿ',
   /** Closes the generate query bar */
-  'vision.generate.close': undefined, // 'Close'
+  'vision.generate.close': 'ಮುಚ್ಚಿ',
   /** Explanation under the generate query field */
-  'vision.generate.description': undefined, // 'Sanity Agent Actions write the GROQ from your description and the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.generate.description':
+    'Sanity Agent Actions ನಿಮ್ಮ ವಿವರಣೆ ಮತ್ತು ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ರಕಾರಗಳಿಂದ GROQ ಬರೆಯುತ್ತವೆ, ಮತ್ತು Content Lake ಪ್ರತಿ ಪ್ರಯತ್ನವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ; ಪ್ರತಿ ಪ್ರಯತ್ನಕ್ಕೆ ಒಂದು AI ಕ್ರೆಡಿಟ್ ಬಳಕೆಯಾಗುತ್ತದೆ. ಇದು ಈ ಟ್ಯಾಬ್‌ನ ಕ್ವೆರಿಯನ್ನು ಬದಲಾಯಿಸಿ ಚಾಲನೆ ಮಾಡುತ್ತದೆ; ಎಡಿಟರ್‌ನಲ್ಲಿ ರದ್ದುಗೊಳಿಸಿದರೆ ಹಿಂದಿನ ಕ್ವೆರಿ ಮರಳುತ್ತದೆ.',
   /** Shown when no query could be generated, above the reason */
-  'vision.generate.failed': undefined, // 'The query could not be generated'
+  'vision.generate.failed': 'ಕ್ವೆರಿಯನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** Accessible label of the description field in the generate query bar */
-  'vision.generate.label': undefined, // 'What should the query fetch?'
+  'vision.generate.label': 'ಕ್ವೆರಿ ಏನನ್ನು ಪಡೆಯಬೇಕು?',
   /** Opens the last rejected attempt, without running it, to fix it by hand */
-  'vision.generate.open-anyway': undefined, // 'Open the last attempt'
+  'vision.generate.open-anyway': 'ಕೊನೆಯ ಪ್ರಯತ್ನವನ್ನು ತೆರೆಯಿರಿ',
   /** Placeholder of the description field in the generate query bar */
-  'vision.generate.placeholder': undefined, // 'The 10 most recent authors, ordered by last name and then first name'
+  'vision.generate.placeholder': 'ಇತ್ತೀಚಿನ 10 ಲೇಖಕರು, ಕೊನೆಯ ಹೆಸರು ಮತ್ತು ನಂತರ ಮೊದಲ ಹೆಸರಿನ ಪ್ರಕಾರ ಕ್ರಮಬದ್ಧವಾಗಿ',
   /** Shown while the first attempt at a query is written */
-  'vision.generate.progress': undefined, // 'Writing the query…'
+  'vision.generate.progress': 'ಕ್ವೆರಿ ಬರೆಯಲಾಗುತ್ತಿದೆ…',
   /** Shown while a rejected attempt is retried */
-  'vision.generate.progress-retry': undefined, // 'Fixing the query (attempt {{attempt}} of {{max}})…'
+  'vision.generate.progress-retry': 'ಕ್ವೆರಿಯನ್ನು ಸರಿಪಡಿಸಲಾಗುತ್ತಿದೆ ({{max}} ರಲ್ಲಿ {{attempt}}ನೇ ಪ್ರಯತ್ನ)…',
   /** Button generating the query */
-  'vision.generate.submit': undefined, // 'Generate'
+  'vision.generate.submit': 'ರಚಿಸಿ',
   /** Link at the bottom of a help popover, to the docs page about what it explains */
-  'vision.help.read-docs': undefined, // 'Read docs'
+  'vision.help.read-docs': 'ಡಾಕ್ಸ್ ಓದಿ',
   /** Heading of the explanation summary an AI improvement of the query followed, in the history */
-  'vision.history.ai.explanation': undefined, // 'Explanation'
+  'vision.history.ai.explanation': 'ವಿವರಣೆ',
   /** In a history entry, what the AI was asked when it fitted the query to the document list */
-  'vision.history.ai.fit-document-list': undefined, // 'Asked to change the query so the Documents view can list its result'
+  'vision.history.ai.fit-document-list':
+    'ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳ ವೀಕ್ಷಣೆ ಫಲಿತಾಂಶವನ್ನು ಪಟ್ಟಿ ಮಾಡುವಂತೆ ಕ್ವೆರಿಯನ್ನು ಬದಲಾಯಿಸಲು ಕೇಳಲಾಗಿದೆ',
   /** Heading of the lint findings Fix with AI was asked to fix, in the history */
-  'vision.history.ai.lint-findings': undefined, // 'Lint findings'
+  'vision.history.ai.lint-findings': 'Lint ಪತ್ತೆಗಳು',
   /** Where a lint finding Fix with AI was asked to fix is, in the history */
-  'vision.history.ai.lint-location': undefined, // 'Line {{line}}, column {{column}}'
+  'vision.history.ai.lint-location': 'ಸಾಲು {{line}}, ಕಾಲಮ್ {{column}}',
   /** Heading of the description the user wrote for Generate query or Edit with AI, in the history */
-  'vision.history.ai.prompt': undefined, // 'Prompt'
+  'vision.history.ai.prompt': 'ಪ್ರಾಂಪ್ಟ್',
   /** Heading of the explanation's suggestions an AI improvement made, in the history */
-  'vision.history.ai.suggestions': undefined, // 'Suggestions'
+  'vision.history.ai.suggestions': 'ಸಲಹೆಗಳು',
   /** Badge on a history entry the API CDN answered */
-  'vision.history.cdn': undefined, // 'API CDN'
+  'vision.history.cdn': 'API CDN',
   /** Badge on a history entry the API CDN answered from its cache */
-  'vision.history.cdn-cache-hit': undefined, // 'CDN cache hit'
+  'vision.history.cdn-cache-hit': 'CDN ಕ್ಯಾಶ್ ಹಿಟ್',
   /** A history entry whose result differs from the previous result, which is no longer kept */
-  'vision.history.changed': undefined, // 'Changed'
+  'vision.history.changed': 'ಬದಲಾಗಿದೆ',
   /**
    * Toggle on a history entry that shows how its request and result differ from the previous
    * successful fetch
    */
-  'vision.history.changes': undefined, // 'Changes'
+  'vision.history.changes': 'ಬದಲಾವಣೆಗಳು',
   /** Shown instead of the changes when they could not be loaded or rendered */
-  'vision.history.changes-failed': undefined, // 'The changes could not be shown.'
+  'vision.history.changes-failed': 'ಬದಲಾವಣೆಗಳನ್ನು ತೋರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
   /** Button retrying to show the changes of a history entry */
-  'vision.history.changes-retry': undefined, // 'Retry'
+  'vision.history.changes-retry': 'ಮರುಪ್ರಯತ್ನಿಸಿ',
   /** Above the changes of a history entry: the fetch they are compared with */
-  'vision.history.compared-with': undefined, // 'Compared with the fetch at {{time}}'
+  'vision.history.compared-with': '{{time}} ರ ಫೆಚ್‌ನೊಂದಿಗೆ ಹೋಲಿಸಲಾಗಿದೆ',
   /**
    * Label of the diff of the GROQ query in the changes of a history entry an AI action wrote: the
    * query the action started from, and the one it wrote
    */
-  'vision.history.diff.ai-query': undefined, // 'Query before and after AI'
+  'vision.history.diff.ai-query': 'AI ಗೂ ಮೊದಲು ಮತ್ತು ನಂತರದ ಕ್ವೆರಿ',
   /** Label of the diff of the GROQ params in a history entry's changes */
-  'vision.history.diff.params': undefined, // 'Params'
+  'vision.history.diff.params': 'ಪ್ಯಾರಾಮ್ಸ್',
   /** Label of the diff of the GROQ query in a history entry's changes */
-  'vision.history.diff.query': undefined, // 'Query'
+  'vision.history.diff.query': 'ಕ್ವೆರಿ',
   /** Instead of the query diff, when the two queries only differ in whitespace and line breaks */
-  'vision.history.diff.query-formatting-only': undefined, // 'Only the formatting changed'
+  'vision.history.diff.query-formatting-only': 'ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ಮಾತ್ರ ಬದಲಾಗಿದೆ',
   /** Label of the diff of the query result in a history entry's changes */
-  'vision.history.diff.result': undefined, // 'Result'
+  'vision.history.diff.result': 'ಫಲಿತಾಂಶ',
   /**
    * Label of the diff of the request URL in a history entry's changes: the API host, version and
    * dataset, and options such as the perspective
    */
-  'vision.history.diff.url': undefined, // 'Request URL'
+  'vision.history.diff.url': 'ವಿನಂತಿ URL',
   /** Empty state of the history panel */
-  'vision.history.empty': undefined, // 'Nothing fetched yet'
+  'vision.history.empty': 'ಇನ್ನೂ ಏನೂ ಪಡೆಯಲಾಗಿಲ್ಲ',
   /** Status label for a failed fetch in the history */
-  'vision.history.failed': undefined, // 'Failed'
+  'vision.history.failed': 'ವಿಫಲವಾಗಿದೆ',
   /** Button putting the hidden fields back into the diff out of a history entry's changes */
-  'vision.history.hide-hidden': undefined, // 'Hide them'
+  'vision.history.hide-hidden': 'ಅವುಗಳನ್ನು ಮರೆಮಾಡಿ',
   /** Next to a history entry's changes: the fields the diff leaves out */
-  'vision.history.hiding': undefined, // 'Hiding {{fields}}'
+  'vision.history.hiding': '{{fields}} ಅನ್ನು ಮರೆಮಾಡಲಾಗಿದೆ',
   /** A history entry whose result only differs from the previous one in hidden fields */
-  'vision.history.only-hidden-changed': undefined, // 'Only hidden fields changed'
+  'vision.history.only-hidden-changed': 'ಮರೆಮಾಡಿದ ಕ್ಷೇತ್ರಗಳು ಮಾತ್ರ ಬದಲಾಗಿವೆ',
   /** History reason: Edit with AI changed the tab's query as the user described, and ran it */
-  'vision.history.reason.ai.edit': undefined, // 'Edited with AI'
+  'vision.history.reason.ai.edit': 'AI ಮೂಲಕ ಸಂಪಾದಿಸಲಾಗಿದೆ',
   /** History reason: AI rewrote the query so its result lists documents, and ran it */
-  'vision.history.reason.ai.fit-document-list': undefined, // 'Updated for the document list with AI'
+  'vision.history.reason.ai.fit-document-list': 'AI ಮೂಲಕ ಡಾಕ್ಯುಮೆಂಟ್ ಪಟ್ಟಿಗಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ',
   /** History reason: Fix with AI in the Lint panel fixed the query's lint findings, and ran it */
-  'vision.history.reason.ai.fix-lint': undefined, // 'Lint issues fixed with AI'
+  'vision.history.reason.ai.fix-lint': 'AI ಮೂಲಕ Lint ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ',
   /** History reason: Generate query wrote a query from the user's description, and ran it */
-  'vision.history.reason.ai.generate': undefined, // 'Generated with AI'
+  'vision.history.reason.ai.generate': 'AI ಮೂಲಕ ರಚಿಸಲಾಗಿದೆ',
   /** History reason: Improve query made the explanation's suggestions to the query, and ran it */
-  'vision.history.reason.ai.improve': undefined, // 'Improved with AI from the explanation'
+  'vision.history.reason.ai.improve': 'ವಿವರಣೆಯಿಂದ AI ಮೂಲಕ ಸುಧಾರಿಸಲಾಗಿದೆ',
   /** History reason: a tab opened with a generated query fetched it */
-  'vision.history.reason.generated': undefined, // 'Generated query'
+  'vision.history.reason.generated': 'ರಚಿಸಿದ ಕ್ವೆರಿ',
   /** History reason: a link to the tool named a query URL, which opened in a tab and ran */
-  'vision.history.reason.link': undefined, // 'Opened link'
+  'vision.history.reason.link': 'ಲಿಂಕ್ ತೆರೆಯಲಾಗಿದೆ',
   /** History reason: a live event matched the query's sync tags */
-  'vision.history.reason.live': undefined, // 'Live update'
+  'vision.history.reason.live': 'ಲೈವ್ ನವೀಕರಣ',
   /** History reason: the live connection asked every client to refetch */
-  'vision.history.reason.live-restart': undefined, // 'Live connection restarted'
+  'vision.history.reason.live-restart': 'ಲೈವ್ ಸಂಪರ್ಕ ಮರುಪ್ರಾರಂಭಗೊಂಡಿದೆ',
   /** History reason: a saved query was loaded into a tab that refetches automatically */
-  'vision.history.reason.load': undefined, // 'Query loaded'
+  'vision.history.reason.load': 'ಕ್ವೆರಿ ಲೋಡ್ ಆಗಿದೆ',
   /** History reason: the fetch button was pressed */
-  'vision.history.reason.manual': undefined, // 'Fetch button'
+  'vision.history.reason.manual': 'ಫೆಚ್ ಬಟನ್',
   /** History reason: dataset, API version or perspective changed while refetching automatically */
-  'vision.history.reason.options': undefined, // 'Options changed'
+  'vision.history.reason.options': 'ಆಯ್ಕೆಗಳು ಬದಲಾಗಿವೆ',
   /** History reason: a query URL was pasted into the tab, which runs it */
-  'vision.history.reason.paste': undefined, // 'Pasted URL'
+  'vision.history.reason.paste': 'URL ಅಂಟಿಸಲಾಗಿದೆ',
   /** History reason: a tab that refetches automatically was opened again, or the studio reloaded */
-  'vision.history.reason.resume': undefined, // 'Automatic refetching resumed'
+  'vision.history.reason.resume': 'ಸ್ವಯಂಚಾಲಿತ ಮರುಪಡೆಯುವಿಕೆ ಪುನರಾರಂಭವಾಗಿದೆ',
   /** History reason: the keyboard shortcut was used */
-  'vision.history.reason.shortcut': undefined, // 'Keyboard shortcut'
+  'vision.history.reason.shortcut': 'ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್',
   /** A history entry whose result is the same as the previous result, for a changed request */
-  'vision.history.same-result': undefined, // 'Same result'
+  'vision.history.same-result': 'ಅದೇ ಫಲಿತಾಂಶ',
   /** Button showing the hidden fields in a history entry's changes */
-  'vision.history.show-hidden': undefined, // 'Show them'
+  'vision.history.show-hidden': 'ಅವುಗಳನ್ನು ತೋರಿಸಿ',
   /** Next to a history entry's changes while the hidden fields are shown */
-  'vision.history.showing-hidden': undefined, // 'Showing {{fields}}, hidden by default'
+  'vision.history.showing-hidden': '{{fields}} ತೋರಿಸಲಾಗುತ್ತಿದೆ, ಡೀಫಾಲ್ಟ್ ಆಗಿ ಮರೆಮಾಡಲಾಗಿದೆ',
   /** A history entry whose result, or the previous one, is too large to compare */
-  'vision.history.too-large': undefined, // 'Too large to compare'
+  'vision.history.too-large': 'ಹೋಲಿಸಲು ತುಂಬಾ ದೊಡ್ಡದು',
   /** A history entry whose result is the same as the previous result */
-  'vision.history.unchanged': undefined, // 'No changes'
+  'vision.history.unchanged': 'ಯಾವುದೇ ಬದಲಾವಣೆಗಳಿಲ್ಲ',
   /** Shown in the Lint panel while the query has no lint findings */
-  'vision.lint.empty': undefined, // 'No lint findings. Problems the GROQ linter spots in the query are listed here as you type; pick one to select it in the editor.'
+  'vision.lint.empty':
+    'ಯಾವುದೇ ಲಿಂಟ್ ಸಮಸ್ಯೆಗಳಿಲ್ಲ. ನೀವು ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಂತೆ ಕ್ವೆರಿಯಲ್ಲಿ GROQ ಲಿಂಟರ್ ಪತ್ತೆಹಚ್ಚುವ ಸಮಸ್ಯೆಗಳನ್ನು ಇಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾಗುತ್ತದೆ; ಎಡಿಟರ್‌ನಲ್ಲಿ ಆಯ್ಕೆ ಮಾಡಲು ಒಂದನ್ನು ಆರಿಸಿ.',
   /** Button in the Lint panel that fixes the listed problems with Agent Actions */
-  'vision.lint.fix': undefined, // 'Fix with AI'
+  'vision.lint.fix': 'AI ಮೂಲಕ ಸರಿಪಡಿಸಿ',
   /** Shown when the lint problems could not be fixed, above the reason */
-  'vision.lint.fix.failed': undefined, // 'The problems could not be fixed'
+  'vision.lint.fix.failed': 'ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** Opens the last rejected fix, without running it, to finish by hand */
-  'vision.lint.fix.open-anyway': undefined, // 'Open the last attempt'
+  'vision.lint.fix.open-anyway': 'ಕೊನೆಯ ಪ್ರಯತ್ನವನ್ನು ತೆರೆಯಿರಿ',
   /** Shown while the fixed query is written */
-  'vision.lint.fix.progress': undefined, // 'Fixing the query…'
+  'vision.lint.fix.progress': 'ಕ್ವೆರಿಯನ್ನು ಸರಿಪಡಿಸಲಾಗುತ್ತಿದೆ…',
   /** Button in the Lint panel when every listed problem has a suggestion, which it writes in place without Agent Actions */
-  'vision.lint.fix.suggestions': undefined, // 'Apply suggestions'
+  'vision.lint.fix.suggestions': 'ಸಲಹೆಗಳನ್ನು ಅನ್ವಯಿಸಿ',
   /** Where a lint finding sits in the query, shown under its message */
-  'vision.lint.position': undefined, // 'Line {{line}}, column {{column}}'
+  'vision.lint.position': 'ಸಾಲು {{line}}, ಕಾಲಮ್ {{column}}',
   /** Where a lint finding caused by a param's value is: the param, and the item in it (`type`, `types[1]`) */
-  'vision.lint.position-param': undefined, // 'Params · {{param}}'
+  'vision.lint.position-param': 'ಪ್ಯಾರಾಮ್‌ಗಳು · {{param}}',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.error': undefined, // 'Error'
+  'vision.lint.severity.error': 'ದೋಷ',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.hint': undefined, // 'Hint'
+  'vision.lint.severity.hint': 'ಸುಳಿವು',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.info': undefined, // 'Info'
+  'vision.lint.severity.info': 'ಮಾಹಿತಿ',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.warning': undefined, // 'Warning'
+  'vision.lint.severity.warning': 'ಎಚ್ಚರಿಕೆ',
   /** Lint action writing the type, field or operator a schema finding suggests */
-  'vision.lint.use-suggestion': undefined, // 'Use {{suggestion}}'
+  'vision.lint.use-suggestion': '{{suggestion}} ಬಳಸಿ',
   /** Button in the request column's action bar that refetches automatically */
-  'vision.live.button': undefined, // 'Live fetch'
+  'vision.live.button': 'ಲೈವ್ ಫೆಚ್',
   /** Tooltip of the Live button while automatic refetching is off */
-  'vision.live.button.start': undefined, // 'Fetch again whenever the documents in the result change'
+  'vision.live.button.start': 'ಫಲಿತಾಂಶದ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು ಬದಲಾದಾಗಲೆಲ್ಲ ಮತ್ತೆ ಫೆಚ್ ಮಾಡಿ',
   /** Tooltip of the Stop live button, while the tab refetches automatically */
-  'vision.live.button.stop': undefined, // 'Stop fetching when the documents in the result change. Fetch still fetches on demand, for results no document change touches, like now()'
+  'vision.live.button.stop':
+    'ಫಲಿತಾಂಶದ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು ಬದಲಾದಾಗ ಫೆಚ್ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸಿ. now() ನಂತಹ, ಯಾವುದೇ ಡಾಕ್ಯುಮೆಂಟ್ ಬದಲಾವಣೆ ಸ್ಪರ್ಶಿಸದ ಫಲಿತಾಂಶಗಳಿಗಾಗಿ ಫೆಚ್ ಇನ್ನೂ ಬೇಡಿಕೆಯ ಮೇರೆಗೆ ಫೆಚ್ ಮಾಡುತ್ತದೆ',
   /** Error shown when the live connection breaks */
-  'vision.live.error': undefined, // 'Live updates disconnected: {{message}}'
+  'vision.live.error': 'ಲೈವ್ ಅಪ್‌ಡೇಟ್‌ಗಳ ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ: {{message}}',
   /** The Live fetch button while the tab refetches automatically, stopping it */
-  'vision.live.stop': undefined, // 'Stop live'
+  'vision.live.stop': 'ಲೈವ್ ನಿಲ್ಲಿಸಿ',
   /** Button in the Mutate panel adding a mutation to the list */
-  'vision.mutate.add': undefined, // 'Add mutation'
+  'vision.mutate.add': 'ಮ್ಯುಟೇಶನ್ ಸೇರಿಸಿ',
   /** Adds a mutation creating a document, with the type of the result's first document */
-  'vision.mutate.add.create': undefined, // 'Create a document'
+  'vision.mutate.add.create': 'ಡಾಕ್ಯುಮೆಂಟ್ ರಚಿಸಿ',
   /** Adds a mutation deleting a document, its ID to fill in */
-  'vision.mutate.add.delete': undefined, // 'Delete a document'
+  'vision.mutate.add.delete': 'ಡಾಕ್ಯುಮೆಂಟ್ ಅಳಿಸಿ',
   /** Adds a mutation deleting the documents of the shown result */
-  'vision.mutate.add.delete-result': undefined, // 'Delete the documents in the result'
+  'vision.mutate.add.delete-result': 'ಫಲಿತಾಂಶದಲ್ಲಿರುವ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಅಳಿಸಿ',
   /** Adds a mutation patching a document, its ID to fill in */
-  'vision.mutate.add.patch': undefined, // 'Patch a document'
+  'vision.mutate.add.patch': 'ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಪ್ಯಾಚ್ ಮಾಡಿ',
   /** Adds a mutation patching the documents of the shown result */
-  'vision.mutate.add.patch-result': undefined, // 'Patch the documents in the result'
+  'vision.mutate.add.patch-result': 'ಫಲಿತಾಂಶದಲ್ಲಿರುವ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಪ್ಯಾಚ್ ಮಾಡಿ',
   /** Button applying the mutations a dry run showed */
-  'vision.mutate.apply': undefined, // 'Apply to {{dataset}}'
+  'vision.mutate.apply': '{{dataset}} ಗೆ ಅನ್ವಯಿಸಿ',
   /** Heading of the error shown when applying the mutations failed */
-  'vision.mutate.apply-failed': undefined, // 'The mutations were not applied'
+  'vision.mutate.apply-failed': 'ಮ್ಯುಟೇಶನ್‌ಗಳನ್ನು ಅನ್ವಯಿಸಲಾಗಿಲ್ಲ',
   /** Next to Apply while the mutations as they are have had no dry run */
-  'vision.mutate.apply-needs-preview': undefined, // 'Apply sends what a dry run showed: run one first.'
+  'vision.mutate.apply-needs-preview': 'ಡ್ರೈ ರನ್ ತೋರಿಸಿದ್ದನ್ನು ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ: ಮೊದಲು ಒಂದನ್ನು ರನ್ ಮಾಡಿ.',
   /** Option giving array items without a _key one */
-  'vision.mutate.auto-keys': undefined, // 'Add a _key to array items that have none'
+  'vision.mutate.auto-keys': '_key ಇಲ್ಲದ ಅರೇ ಐಟಂಗಳಿಗೆ _key ಸೇರಿಸಿ',
   /** Under the option giving array items a _key */
-  'vision.mutate.auto-keys.description': undefined, // 'The studio needs one on every array item to edit it.'
+  'vision.mutate.auto-keys.description': 'ಎಡಿಟ್ ಮಾಡಲು ಸ್ಟುಡಿಯೋಗೆ ಪ್ರತಿ ಅರೇ ಐಟಂನಲ್ಲಿ ಒಂದು ಬೇಕು.',
   /** Button showing a document's changes in the dry run */
-  'vision.mutate.changes': undefined, // 'Changes'
+  'vision.mutate.changes': 'ಬದಲಾವಣೆಗಳು',
   /** Shown instead of a document's changes when they could not be loaded or rendered */
-  'vision.mutate.changes-failed': undefined, // 'The changes could not be shown.'
+  'vision.mutate.changes-failed': 'ಬದಲಾವಣೆಗಳನ್ನು ತೋರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
   /** Button retrying to show a document's changes */
-  'vision.mutate.changes-retry': undefined, // 'Retry'
+  'vision.mutate.changes-retry': 'ಮರುಪ್ರಯತ್ನಿಸಿ',
   /** What the Mutate panel does */
-  'vision.mutate.description': undefined, // 'Write mutations as the Mutations API takes them, in a list: create, createOrReplace, createIfNotExists, delete and patch, by ID or by a GROQ query. A dry run shows what they would do to each document without changing anything; Apply then writes them to the dataset in one transaction, with your account.'
+  'vision.mutate.description':
+    'Mutations API ಸ್ವೀಕರಿಸುವ ರೀತಿಯಲ್ಲಿ ಮ್ಯುಟೇಶನ್‌ಗಳನ್ನು ಪಟ್ಟಿಯಲ್ಲಿ ಬರೆಯಿರಿ: create, createOrReplace, createIfNotExists, delete ಮತ್ತು patch, ID ಮೂಲಕ ಅಥವಾ GROQ ಕ್ವೆರಿ ಮೂಲಕ. ಡ್ರೈ ರನ್ ಏನನ್ನೂ ಬದಲಾಯಿಸದೆ ಪ್ರತಿ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ ಅವು ಏನು ಮಾಡುತ್ತವೆ ಎಂದು ತೋರಿಸುತ್ತದೆ; ನಂತರ Apply ಅವುಗಳನ್ನು ನಿಮ್ಮ ಖಾತೆಯೊಂದಿಗೆ ಒಂದೇ ಟ್ರಾನ್ಸಾಕ್ಷನ್‌ನಲ್ಲಿ dataset ಗೆ ಬರೆಯುತ್ತದೆ.',
   /** What the API says went wrong with one of the mutations */
-  'vision.mutate.failure-item': undefined, // 'Mutation {{index}}: {{message}}'
+  'vision.mutate.failure-item': 'ಮ್ಯುಟೇಶನ್ {{index}}: {{message}}',
   /** Tooltip and accessible label of the button opening the generate mutations field */
-  'vision.mutate.generate.button': undefined, // 'Generate mutations'
+  'vision.mutate.generate.button': 'ಮ್ಯುಟೇಶನ್‌ಗಳನ್ನು ರಚಿಸಿ',
   /** Explanation under the generate mutations field */
-  'vision.mutate.generate.description': undefined, // 'Sanity Agent Actions write the mutations from your description, the documents in the result and their types, and a dry run checks each attempt; every attempt uses one AI credit. They replace the mutations here, where undo brings these back; nothing is written until you apply them.'
+  'vision.mutate.generate.description':
+    'Sanity Agent Actions ನಿಮ್ಮ ವಿವರಣೆ, ಫಲಿತಾಂಶದಲ್ಲಿರುವ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು ಮತ್ತು ಅವುಗಳ ಪ್ರಕಾರಗಳಿಂದ ಮ್ಯುಟೇಶನ್‌ಗಳನ್ನು ಬರೆಯುತ್ತದೆ, ಮತ್ತು ಡ್ರೈ ರನ್ ಪ್ರತಿ ಪ್ರಯತ್ನವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ; ಪ್ರತಿ ಪ್ರಯತ್ನಕ್ಕೆ ಒಂದು AI ಕ್ರೆಡಿಟ್ ಬಳಕೆಯಾಗುತ್ತದೆ. ಅವು ಇಲ್ಲಿರುವ ಮ್ಯುಟೇಶನ್‌ಗಳನ್ನು ಬದಲಾಯಿಸುತ್ತವೆ, ಅನ್ಡು ಮಾಡಿದರೆ ಇವು ಮರಳುತ್ತವೆ; ನೀವು ಅನ್ವಯಿಸುವವರೆಗೆ ಏನನ್ನೂ ಬರೆಯಲಾಗುವುದಿಲ್ಲ.',
   /** Shown when no mutations could be generated, above the reason */
-  'vision.mutate.generate.failed': undefined, // 'The mutations could not be generated'
+  'vision.mutate.generate.failed': 'ಮ್ಯುಟೇಶನ್‌ಗಳನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** Accessible label of the description field in the generate mutations bar */
-  'vision.mutate.generate.label': undefined, // 'What should the mutations do?'
+  'vision.mutate.generate.label': 'ಮ್ಯುಟೇಶನ್‌ಗಳು ಏನು ಮಾಡಬೇಕು?',
   /** Placeholder of the description field in the generate mutations bar */
-  'vision.mutate.generate.placeholder': undefined, // 'Change the title of the documents in the result to foobar'
+  'vision.mutate.generate.placeholder': 'ಫಲಿತಾಂಶದಲ್ಲಿರುವ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳ ಶೀರ್ಷಿಕೆಯನ್ನು foobar ಗೆ ಬದಲಾಯಿಸಿ',
   /** Shown while the first attempt at the mutations is written */
-  'vision.mutate.generate.progress': undefined, // 'Writing the mutations…'
+  'vision.mutate.generate.progress': 'ಮ್ಯುಟೇಶನ್‌ಗಳನ್ನು ಬರೆಯಲಾಗುತ್ತಿದೆ…',
   /** Shown while an attempt the dry run turned down is retried */
-  'vision.mutate.generate.progress-retry': undefined, // 'Fixing the mutations (attempt {{attempt}} of {{max}})…'
+  'vision.mutate.generate.progress-retry':
+    'ಮ್ಯುಟೇಶನ್‌ಗಳನ್ನು ಸರಿಪಡಿಸಲಾಗುತ್ತಿದೆ ({{max}} ರಲ್ಲಿ {{attempt}}ನೇ ಪ್ರಯತ್ನ)…',
   /** Under the dry run: the fields the diffs leave out */
-  'vision.mutate.hiding': undefined, // 'The changes leave out {{fields}}, as History does.'
+  'vision.mutate.hiding': 'History ಮಾಡುವಂತೆ, ಬದಲಾವಣೆಗಳು {{fields}} ಅನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತವೆ.',
   /** Shown when the mutations are not valid JSON */
-  'vision.mutate.invalid-json': undefined, // 'The mutations are not valid JSON: {{message}}'
+  'vision.mutate.invalid-json': 'ಮ್ಯುಟೇಶನ್‌ಗಳು ಮಾನ್ಯ JSON ಅಲ್ಲ: {{message}}',
   /** Shown when a mutation does not name exactly one thing to do */
-  'vision.mutate.invalid-mutation': undefined, // 'Mutation {{index}} needs exactly one of create, createOrReplace, createIfNotExists, delete or patch.'
+  'vision.mutate.invalid-mutation':
+    'ಮ್ಯುಟೇಶನ್ {{index}} ಗೆ create, createOrReplace, createIfNotExists, delete ಅಥವಾ patch ಗಳಲ್ಲಿ ನಿಖರವಾಗಿ ಒಂದು ಬೇಕು.',
   /** Label of the mutations editor */
-  'vision.mutate.mutations': undefined, // 'Mutations'
+  'vision.mutate.mutations': 'ಮ್ಯುಟೇಶನ್‌ಗಳು',
   /** The dry run touched no documents */
-  'vision.mutate.no-documents': undefined, // 'The mutations touch no documents.'
+  'vision.mutate.no-documents': 'ಮ್ಯುಟೇಶನ್‌ಗಳು ಯಾವುದೇ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಮುಟ್ಟುವುದಿಲ್ಲ.',
   /** Shown when the JSON is not a list of mutations */
-  'vision.mutate.not-a-list': undefined, // 'Write a list of mutations, a single mutation, or a request body with a list of mutations.'
+  'vision.mutate.not-a-list': 'ಮ್ಯುಟೇಶನ್‌ಗಳ ಪಟ್ಟಿ, ಒಂದೇ ಮ್ಯುಟೇಶನ್, ಅಥವಾ ಮ್ಯುಟೇಶನ್‌ಗಳ ಪಟ್ಟಿಯಿರುವ ರಿಕ್ವೆಸ್ಟ್ ಬಾಡಿ ಬರೆಯಿರಿ.',
   /** A document the mutations create */
-  'vision.mutate.operation.create': undefined, // 'Create'
+  'vision.mutate.operation.create': 'ರಚಿಸಿ',
   /** A document the mutations delete */
-  'vision.mutate.operation.delete': undefined, // 'Delete'
+  'vision.mutate.operation.delete': 'ಅಳಿಸಿ',
   /** A document the mutations touch without changing its content */
-  'vision.mutate.operation.none': undefined, // 'No change'
+  'vision.mutate.operation.none': 'ಬದಲಾವಣೆ ಇಲ್ಲ',
   /** A document the mutations change */
-  'vision.mutate.operation.update': undefined, // 'Update'
+  'vision.mutate.operation.update': 'ನವೀಕರಿಸಿ',
   /** Button running the mutations as a dry run */
-  'vision.mutate.preview': undefined, // 'Dry run'
+  'vision.mutate.preview': 'ಡ್ರೈ ರನ್',
   /** Heading of the error shown when the dry run failed */
-  'vision.mutate.preview-failed': undefined, // 'The dry run failed'
+  'vision.mutate.preview-failed': 'ಡ್ರೈ ರನ್ ವಿಫಲವಾಗಿದೆ',
   /** Heading of the dry run's outcome */
-  'vision.mutate.preview-heading': undefined, // 'Dry run'
+  'vision.mutate.preview-heading': 'ಡ್ರೈ ರನ್',
   /** Shown over a dry run made for other mutations, another dataset or other options */
-  'vision.mutate.stale': undefined, // 'The mutations, the dataset or the options changed after this dry run. Run it again to apply them.'
+  'vision.mutate.stale':
+    'ಈ ಡ್ರೈ ರನ್ ನಂತರ ಮ್ಯುಟೇಶನ್‌ಗಳು, dataset ಅಥವಾ ಆಯ್ಕೆಗಳು ಬದಲಾಗಿವೆ. ಅವುಗಳನ್ನು ಅನ್ವಯಿಸಲು ಮತ್ತೊಮ್ಮೆ ರನ್ ಮಾಡಿ.',
   /** How many documents the dry run changes and leaves as they are */
-  'vision.mutate.summary': undefined, // 'Changed: {{changed}} · Unchanged: {{unchanged}}'
+  'vision.mutate.summary': 'ಬದಲಾದವು: {{changed}} · ಬದಲಾಗದವು: {{unchanged}}',
   /** In the Response panel: whether a cache answered the query */
-  'vision.network.cache': undefined, // 'Cache'
+  'vision.network.cache': 'ಕ್ಯಾಶ್',
   /** The API CDN answered from its cache */
-  'vision.network.cache.hit': undefined, // 'Hit'
+  'vision.network.cache.hit': 'ಹಿಟ್',
   /** Under the details of a CDN cache hit */
-  'vision.network.cache.hit-explained': undefined, // 'The CDN answered with a response it had cached, from a location near you; the query did not reach the API.'
+  'vision.network.cache.hit-explained':
+    'CDN ತನ್ನ ಕ್ಯಾಶ್‌ನಲ್ಲಿದ್ದ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ನಿಮ್ಮ ಹತ್ತಿರದ ಸ್ಥಳದಿಂದ ನೀಡಿದೆ; ಕ್ವೆರಿ API ತಲುಪಿಲ್ಲ.',
   /** The API CDN answered with a response this session had not seen */
-  'vision.network.cache.miss': undefined, // 'Miss, as far as this session can tell'
+  'vision.network.cache.miss': 'ಮಿಸ್, ಈ ಸೆಷನ್ ಗುರುತಿಸಬಹುದಾದಷ್ಟರ ಮಟ್ಟಿಗೆ',
   /** The API answered, which caches nothing */
-  'vision.network.cache.none': undefined, // 'None, the API answers every request with fresh content'
+  'vision.network.cache.none': 'ಯಾವುದೂ ಇಲ್ಲ, API ಪ್ರತಿ ವಿನಂತಿಗೂ ಹೊಸ ವಿಷಯದೊಂದಿಗೆ ಉತ್ತರಿಸುತ್ತದೆ',
   /** In the Response panel: the endpoint that answered */
-  'vision.network.endpoint': undefined, // 'Answered by'
+  'vision.network.endpoint': 'ಉತ್ತರಿಸಿದ್ದು',
   /** The live API answered */
-  'vision.network.endpoint.api': undefined, // 'API'
+  'vision.network.endpoint.api': 'API',
   /** The API CDN answered */
-  'vision.network.endpoint.cdn': undefined, // 'API CDN'
+  'vision.network.endpoint.cdn': 'API CDN',
   /** In the Response panel: the HTTP method the query was sent with */
-  'vision.network.method': undefined, // 'Method'
+  'vision.network.method': 'ವಿಧಾನ',
   /** The query and its params went in the URL */
-  'vision.network.method.get': undefined, // 'GET, with the query and params in the URL'
+  'vision.network.method.get': 'GET, ಕ್ವೆರಿ ಮತ್ತು ಪ್ಯಾರಾಮ್‌ಗಳು URL ನಲ್ಲಿ',
   /** The query and its params went in the request body */
-  'vision.network.method.post': undefined, // 'POST, with the query and params as a JSON body'
+  'vision.network.method.post': 'POST, ಕ್ವೆರಿ ಮತ್ತು ಪ್ಯಾರಾಮ್‌ಗಳು JSON ಬಾಡಿಯಾಗಿ',
   /** Under the method of a POST request: why the query was not sent in the URL */
-  'vision.network.method.post-explained': undefined, // 'The query and params come to {{size}} characters as search params; from {{limit}} on, @sanity/client sends them as a JSON body, since the API limits the length of a URL. The options stay in the URL.'
+  'vision.network.method.post-explained':
+    'ಕ್ವೆರಿ ಮತ್ತು ಪ್ಯಾರಾಮ್‌ಗಳು ಸರ್ಚ್ ಪ್ಯಾರಾಮ್‌ಗಳಾಗಿ {{size}} ಅಕ್ಷರಗಳಾಗುತ್ತವೆ; {{limit}} ರಿಂದ ಮುಂದೆ, API URL ನ ಉದ್ದಕ್ಕೆ ಮಿತಿ ಹಾಕುವುದರಿಂದ @sanity/client ಅವುಗಳನ್ನು JSON ಬಾಡಿಯಾಗಿ ಕಳುಹಿಸುತ್ತದೆ. ಆಯ್ಕೆಗಳು URL ನಲ್ಲೇ ಇರುತ್ತವೆ.',
   /** In the Response panel: the region the query ran in */
-  'vision.network.region': undefined, // 'Query ran in'
+  'vision.network.region': 'ಕ್ವೆರಿ ಚಾಲನೆಯಾದ ಸ್ಥಳ',
   /** The response did not say where the query ran */
-  'vision.network.region.unknown': undefined, // 'Not reported'
+  'vision.network.region.unknown': 'ವರದಿಯಾಗಿಲ್ಲ',
   /** In the Response panel: the round trip and the time on the server */
-  'vision.network.timing': undefined, // 'Time'
+  'vision.network.timing': 'ಸಮಯ',
   /** In the Response panel: the trace of the request, for Sanity support */
-  'vision.network.trace': undefined, // 'Trace ID'
+  'vision.network.trace': 'ಟ್ರೇಸ್ ID',
   /** Tooltip next to the endpoint in the Response panel while queries go to the API */
-  'vision.network.use-cdn-hint': undefined, // 'Turn on Use the API CDN in Options to send queries through the CDN.'
+  'vision.network.use-cdn-hint': 'CDN ಮೂಲಕ ಪ್ರಶ್ನೆಗಳನ್ನು ಕಳುಹಿಸಲು ಆಯ್ಕೆಗಳಲ್ಲಿ "API CDN ಬಳಸಿ" ಅನ್ನು ಆನ್ ಮಾಡಿ.',
   /** Names the info button that shows how to send queries through the API CDN */
-  'vision.network.use-cdn-hint.label': undefined, // 'About the API CDN'
+  'vision.network.use-cdn-hint.label': 'API CDN ಬಗ್ಗೆ',
   /** Label of the browser's marker on the Response panel's globe, placed from its time zone */
-  'vision.network.you': undefined, // 'You'
+  'vision.network.you': 'ನೀವು',
   /** Heading of the API version list's dated versions, below its Today option */
-  'vision.options.api-version.dated': undefined, // 'Dated versions'
+  'vision.options.api-version.dated': 'ದಿನಾಂಕ ಹೊಂದಿದ ಆವೃತ್ತಿಗಳು',
   /** Under vX in the API version list */
-  'vision.options.api-version.experimental': undefined, // 'Experimental'
+  'vision.options.api-version.experimental': 'ಪ್ರಾಯೋಗಿಕ',
   /** Under v1 in the API version list */
-  'vision.options.api-version.legacy': undefined, // 'Legacy, not recommended'
+  'vision.options.api-version.legacy': 'ಹಳೆಯದು, ಶಿಫಾರಸು ಮಾಡಲಾಗಿಲ್ಲ',
   /** Under the first option of the API version list, which is today's date */
-  'vision.options.api-version.today': undefined, // 'Today'
+  'vision.options.api-version.today': 'ಇಂದು',
   /** Under the API version content variants need, in the API version list */
-  'vision.options.api-version.variants': undefined, // 'Required for variants'
+  'vision.options.api-version.variants': 'ವೇರಿಯಂಟ್‌ಗಳಿಗೆ ಅಗತ್ಯವಿದೆ',
   /** The first and default option of the dataset, perspective and variant menus, which follows the workspace and navbar */
-  'vision.options.auto': undefined, // 'Auto'
+  'vision.options.auto': 'ಸ್ವಯಂ',
   /** What a picker's button shows while Auto is selected; the name is what Auto resolves to */
-  'vision.options.auto.button': undefined, // 'Auto ({{name}})'
+  'vision.options.auto.button': 'ಸ್ವಯಂ ({{name}})',
   /** Label of the Options field that holds the API CDN switch */
-  'vision.options.caching-label': undefined, // 'Caching'
+  'vision.options.caching-label': 'ಕ್ಯಾಶಿಂಗ್',
   /** Under the dataset menu's Auto option: the workspace's dataset, which it follows */
-  'vision.options.dataset.auto.subtitle': undefined, // 'Workspace dataset: {{dataset}}'
+  'vision.options.dataset.auto.subtitle': 'ವರ್ಕ್‌ಸ್ಪೇಸ್ dataset: {{dataset}}',
   /** Shown in the dataset menu when the search matches no dataset */
-  'vision.options.dataset.no-matches': undefined, // 'No datasets match'
+  'vision.options.dataset.no-matches': 'ಯಾವುದೇ dataset ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ',
   /** Heading of the dataset menu's datasets no workspace of this project uses */
-  'vision.options.dataset.other-datasets': undefined, // 'Other datasets'
+  'vision.options.dataset.other-datasets': 'ಇತರ dataset ಗಳು',
   /** Placeholder of the search field at the top of the dataset menu */
-  'vision.options.dataset.search-placeholder': undefined, // 'Search datasets'
+  'vision.options.dataset.search-placeholder': 'dataset ಗಳನ್ನು ಹುಡುಕಿ',
   /** Heading of the dataset menu's datasets the other workspaces of this project use */
-  'vision.options.dataset.workspace-datasets': undefined, // 'Workspace datasets'
+  'vision.options.dataset.workspace-datasets': 'ವರ್ಕ್‌ಸ್ಪೇಸ್ dataset ಗಳು',
   /** Label for the "Include content source map" switch */
-  'vision.options.include-source-map': undefined, // 'Include content source map'
+  'vision.options.include-source-map': 'ಕಂಟೆಂಟ್ ಸೋರ್ಸ್ ಮ್ಯಾಪ್ ಸೇರಿಸಿ',
   /** Description for the "Include content source map" switch, in its info tooltip */
-  'vision.options.include-source-map.description': undefined, // 'Adds resultSourceMap to the response, shown in the Content Source Map tab.'
+  'vision.options.include-source-map.description':
+    'ಪ್ರತಿಕ್ರಿಯೆಗೆ resultSourceMap ಅನ್ನು ಸೇರಿಸುತ್ತದೆ, ಇದನ್ನು ಕಂಟೆಂಟ್ ಸೋರ್ಸ್ ಮ್ಯಾಪ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.',
   /** Under the perspective menu's Auto option; the name is the navbar's perspective */
-  'vision.options.perspective.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.perspective.auto.subtitle': 'ಸ್ಟುಡಿಯೋವನ್ನು ಅನುಸರಿಸುತ್ತದೆ: {{name}}',
   /** Under the perspective menu's API default option while the API version does not parse */
-  'vision.options.perspective.default.subtitle': undefined, // 'Whatever the API version defaults to'
+  'vision.options.perspective.default.subtitle': 'API ಆವೃತ್ತಿ ಡೀಫಾಲ್ಟ್ ಮಾಡುವುದು ಏನಾದರೂ ಅದು',
   /**
    * Under the perspective menu's API default option: the perspective the API applies to a query
    * without one, for the selected API version
    */
-  'vision.options.perspective.default.subtitle-for-version': undefined, // 'Defaults to {{perspective}} on API version {{apiVersion}}'
+  'vision.options.perspective.default.subtitle-for-version':
+    'API ಆವೃತ್ತಿ {{apiVersion}} ನಲ್ಲಿ ಡೀಫಾಲ್ಟ್ {{perspective}}',
   /** Names the help button beside the perspective menu, which explains perspectives */
-  'vision.options.perspective.help': undefined, // 'About perspectives'
+  'vision.options.perspective.help': 'perspective ಗಳ ಬಗ್ಗೆ',
   /** Heading of the perspective menu's group of perspectives only Vision offers */
-  'vision.options.perspective.more': undefined, // 'More perspectives'
+  'vision.options.perspective.more': 'ಹೆಚ್ಚಿನ perspective ಗಳು',
   /** Shown in the perspective menu when the search matches no perspective */
-  'vision.options.perspective.no-matches': undefined, // 'No perspectives match'
+  'vision.options.perspective.no-matches': 'ಯಾವುದೇ perspective ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ',
   /** Under the perspective menu's raw option */
-  'vision.options.perspective.raw.subtitle': undefined, // 'Every document as stored, drafts and versions included'
+  'vision.options.perspective.raw.subtitle':
+    'ಸಂಗ್ರಹವಾಗಿರುವಂತೆ ಪ್ರತಿ ಡಾಕ್ಯುಮೆಂಟ್, ಡ್ರಾಫ್ಟ್‌ಗಳು ಮತ್ತು ಆವೃತ್ತಿಗಳು ಸೇರಿದಂತೆ',
   /** Placeholder of the search field at the top of the perspective menu */
-  'vision.options.perspective.search-placeholder': undefined, // 'Search perspectives'
+  'vision.options.perspective.search-placeholder': 'perspective ಹುಡುಕಿ',
   /** Label of the switch that sends queries to the API CDN */
-  'vision.options.use-cdn': undefined, // 'Use the API CDN'
+  'vision.options.use-cdn': 'API CDN ಬಳಸಿ',
   /** Note in the API CDN switch's info tooltip while the studio signs in with a cookie */
-  'vision.options.use-cdn.anonymous': undefined, // 'This studio signs you in with a cookie, which the API CDN never receives: it answers as it would an anonymous visitor, with what a public dataset shows.'
+  'vision.options.use-cdn.anonymous':
+    'ಈ ಸ್ಟುಡಿಯೋ ನಿಮ್ಮನ್ನು ಕುಕಿಯ ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡುತ್ತದೆ, ಆದರೆ API CDN ಅದನ್ನು ಎಂದಿಗೂ ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ: ಅದು ಅನಾಮಧೇಯ ಭೇಟಿಗಾರನಿಗೆ ಉತ್ತರಿಸುವಂತೆ, ಸಾರ್ವಜನಿಕ dataset ತೋರಿಸುವುದನ್ನು ಮಾತ್ರ ಉತ್ತರಿಸುತ್ತದೆ.',
   /**
    * Why the API CDN is asked for but not used: the perspective is the one the perspective
    * select shows, such as "Global (drafts)"
    */
-  'vision.options.use-cdn.blocked': undefined, // 'The API CDN does not serve drafts or releases, so queries with the {{perspective}} perspective go to the API. With published or raw they use the CDN.'
+  'vision.options.use-cdn.blocked':
+    'API CDN ಡ್ರಾಫ್ಟ್‌ಗಳು ಅಥವಾ ರಿಲೀಸ್‌ಗಳನ್ನು ಒದಗಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ {{perspective}} perspective ಇರುವ ಕ್ವೆರಿಗಳು API ಗೆ ಹೋಗುತ್ತವೆ. published ಅಥವಾ raw ಇದ್ದಾಗ ಅವು CDN ಬಳಸುತ್ತವೆ.',
   /** Heading of the notice shown while the perspective keeps queries off the API CDN */
-  'vision.options.use-cdn.blocked.title': undefined, // 'Queries go to the API, not the CDN'
+  'vision.options.use-cdn.blocked.title': 'ಕ್ವೆರಿಗಳು API ಗೆ ಹೋಗುತ್ತವೆ, CDN ಗೆ ಅಲ್ಲ',
   /** Description of the API CDN switch, in its info tooltip */
-  'vision.options.use-cdn.description': undefined, // 'Sends the query to the API CDN, like useCdn: true in @sanity/client, with the published and raw perspectives: drafts and releases always go to the API. Its answers are cached for up to a minute; the Response panel shows when one came from the cache.'
+  'vision.options.use-cdn.description':
+    '@sanity/client ನಲ್ಲಿನ useCdn: true ನಂತೆ, published ಮತ್ತು raw perspective ಗಳೊಂದಿಗೆ ಕ್ವೆರಿಯನ್ನು API CDN ಗೆ ಕಳುಹಿಸುತ್ತದೆ: ಡ್ರಾಫ್ಟ್‌ಗಳು ಮತ್ತು ರಿಲೀಸ್‌ಗಳು ಯಾವಾಗಲೂ API ಗೆ ಹೋಗುತ್ತವೆ. ಇದರ ಉತ್ತರಗಳನ್ನು ಒಂದು ನಿಮಿಷದವರೆಗೆ ಕ್ಯಾಶ್ ಮಾಡಲಾಗುತ್ತದೆ; ಉತ್ತರ ಕ್ಯಾಶ್‌ನಿಂದ ಬಂದಾಗ Response ಪ್ಯಾನೆಲ್ ತೋರಿಸುತ್ತದೆ.',
   /** The short line under the API CDN switch; the rest is in its tooltip */
-  'vision.options.use-cdn.summary': undefined, // 'Cached responses, for published and raw'
+  'vision.options.use-cdn.summary': 'published ಮತ್ತು raw ಗಾಗಿ ಕ್ಯಾಶ್ ಮಾಡಿದ ಉತ್ತರಗಳು',
   /** Button in the API CDN notice switching the tab to the published perspective */
-  'vision.options.use-cdn.use-published': undefined, // 'Use the published perspective'
+  'vision.options.use-cdn.use-published': 'published perspective ಬಳಸಿ',
   /** Label of the variant field */
-  'vision.options.variant-label': undefined, // 'Variant'
+  'vision.options.variant-label': 'ವೇರಿಯಂಟ್',
   /** Under the variant menu's Auto option; the name is the navbar's variant */
-  'vision.options.variant.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.variant.auto.subtitle': 'ಸ್ಟುಡಿಯೋವನ್ನು ಅನುಸರಿಸುತ್ತದೆ: {{name}}',
   /** Under the variant menu's Auto option while the navbar has no variant selected */
-  'vision.options.variant.auto.subtitle-none': undefined, // 'Follows the studio, which has none selected'
+  'vision.options.variant.auto.subtitle-none': 'ಸ್ಟುಡಿಯೋವನ್ನು ಅನುಸರಿಸುತ್ತದೆ, ಅದರಲ್ಲಿ ಯಾವುದೂ ಆಯ್ಕೆಯಾಗಿಲ್ಲ',
   /** Variant option sending no variant */
-  'vision.options.variant.none': undefined, // 'None'
+  'vision.options.variant.none': 'ಯಾವುದೂ ಇಲ್ಲ',
   /** Under the variant menu's None option */
-  'vision.options.variant.none.subtitle': undefined, // 'Queries without a variant'
+  'vision.options.variant.none.subtitle': 'ವೇರಿಯಂಟ್ ಇಲ್ಲದ ಕ್ವೆರಿಗಳು',
   /**
    * Accessible name of the chip in the request column's action bar while the tab queries another
    * dataset than the workspace; the chip shows a database icon and the dataset name
    */
-  'vision.overrides.dataset.button': undefined, // 'Dataset {{dataset}}'
+  'vision.overrides.dataset.button': 'Dataset {{dataset}}',
   /** Tooltip of the dataset override chip */
-  'vision.overrides.dataset.tooltip': undefined, // 'Dataset {{dataset}} differs from the workspace dataset {{workspaceDataset}}. Select to change it in Options.'
+  'vision.overrides.dataset.tooltip':
+    'Dataset {{dataset}} ವರ್ಕ್‌ಸ್ಪೇಸ್ dataset {{workspaceDataset}} ಗಿಂತ ಭಿನ್ನವಾಗಿದೆ. ಅದನ್ನು Options ನಲ್ಲಿ ಬದಲಾಯಿಸಲು ಆಯ್ಕೆಮಾಡಿ.',
   /**
    * Accessible name of the chip in the request column's action bar while the tab's perspective
    * differs from the navbar's; the chip shows the perspective menu's icon and the perspective name
    */
-  'vision.overrides.perspective.button': undefined, // 'Perspective {{perspective}}'
+  'vision.overrides.perspective.button': 'Perspective {{perspective}}',
   /** Tooltip of the perspective override chip; both names as the perspective select shows them */
-  'vision.overrides.perspective.tooltip': undefined, // 'Perspective {{perspective}} differs from the global perspective {{globalPerspective}}. Select to change it in Options.'
+  'vision.overrides.perspective.tooltip':
+    'Perspective {{perspective}} ಗ್ಲೋಬಲ್ perspective {{globalPerspective}} ಗಿಂತ ಭಿನ್ನವಾಗಿದೆ. ಅದನ್ನು Options ನಲ್ಲಿ ಬದಲಾಯಿಸಲು ಆಯ್ಕೆಮಾಡಿ.',
   /** Chip in the request column's action bar while the tab sends no variant but the navbar has one */
-  'vision.overrides.variant.button': undefined, // 'No variant'
+  'vision.overrides.variant.button': 'ವೇರಿಯಂಟ್ ಇಲ್ಲ',
   /** Tooltip of the variant override chip */
-  'vision.overrides.variant.tooltip': undefined, // 'Queries send no variant, which differs from the global variant {{variant}}. Select to change it in Options.'
+  'vision.overrides.variant.tooltip':
+    'ಕ್ವೆರಿಗಳು ಯಾವುದೇ ವೇರಿಯಂಟ್ ಕಳುಹಿಸುವುದಿಲ್ಲ, ಇದು ಗ್ಲೋಬಲ್ ವೇರಿಯಂಟ್ {{variant}} ಗಿಂತ ಭಿನ್ನವಾಗಿದೆ. ಅದನ್ನು Options ನಲ್ಲಿ ಬದಲಾಯಿಸಲು ಆಯ್ಕೆಮಾಡಿ.',
   /** Accessible label for collapsing a bottom panel */
-  'vision.panel.collapse': undefined, // 'Collapse panel'
+  'vision.panel.collapse': 'ಪ್ಯಾನೆಲ್ ಕುಗ್ಗಿಸಿ',
   /** Label of the Delta tab in the response panel, which tests the query in delta mode */
-  'vision.panel.delta': undefined, // 'Delta'
+  'vision.panel.delta': 'ಡೆಲ್ಟಾ',
   /** Accessible label for expanding a bottom panel */
-  'vision.panel.expand': undefined, // 'Expand panel'
+  'vision.panel.expand': 'ಪ್ಯಾನೆಲ್ ವಿಸ್ತರಿಸಿ',
   /** Label of the "Explain" tab in the response panel: the query plan and an explanation */
-  'vision.panel.explain': undefined, // 'Explain'
+  'vision.panel.explain': 'ವಿವರಣೆ',
   /** Label of the Functions tab in the request panel */
-  'vision.panel.functions': undefined, // 'Functions'
+  'vision.panel.functions': 'ಫಂಕ್ಷನ್‌ಗಳು',
   /** Label of the "History" tab in the response panel */
-  'vision.panel.history': undefined, // 'History'
+  'vision.panel.history': 'ಇತಿಹಾಸ',
   /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
-  'vision.panel.lint': undefined, // 'Lint'
+  'vision.panel.lint': 'Lint',
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
-  'vision.panel.mutate': undefined, // 'Mutate'
+  'vision.panel.mutate': 'Mutate',
   /** Label of the "Options" panel in the request column */
-  'vision.panel.options': undefined, // 'Options'
+  'vision.panel.options': 'ಆಯ್ಕೆಗಳು',
   /** Label of the "Response" tab in the response panel */
-  'vision.panel.response': undefined, // 'Response'
+  'vision.panel.response': 'ಪ್ರತಿಕ್ರಿಯೆ',
   /** Label of the "Content Source Map" tab in the response panel */
-  'vision.panel.source-map': undefined, // 'Content Source Map'
+  'vision.panel.source-map': 'Content Source Map',
   /** Button adding an item to a list param in the params form */
-  'vision.params-form.add-item': undefined, // 'Add item'
+  'vision.params-form.add-item': 'ಐಟಂ ಸೇರಿಸಿ',
   /** Placeholder of a params form field that takes any JSON value */
-  'vision.params-form.any-placeholder': undefined, // 'Any JSON value; other text is sent as a string'
+  'vision.params-form.any-placeholder': 'ಯಾವುದೇ JSON ಮೌಲ್ಯ; ಇತರ ಪಠ್ಯವನ್ನು ಸ್ಟ್ರಿಂಗ್ ಆಗಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ',
   /** Accessible label of the button setting a param the query treats as optional to null */
-  'vision.params-form.clear': undefined, // 'Set ${{name}} to null'
+  'vision.params-form.clear': '${{name}} ಅನ್ನು null ಗೆ ಹೊಂದಿಸಿ',
   /** Accessible label of the info icon showing a params form field's type and usages */
-  'vision.params-form.details': undefined, // 'About ${{name}}'
+  'vision.params-form.details': '${{name}} ಬಗ್ಗೆ',
   /** Shown in the params form when the query uses no params */
-  'vision.params-form.empty': undefined, // 'The query uses no params. Each $name in it gets a field here.'
+  'vision.params-form.empty':
+    'ಕ್ವೆರಿ ಯಾವುದೇ ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು ಬಳಸುವುದಿಲ್ಲ. ಅದರಲ್ಲಿರುವ ಪ್ರತಿ $name ಗೆ ಇಲ್ಲಿ ಒಂದು ಕ್ಷೇತ್ರ ಸಿಗುತ್ತದೆ.',
   /** Shown in the params form while the params JSON cannot be parsed */
-  'vision.params-form.invalid-json': undefined, // 'The params are not valid JSON. Fix them in the JSON view to edit them here.'
+  'vision.params-form.invalid-json':
+    'ಪ್ಯಾರಾಮ್‌ಗಳು ಮಾನ್ಯ JSON ಅಲ್ಲ. ಇಲ್ಲಿ ಸಂಪಾದಿಸಲು JSON ವೀಕ್ಷಣೆಯಲ್ಲಿ ಅವನ್ನು ಸರಿಪಡಿಸಿ.',
   /** A boolean param's value is not true or false; it is sent anyway */
-  'vision.params-form.invalid.boolean': undefined, // 'Not true or false; sent as {{value}}'
+  'vision.params-form.invalid.boolean': 'true ಅಥವಾ false ಅಲ್ಲ; {{value}} ಆಗಿ ಕಳುಹಿಸಲಾಗಿದೆ',
   /** A document type param's value is not a document type of the workspace; it is sent anyway */
-  'vision.params-form.invalid.document-type': undefined, // 'Not a document type in this workspace; sent anyway'
+  'vision.params-form.invalid.document-type': 'ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ರಕಾರವಲ್ಲ; ಹೇಗಿದ್ದರೂ ಕಳುಹಿಸಲಾಗಿದೆ',
   /** A whole number param (a slice bound, a count, a field of whole numbers) holds a fraction */
-  'vision.params-form.invalid.integer': undefined, // 'Not a whole number; sent anyway'
+  'vision.params-form.invalid.integer': 'ಪೂರ್ಣ ಸಂಖ್ಯೆಯಲ್ಲ; ಹೇಗಿದ್ದರೂ ಕಳುಹಿಸಲಾಗಿದೆ',
   /** A list param's value is not a list; it is sent anyway */
-  'vision.params-form.invalid.list': undefined, // 'Not a list; sent as {{value}}'
+  'vision.params-form.invalid.list': 'ಪಟ್ಟಿಯಲ್ಲ; {{value}} ಆಗಿ ಕಳುಹಿಸಲಾಗಿದೆ',
   /** A number param's value is above the largest value the query or the schema takes */
-  'vision.params-form.invalid.max': undefined, // 'More than {{max}}; sent anyway'
+  'vision.params-form.invalid.max': '{{max}} ಕ್ಕಿಂತ ಹೆಚ್ಚು; ಹೇಗಿದ್ದರೂ ಕಳುಹಿಸಲಾಗಿದೆ',
   /** A number param's value is below the smallest value the query or the schema takes */
-  'vision.params-form.invalid.min': undefined, // 'Less than {{min}}; sent anyway'
+  'vision.params-form.invalid.min': '{{min}} ಕ್ಕಿಂತ ಕಡಿಮೆ; ಹೇಗಿದ್ದರೂ ಕಳುಹಿಸಲಾಗಿದೆ',
   /** A number param's value is not a number; it is sent anyway */
-  'vision.params-form.invalid.number': undefined, // 'Not a number; sent as text'
+  'vision.params-form.invalid.number': 'ಸಂಖ್ಯೆಯಲ್ಲ; ಪಠ್ಯವಾಗಿ ಕಳುಹಿಸಲಾಗಿದೆ',
   /** A param's value is not one of the values the schema allows; it is sent anyway */
-  'vision.params-form.invalid.option': undefined, // 'Not one of the known values; sent anyway'
+  'vision.params-form.invalid.option': 'ತಿಳಿದ ಮೌಲ್ಯಗಳಲ್ಲಿ ಒಂದಲ್ಲ; ಹೇಗಿದ್ದರೂ ಕಳುಹಿಸಲಾಗಿದೆ',
   /** A text param's value is not text; it is sent anyway */
-  'vision.params-form.invalid.string': undefined, // 'Not text; sent as {{value}}'
+  'vision.params-form.invalid.string': 'ಪಠ್ಯವಲ್ಲ; {{value}} ಆಗಿ ಕಳುಹಿಸಲಾಗಿದೆ',
   /** Accessible label of an item input of a list param in the params form */
-  'vision.params-form.item-label': undefined, // '${{name}}, item {{index}}'
+  'vision.params-form.item-label': '${{name}}, ಐಟಂ {{index}}',
   /** Placeholder of an item input of a list param in the params form */
-  'vision.params-form.item-placeholder': undefined, // 'Item'
+  'vision.params-form.item-placeholder': 'ಐಟಂ',
   /** Shown in the params form when the workspace schema could not be read */
-  'vision.params-form.no-schema': undefined, // 'Types come from the query alone: the workspace schema could not be read.'
+  'vision.params-form.no-schema': 'ಪ್ರಕಾರಗಳು ಕ್ವೆರಿಯಿಂದ ಮಾತ್ರ ಬರುತ್ತವೆ: ವರ್ಕ್‌ಸ್ಪೇಸ್ ಸ್ಕೀಮಾವನ್ನು ಓದಲಾಗಲಿಲ್ಲ.',
   /** Placeholder of a params form field without a value, and the state of an unset boolean */
-  'vision.params-form.not-set': undefined, // 'Not set'
+  'vision.params-form.not-set': 'ಹೊಂದಿಸಿಲ್ಲ',
   /** Placeholder of a params form field whose param is null; typing sends text instead */
-  'vision.params-form.null': undefined, // 'null'
+  'vision.params-form.null': 'null',
   /** Accessible label of the preview of an object param, which opens a dialog to edit its keys */
-  'vision.params-form.object.edit': undefined, // 'Edit {{name}}'
+  'vision.params-form.object.edit': '{{name}} ಅನ್ನು ಸಂಪಾದಿಸಿ',
   /** In the dialog of an object param whose keys are neither read by the query nor set */
-  'vision.params-form.object.empty': undefined, // 'The query reads no keys of this param. Use the params JSON to add some.'
+  'vision.params-form.object.empty':
+    'ಕ್ವೆರಿಯು ಈ param ನ ಯಾವುದೇ ಕೀಗಳನ್ನು ಓದುವುದಿಲ್ಲ. ಕೆಲವನ್ನು ಸೇರಿಸಲು params JSON ಬಳಸಿ.',
   /** Button removing a param the query does not use from the params */
-  'vision.params-form.remove': undefined, // 'Remove'
+  'vision.params-form.remove': 'ತೆಗೆದುಹಾಕಿ',
   /** Button removing every param the query does not use from the params */
-  'vision.params-form.remove-all': undefined, // 'Remove all'
+  'vision.params-form.remove-all': 'ಎಲ್ಲವನ್ನೂ ತೆಗೆದುಹಾಕಿ',
   /** Accessible label of the button removing an item from a list param */
-  'vision.params-form.remove-item': undefined, // 'Remove item'
+  'vision.params-form.remove-item': 'ಐಟಂ ತೆಗೆದುಹಾಕಿ',
   /** Tooltip of the alert icon of a params form field whose param has no value */
-  'vision.params-form.required': undefined, // 'The query fails until this param has a value'
+  'vision.params-form.required': 'ಈ param ಗೆ ಮೌಲ್ಯ ಸಿಗುವವರೆಗೆ ಕ್ವೆರಿ ವಿಫಲವಾಗುತ್ತದೆ',
   /** Shown in the params form when the query does not parse */
-  'vision.params-form.syntax-error': undefined, // 'The query does not parse, so its params are listed without types.'
+  'vision.params-form.syntax-error':
+    'ಕ್ವೆರಿಯನ್ನು ಪಾರ್ಸ್ ಮಾಡಲಾಗುತ್ತಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದರ params ಅನ್ನು ಪ್ರಕಾರಗಳಿಲ್ಲದೆ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ.',
   /** In the details tooltip of a params form field: the type of value the query expects */
-  'vision.params-form.type-detail': undefined, // 'type: {{type}}'
+  'vision.params-form.type-detail': 'ಪ್ರಕಾರ: {{type}}',
   /** Type hint of a params form field: any JSON value */
-  'vision.params-form.type.any': undefined, // 'any JSON value'
+  'vision.params-form.type.any': 'ಯಾವುದೇ JSON ಮೌಲ್ಯ',
   /** Type hint of a params form field: true or false */
-  'vision.params-form.type.boolean': undefined, // 'true or false'
+  'vision.params-form.type.boolean': 'true ಅಥವಾ false',
   /** Type hint of a params form field: an ISO 8601 date and time */
-  'vision.params-form.type.datetime': undefined, // 'date and time (ISO 8601)'
+  'vision.params-form.type.datetime': 'ದಿನಾಂಕ ಮತ್ತು ಸಮಯ (ISO 8601)',
   /** Type hint of a params form field: a document ID */
-  'vision.params-form.type.document-id': undefined, // 'document ID'
+  'vision.params-form.type.document-id': 'ಡಾಕ್ಯುಮೆಂಟ್ ID',
   /** Type hint of a params form field: one of the workspace's document types */
-  'vision.params-form.type.document-type': undefined, // 'document type'
+  'vision.params-form.type.document-type': 'ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ರಕಾರ',
   /** Type hint of a params form field: a whole number */
-  'vision.params-form.type.integer': undefined, // 'whole number'
+  'vision.params-form.type.integer': 'ಪೂರ್ಣಾಂಕ',
   /** Type hint of a params form field: a list of values */
-  'vision.params-form.type.list': undefined, // 'list, each {{type}}'
+  'vision.params-form.type.list': 'ಪಟ್ಟಿ, ಪ್ರತಿಯೊಂದೂ {{type}}',
   /** Type hint of a params form field: a number with a largest value */
-  'vision.params-form.type.max': undefined, // '{{type}}, at most {{max}}'
+  'vision.params-form.type.max': '{{type}}, ಗರಿಷ್ಠ {{max}}',
   /** Type hint of a params form field: a number with a smallest value */
-  'vision.params-form.type.min': undefined, // '{{type}}, at least {{min}}'
+  'vision.params-form.type.min': '{{type}}, ಕನಿಷ್ಠ {{min}}',
   /** Type hint of a params form field: a number */
-  'vision.params-form.type.number': undefined, // 'number'
+  'vision.params-form.type.number': 'ಸಂಖ್ಯೆ',
   /** Type hint of a params form field: an object whose keys the query reads */
-  'vision.params-form.type.object': undefined, // 'object'
+  'vision.params-form.type.object': 'ಆಬ್ಜೆಕ್ಟ್',
   /** Type hint of a params form field: a number between a smallest and a largest value */
-  'vision.params-form.type.range': undefined, // '{{type}}, from {{min}} to {{max}}'
+  'vision.params-form.type.range': '{{type}}, {{min}} ರಿಂದ {{max}} ವರೆಗೆ',
   /** Type hint of a params form field: text */
-  'vision.params-form.type.string': undefined, // 'text'
+  'vision.params-form.type.string': 'ಪಠ್ಯ',
   /** Accessible label of the info icon by the unused params heading, about where types come from */
-  'vision.params-form.types-details': undefined, // 'About the param types'
+  'vision.params-form.types-details': 'param ಪ್ರಕಾರಗಳ ಬಗ್ಗೆ',
   /** Heading of the params the query does not use, listed in the params form */
-  'vision.params-form.unused': undefined, // 'Not used by the query'
+  'vision.params-form.unused': 'ಕ್ವೆರಿಯಿಂದ ಬಳಸಲಾಗಿಲ್ಲ',
   /** Before the expressions that use a param, in the params form */
-  'vision.params-form.used-in': undefined, // 'Used in'
+  'vision.params-form.used-in': 'ಇಲ್ಲಿ ಬಳಸಲಾಗಿದೆ',
   /** Accessible label of the `…` menu next to the params view tabs */
-  'vision.params.actions': undefined, // 'Params actions'
+  'vision.params.actions': 'Params ಕ್ರಿಯೆಗಳು',
   /** Accessible label of the button next to the params view tabs that copies the params */
-  'vision.params.copy': undefined, // 'Copy params'
+  'vision.params.copy': 'ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು ನಕಲಿಸಿ',
   /** Menu item in the params `…` menu exporting TypeScript types for the params */
-  'vision.params.export-typescript': undefined, // 'Export TypeScript…'
+  'vision.params.export-typescript': 'TypeScript ರಫ್ತು ಮಾಡಿ…',
   /** Tooltip of the params export menu items when the query uses no params */
-  'vision.params.export-unavailable': undefined, // 'The query uses no params to export types for'
+  'vision.params.export-unavailable': 'ಪ್ರಶ್ನೆಯು ಪ್ರಕಾರಗಳನ್ನು ರಫ್ತು ಮಾಡಲು ಯಾವುದೇ ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು ಬಳಸುವುದಿಲ್ಲ',
   /** Menu item in the params `…` menu exporting a Zod schema for the params */
-  'vision.params.export-zod': undefined, // 'Export Zod…'
+  'vision.params.export-zod': 'Zod ರಫ್ತು ಮಾಡಿ…',
   /** Note at the top of the dialog exporting types for the params */
-  'vision.params.export.source': undefined, // 'Inferred from how the query uses each param, against the workspace schema, the same way the params form types them.'
+  'vision.params.export.source':
+    'ಪ್ರಶ್ನೆಯು ಪ್ರತಿ ಪ್ಯಾರಾಮ್ ಅನ್ನು ಹೇಗೆ ಬಳಸುತ್ತದೆ ಎಂಬುದರಿಂದ, ವರ್ಕ್‌ಸ್ಪೇಸ್ ಸ್ಕೀಮಾ ವಿರುದ್ಧ, ಪ್ಯಾರಾಮ್ಸ್ ಫಾರ್ಮ್ ಅವುಗಳನ್ನು ಟೈಪ್ ಮಾಡುವ ರೀತಿಯಲ್ಲೇ ಊಹಿಸಲಾಗಿದೆ.',
   /** Shown in the params export dialog when the workspace schema could not be read */
-  'vision.params.export.source-no-schema': undefined, // 'Inferred from how the query uses each param. The workspace schema could not be read, so params compared with fields are typed only as far as the query tells.'
+  'vision.params.export.source-no-schema':
+    'ಪ್ರಶ್ನೆಯು ಪ್ರತಿ ಪ್ಯಾರಾಮ್ ಅನ್ನು ಹೇಗೆ ಬಳಸುತ್ತದೆ ಎಂಬುದರಿಂದ ಊಹಿಸಲಾಗಿದೆ. ವರ್ಕ್‌ಸ್ಪೇಸ್ ಸ್ಕೀಮಾವನ್ನು ಓದಲಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಫೀಲ್ಡ್‌ಗಳೊಂದಿಗೆ ಹೋಲಿಸಿದ ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು ಪ್ರಶ್ನೆ ತಿಳಿಸುವಷ್ಟರ ಮಟ್ಟಿಗೆ ಮಾತ್ರ ಟೈಪ್ ಮಾಡಲಾಗಿದೆ.',
   /** Caution in the params export dialog when the query does not parse */
-  'vision.params.export.syntax-error': undefined, // 'The query does not parse, so its params are typed as unknown until it does.'
+  'vision.params.export.syntax-error':
+    'ಪ್ರಶ್ನೆಯನ್ನು ಪಾರ್ಸ್ ಮಾಡಲಾಗುತ್ತಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಸರಿಯಾಗುವವರೆಗೆ ಅದರ ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು unknown ಎಂದು ಟೈಪ್ ಮಾಡಲಾಗಿದೆ.',
   /** Title of the dialog exporting TypeScript types for the params */
-  'vision.params.export.title-typescript': undefined, // 'Export params as TypeScript'
+  'vision.params.export.title-typescript': 'ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು TypeScript ಆಗಿ ರಫ್ತು ಮಾಡಿ',
   /** Title of the dialog exporting a Zod schema for the params */
-  'vision.params.export.title-zod': undefined, // 'Export params as Zod'
+  'vision.params.export.title-zod': 'ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು Zod ಆಗಿ ರಫ್ತು ಮಾಡಿ',
   /** Accessible label of the button next to the params view menu that reformats the params JSON */
-  'vision.params.format': undefined, // 'Format params'
+  'vision.params.format': 'ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿ',
   /** Accessible label of the params view dropdown, with the view it shows such as JSON */
-  'vision.params.view.button': undefined, // 'Edit params as: {{view}}'
+  'vision.params.view.button': 'ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು ಹೀಗೆ ಸಂಪಾದಿಸಿ: {{view}}',
   /** Menu item editing the params as a form inferred from the query */
-  'vision.params.view.form': undefined, // 'Form'
+  'vision.params.view.form': 'ಫಾರ್ಮ್',
   /** Menu item editing the params as JSON */
-  'vision.params.view.json': undefined, // 'JSON'
+  'vision.params.view.json': 'JSON',
   /** Accessible label of the menu switching how the params are edited */
-  'vision.params.view.label': undefined, // 'Edit params as'
+  'vision.params.view.label': 'ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು ಹೀಗೆ ಸಂಪಾದಿಸಿ',
   /** Toast shown after a query URL was pasted and loaded into the tab */
-  'vision.paste.parsed': undefined, // 'Loaded query from pasted URL'
+  'vision.paste.parsed': 'ಅಂಟಿಸಿದ URL ನಿಂದ ಪ್ರಶ್ನೆಯನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಿದೆ',
   /** Toast shown after a curl command for a query was pasted and loaded into the tab */
-  'vision.paste.parsed-curl': undefined, // 'Loaded query from pasted cURL command'
+  'vision.paste.parsed-curl': 'ಅಂಟಿಸಿದ cURL ಕಮಾಂಡ್‌ನಿಂದ ಪ್ರಶ್ನೆಯನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಿದೆ',
   /** Toast shown when a pasted URL used a content variant the tab does not send */
-  'vision.paste.unavailable-variant': undefined, // 'The pasted URL used the "{{variant}}" variant; select it in the navbar to run the query with it.'
+  'vision.paste.unavailable-variant':
+    'ಅಂಟಿಸಿದ URL "{{variant}}" ವೇರಿಯಂಟ್ ಅನ್ನು ಬಳಸಿದೆ; ಅದರೊಂದಿಗೆ ಪ್ರಶ್ನೆಯನ್ನು ಚಲಾಯಿಸಲು ನ್ಯಾವ್‌ಬಾರ್‌ನಲ್ಲಿ ಅದನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
   /** Toast shown when the dataset of a pasted URL is not available here */
-  'vision.paste.unknown-dataset': undefined, // 'The dataset "{{dataset}}" in the pasted URL is not available here, keeping the current one.'
+  'vision.paste.unknown-dataset':
+    'ಅಂಟಿಸಿದ URL ನಲ್ಲಿನ dataset "{{dataset}}" ಇಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ, ಪ್ರಸ್ತುತದ್ದನ್ನೇ ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ.',
   /** Toast shown when the perspective of a pasted URL cannot be used */
-  'vision.paste.unsupported-perspective': undefined, // 'The perspective in the pasted URL is not supported here, keeping the current one.'
+  'vision.paste.unsupported-perspective':
+    'ಅಂಟಿಸಿದ URL ನಲ್ಲಿನ perspective ಇಲ್ಲಿ ಬೆಂಬಲಿತವಲ್ಲ, ಪ್ರಸ್ತುತದ್ದನ್ನೇ ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ.',
   /** Toast shown when a pasted URL used a content variant, but this workspace has variants switched off */
-  'vision.paste.variants-disabled': undefined, // 'The pasted URL used the "{{variant}}" variant; this workspace has variants switched off, so the query runs without it.'
+  'vision.paste.variants-disabled':
+    'ಅಂಟಿಸಿದ URL "{{variant}}" ವೇರಿಯಂಟ್ ಅನ್ನು ಬಳಸಿದೆ; ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ವೇರಿಯಂಟ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಪ್ರಶ್ನೆಯು ಅದಿಲ್ಲದೆ ಚಲಿಸುತ್ತದೆ.',
   /** Accessible label for the query actions menu */
-  'vision.query.actions': undefined, // 'Query actions'
+  'vision.query.actions': 'ಪ್ರಶ್ನೆ ಕ್ರಿಯೆಗಳು',
   /** Tooltip when automatic refetching is not available for the API version */
-  'vision.query.auto-refetch.unsupported': undefined, // 'Refetching automatically needs API version v2021-03-25 or later.'
+  'vision.query.auto-refetch.unsupported':
+    'ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಪಡೆಯಲು API ಆವೃತ್ತಿ v2021-03-25 ಅಥವಾ ನಂತರದ್ದು ಬೇಕು.',
   /** Accessible label of the button in the query editor's corner that copies the query */
-  'vision.query.copy': undefined, // 'Copy query'
+  'vision.query.copy': 'ಪ್ರಶ್ನೆಯನ್ನು ನಕಲಿಸಿ',
   /** Menu item opening the export query dialog */
-  'vision.query.export': undefined, // 'Export query…'
+  'vision.query.export': 'ಪ್ರಶ್ನೆಯನ್ನು ರಫ್ತು ಮಾಡಿ…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
-  'vision.query.format': undefined, // 'Format query'
+  'vision.query.format': 'ಪ್ರಶ್ನೆಯನ್ನು ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿ',
   /** Toast shown when the query could not be reformatted */
-  'vision.query.prettify.failed': undefined, // 'Could not format the query'
+  'vision.query.prettify.failed': 'ಪ್ರಶ್ನೆಯನ್ನು ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** The Fetch button while a fetch is running, stopping it; paired with Stop live */
-  'vision.query.stop': undefined, // 'Stop'
+  'vision.query.stop': 'ನಿಲ್ಲಿಸಿ',
   /** Tooltip and accessible label of the Stop button, which stops the running fetch only */
-  'vision.query.stop.description': undefined, // 'Stop fetching'
+  'vision.query.stop.description': 'ಪಡೆಯುವುದನ್ನು ನಿಲ್ಲಿಸಿ',
   /**
    * Button next to Fetch in the classic tool that switches to the redesigned one
    * @deprecated no longer in use
    */
-  'vision.redesign.try': undefined, // 'Try the redesign'
+  'vision.redesign.try': 'ಹೊಸ ವಿನ್ಯಾಸವನ್ನು ಪ್ರಯತ್ನಿಸಿ',
   /**
    * Tooltip of the button next to Fetch in the classic tool that switches to the redesign
    * @deprecated no longer in use
    */
-  'vision.redesign.try.description': undefined, // 'Switch to the redesigned Vision, in beta. You can switch back at any time from its sidebar.'
+  'vision.redesign.try.description':
+    'ಬೀಟಾದಲ್ಲಿರುವ ಮರುವಿನ್ಯಾಸಗೊಳಿಸಿದ Vision ಗೆ ಬದಲಿಸಿ. ಅದರ ಸೈಡ್‌ಬಾರ್‌ನಿಂದ ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂದಕ್ಕೆ ಬದಲಿಸಬಹುದು.',
   /** Empty state of the response panel before anything was fetched */
-  'vision.response.empty': undefined, // 'Nothing fetched yet'
+  'vision.response.empty': 'ಇನ್ನೂ ಏನನ್ನೂ ಪಡೆದಿಲ್ಲ',
   /** Label for the payload size in the response tab */
-  'vision.response.payload-size': undefined, // 'Payload size'
+  'vision.response.payload-size': 'ಪೇಲೋಡ್ ಗಾತ್ರ',
   /** Label for the sync tags in the response tab */
-  'vision.response.sync-tags': undefined, // 'Sync tags'
+  'vision.response.sync-tags': 'ಸಿಂಕ್ ಟ್ಯಾಗ್‌ಗಳು',
   /** Shown when the response carried no sync tags */
-  'vision.response.sync-tags.none': undefined, // 'No sync tags in the response'
+  'vision.response.sync-tags.none': 'ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಸಿಂಕ್ ಟ್ಯಾಗ್‌ಗಳಿಲ್ಲ',
   /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
-  'vision.response.sync-tags.other-dataset': undefined, // 'This tag covers the whole of the dataset “{{dataset}}”, read through a cross-dataset reference. With Sanity Live or live fetch, any change in that dataset triggers a refetch.'
+  'vision.response.sync-tags.other-dataset':
+    'ಈ ಟ್ಯಾಗ್ ಕ್ರಾಸ್-dataset ರೆಫರೆನ್ಸ್ ಮೂಲಕ ಓದಲಾದ “{{dataset}}” dataset ಪೂರ್ತಿಯನ್ನು ಒಳಗೊಂಡಿದೆ. Sanity Live ಅಥವಾ live fetch ಬಳಸಿದಾಗ, ಆ dataset ನಲ್ಲಿನ ಯಾವುದೇ ಬದಲಾವಣೆಯು ಮರುಪಡೆಯುವಿಕೆಯನ್ನು ಪ್ರಚೋದಿಸುತ್ತದೆ.',
   /** Under the sync tags when looking up what they stand for failed */
-  'vision.response.sync-tags.resolve-failed': undefined, // 'Could not resolve the sync tags: {{message}}'
+  'vision.response.sync-tags.resolve-failed': 'ಸಿಂಕ್ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಪರಿಹರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */
-  'vision.response.sync-tags.resolving': undefined, // 'Resolving sync tags…'
+  'vision.response.sync-tags.resolving': 'ಸಿಂಕ್ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಪರಿಹರಿಸಲಾಗುತ್ತಿದೆ…',
   /** Tooltip of the Sync tags label while it shows what the tags stand for */
-  'vision.response.sync-tags.show-raw': undefined, // 'Show the sync tags as they came'
+  'vision.response.sync-tags.show-raw': 'ಸಿಂಕ್ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಬಂದಂತೆಯೇ ತೋರಿಸಿ',
   /** Tooltip of the Sync tags label while it shows the tags as they came */
-  'vision.response.sync-tags.show-resolved': undefined, // 'Show what the sync tags stand for'
+  'vision.response.sync-tags.show-resolved': 'ಸಿಂಕ್ ಟ್ಯಾಗ್‌ಗಳು ಏನನ್ನು ಸೂಚಿಸುತ್ತವೆ ಎಂಬುದನ್ನು ತೋರಿಸಿ',
   /** Tooltip of a sync tag the lookup could not resolve */
-  'vision.response.sync-tags.unresolved': undefined, // 'Not resolved: no type, slug, document or dataset the query compares or reads answered with this tag within the lookup’s {{budget}} probes.'
+  'vision.response.sync-tags.unresolved':
+    'ಪರಿಹರಿಸಲಾಗಿಲ್ಲ: ಪ್ರಶ್ನೆ ಹೋಲಿಸುವ ಅಥವಾ ಓದುವ ಯಾವುದೇ ಪ್ರಕಾರ, ಸ್ಲಗ್, ಡಾಕ್ಯುಮೆಂಟ್ ಅಥವಾ dataset ಲುಕಪ್‌ನ {{budget}} ಪ್ರೋಬ್‌ಗಳೊಳಗೆ ಈ ಟ್ಯಾಗ್‌ನೊಂದಿಗೆ ಉತ್ತರಿಸಲಿಲ್ಲ.',
   /** Tooltip of the sync tag that stands for the whole dataset, the `*` or `ALL` tag */
-  'vision.response.sync-tags.wildcard': undefined, // 'This tag covers the whole dataset. With Sanity Live or live fetch, any change in the dataset triggers a refetch.'
+  'vision.response.sync-tags.wildcard':
+    'ಈ ಟ್ಯಾಗ್ ಇಡೀ dataset ಅನ್ನು ಒಳಗೊಂಡಿದೆ. Sanity Live ಅಥವಾ live fetch ಬಳಸಿದಾಗ, dataset ನಲ್ಲಿನ ಯಾವುದೇ ಬದಲಾವಣೆಯು ಮರುಪಡೆಯುವಿಕೆಯನ್ನು ಪ್ರಚೋದಿಸುತ್ತದೆ.',
   /** Under the query URL when the request went out as a POST body rather than that URL */
-  'vision.response.url.sent-as-post': undefined, // 'Sent as a POST body: the query and params are too long for a URL, so @sanity/client sent them as JSON. Pasting this URL into Vision still loads the query.'
+  'vision.response.url.sent-as-post':
+    'POST ಬಾಡಿಯಾಗಿ ಕಳುಹಿಸಲಾಗಿದೆ: ಪ್ರಶ್ನೆ ಮತ್ತು ಪ್ಯಾರಾಮ್‌ಗಳು URL ಗೆ ತುಂಬಾ ಉದ್ದವಾಗಿವೆ, ಆದ್ದರಿಂದ @sanity/client ಅವನ್ನು JSON ಆಗಿ ಕಳುಹಿಸಿದೆ. ಈ URL ಅನ್ನು Vision ಗೆ ಅಂಟಿಸಿದರೂ ಪ್ರಶ್ನೆ ಲೋಡ್ ಆಗುತ್ತದೆ.',
   /** Toast shown after the whole result was copied from the result tree or graph */
-  'vision.result.copied': undefined, // 'Result copied to clipboard'
+  'vision.result.copied': 'ಫಲಿತಾಂಶವನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ',
   /** Toast shown after a value in the result was copied, with its path such as [0].author.name */
-  'vision.result.copied-value': undefined, // 'Copied {{path}}'
+  'vision.result.copied-value': '{{path}} ನಕಲಿಸಲಾಗಿದೆ',
   /**
    * Button in the result's action bar copying the result as JSON
    * @deprecated no longer in use
    */
-  'vision.result.copy': undefined, // 'Copy result'
+  'vision.result.copy': 'ಫಲಿತಾಂಶವನ್ನು ನಕಲಿಸಿ',
   /** Button next to each property in the result tree, copying its value */
-  'vision.result.copy-value': undefined, // 'Copy value'
+  'vision.result.copy-value': 'ಮೌಲ್ಯವನ್ನು ನಕಲಿಸಿ',
   /** Toast confirming the document list copied a document's ID */
-  'vision.result.documents.copied-id': undefined, // 'Copied {{id}}'
+  'vision.result.documents.copied-id': '{{id}} ನಕಲಿಸಲಾಗಿದೆ',
   /** Button on a row of the document list copying the document's ID */
-  'vision.result.documents.copy-id': undefined, // 'Copy ID'
+  'vision.result.documents.copy-id': 'ID ನಕಲಿಸಿ',
   /** Empty state of a document list whose result lists no documents */
-  'vision.result.documents.empty': undefined, // 'The result lists no documents'
+  'vision.result.documents.empty': 'ಫಲಿತಾಂಶದಲ್ಲಿ ಯಾವುದೇ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳಿಲ್ಲ',
   /** Button in the document list that has Agent Actions change the query for the list to show it */
-  'vision.result.documents.fit': undefined, // 'Update query with AI'
+  'vision.result.documents.fit': 'AI ಮೂಲಕ ಪ್ರಶ್ನೆಯನ್ನು ನವೀಕರಿಸಿ',
   /** Shown beside the button over a list whose rows lack attributes the list shows, which it names */
-  'vision.result.documents.fit.description': undefined, // 'These rows have no {{fields}}. Agent Actions can add them to the query, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description':
+    'ಈ ಸಾಲುಗಳಲ್ಲಿ {{fields}} ಇಲ್ಲ. Agent Actions ಅವುಗಳನ್ನು ಕ್ವೆರಿಗೆ ಸೇರಿಸಬಹುದು, ಅದರ ಫಿಲ್ಟರ್ ಮತ್ತು ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಉಳಿಸಿಕೊಂಡು; ಪ್ರತಿ ಪ್ರಯತ್ನಕ್ಕೆ ಒಂದು AI ಕ್ರೆಡಿಟ್ ಬಳಕೆಯಾಗುತ್ತದೆ.',
   /** Shown under the expected shape when the result is not a document list */
-  'vision.result.documents.fit.description-invalid': undefined, // 'Agent Actions can change the query to list documents, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description-invalid':
+    'Agent Actions ಕ್ವೆರಿಯನ್ನು ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡುವಂತೆ ಬದಲಾಯಿಸಬಹುದು, ಅದರ ಫಿಲ್ಟರ್ ಮತ್ತು ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಉಳಿಸಿಕೊಂಡು; ಪ್ರತಿ ಪ್ರಯತ್ನಕ್ಕೆ ಒಂದು AI ಕ್ರೆಡಿಟ್ ಬಳಕೆಯಾಗುತ್ತದೆ.',
   /** Shown when the query could not be changed for the document list, above the reason */
-  'vision.result.documents.fit.failed': undefined, // 'The query could not be updated'
+  'vision.result.documents.fit.failed': 'ಕ್ವೆರಿಯನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** Shown while the first attempt at the query for the document list is written */
-  'vision.result.documents.fit.progress': undefined, // 'Updating the query for the list…'
+  'vision.result.documents.fit.progress': 'ಪಟ್ಟಿಗಾಗಿ ಕ್ವೆರಿಯನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ…',
   /** Shown when the result is not an array, so Documents cannot list it */
-  'vision.result.documents.invalid.not-array': undefined, // 'This result is not an array, so Documents cannot list it. _id is required. _type, title, subtitle and media are optional. Expected shape:'
+  'vision.result.documents.invalid.not-array':
+    'ಈ ಫಲಿತಾಂಶ ಅರೆ ಅಲ್ಲ, ಆದ್ದರಿಂದ Documents ಅದನ್ನು ಪಟ್ಟಿ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. _id ಅಗತ್ಯವಿದೆ. _type, title, subtitle ಮತ್ತು media ಐಚ್ಛಿಕ. ನಿರೀಕ್ಷಿತ ರೂಪ:',
   /** Button on a row of the document list opening the document in a new browser tab */
-  'vision.result.documents.open-new-tab': undefined, // 'Open in new tab'
+  'vision.result.documents.open-new-tab': 'ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
-  'vision.result.edit-document': undefined, // 'Edit document'
+  'vision.result.edit-document': 'ಡಾಕ್ಯುಮೆಂಟ್ ಸಂಪಾದಿಸಿ',
   /** Empty state of the result view */
-  'vision.result.empty': undefined, // 'Run the query to see its result here'
+  'vision.result.empty': 'ಫಲಿತಾಂಶವನ್ನು ಇಲ್ಲಿ ನೋಡಲು ಕ್ವೆರಿಯನ್ನು ರನ್ ಮಾಡಿ',
   /** Menu item saving the result as a CSV file */
-  'vision.result.export-csv': undefined, // 'Save as CSV…'
+  'vision.result.export-csv': 'CSV ಆಗಿ ಉಳಿಸಿ…',
   /** Menu item saving the result as a JSON file */
-  'vision.result.export-json': undefined, // 'Save as JSON…'
+  'vision.result.export-json': 'JSON ಆಗಿ ಉಳಿಸಿ…',
   /** Menu item opening the TypeScript export dialog */
-  'vision.result.export-typescript': undefined, // 'Export TypeScript…'
+  'vision.result.export-typescript': 'TypeScript ರಫ್ತು ಮಾಡಿ…',
   /** Menu item opening the Zod export dialog */
-  'vision.result.export-zod': undefined, // 'Export Zod…'
+  'vision.result.export-zod': 'Zod ರಫ್ತು ಮಾಡಿ…',
   /** Button on a graph node hiding the objects and arrays it holds */
-  'vision.result.graph.collapse': undefined, // 'Hide what it holds'
+  'vision.result.graph.collapse': 'ಅದರಲ್ಲಿರುವುದನ್ನು ಮರೆಮಾಡಿ',
   /** Button fitting the whole graph in view */
-  'vision.result.graph.fit': undefined, // 'Fit to view'
+  'vision.result.graph.fit': 'ವೀಕ್ಷಣೆಗೆ ಹೊಂದಿಸಿ',
   /** Accessible label of the graph, saying how to move around in it */
-  'vision.result.graph.label': undefined, // 'Result graph: drag to move, scroll to zoom; while focused, the arrow keys move, + and - zoom, 0 fits'
+  'vision.result.graph.label':
+    'ಫಲಿತಾಂಶ ಗ್ರಾಫ್: ಚಲಿಸಲು ಎಳೆಯಿರಿ, ಜೂಮ್ ಮಾಡಲು ಸ್ಕ್ರಾಲ್ ಮಾಡಿ; ಫೋಕಸ್ ಇದ್ದಾಗ, ಬಾಣದ ಕೀಲಿಗಳು ಚಲಿಸುತ್ತವೆ, + ಮತ್ತು - ಜೂಮ್ ಮಾಡುತ್ತವೆ, 0 ಹೊಂದಿಸುತ್ತದೆ',
   /** Ends the note on a graph that leaves part of this result out */
-  'vision.result.graph.left-out-hint': undefined, // 'The tree and JSON views show all of it.'
+  'vision.result.graph.left-out-hint': 'ಟ್ರೀ ಮತ್ತು JSON ವೀಕ್ಷಣೆಗಳು ಎಲ್ಲವನ್ನೂ ತೋರಿಸುತ್ತವೆ.',
   /** Note on a graph of a result with more objects and arrays than it draws */
-  'vision.result.graph.node-limit': undefined, // 'Only the first {{nodes}} objects and arrays are drawn.'
+  'vision.result.graph.node-limit': 'ಮೊದಲ {{nodes}} ಆಬ್ಜೆಕ್ಟ್‌ಗಳು ಮತ್ತು ಅರೆಗಳನ್ನು ಮಾತ್ರ ಚಿತ್ರಿಸಲಾಗಿದೆ.',
   /**
    * Note on a graph whose objects or arrays have more entries than it lists; the nodes are the
    * ones in this result, each with its number of entries
    */
-  'vision.result.graph.partial': undefined, // 'Only the first {{rows}} entries are listed for {{nodes}}.'
+  'vision.result.graph.partial': '{{nodes}}ಗಾಗಿ ಮೊದಲ {{rows}} ನಮೂದುಗಳನ್ನು ಮಾತ್ರ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ.',
   /** An object or array in the note, with how many entries it has (always more than listed) */
-  'vision.result.graph.partial.node': undefined, // '{{name}} ({{entries}} entries)'
+  'vision.result.graph.partial.node': '{{name}} ({{entries}} ನಮೂದುಗಳು)',
   /** Title of the graph node of the result itself */
-  'vision.result.graph.root': undefined, // 'result'
+  'vision.result.graph.root': 'ಫಲಿತಾಂಶ',
   /** Button zooming into the graph */
-  'vision.result.graph.zoom-in': undefined, // 'Zoom in'
+  'vision.result.graph.zoom-in': 'ಜೂಮ್ ಇನ್',
   /** Button zooming out of the graph */
-  'vision.result.graph.zoom-out': undefined, // 'Zoom out'
+  'vision.result.graph.zoom-out': 'ಜೂಮ್ ಔಟ್',
   /** Tooltip and accessible label of the result header's menu of export and save options */
-  'vision.result.more-actions': undefined, // 'More actions'
+  'vision.result.more-actions': 'ಇನ್ನಷ್ಟು ಕ್ರಿಯೆಗಳು',
   /** Accessible label of the result view dropdown, with the view it shows such as JSON */
-  'vision.result.view.button': undefined, // 'Result view: {{view}}'
+  'vision.result.view.button': 'ಫಲಿತಾಂಶ ವೀಕ್ಷಣೆ: {{view}}',
   /** View listing a result shaped `*[]{_id, _type, title?, subtitle?, media?}` as document previews */
-  'vision.result.view.documents': undefined, // 'Documents'
+  'vision.result.view.documents': 'Documents',
   /** View showing the result as a graph of its objects and arrays */
-  'vision.result.view.graph': undefined, // 'Graph'
+  'vision.result.view.graph': 'ಗ್ರಾಫ್',
   /** View showing the result as indented JSON text, to select and copy from */
-  'vision.result.view.json': undefined, // 'JSON'
+  'vision.result.view.json': 'JSON',
   /** Accessible label of the menu that switches how the result shows */
-  'vision.result.view.label': undefined, // 'Result view'
+  'vision.result.view.label': 'ಫಲಿತಾಂಶ ವೀಕ್ಷಣೆ',
   /** View showing the result as a tree to browse */
-  'vision.result.view.tree': undefined, // 'Tree'
+  'vision.result.view.tree': 'ಟ್ರೀ',
   /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
-  'vision.saved.empty-search': undefined, // 'No tabs match your search'
+  'vision.saved.empty-search': 'ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಹೊಂದುವ ಟ್ಯಾಬ್‌ಗಳಿಲ್ಲ',
   /** Menu item loading a shared tab into the active tab */
-  'vision.saved.load-in-current-tab': undefined, // 'Load into current tab'
+  'vision.saved.load-in-current-tab': 'ಪ್ರಸ್ತುತ ಟ್ಯಾಬ್‌ಗೆ ಲೋಡ್ ಮಾಡಿ',
   /** Menu item opening a shared tab in a new tab */
-  'vision.saved.open-in-new-tab': undefined, // 'Open in new tab'
+  'vision.saved.open-in-new-tab': 'ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ',
   /** Menu item renaming a shared tab */
-  'vision.saved.rename': undefined, // 'Rename'
+  'vision.saved.rename': 'ಮರುಹೆಸರಿಸಿ',
   /** Toast shown when an opened shared tab used a content variant the tab does not send */
-  'vision.saved.unavailable-variant': undefined, // 'This shared tab used the "{{variant}}" variant; select it in the navbar to run the query with it.'
+  'vision.saved.unavailable-variant':
+    'ಈ ಹಂಚಿದ ಟ್ಯಾಬ್ "{{variant}}" ವೇರಿಯಂಟ್ ಬಳಸಿತ್ತು; ಅದರೊಂದಿಗೆ ಕ್ವೆರಿ ಚಲಾಯಿಸಲು ನ್ಯಾವ್‌ಬಾರ್‌ನಲ್ಲಿ ಅದನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
   /** Toast shown when an opened shared tab names a dataset that is not available here */
-  'vision.saved.unknown-dataset': undefined, // 'The dataset "{{dataset}}" of this shared tab is not available here, keeping the current one.'
+  'vision.saved.unknown-dataset':
+    'ಈ ಹಂಚಿದ ಟ್ಯಾಬ್‌ನ "{{dataset}}" dataset ಇಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ, ಪ್ರಸ್ತುತದ್ದನ್ನೇ ಉಳಿಸಿಕೊಳ್ಳಲಾಗುತ್ತಿದೆ.',
   /** Toast shown when an opened shared tab used a content variant, but this workspace has variants switched off */
-  'vision.saved.variants-disabled': undefined, // 'This shared tab used the "{{variant}}" variant; this workspace has variants switched off, so the query runs without it.'
+  'vision.saved.variants-disabled':
+    'ಈ ಹಂಚಿದ ಟ್ಯಾಬ್ "{{variant}}" ವೇರಿಯಂಟ್ ಬಳಸಿತ್ತು; ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ವೇರಿಯಂಟ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಕ್ವೆರಿ ಅದಿಲ್ಲದೆ ಚಲಿಸುತ್ತದೆ.',
   /** Completion detail of a document type name without a title, in `_type == "…"` */
-  'vision.schema.editor.document-type': undefined, // 'Document type'
+  'vision.schema.editor.document-type': 'ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ರಕಾರ',
   /** Under a field's type in its completion info and hover: the schema types that declare it */
-  'vision.schema.editor.field-of': undefined, // 'Field of {{types}}'
+  'vision.schema.editor.field-of': '{{types}} ನ ಕ್ಷೇತ್ರ',
   /** Link at the end of an operator's hover documentation in the query editor */
-  'vision.schema.editor.operator-reference': undefined, // 'GROQ operators reference'
+  'vision.schema.editor.operator-reference': 'GROQ ಆಪರೇಟರ್‌ಗಳ ಉಲ್ಲೇಖ',
   /** Under a param's type in its hover, when the params give it no value yet */
-  'vision.schema.editor.param-not-set': undefined, // 'No value in the params yet; expected from how the query uses it'
+  'vision.schema.editor.param-not-set': 'params ನಲ್ಲಿ ಇನ್ನೂ ಮೌಲ್ಯವಿಲ್ಲ; ಕ್ವೆರಿ ಅದನ್ನು ಬಳಸುವ ರೀತಿಯಿಂದ ನಿರೀಕ್ಷಿಸಲಾಗಿದೆ',
   /** Under a param's type in its hover: the type is its value in the params */
-  'vision.schema.editor.param-value': undefined, // 'Its value in the params'
+  'vision.schema.editor.param-value': 'params ನಲ್ಲಿ ಅದರ ಮೌಲ್ಯ',
   /** Completion detail of the fields every document or reference has (`_id`, `_ref`) */
-  'vision.schema.editor.system-field': undefined, // 'System field'
+  'vision.schema.editor.system-field': 'ಸಿಸ್ಟಮ್ ಕ್ಷೇತ್ರ',
   /** Explains the settings that switch Vision's AI features off */
-  'vision.settings.ai.description': undefined, // 'These features write with Sanity Agent Actions and use your organization\'s AI credits. Switch off the ones you do not want; the choice is saved in this browser.'
+  'vision.settings.ai.description':
+    'ಈ ವೈಶಿಷ್ಟ್ಯಗಳು Sanity Agent Actions ಮೂಲಕ ಬರೆಯುತ್ತವೆ ಮತ್ತು ನಿಮ್ಮ ಸಂಸ್ಥೆಯ AI ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಬಳಸುತ್ತವೆ. ನಿಮಗೆ ಬೇಡವಾದವುಗಳನ್ನು ಆಫ್ ಮಾಡಿ; ಆಯ್ಕೆಯನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.',
   /** Switch in the settings for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query': undefined, // 'Edit queries'
+  'vision.settings.ai.edit-query': 'ಕ್ವೆರಿಗಳನ್ನು ಸಂಪಾದಿಸಿ',
   /** Description of the switch for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query.description': undefined, // 'Edit changes the query as you describe.'
+  'vision.settings.ai.edit-query.description': 'ನೀವು ವಿವರಿಸಿದಂತೆ Edit ಕ್ವೆರಿಯನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ.',
   /** Switch in the settings that turns every AI feature on or off */
-  'vision.settings.ai.enabled': undefined, // 'Use AI features'
+  'vision.settings.ai.enabled': 'AI ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬಳಸಿ',
   /** Switch in the settings for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query': undefined, // 'Explain queries'
+  'vision.settings.ai.explain-query': 'ಕ್ವೆರಿಗಳನ್ನು ವಿವರಿಸಿ',
   /** Description of the switch for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query.description': undefined, // 'Explain this to me in the Explain panel. The query plan stays available.'
+  'vision.settings.ai.explain-query.description':
+    'Explain ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿ ಇದನ್ನು ನನಗೆ ವಿವರಿಸಿ. ಕ್ವೆರಿ ಪ್ಲಾನ್ ಲಭ್ಯವಿರುತ್ತದೆ.',
   /** Switch in the settings for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint': undefined, // 'Fix lint problems'
+  'vision.settings.ai.fix-lint': 'ಲಿಂಟ್ ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸಿ',
   /** Description of the switch for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint.description': undefined, // 'Fix with AI in the Lint panel fixes the problems the linter found.'
+  'vision.settings.ai.fix-lint.description':
+    'Lint ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿ AI ಮೂಲಕ ಸರಿಪಡಿಸಿ ಎನ್ನುವುದು ಲಿಂಟರ್ ಕಂಡುಹಿಡಿದ ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸುತ್ತದೆ.',
   /** Switch in the settings for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations': undefined, // 'Generate mutations'
+  'vision.settings.ai.generate-mutations': 'ಮ್ಯುಟೇಶನ್‌ಗಳನ್ನು ರಚಿಸಿ',
   /** Description of the switch for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations.description': undefined, // 'Generate in the Mutate panel writes mutations from a description.'
+  'vision.settings.ai.generate-mutations.description':
+    'Mutate ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿ ರಚಿಸುವುದು ವಿವರಣೆಯಿಂದ ಮ್ಯುಟೇಶನ್‌ಗಳನ್ನು ಬರೆಯುತ್ತದೆ.',
   /** Switch in the settings for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query': undefined, // 'Generate queries'
+  'vision.settings.ai.generate-query': 'ಕ್ವೆರಿಗಳನ್ನು ರಚಿಸಿ',
   /** Description of the switch for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query.description': undefined, // 'Generate writes the query from a description.'
+  'vision.settings.ai.generate-query.description': 'ರಚಿಸುವುದು ವಿವರಣೆಯಿಂದ ಕ್ವೆರಿಯನ್ನು ಬರೆಯುತ್ತದೆ.',
   /** Title of the settings that switch Vision's AI features off */
-  'vision.settings.ai.title': undefined, // 'AI features'
+  'vision.settings.ai.title': 'AI ವೈಶಿಷ್ಟ್ಯಗಳು',
   /** Button in the settings dialog that clears the stored state */
-  'vision.settings.clear-storage': undefined, // 'Clear storage'
+  'vision.settings.clear-storage': 'ಸಂಗ್ರಹಣೆಯನ್ನು ತೆರವುಗೊಳಿಸಿ',
   /** Confirmation button for clearing the storage */
-  'vision.settings.clear-storage.confirm': undefined, // 'Yes, clear storage'
+  'vision.settings.clear-storage.confirm': 'ಹೌದು, ಸಂಗ್ರಹಣೆಯನ್ನು ತೆರವುಗೊಳಿಸಿ',
   /** Explanation of what clearing the storage does */
-  'vision.settings.clear-storage.description': undefined, // 'Deletes the functions library and the closed tabs, and resets the open tabs and these defaults in this browser. Shared tabs are kept.'
+  'vision.settings.clear-storage.description':
+    'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಫಂಕ್ಷನ್‌ಗಳ ಲೈಬ್ರರಿ ಮತ್ತು ಮುಚ್ಚಿದ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಅಳಿಸುತ್ತದೆ, ಹಾಗೂ ತೆರೆದ ಟ್ಯಾಬ್‌ಗಳು ಮತ್ತು ಈ ಡೀಫಾಲ್ಟ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸುತ್ತದೆ. ಹಂಚಿದ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ.',
   /** Toast shown after the storage was cleared */
-  'vision.settings.clear-storage.success': undefined, // 'Storage cleared'
+  'vision.settings.clear-storage.success': 'ಸಂಗ್ರಹಣೆಯನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ',
   /** Explanation at the top of the settings dialog */
-  'vision.settings.description': undefined, // 'Defaults for new tabs. Open tabs keep their own options.'
+  'vision.settings.description': 'ಹೊಸ ಟ್ಯಾಬ್‌ಗಳಿಗೆ ಡೀಫಾಲ್ಟ್‌ಗಳು. ತೆರೆದ ಟ್ಯಾಬ್‌ಗಳು ತಮ್ಮದೇ ಆಯ್ಕೆಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ.',
   /** Switch in the settings that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize': undefined, // 'Auto-format GROQ on resize'
+  'vision.settings.editor.auto-format-on-resize': 'ಗಾತ್ರ ಬದಲಾದಾಗ GROQ ಸ್ವಯಂ-ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿ',
   /** Description of the switch that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize.description': undefined, // 'When the query editor gets wider or narrower, a query laid out by Prettify is laid out again for the new width. Queries you formatted yourself are left as they are.'
+  'vision.settings.editor.auto-format-on-resize.description':
+    'ಕ್ವೆರಿ ಎಡಿಟರ್ ಅಗಲ ಅಥವಾ ಕಿರಿದಾದಾಗ, Prettify ಮೂಲಕ ಜೋಡಿಸಿದ ಕ್ವೆರಿಯನ್ನು ಹೊಸ ಅಗಲಕ್ಕೆ ಮತ್ತೆ ಜೋಡಿಸಲಾಗುತ್ತದೆ. ನೀವೇ ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿದ ಕ್ವೆರಿಗಳನ್ನು ಹಾಗೆಯೇ ಬಿಡಲಾಗುತ್ತದೆ.',
   /** Title of the settings section about the query editor */
-  'vision.settings.editor.title': undefined, // 'Query editor'
+  'vision.settings.editor.title': 'ಕ್ವೆರಿ ಎಡಿಟರ್',
   /** Explains the settings that pick the snippets of the Export query dialog and their order */
-  'vision.settings.export-snippets.description': undefined, // 'The snippets the Export query dialog offers, as its tabs in this order. Switch off the ones you do not use; the choice is saved in this browser.'
+  'vision.settings.export-snippets.description':
+    'Export query ಡೈಲಾಗ್ ನೀಡುವ ಸ್ನಿಪ್ಪೆಟ್‌ಗಳು, ಈ ಕ್ರಮದಲ್ಲಿ ಅದರ ಟ್ಯಾಬ್‌ಗಳಾಗಿ. ನೀವು ಬಳಸದವುಗಳನ್ನು ಆಫ್ ಮಾಡಿ; ಆಯ್ಕೆಯನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.',
   /** Accessible label of the button that moves an export snippet one tab later */
-  'vision.settings.export-snippets.move-down': undefined, // 'Move {{snippet}} down'
+  'vision.settings.export-snippets.move-down': '{{snippet}} ಅನ್ನು ಕೆಳಗೆ ಸರಿಸಿ',
   /** Accessible label of the button that moves an export snippet one tab earlier */
-  'vision.settings.export-snippets.move-up': undefined, // 'Move {{snippet}} up'
+  'vision.settings.export-snippets.move-up': '{{snippet}} ಅನ್ನು ಮೇಲೆ ಸರಿಸಿ',
   /** Button that shows every export snippet again, in the default order */
-  'vision.settings.export-snippets.reset': undefined, // 'Reset to defaults'
+  'vision.settings.export-snippets.reset': 'ಡೀಫಾಲ್ಟ್‌ಗಳಿಗೆ ಮರುಹೊಂದಿಸಿ',
   /** Title of the settings that pick the snippets of the Export query dialog */
-  'vision.settings.export-snippets.title': undefined, // 'Export snippets'
+  'vision.settings.export-snippets.title': 'ಸ್ನಿಪ್ಪೆಟ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ',
   /** Explains the setting listing the fields left out of History diffs */
-  'vision.settings.history-diff.description': undefined, // 'One field path per line. A path matches at any depth of a result, so _rev hides the revision of every document in it. Each diff can still show them.'
+  'vision.settings.history-diff.description':
+    'ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು ಫೀಲ್ಡ್ ಪಾತ್. ಪಾತ್ ಫಲಿತಾಂಶದ ಯಾವುದೇ ಆಳದಲ್ಲಿ ಹೊಂದುತ್ತದೆ, ಆದ್ದರಿಂದ _rev ಅದರಲ್ಲಿರುವ ಪ್ರತಿ ಡಾಕ್ಯುಮೆಂಟ್‌ನ ರಿವಿಷನ್ ಅನ್ನು ಮರೆಮಾಡುತ್ತದೆ. ಪ್ರತಿ ಡಿಫ್ ಅವುಗಳನ್ನು ಇನ್ನೂ ತೋರಿಸಬಹುದು.',
   /** Button restoring the default fields left out of History diffs */
-  'vision.settings.history-diff.reset': undefined, // 'Reset to the defaults'
+  'vision.settings.history-diff.reset': 'ಡೀಫಾಲ್ಟ್‌ಗಳಿಗೆ ಮರುಹೊಂದಿಸಿ',
   /** Label of the setting listing the fields left out of History diffs */
-  'vision.settings.history-diff.title': undefined, // 'Fields hidden from History diffs'
+  'vision.settings.history-diff.title': 'History ಡಿಫ್‌ಗಳಿಂದ ಮರೆಮಾಡಿದ ಫೀಲ್ಡ್‌ಗಳು',
   /** Switch in the settings that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags': undefined, // 'Resolve sync tags'
+  'vision.settings.response.resolve-sync-tags': 'ಸಿಂಕ್ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಪರಿಹರಿಸಿ',
   /** Description of the switch that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags.description': undefined, // 'Show the documents each sync tag in the Response panel stands for: every document, a type, an id or a slug. Click Sync tags to switch to the tags as they came. Finding the documents sends a few extra queries to the dataset the response came from.'
+  'vision.settings.response.resolve-sync-tags.description':
+    'Response ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿ ಪ್ರತಿ ಸಿಂಕ್ ಟ್ಯಾಗ್ ಯಾವ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ ಎಂದು ತೋರಿಸಿ: ಪ್ರತಿ ಡಾಕ್ಯುಮೆಂಟ್, ಒಂದು ಟೈಪ್, ಒಂದು id ಅಥವಾ ಒಂದು ಸ್ಲಗ್. ಟ್ಯಾಗ್‌ಗಳು ಬಂದಂತೆಯೇ ನೋಡಲು Sync tags ಕ್ಲಿಕ್ ಮಾಡಿ. ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಹುಡುಕುವುದು ಪ್ರತಿಕ್ರಿಯೆ ಬಂದ dataset ಗೆ ಕೆಲವು ಹೆಚ್ಚುವರಿ ಕ್ವೆರಿಗಳನ್ನು ಕಳುಹಿಸುತ್ತದೆ.',
   /** Title of the settings section about the Response panel */
-  'vision.settings.response.title': undefined, // 'Response panel'
+  'vision.settings.response.title': 'Response ಪ್ಯಾನೆಲ್',
   /** Switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled': undefined, // 'Content Source Map features'
+  'vision.settings.source-map.enabled': 'Content Source Map ವೈಶಿಷ್ಟ್ಯಗಳು',
   /** Description of the switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled.description': undefined, // 'Shows the "Include content source map" option and the Content Source Map tab. While off, queries and Export query snippets never ask for a source map.'
+  'vision.settings.source-map.enabled.description':
+    '"Include content source map" ಆಯ್ಕೆಯನ್ನು ಮತ್ತು Content Source Map ಟ್ಯಾಬ್ ಅನ್ನು ತೋರಿಸುತ್ತದೆ. ಆಫ್ ಇದ್ದಾಗ, ಕ್ವೆರಿಗಳು ಮತ್ತು Export query snippets ಎಂದಿಗೂ ಸೋರ್ಸ್ ಮ್ಯಾಪ್ ಕೇಳುವುದಿಲ್ಲ.',
   /** Label of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format': undefined, // 'Source map format'
+  'vision.settings.source-map.format': 'ಸೋರ್ಸ್ ಮ್ಯಾಪ್ ಫಾರ್ಮ್ಯಾಟ್',
   /** Option of the content source map format setting: `resultSourceMap: true` */
-  'vision.settings.source-map.format.default': undefined, // 'Standard (true)'
+  'vision.settings.source-map.format.default': 'ಸ್ಟ್ಯಾಂಡರ್ಡ್ (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format.description': undefined, // 'The resultSourceMap value sent whenever a query asks for a source map: with "Include content source map" on, from Fetch source map, and in the Export query snippets.'
+  'vision.settings.source-map.format.description':
+    'ಕ್ವೆರಿ ಸೋರ್ಸ್ ಮ್ಯಾಪ್ ಕೇಳಿದಾಗಲೆಲ್ಲಾ ಕಳುಹಿಸುವ resultSourceMap ಮೌಲ್ಯ: "Include content source map" ಆನ್ ಇದ್ದಾಗ, Fetch source map ನಿಂದ, ಮತ್ತು Export query snippets ನಲ್ಲಿ.',
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
-  'vision.settings.source-map.format.with-key-array-selector': undefined, // 'Array items by _key (withKeyArraySelector)'
+  'vision.settings.source-map.format.with-key-array-selector':
+    '_key ಮೂಲಕ ಅರೆ ಐಟಂಗಳು (withKeyArraySelector)',
   /** Title of the settings section about Content Source Maps */
-  'vision.settings.source-map.title': undefined, // 'Content Source Map'
+  'vision.settings.source-map.title': 'Content Source Map',
   /** Title of the settings dialog */
-  'vision.settings.title': undefined, // 'Settings'
+  'vision.settings.title': 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
   /** Empty state of the shared tabs panel */
-  'vision.shared.empty': undefined, // 'No shared tabs yet. To share one with everyone using this dataset, use Share tab in the More actions menu above its query.'
+  'vision.shared.empty':
+    'ಇನ್ನೂ ಹಂಚಿದ ಟ್ಯಾಬ್‌ಗಳಿಲ್ಲ. ಈ dataset ಬಳಸುವ ಎಲ್ಲರೊಂದಿಗೆ ಒಂದನ್ನು ಹಂಚಲು, ಅದರ ಕ್ವೆರಿಯ ಮೇಲಿನ More actions ಮೆನುವಿನಲ್ಲಿ Share tab ಬಳಸಿ.',
   /** Shortcut description: close dialogs and menus */
-  'vision.shortcuts.close': undefined, // 'Close dialogs and menus'
+  'vision.shortcuts.close': 'ಡೈಲಾಗ್‌ಗಳು ಮತ್ತು ಮೆನುಗಳನ್ನು ಮುಚ್ಚಿ',
   /** Shortcut description: close the query tab that is showing */
-  'vision.shortcuts.close-tab': undefined, // 'Close the current tab'
+  'vision.shortcuts.close-tab': 'ಪ್ರಸ್ತುತ ಟ್ಯಾಬ್ ಮುಚ್ಚಿ',
   /** Shortcut that lists the functions matching the name being typed in the query editor */
-  'vision.shortcuts.complete': undefined, // 'Complete a function name'
+  'vision.shortcuts.complete': 'ಫಂಕ್ಷನ್ ಹೆಸರನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ',
   /** Shortcut description: copy the query, or the params while they have focus */
-  'vision.shortcuts.copy-query': undefined, // 'Copy the query, or the params while they have focus'
+  'vision.shortcuts.copy-query': 'ಕ್ವೆರಿಯನ್ನು ನಕಲಿಸಿ, ಅಥವಾ ಫೋಕಸ್ ಇದ್ದಾಗ params ನಕಲಿಸಿ',
   /** Shortcut that turns the selected projection, or the one around the cursor, into a custom function */
-  'vision.shortcuts.extract-function': undefined, // 'Extract the projection at the cursor to a function'
+  'vision.shortcuts.extract-function': 'ಕರ್ಸರ್‌ನಲ್ಲಿರುವ ಪ್ರೊಜೆಕ್ಷನ್ ಅನ್ನು ಫಂಕ್ಷನ್‌ಗೆ ಹೊರತೆಗೆಯಿರಿ',
   /** Shortcut description: run the query */
-  'vision.shortcuts.fetch': undefined, // 'Fetch the query'
+  'vision.shortcuts.fetch': 'ಕ್ವೆರಿಯನ್ನು ಫೆಚ್ ಮಾಡಿ',
   /** Shortcut description: open a new query tab */
-  'vision.shortcuts.new-tab': undefined, // 'Open a new tab'
+  'vision.shortcuts.new-tab': 'ಹೊಸ ಟ್ಯಾಬ್ ತೆರೆಯಿರಿ',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
-  'vision.shortcuts.next-finding': undefined, // 'Jump to the next lint finding'
+  'vision.shortcuts.next-finding': 'ಮುಂದಿನ ಲಿಂಟ್ ಫಲಿತಾಂಶಕ್ಕೆ ಜಿಗಿಯಿರಿ',
   /** Shortcut description: show the query tab after the current one, the first after the last */
-  'vision.shortcuts.next-tab': undefined, // 'Go to the next tab'
+  'vision.shortcuts.next-tab': 'ಮುಂದಿನ ಟ್ಯಾಬ್‌ಗೆ ಹೋಗಿ',
   /** Shortcut description: reformat the query, or the params JSON while it has focus */
-  'vision.shortcuts.prettify': undefined, // 'Format the query, or the params JSON while it has focus'
+  'vision.shortcuts.prettify': 'ಕ್ವೆರಿಯನ್ನು, ಅಥವಾ ಫೋಕಸ್ ಇದ್ದಾಗ params JSON ಅನ್ನು ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿ',
   /** Shortcut description: show the query tab before the current one, the last before the first */
-  'vision.shortcuts.previous-tab': undefined, // 'Go to the previous tab'
+  'vision.shortcuts.previous-tab': 'ಹಿಂದಿನ ಟ್ಯಾಬ್‌ಗೆ ಹೋಗಿ',
   /**
    * Note under the tab shortcuts in the keyboard shortcuts dialog. Browsers keep VS Code's keys
    * for their own tabs, except in an app window, which has none; `keys` lists them, eg "⌘+N, ⌘+W"
    */
-  'vision.shortcuts.tabs-app-window': undefined, // 'VS Code’s own keys for tabs work in an installed app window too: {{keys}}'
+  'vision.shortcuts.tabs-app-window':
+    'ಟ್ಯಾಬ್‌ಗಳಿಗಾಗಿ VS Code ನ ಸ್ವಂತ ಕೀಗಳು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಆ್ಯಪ್ ವಿಂಡೋದಲ್ಲಿಯೂ ಕೆಲಸ ಮಾಡುತ್ತವೆ: {{keys}}',
   /** Title of the keyboard shortcuts dialog */
-  'vision.shortcuts.title': undefined, // 'Keyboard shortcuts'
+  'vision.shortcuts.title': 'ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು',
   /** Sidebar item and drawer title for the tabs closed in the last 30 days, which can be reopened */
-  'vision.sidebar.closed-tabs': undefined, // 'Restore tabs'
+  'vision.sidebar.closed-tabs': 'ಟ್ಯಾಬ್‌ಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ',
   /** Sidebar toggle: show icons only */
-  'vision.sidebar.collapse': undefined, // 'Collapse sidebar'
+  'vision.sidebar.collapse': 'ಸೈಡ್‌ಬಾರ್ ಕುಗ್ಗಿಸಿ',
   /** Sidebar toggle: show labels next to the icons */
-  'vision.sidebar.expand': undefined, // 'Expand sidebar'
+  'vision.sidebar.expand': 'ಸೈಡ್‌ಬಾರ್ ವಿಸ್ತರಿಸಿ',
   /** Accessible label for the sidebar navigation */
-  'vision.sidebar.label': undefined, // 'Vision sidebar'
+  'vision.sidebar.label': 'Vision ಸೈಡ್‌ಬಾರ್',
   /** Sidebar item opening the settings dialog */
-  'vision.sidebar.settings': undefined, // 'Settings'
+  'vision.sidebar.settings': 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
   /** Sidebar item and drawer title for shared tabs, the tabs stored as shared queries */
-  'vision.sidebar.shared-queries': undefined, // 'Shared tabs'
+  'vision.sidebar.shared-queries': 'ಹಂಚಿದ ಟ್ಯಾಬ್‌ಗಳು',
   /** Sidebar item opening the keyboard shortcuts dialog */
-  'vision.sidebar.shortcuts': undefined, // 'Keyboard shortcuts'
+  'vision.sidebar.shortcuts': 'ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು',
   /** Empty state of the content source map panel */
-  'vision.source-map.empty': undefined, // 'This response has no content source map.'
+  'vision.source-map.empty': 'ಈ ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಕಂಟೆಂಟ್ ಸೋರ್ಸ್ ಮ್ಯಾಪ್ ಇಲ್ಲ.',
   /** Empty state of the content source map panel after "Fetch source map" came back without one */
-  'vision.source-map.empty-after-fetch': undefined, // 'The query came back without a content source map.'
+  'vision.source-map.empty-after-fetch': 'ಕ್ವೆರಿ ಕಂಟೆಂಟ್ ಸೋರ್ಸ್ ಮ್ಯಾಪ್ ಇಲ್ಲದೆ ಹಿಂತಿರುಗಿದೆ.',
   /** Button in the content source map panel that runs the query once with a source map */
-  'vision.source-map.fetch': undefined, // 'Fetch source map'
+  'vision.source-map.fetch': 'ಸೋರ್ಸ್ ಮ್ಯಾಪ್ ಪಡೆಯಿರಿ',
   /** Explains the "Fetch source map" button */
-  'vision.source-map.fetch.description': undefined, // 'Runs the query once with a source map, just for this tab. The result and your options stay as they are.'
+  'vision.source-map.fetch.description':
+    'ಈ ಟ್ಯಾಬ್‌ಗೆ ಮಾತ್ರ, ಸೋರ್ಸ್ ಮ್ಯಾಪ್‌ನೊಂದಿಗೆ ಕ್ವೆರಿಯನ್ನು ಒಮ್ಮೆ ಚಾಲನೆ ಮಾಡುತ್ತದೆ. ಫಲಿತಾಂಶ ಮತ್ತು ನಿಮ್ಮ ಆಯ್ಕೆಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ.',
   /** Shown when "Fetch source map" failed; `message` is the error */
-  'vision.source-map.fetch.error': undefined, // 'Could not fetch the source map: {{message}}'
+  'vision.source-map.fetch.error': 'ಸೋರ್ಸ್ ಮ್ಯಾಪ್ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {{message}}',
   /** Explains the "Include content source map" option, next to the button that shows it */
-  'vision.source-map.include-hint': undefined, // 'To get a source map with every fetch, turn on "Include content source map" in Options. The Export query snippets then ask for one too.'
+  'vision.source-map.include-hint':
+    'ಪ್ರತಿ ಪಡೆಯುವಿಕೆಯಲ್ಲೂ ಸೋರ್ಸ್ ಮ್ಯಾಪ್ ಪಡೆಯಲು, ಆಯ್ಕೆಗಳಲ್ಲಿ "Include content source map" ಅನ್ನು ಆನ್ ಮಾಡಿ. ಆಗ Export ಕ್ವೆರಿ ಸ್ನಿಪ್ಪೆಟ್‌ಗಳೂ ಅದನ್ನು ಕೇಳುತ್ತವೆ.',
   /** Beside the content source map's view menu, when the map came from "Fetch source map" */
-  'vision.source-map.one-off': undefined, // 'Fetched once, until the next fetch'
+  'vision.source-map.one-off': 'ಒಮ್ಮೆ ಪಡೆಯಲಾಗಿದೆ, ಮುಂದಿನ ಪಡೆಯುವಿಕೆಯವರೆಗೆ',
   /** Button in the content source map panel that opens Options on "Include content source map" */
-  'vision.source-map.show-option': undefined, // 'Show option'
+  'vision.source-map.show-option': 'ಆಯ್ಕೆಯನ್ನು ತೋರಿಸಿ',
   /** Accessible label of the divider between the result and the response details panel */
-  'vision.split.bottom-panel': undefined, // 'Resize the response details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.bottom-panel':
+    'ಪ್ರತಿಕ್ರಿಯೆ ವಿವರಗಳ ಪ್ಯಾನೆಲ್ ಗಾತ್ರ ಬದಲಿಸಿ: ಎಳೆಯಿರಿ ಅಥವಾ ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ; Home ಮತ್ತು End ಮಿತಿಗಳಿಗೆ ಹೋಗುತ್ತವೆ, Enter ಮರುಹೊಂದಿಸುತ್ತದೆ',
   /** Accessible label of the divider between the query editor and the params */
-  'vision.split.query-params': undefined, // 'Resize the query and params: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.query-params':
+    'ಕ್ವೆರಿ ಮತ್ತು ಪ್ಯಾರಾಮ್ಸ್ ಗಾತ್ರ ಬದಲಿಸಿ: ಎಳೆಯಿರಿ ಅಥವಾ ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ; Home ಮತ್ತು End ಮಿತಿಗಳಿಗೆ ಹೋಗುತ್ತವೆ, Enter ಮರುಹೊಂದಿಸುತ್ತದೆ',
   /** Accessible label of the divider between the request and response panes */
-  'vision.split.request-response': undefined, // 'Resize the request and response panes: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.request-response':
+    'ವಿನಂತಿ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ ಫಲಕಗಳ ಗಾತ್ರ ಬದಲಿಸಿ: ಎಳೆಯಿರಿ ಅಥವಾ ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ; Home ಮತ್ತು End ಮಿತಿಗಳಿಗೆ ಹೋಗುತ್ತವೆ, Enter ಮರುಹೊಂದಿಸುತ್ತದೆ',
   /** Toast shown when the tab being shared is the same query as one already shared */
-  'vision.tabs.already-shared': undefined, // 'This tab is already shared'
+  'vision.tabs.already-shared': 'ಈ ಟ್ಯಾಬ್ ಈಗಾಗಲೇ ಹಂಚಲಾಗಿದೆ',
   /** Accessible label for the button closing a query tab */
-  'vision.tabs.close-tab': undefined, // 'Close tab'
+  'vision.tabs.close-tab': 'ಟ್ಯಾಬ್ ಮುಚ್ಚಿ',
   /** Accessible label for the list of query tabs */
-  'vision.tabs.label': undefined, // 'Query tabs'
+  'vision.tabs.label': 'ಕ್ವೆರಿ ಟ್ಯಾಬ್‌ಗಳು',
   /** Accessible label for the button opening a new query tab */
-  'vision.tabs.new-tab': undefined, // 'New tab'
+  'vision.tabs.new-tab': 'ಹೊಸ ಟ್ಯಾಬ್',
   /**
    * Menu item sharing a tab with everyone using the dataset, or sharing a shared tab again after
    * it changed, and the title of the dialog confirming a first share
    */
-  'vision.tabs.share': undefined, // 'Share tab'
+  'vision.tabs.share': 'ಟ್ಯಾಬ್ ಹಂಚಿ',
   /** Toast shown when sharing a tab failed */
-  'vision.tabs.share-failed': undefined, // 'Could not share the tab'
+  'vision.tabs.share-failed': 'ಟ್ಯಾಬ್ ಹಂಚಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** Toast shown when a tab was shared */
-  'vision.tabs.share-success': undefined, // 'Tab shared'
+  'vision.tabs.share-success': 'ಟ್ಯಾಬ್ ಹಂಚಲಾಗಿದೆ',
   /** Toast shown when a shared tab was shared again, replacing what was shared */
-  'vision.tabs.share-update-success': undefined, // 'Shared tab updated'
+  'vision.tabs.share-update-success': 'ಹಂಚಿದ ಟ್ಯಾಬ್ ಅನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ',
   /** Accessible label of the icon marking a tab the user shared */
-  'vision.tabs.shared': undefined, // 'Shared tab'
+  'vision.tabs.shared': 'ಹಂಚಿದ ಟ್ಯಾಬ್',
   /** Toast shown when edits to a shared tab could not be saved, so they are undone */
-  'vision.tabs.sync-failed': undefined, // 'Could not save your edits to the shared tab'
+  'vision.tabs.sync-failed': 'ಹಂಚಿದ ಟ್ಯಾಬ್‌ಗೆ ಮಾಡಿದ ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** Placeholder of the input renaming a tab */
-  'vision.tabs.title-placeholder': undefined, // 'Tab title'
+  'vision.tabs.title-placeholder': 'ಟ್ಯಾಬ್ ಶೀರ್ಷಿಕೆ',
   /** Menu item that stops sharing a tab: the tab stays open, only for the user who shared it */
-  'vision.tabs.unshare': undefined, // 'Unshare tab'
+  'vision.tabs.unshare': 'ಟ್ಯಾಬ್ ಹಂಚಿಕೆಯನ್ನು ನಿಲ್ಲಿಸಿ',
   /** Toast shown when unsharing a tab failed */
-  'vision.tabs.unshare-failed': undefined, // 'Could not unshare the tab'
+  'vision.tabs.unshare-failed': 'ಟ್ಯಾಬ್ ಹಂಚಿಕೆಯನ್ನು ನಿಲ್ಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** Toast shown when a tab was unshared */
-  'vision.tabs.unshare-success': undefined, // 'Tab unshared'
+  'vision.tabs.unshare-success': 'ಟ್ಯಾಬ್ ಹಂಚಿಕೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ',
   /** Title of a tab whose query is still empty */
-  'vision.tabs.untitled': undefined, // 'Untitled query'
+  'vision.tabs.untitled': 'ಶೀರ್ಷಿಕೆಯಿಲ್ಲದ ಕ್ವೆರಿ',
   /** Title the browser shows for the WebMCP tool that lints a query */
-  'vision.webmcp.check-query': undefined, // 'Check a GROQ query in Vision'
+  'vision.webmcp.check-query': 'Vision ನಲ್ಲಿ GROQ ಕ್ವೆರಿಯನ್ನು ಪರಿಶೀಲಿಸಿ',
   /** Title the browser shows for the WebMCP tool that describes the workspace schema */
-  'vision.webmcp.describe-schema': undefined, // 'Describe the schema in Vision'
+  'vision.webmcp.describe-schema': 'Vision ನಲ್ಲಿ ಸ್ಕೀಮಾವನ್ನು ವಿವರಿಸಿ',
   /** Title the browser shows for the WebMCP tool that returns a query plan */
-  'vision.webmcp.explain-query': undefined, // 'Explain a GROQ query in Vision'
+  'vision.webmcp.explain-query': 'Vision ನಲ್ಲಿ GROQ ಕ್ವೆರಿಯನ್ನು ವಿವರಿಸಿ',
   /** Title the browser shows for the WebMCP tool that reads the active Vision tab */
-  'vision.webmcp.get-state': undefined, // 'Read the open Vision tab'
+  'vision.webmcp.get-state': 'ತೆರೆದಿರುವ Vision ಟ್ಯಾಬ್ ಅನ್ನು ಓದಿ',
   /** Title the browser shows for the WebMCP tool that opens a query in a new tab */
-  'vision.webmcp.open-query': undefined, // 'Open a GROQ query in Vision'
+  'vision.webmcp.open-query': 'Vision ನಲ್ಲಿ GROQ ಕ್ವೆರಿಯನ್ನು ತೆರೆಯಿರಿ',
   /** Title the browser shows for the WebMCP tool that runs mutations as a dry run */
-  'vision.webmcp.preview-mutations': undefined, // 'Preview mutations in Vision'
+  'vision.webmcp.preview-mutations': 'Vision ನಲ್ಲಿ ಮ್ಯುಟೇಶನ್‌ಗಳ ಪೂರ್ವವೀಕ್ಷಣೆ ಮಾಡಿ',
   /** Title the browser shows for the WebMCP tool that runs a query */
-  'vision.webmcp.run-query': undefined, // 'Run a GROQ query in Vision'
+  'vision.webmcp.run-query': 'Vision ನಲ್ಲಿ GROQ ಕ್ವೆರಿಯನ್ನು ಚಲಾಯಿಸಿ',
 })
