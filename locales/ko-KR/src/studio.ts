@@ -222,7 +222,7 @@ export default removeUndefinedLocaleResources({
   'asset-sources.dataset.file.title': '워크스페이스 파일',
   'asset-sources.dataset.image.title': '워크스페이스 이미지',
   /** Accessible label for the button that closes a federated (workbench-brokered) asset source dialog */
-  'asset-sources.federated.dialog.close-label': undefined, // 'Close dialog'
+  'asset-sources.federated.dialog.close-label': '대화 상자 닫기',
   /** Error message shown when a federated (workbench-brokered) asset source view fails to load */
   'asset-sources.federated.error.unavailable':
     '이 자산 소스를 불러오지 못했습니다. 대화 상자를 닫고 다시 시도하세요.',
@@ -473,7 +473,7 @@ export default removeUndefinedLocaleResources({
   /** Default text in shared loader text / spinner lockup */
   'common.loading': '로딩 중',
   /** The description of the reconnecting toast, explaining why documents can't be edited */
-  'common.reconnecting.toast.description': undefined, // 'Documents are read-only until the connection is restored.'
+  'common.reconnecting.toast.description': '연결이 복원될 때까지 문서는 읽기 전용입니다.',
   /** The title of the reconnecting toast */
   'common.reconnecting.toast.title': '연결을 시도하는 중…',
 
@@ -568,7 +568,7 @@ export default removeUndefinedLocaleResources({
    * a variant, in Drafts or in a release, so it says "variant"; "Add to release" is for adding the
    * base document to a release
    */
-  'document-group.create-variant.confirm': undefined, // 'Create variant'
+  'document-group.create-variant.confirm': '베리언트 만들기',
   /** Describes the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
   'document-group.create-variant.description': '<DocumentTitle/>의 새 버전',
   /** Placeholder of the filter input in the variant creation form's pickers */
@@ -628,41 +628,41 @@ export default removeUndefinedLocaleResources({
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': '모두 선택 해제',
   /** An audience row in the versions flyout, detail: when the audience was last edited, for one that was never published ("edited 2 hr ago") */
-  'document-group.flyout.audience.detail.edited': undefined, // 'edited {{date}}'
+  'document-group.flyout.audience.detail.edited': '{{date}} 편집됨',
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
-  'document-group.flyout.audience.detail.in-release': undefined, // 'in {{releaseTitle}}'
+  'document-group.flyout.audience.detail.in-release': '{{releaseTitle}}에 포함',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  'document-group.flyout.audience.detail.more-releases_other': undefined, // '+{{count}} releases'
+  'document-group.flyout.audience.detail.more-releases_other': '+릴리스 {{count}}개',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
-  'document-group.flyout.audience.detail.no-date-set': undefined, // 'no date set'
+  'document-group.flyout.audience.detail.no-date-set': '날짜 미설정',
   /** An audience row in the versions flyout, detail: the audience also has a draft, which does not go out with the scheduled release */
-  'document-group.flyout.audience.detail.unpublished-edits': undefined, // 'unpublished edits'
+  'document-group.flyout.audience.detail.unpublished-edits': '게시되지 않은 편집 내용',
   /** An audience row in the versions flyout, lead: the audience was never published and goes live for the first time when a scheduled release publishes. `date` is the release's publish time */
-  'document-group.flyout.audience.lead.first-publish-scheduled': undefined, // 'First publish scheduled {{date}}'
+  'document-group.flyout.audience.lead.first-publish-scheduled': '최초 게시 예약됨 {{date}}',
   /** An audience row in the versions flyout, lead: nothing is live for this audience yet */
-  'document-group.flyout.audience.lead.not-published-yet': undefined, // 'Not published yet'
+  'document-group.flyout.audience.lead.not-published-yet': '아직 게시되지 않음',
   /** An audience row in the versions flyout, lead: published, nothing pending. `date` is a relative time ("3 wk ago") */
-  'document-group.flyout.audience.lead.published': undefined, // 'Published {{date}}'
+  'document-group.flyout.audience.lead.published': '{{date}} 게시됨',
   /** An audience row in the versions flyout, lead: a draft that is not published yet */
-  'document-group.flyout.audience.lead.unpublished-edits': undefined, // 'Unpublished edits'
+  'document-group.flyout.audience.lead.unpublished-edits': '게시되지 않은 편집 내용',
   /** An audience row in the versions flyout, lead: what is published changes when a scheduled release publishes. `date` is the release's publish time */
-  'document-group.flyout.audience.lead.update-scheduled': undefined, // 'Update scheduled {{date}}'
+  'document-group.flyout.audience.lead.update-scheduled': '업데이트 예약됨 {{date}}',
   /** An audience row in the versions flyout, lead: a published audience has an update in a release with no publish time */
-  'document-group.flyout.audience.lead.update-waiting': undefined, // 'Update waiting in {{releaseTitle}}'
+  'document-group.flyout.audience.lead.update-waiting': '{{releaseTitle}}에서 업데이트 대기 중',
   /** An audience row in the versions flyout, lead: a scheduled release with this audience in it has gone out. `date` is a relative time ("2 hr ago") */
-  'document-group.flyout.audience.lead.updated': undefined, // 'Updated {{date}}'
+  'document-group.flyout.audience.lead.updated': '{{date}} 업데이트됨',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
-  'document-group.flyout.avatars.one': undefined, // '{{displayName}} is editing'
+  'document-group.flyout.avatars.one': '{{displayName}} 님이 편집 중',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  'document-group.flyout.avatars.other_other': undefined, // '{{displayName}} and {{count}} others are editing'
+  'document-group.flyout.avatars.other_other': '{{displayName}} 님 외 {{count}}명이 편집 중',
   /** The accessible name of that count (plural) */
-  'document-group.flyout.footer.hidden-count.aria-label_other': undefined, // '{{count}} more'
+  'document-group.flyout.footer.hidden-count.aria-label_other': '{{count}}개 더 있음',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
-  'document-group.flyout.manage-all-versions': undefined, // 'Manage all versions'
+  'document-group.flyout.manage-all-versions': '모든 버전 관리',
   /** Accessible name of the versions flyout on a document list row */
-  'document-group.flyout.title': undefined, // 'Versions'
+  'document-group.flyout.title': '버전',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  'document-group.marks.label_other': undefined, // '{{count}} versions'
+  'document-group.marks.label_other': '버전 {{count}}개',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
   'document-group.status.more_other': '그 외 버전 {{count}}개',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
@@ -696,9 +696,9 @@ export default removeUndefinedLocaleResources({
   /** Label to show in the document footer indicating that the revision was not found */
   'document-status.revision-not-found': '리비전을 찾을 수 없습니다',
   /** Accessible label of the outline diamond on a document list row: the document has no version for the selected variant, so its status marks describe the Default version. `variant` is the variant's title */
-  'document-status.variant-mark.no-version': undefined, // 'No {{variant}} version, showing Default'
+  'document-status.variant-mark.no-version': '{{variant}} 버전 없음, 기본 버전 표시 중',
   /** Accessible label of the filled diamond on a document list row: the status marks describe the document's version for the selected variant. `variant` is the variant's title */
-  'document-status.variant-mark.version': undefined, // '{{variant}} version'
+  'document-status.variant-mark.version': '{{variant}} 버전',
 
   /** Toast description shown when saving changes is taking longer than expected */
   'document-store.slow-commit.description': '변경 사항이 아직 저장 중입니다.',
@@ -1537,17 +1537,18 @@ export default removeUndefinedLocaleResources({
   /** Title of the banner shown above the login form after the studio logs the user out */
   'login.logged-out.title': '로그아웃되었습니다',
   /** Shown above the authorization server's reason when it refused the sign-in */
-  'login.oauth.authorization-failed': undefined, // 'Couldn\'t sign in'
+  'login.oauth.authorization-failed': '로그인할 수 없습니다',
   /** Reference below the reason the sign-in was refused, with the OAuth error code the authorization server returned (eg `invalid_target`) */
-  'login.oauth.error-code': undefined, // 'Error code: {{code}}'
+  'login.oauth.error-code': '오류 코드: {{code}}',
   /** Shown in place of the authorization server's reason when it refused to sign in to the workspace's project (`invalid_target`) */
-  'login.oauth.invalid-target-hint': undefined, // 'This account doesn\'t have access to this project, or the project doesn\'t allow signing in through this Studio. Sign in with another account, or contact your project admin.'
+  'login.oauth.invalid-target-hint':
+    '이 계정은 이 프로젝트에 접근할 수 없거나, 프로젝트에서 이 Studio를 통한 로그인을 허용하지 않습니다. 다른 계정으로 로그인하거나 프로젝트 관리자에게 문의하세요.',
   /** Button on the login screen of a Studio that signs in with OAuth */
-  'login.oauth.sign-in': undefined, // 'Sign in with Sanity'
+  'login.oauth.sign-in': 'Sanity로 로그인',
   /** Shown above the reason when the Studio could not start signing in with OAuth */
-  'login.oauth.sign-in-failed': undefined, // 'Couldn\'t start signing in'
+  'login.oauth.sign-in-failed': '로그인을 시작할 수 없습니다',
   /** Heading on the login screen of a Studio that signs in with OAuth */
-  'login.oauth.title': undefined, // 'Sign in to continue'
+  'login.oauth.title': '계속하려면 로그인하세요',
 
   /** Unexpected error: `{{error}}` */
   'member-field-error.unexpected-error': '예상치 못한 오류: {{error}}',
@@ -1861,7 +1862,8 @@ export default removeUndefinedLocaleResources({
   /** The toast title that will be shown when the user has a release perspective which is now published */
   'release.toast.published-release.title': "'{{title}}' 릴리스가 게시되었습니다",
   /** The toast title shown when a link selects a release in a studio with content releases off. `{{name}}` is the release id from the link */
-  'release.toast.releases-off-perspective.title': undefined, // 'Releases are off in this studio, so this link opens without its release'
+  'release.toast.releases-off-perspective.title':
+    '이 Studio에서는 릴리스가 꺼져 있으므로 이 링크는 릴리스 없이 열립니다',
   /** Error toast for rescheduling a draft */
   'release.toast.reschedule-scheduled-draft.error':
     '예약된 초안 문서 <strong>{{title}}</strong>의 일정 변경에 실패했습니다: {{error}}',

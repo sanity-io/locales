@@ -203,12 +203,12 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': '릴리스에 문서 추가 오류',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': undefined, // 'bundle'
+  'banners.release.lead.bundle': '번들',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': undefined, // 'release'
+  'banners.release.lead.release': '릴리스',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': '문서는 오직',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -227,9 +227,11 @@ export default removeUndefinedLocaleResources({
   'banners.release.not-in-release':
     '<VersionBadge>{{title}}</VersionBadge> 릴리스에 포함되지 않았습니다.',
   /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
-  'banners.release.not-in-release-scheduled': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge>.'
+  'banners.release.not-in-release-scheduled':
+    '이 문서는 <VersionBadge>{{title}}</VersionBadge>에 포함되어 있지 않습니다.',
   /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
-  'banners.release.not-in-release-yet': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge> yet.'
+  'banners.release.not-in-release-yet':
+    '이 문서는 아직 <VersionBadge>{{title}}</VersionBadge>에 포함되어 있지 않습니다.',
   /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
   'banners.release.waiting.description':
     '릴리스에 문서가 추가될 때까지 잠시만 기다려 주십시오. 몇 초 이상 걸리지 않을 것입니다.',
@@ -250,11 +252,11 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': '변형 만들기',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': undefined, // 'Back to Default'
+  'banners.variant.action.back-to-default': '기본으로 돌아가기',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': undefined, // 'Open release'
+  'banners.variant.action.open-release': '릴리스 열기',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
-  'banners.variant.action.switch-to-drafts': undefined, // 'Switch to Drafts'
+  'banners.variant.action.switch-to-drafts': '초안으로 전환',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
    * @deprecated no longer in use
@@ -262,7 +264,7 @@ export default removeUndefinedLocaleResources({
   'banners.variant.definition-not-found':
     '선택한 변형 <VariantName>{{name}}</VariantName>을(를) 찾을 수 없습니다.',
   /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
-  'banners.variant.definition-not-found-unknown': undefined, // 'The selected variant no longer exists.'
+  'banners.variant.definition-not-found-unknown': '선택한 변형이 더 이상 존재하지 않습니다.',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description': '변형에 문서를 추가하는 중 오류가 발생했습니다: {{message}}',
   /** Toast title in case an error occurs when adding a document to a variant */
@@ -271,9 +273,9 @@ export default removeUndefinedLocaleResources({
    * Added after the variant banner's sentence while the document inventory is open: the banner
    * drops its own Create variant action and points to the inventory's instead
    */
-  'banners.variant.finish-in-document-inventory': undefined, // 'Finish creating it in the document inventory.'
+  'banners.variant.finish-in-document-inventory': '문서 인벤토리에서 생성을 완료하세요.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
-  'banners.variant.lead.variant': undefined, // 'variant'
+  'banners.variant.lead.variant': '변형',
   /**
    * The text for the banner that appears when a document is not in the selected variant
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
@@ -285,28 +287,38 @@ export default removeUndefinedLocaleResources({
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
    */
-  'banners.variant.not-in-variant-drafts': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-drafts':
+    '이 문서에는 아직 <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 초안이 없습니다. 편집을 시작하려면 초안을 만드세요.',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
-  'banners.variant.not-in-variant-locked-release': undefined, // 'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.'
+  'banners.variant.not-in-variant-locked-release':
+    '예약된 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>은(는) 잠겨 있습니다. <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 버전을 추가하려면 예약을 취소하세요.',
   /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
-  'banners.variant.not-in-variant-published': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-published':
+    '이 문서에는 아직 <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 게시된 버전이 없습니다. 편집을 시작하려면 버전을 만드세요.',
   /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
-  'banners.variant.not-in-variant-published-create-in-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.'
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    '이 문서에는 아직 <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 게시된 버전이 없습니다. 편집을 시작하려면 <DraftsBadge>{{draftsTitle}}</DraftsBadge>에서 만드세요.',
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
-  'banners.variant.not-in-variant-published-switch-to-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.'
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    '이 문서에는 아직 <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 게시된 버전이 없습니다. 초안은 <DraftsBadge>{{draftsTitle}}</DraftsBadge>에 있습니다.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the pointer to the
    * document inventory while the inventory is open
    */
-  'banners.variant.statement.no-draft': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-draft':
+    '이 문서에는 아직 <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 초안이 없습니다.',
   /** The variant banner's sentence in Published without its instruction, followed by the pointer to the document inventory while the inventory is open */
-  'banners.variant.statement.no-published-version': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-published-version':
+    '이 문서에는 아직 <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 게시된 버전이 없습니다.',
   /** The variant banner in an open release (at a time, not yet scheduled): its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version':
+    '이 문서에는 아직 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>에 <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 버전이 없습니다.',
   /** The variant banner in an ASAP release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-asap':
+    '이 문서에는 아직 ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>에 <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 버전이 없습니다.',
   /** The variant banner in an undecided release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-undecided':
+    '이 문서에는 아직 미정 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>에 <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 버전이 없습니다.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     '문서가 변형에 추가되는 동안 잠시 기다려 주세요. 몇 초 이상 걸리지 않을 것입니다.',
@@ -534,13 +546,13 @@ export default removeUndefinedLocaleResources({
   /** Label of the releases menu trigger in the document header when no release is selected */
   'document-panel-navigation.releases.button.text': '릴리스',
   /** Placeholder of the search field in the releases menu of the document header */
-  'document-panel-navigation.releases.filter-placeholder': undefined, // 'Search releases…'
+  'document-panel-navigation.releases.filter-placeholder': '릴리스 검색…',
   /** A scheduled release in the releases menu of the document header: its title and publish date */
   'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
   /** Section header listing the releases the document can be added to, when it is in none yet */
-  'document-panel-navigation.releases.section.add-to': undefined, // 'Add this document to'
+  'document-panel-navigation.releases.section.add-to': '이 문서를 추가할 위치',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
-  'document-panel-navigation.releases.section.add-to-more': undefined, // 'Add to more releases'
+  'document-panel-navigation.releases.section.add-to-more': '다른 릴리스에 추가',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
@@ -560,13 +572,13 @@ export default removeUndefinedLocaleResources({
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': '예약된 초안',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
-  'document-panel-navigation.scheduled-drafts.filter-placeholder': undefined, // 'Search scheduled drafts…'
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': '예약된 초안 검색…',
   /** Section header listing the dates the scheduled drafts of the document go out */
   'document-panel-navigation.scheduled-drafts.section.scheduled-for': '예약 시간:',
   /** Label of the variants menu trigger in the document header when no variant is selected */
   'document-panel-navigation.variants.button.text': '변형',
   /** Placeholder of the search field in the variants menu of the document header */
-  'document-panel-navigation.variants.filter-placeholder': undefined, // 'Search variant definitions…'
+  'document-panel-navigation.variants.filter-placeholder': '변형 정의 검색…',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
