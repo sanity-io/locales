@@ -80,7 +80,8 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'A intervenit o eroare la încărcarea comentariilor',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text':
+    'Comentariile nu sunt disponibile momentan. Încercați din nou mai târziu.',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': 'Mergi la câmpul {{field}}',
