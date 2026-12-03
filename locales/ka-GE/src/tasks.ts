@@ -85,7 +85,7 @@ export default removeUndefinedLocaleResources({
     'აქ გამოჩნდება დავალებები, რომლებზეც ხართ გამოწერილი',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': 'შემსრულებელი არ არის',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'მიუნიჭებელი',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -113,9 +113,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'შეცვალეთ სტატუსი',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': 'შესრულებულია',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': 'გასაკეთებელი',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'წაშალეთ მიზნის შინაარსი',
   /** The text used in the target input when encountering a schema error */
@@ -125,7 +125,7 @@ export default removeUndefinedLocaleResources({
   /** The placeholder text for the title input */
   'form.input.title.placeholder': 'დავალების სათაური',
   /** The status error message presented when creating a task did not complete in time */
-  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
+  'form.status.error.creation-failed': 'დავალების შექმნა ვერ მოხერხდა, გთხოვთ, სცადოთ ხელახლა',
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': 'სათაურის მითითება საჭიროა',
   /** The status message upon successful creation of a task */
@@ -163,13 +163,13 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'დრაფტები',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': 'უსათაურო',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'გახსენით დავალებები',
   /** Title of the Tasks panel   */
   'panel.title': 'დავალებები',
   /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
-  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
+  'panel.unavailable.text': 'დავალებები ამჟამად მიუწვდომელია. სცადეთ მოგვიანებით.',
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': 'დანიშნული',
