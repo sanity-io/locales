@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.37
+
+### Patch Changes
+
+- [#1952](https://github.com/sanity-io/locales/pull/1952) [`4f87660`](https://github.com/sanity-io/locales/commit/4f87660624a6341883695a5ab5dd25ba67acf4cb) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - Automated translation updates
+
+- [#2077](https://github.com/sanity-io/locales/pull/2077) [`7864ea4`](https://github.com/sanity-io/locales/commit/7864ea4f59f4eb0a0ccb8faa163a39b3c410a91d) Thanks [@stipsan](https://github.com/stipsan)! - Add missing Italian translations for asset sources, array and portable text inputs, document presence, published document banners and singleton documents
+
+- [#2069](https://github.com/sanity-io/locales/pull/2069) [`f064a8e`](https://github.com/sanity-io/locales/commit/f064a8eff81312017785811179d22e625bc0ed22) Thanks [@stipsan](https://github.com/stipsan)! - Re-translate machine translations that never had a human review
+
 ## 1.1.36
 
 ### Patch Changes

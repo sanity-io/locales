@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.34
+
+### Patch Changes
+
+- [#1944](https://github.com/sanity-io/locales/pull/1944) [`6531c01`](https://github.com/sanity-io/locales/commit/6531c01dd87a7d5714371ac7779b191901e68806) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - Automated translation updates
+
+- [#2069](https://github.com/sanity-io/locales/pull/2069) [`f064a8e`](https://github.com/sanity-io/locales/commit/f064a8eff81312017785811179d22e625bc0ed22) Thanks [@stipsan](https://github.com/stipsan)! - Re-translate machine translations that never had a human review
+
 ## 1.0.33
 
 ### Patch Changes
