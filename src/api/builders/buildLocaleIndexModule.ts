@@ -1,4 +1,4 @@
-import {isRecord, type LocaleDefinition} from 'sanity'
+import type {LocaleDefinition} from 'sanity'
 
 import {weekInfoSchema} from '../../schemas'
 import type {Locale} from '../../types'
@@ -58,7 +58,7 @@ function getWeekInfo(forLocale: Locale): LocaleDefinition['weekInfo'] {
   let info: unknown = {}
   if ('getWeekInfo' in locale && typeof locale.getWeekInfo === 'function') {
     info = locale.getWeekInfo()
-  } else if ('weekInfo' in locale && isRecord(locale.weekInfo)) {
+  } else if ('weekInfo' in locale) {
     info = locale.weekInfo
   }
 
