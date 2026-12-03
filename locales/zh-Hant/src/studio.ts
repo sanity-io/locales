@@ -25,17 +25,19 @@ export default removeUndefinedLocaleResources({
   /** "Current version" header in version info dialog  */
   'about-dialog.version-info.current-version.header': '當前版本',
   /** Deprecation warning in About-dialog: the running (or pinned) version is deprecated */
-  'about-dialog.version-info.deprecated.current': undefined, // 'v{{version}} has been deprecated and should no longer be used.'
+  'about-dialog.version-info.deprecated.current': 'v{{version}} 已被棄用，不應再使用。',
   /** Deprecation warning in About-dialog: header */
-  'about-dialog.version-info.deprecated.header': undefined, // 'Deprecated version'
+  'about-dialog.version-info.deprecated.header': '已棄用的版本',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
-  'about-dialog.version-info.deprecated.next-step.pinned': undefined, // 'This Studio is pinned to a deprecated version. Choose a different version in Manage.'
+  'about-dialog.version-info.deprecated.next-step.pinned':
+    '此 Studio 已固定於已棄用的版本。請在 Manage 中選擇其他版本。',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
-  'about-dialog.version-info.deprecated.next-step.upgrade': undefined, // 'Update the sanity package to a newer version and redeploy the Studio.'
+  'about-dialog.version-info.deprecated.next-step.upgrade':
+    '請將 sanity 套件更新至較新版本，並重新部署 Studio。',
   /** Deprecation warning in About-dialog: link to the upgrade guide for studios that are not auto-updating */
-  'about-dialog.version-info.deprecated.next-step.upgrade.learn-how': undefined, // 'Learn how to update'
+  'about-dialog.version-info.deprecated.next-step.upgrade.learn-how': '了解如何更新',
   /** Deprecation warning in About-dialog: the reason given when the version was deprecated */
-  'about-dialog.version-info.deprecated.reason': undefined, // 'Reason: {{reason}}'
+  'about-dialog.version-info.deprecated.reason': '原因：{{reason}}',
   /** @deprecated "How to upgrade" link text */
   'about-dialog.version-info.how-to-upgrade': '立即更新',
   /** "Latest version" header in version info dialog */
@@ -50,7 +52,7 @@ export default removeUndefinedLocaleResources({
   /** "Reload to update"-tooltip when auto updates is enabled and a new version is available */
   'about-dialog.version-info.reload-to-update': '重新載入 Studio 以更新',
   /** "Deprecated" tooltip in About-dialog */
-  'about-dialog.version-info.tooltip.deprecated': undefined, // 'Deprecated'
+  'about-dialog.version-info.tooltip.deprecated': '已棄用',
   /** "Development" tooltip in About-dialog */
   'about-dialog.version-info.tooltip.development': '開發',
   /** "New version available" tooltip in About-dialog */
@@ -136,11 +138,11 @@ export default removeUndefinedLocaleResources({
   /** Select asset dialog select-button */
   'asset-source.dialog.button.select': '選擇',
   /** Fallback title of the select asset dialog for files, when the input provides none */
-  'asset-source.dialog.default-title_file': undefined, // 'Select file'
+  'asset-source.dialog.default-title_file': '選取檔案',
   /** Fallback title of the select asset dialog for images, when the input provides none */
-  'asset-source.dialog.default-title_image': undefined, // 'Select image'
+  'asset-source.dialog.default-title_image': '選取圖片',
   /** Fallback title of the select asset dialog for videos, when the input provides none */
-  'asset-source.dialog.default-title_video': undefined, // 'Select video'
+  'asset-source.dialog.default-title_video': '選取影片',
   /** Keys shared between both image asset source and file asset source */
   /** Insert asset error */
   'asset-source.dialog.insert-asset-error': '插入資產時出錯。請查看主控台以取得更多資訊。',
@@ -197,15 +199,15 @@ export default removeUndefinedLocaleResources({
   'asset-sources.common.uploader.upload-failed.description': '請查看主控台以取得更多資訊。',
   'asset-sources.common.uploader.upload-failed.title': '上傳失敗',
   /** Warning shown when an uploaded file already exists in the selected asset source */
-  'asset-sources.common.warning.file-already-exist.description': undefined, // 'Using the existing file found in this source.'
-  'asset-sources.common.warning.file-already-exist.title': undefined, // 'File: \'{{filename}}\' already exists'
+  'asset-sources.common.warning.file-already-exist.description': '使用此來源中已存在的檔案。',
+  'asset-sources.common.warning.file-already-exist.title': "檔案：'{{filename}}' 已存在",
   /** Menu Items for Dataset Asset Source (will be replaced with workspace name by default) */
   'asset-sources.dataset.file.title': '工作區檔案',
   'asset-sources.dataset.image.title': '工作區圖片',
   /** Accessible label for the button that closes a federated (workbench-brokered) asset source dialog */
-  'asset-sources.federated.dialog.close-label': undefined, // 'Close dialog'
+  'asset-sources.federated.dialog.close-label': '關閉對話框',
   /** Error message shown when a federated (workbench-brokered) asset source view fails to load */
-  'asset-sources.federated.error.unavailable': undefined, // 'This asset source failed to load. Close the dialog and try again.'
+  'asset-sources.federated.error.unavailable': '此素材來源載入失敗。請關閉對話框後再試一次。',
   /** Error messages for the Media Library Asset Source  */
   'asset-sources.media-library.error.library-could-not-be-resolved':
     '嘗試解析此項目的 Media Library 時出了些問題。',
@@ -224,16 +226,16 @@ export default removeUndefinedLocaleResources({
   /** Title for the open in source dialog */
   'asset-sources.media-library.open-in-source-dialog.title': '編輯資產',
   /** Fallback title of the Media Library select dialog for files, when the input provides none */
-  'asset-sources.media-library.select-dialog.title_file': undefined, // 'Selecting file for {{targetTitle}}'
+  'asset-sources.media-library.select-dialog.title_file': '為 {{targetTitle}} 選取檔案',
   /** Fallback title of the Media Library select dialog for images, when the input provides none */
-  'asset-sources.media-library.select-dialog.title_image': undefined, // 'Selecting image for {{targetTitle}}'
+  'asset-sources.media-library.select-dialog.title_image': '為 {{targetTitle}} 選取圖片',
   /** Fallback title of the Media Library select dialog for videos, when the input provides none */
-  'asset-sources.media-library.select-dialog.title_video': undefined, // 'Selecting video for {{targetTitle}}'
+  'asset-sources.media-library.select-dialog.title_video': '為 {{targetTitle}} 選取影片',
   /** Title for the upload dialog (component mode) */
   'asset-sources.media-library.upload-dialog.title': '上傳至 Media Library',
 
   /** Banner shown on a document when the selected release has been archived */
-  'banners.archived-release-banner.text': undefined, // 'The \'<strong>{{title}}</strong>\' release has been archived.'
+  'banners.archived-release-banner.text': '「<strong>{{title}}</strong>」release 已被封存。',
   /** Label when a release has been deleted by a different user */
   'banners.deleted-bundle-banner.text': '「<strong>{{title}}</strong>」發布已被刪除。',
 
@@ -437,16 +439,16 @@ export default removeUndefinedLocaleResources({
   /** Default text in shared loader text / spinner lockup */
   'common.loading': '讀取中',
   /** The description of the reconnecting toast, explaining why documents can't be edited */
-  'common.reconnecting.toast.description': undefined, // 'Documents are read-only until the connection is restored.'
+  'common.reconnecting.toast.description': '在連線恢復之前，文件為唯讀。',
   /** The title of the reconnecting toast */
   'common.reconnecting.toast.title': '嘗試連線中…',
 
   /** Tooltip when a variant has more than one condition that is not in the configured list. */
-  'conditions.mismatch.multiple': undefined, // 'This variant uses conditions that are no longer configured. Edit the variant to fix it.'
+  'conditions.mismatch.multiple': '此變體使用了已不在設定中的條件。請編輯該變體以修正。',
   /** Tooltip when a stored condition key is not in the configured list. */
-  'conditions.mismatch.unknown-key': undefined, // 'The condition "{{key}}" is not in the configured list. Edit the variant to fix it.'
+  'conditions.mismatch.unknown-key': '條件「{{key}}」不在已設定的清單中。請編輯該變體以修正。',
   /** Tooltip when a stored condition value is not in the configured list for that key. */
-  'conditions.mismatch.unknown-value': undefined, // 'The value "{{value}}" is not valid for "{{key}}". Edit the variant to fix it.'
+  'conditions.mismatch.unknown-value': '值「{{value}}」對「{{key}}」無效。請編輯該變體以修正。',
 
   /** --- Configuration issues --- */
   /** Default label text on configuration issues button */
@@ -513,33 +515,33 @@ export default removeUndefinedLocaleResources({
   /** The text of the action that opens the variant creation form from the document group inventory */
   'document-group.create-variant': '建立版本',
   /** Describes the variant creation form's picker for the version the new variant starts from */
-  'document-group.create-variant.base-description': undefined, // 'What it starts from'
+  'document-group.create-variant.base-description': '起始來源',
   /** The label of the variant creation form's picker for the version the new variant starts from */
-  'document-group.create-variant.base-label': undefined, // 'Document'
+  'document-group.create-variant.base-label': '文件',
   /** An option of the variant creation form's picker for the version to start from, while Content Variants is switched on: the version's variant and the draft, release or published bundle it is in */
-  'document-group.create-variant.base-option': undefined, // '{{variantName}} · {{bundleName}}'
+  'document-group.create-variant.base-option': '{{variantName}} · {{bundleName}}',
   /** The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created */
-  'document-group.create-variant.base-option-nearest': undefined, // 'Nearest version'
+  'document-group.create-variant.base-option-nearest': '最接近的版本',
   /** The text of the button that closes the variant creation form without creating anything */
-  'document-group.create-variant.cancel-button.text': undefined, // 'Cancel'
+  'document-group.create-variant.cancel-button.text': '取消',
   /**
    * Title of the variant creation form and the text of its confirm button. The form always creates
    * a variant, in Drafts or in a release, so it says "variant"; "Add to release" is for adding the
    * base document to a release
    */
-  'document-group.create-variant.confirm': undefined, // 'Create variant'
+  'document-group.create-variant.confirm': '建立變體',
   /** Describes the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
-  'document-group.create-variant.description': undefined, // 'A new variant of <DocumentTitle/>'
+  'document-group.create-variant.description': '<DocumentTitle/> 的新變體',
   /** Placeholder of the filter input in the variant creation form's pickers */
-  'document-group.create-variant.filter-placeholder': undefined, // 'Search…'
+  'document-group.create-variant.filter-placeholder': '搜尋…',
   /** Describes the variant creation form's picker for the draft or release to create the variant in */
-  'document-group.create-variant.target-description': undefined, // 'Where it lives'
+  'document-group.create-variant.target-description': '存放位置',
   /** The label of the variant creation form's picker for the draft or release to create the variant in */
-  'document-group.create-variant.target-label': undefined, // 'Target'
+  'document-group.create-variant.target-label': '目標',
   /** Describes the variant creation form's picker for the variant definition to create */
-  'document-group.create-variant.variant-description': undefined, // 'Who sees this variant'
+  'document-group.create-variant.variant-description': '誰會看到此變體',
   /** The label of the variant creation form's picker for the variant definition to create */
-  'document-group.create-variant.variant-label': undefined, // 'Variant'
+  'document-group.create-variant.variant-label': '變體',
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action */
   'document-group.delete.cancel-button.text': '取消',
   /** Used in `document-group.delete.cdr-summary.title` */
@@ -562,7 +564,7 @@ export default removeUndefinedLocaleResources({
   /** The header for the project ID column in the list of cross-dataset references found */
   'document-group.delete.cdr-table.project-id.label': '專案 ID',
   /** The label given to the delete action */
-  'document-group.delete.confirm-button.text': undefined, // 'Delete'
+  'document-group.delete.confirm-button.text': '刪除',
   /** The message shown after deletion fails */
   'document-group.delete.error.message': '嘗試刪除此文件時發生錯誤。這通常表示有其他文件參照了它。',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
@@ -583,55 +585,55 @@ export default removeUndefinedLocaleResources({
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
   'document-group.delete.title_other': '刪除 {{count}} 個{{subject}}',
   /** The label for the action that clears every selected variant in the document group inventory */
-  'document-group.deselect-all': undefined, // 'Deselect all'
+  'document-group.deselect-all': '取消全選',
   /** An audience row in the versions flyout, detail: when the audience was last edited, for one that was never published ("edited 2 hr ago") */
-  'document-group.flyout.audience.detail.edited': undefined, // 'edited {{date}}'
+  'document-group.flyout.audience.detail.edited': '編輯於 {{date}}',
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
-  'document-group.flyout.audience.detail.in-release': undefined, // 'in {{releaseTitle}}'
+  'document-group.flyout.audience.detail.in-release': '在 {{releaseTitle}} 中',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  'document-group.flyout.audience.detail.more-releases_other': undefined, // '+{{count}} releases'
+  'document-group.flyout.audience.detail.more-releases_other': '+{{count}} 個發佈',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
-  'document-group.flyout.audience.detail.no-date-set': undefined, // 'no date set'
+  'document-group.flyout.audience.detail.no-date-set': '未設定日期',
   /** An audience row in the versions flyout, detail: the audience also has a draft, which does not go out with the scheduled release */
-  'document-group.flyout.audience.detail.unpublished-edits': undefined, // 'unpublished edits'
+  'document-group.flyout.audience.detail.unpublished-edits': '未發布的編輯',
   /** An audience row in the versions flyout, lead: the audience was never published and goes live for the first time when a scheduled release publishes. `date` is the release's publish time */
-  'document-group.flyout.audience.lead.first-publish-scheduled': undefined, // 'First publish scheduled {{date}}'
+  'document-group.flyout.audience.lead.first-publish-scheduled': '已排定首次發布時間:{{date}}',
   /** An audience row in the versions flyout, lead: nothing is live for this audience yet */
-  'document-group.flyout.audience.lead.not-published-yet': undefined, // 'Not published yet'
+  'document-group.flyout.audience.lead.not-published-yet': '尚未發布',
   /** An audience row in the versions flyout, lead: published, nothing pending. `date` is a relative time ("3 wk ago") */
-  'document-group.flyout.audience.lead.published': undefined, // 'Published {{date}}'
+  'document-group.flyout.audience.lead.published': '發布於 {{date}}',
   /** An audience row in the versions flyout, lead: a draft that is not published yet */
-  'document-group.flyout.audience.lead.unpublished-edits': undefined, // 'Unpublished edits'
+  'document-group.flyout.audience.lead.unpublished-edits': '未發布的編輯',
   /** An audience row in the versions flyout, lead: what is published changes when a scheduled release publishes. `date` is the release's publish time */
-  'document-group.flyout.audience.lead.update-scheduled': undefined, // 'Update scheduled {{date}}'
+  'document-group.flyout.audience.lead.update-scheduled': '已排定更新時間:{{date}}',
   /** An audience row in the versions flyout, lead: a published audience has an update in a release with no publish time */
-  'document-group.flyout.audience.lead.update-waiting': undefined, // 'Update waiting in {{releaseTitle}}'
+  'document-group.flyout.audience.lead.update-waiting': '更新正在 {{releaseTitle}} 中等待',
   /** An audience row in the versions flyout, lead: a scheduled release with this audience in it has gone out. `date` is a relative time ("2 hr ago") */
-  'document-group.flyout.audience.lead.updated': undefined, // 'Updated {{date}}'
+  'document-group.flyout.audience.lead.updated': '更新於 {{date}}',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
-  'document-group.flyout.avatars.one': undefined, // '{{displayName}} is editing'
+  'document-group.flyout.avatars.one': '{{displayName}} 正在編輯',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  'document-group.flyout.avatars.other_other': undefined, // '{{displayName}} and {{count}} others are editing'
+  'document-group.flyout.avatars.other_other': '{{displayName}} 和其他 {{count}} 人正在編輯',
   /** The accessible name of that count (plural) */
-  'document-group.flyout.footer.hidden-count.aria-label_other': undefined, // '{{count}} more'
+  'document-group.flyout.footer.hidden-count.aria-label_other': '還有 {{count}} 個',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
-  'document-group.flyout.manage-all-versions': undefined, // 'Manage all versions'
+  'document-group.flyout.manage-all-versions': '管理所有版本',
   /** Accessible name of the versions flyout on a document list row */
-  'document-group.flyout.title': undefined, // 'Versions'
+  'document-group.flyout.title': '版本',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  'document-group.marks.label_other': undefined, // '{{count}} versions'
+  'document-group.marks.label_other': '{{count}} 個版本',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
-  'document-group.status.more_other': undefined, // 'and {{count}} more versions'
+  'document-group.status.more_other': '以及另外 {{count}} 個版本',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.variant_other': '變體',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.version_other': '版本',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
-  'document-group.version.served': undefined, // 'Served'
+  'document-group.version.served': '已提供',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
-  'document-group.version.served-instead': undefined, // 'Served instead'
+  'document-group.version.served-instead': '改為提供',
   /** The tooltip for the badges that indicate which version in the document group is served for the selected perspective and variant */
-  'document-group.version.served.tooltip': undefined, // 'A visitor matching the selected perspective will see this version.'
+  'document-group.version.served.tooltip': '符合所選 perspective 的訪客將會看到此版本。',
 
   /** Label to show in the document footer indicating the creation date of the document */
   'document-status.created': '創建於 {{date}}',
@@ -652,9 +654,9 @@ export default removeUndefinedLocaleResources({
   /** Label to show in the document footer indicating that the revision was not found */
   'document-status.revision-not-found': '未找到修訂版',
   /** Accessible label of the outline diamond on a document list row: the document has no version for the selected variant, so its status marks describe the Default version. `variant` is the variant's title */
-  'document-status.variant-mark.no-version': undefined, // 'No {{variant}} version, showing Default'
+  'document-status.variant-mark.no-version': '沒有 {{variant}} 版本,顯示預設版本',
   /** Accessible label of the filled diamond on a document list row: the status marks describe the document's version for the selected variant. `variant` is the variant's title */
-  'document-status.variant-mark.version': undefined, // '{{variant}} version'
+  'document-status.variant-mark.version': '{{variant}} 版本',
 
   /** Toast description shown when saving changes is taking longer than expected */
   'document-store.slow-commit.description': '您的變更仍在儲存中。',
@@ -780,7 +782,7 @@ export default removeUndefinedLocaleResources({
   /** Information for what studio version the current studio is running */
   'help-resources.studio-version': 'Sanity Studio 版本 {{studioVersion}}',
   /** Subtitle for the studio version menu item when the running or pinned version is deprecated */
-  'help-resources.studio-version-deprecated': undefined, // 'v{{version}} is deprecated'
+  'help-resources.studio-version-deprecated': 'v{{version}} 已棄用',
   /** Title for help and resources menus */
   'help-resources.title': '幫助與資源',
   /** Label for studio's which are up to date */
@@ -789,7 +791,7 @@ export default removeUndefinedLocaleResources({
   'help-resources.version': 'v{{version}}',
 
   /** Accessibility label for the close button of the incoming references inspector */
-  'incoming-references.close-button-aria-label': undefined, // 'Close incoming references'
+  'incoming-references.close-button-aria-label': '關閉傳入參照',
   /**Incoming references inspector title */
   'incoming-references.title': '傳入的參考',
 
@@ -831,16 +833,17 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': '移除',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_other': undefined, // 'Show all {{count}} items'
+  'inputs.array.action.show-all-items_other': '顯示全部 {{count}} 個項目',
   /** Label for collapsing an expanded array back to a limited number of items */
-  'inputs.array.action.show-fewer-items': undefined, // 'Show fewer items'
+  'inputs.array.action.show-fewer-items': '顯示較少項目',
   /** Label for viewing the item of a specific type, eg "View Person" */
   'inputs.array.action.view': '查看{{itemTypeTitle}}',
   /** Error description for the array item tooltip that explains that the current item can still be moved or deleted but not edited since the schema definition is not found */
   'inputs.array.error.can-delete-but-no-edit-description':
     '您仍然可以移動或刪除此項目，但由於找不到其類型的架構定義，因此無法編輯。',
   /** Error description for toast when array could not resolve the initial value */
-  'inputs.array.error.cannot-resolve-initial-value-description': undefined, // 'Unable to resolve initial value for type: {{schemaTypeTitle}}: {{errorMessage}}.'
+  'inputs.array.error.cannot-resolve-initial-value-description':
+    '無法解析類型的初始值:{{schemaTypeTitle}}:{{errorMessage}}。',
   /** Error label for toast when array could not resolve the initial value */
   'inputs.array.error.cannot-resolve-initial-value-title':
     '無法為類型解析初始值：{{schemaTypeTitle}}：{{errorMessage}}。',
@@ -1237,13 +1240,13 @@ export default removeUndefinedLocaleResources({
   /** Label for the table menu item that selects the whole table */
   'inputs.portable-text.table.select-table': '選取表格',
   /** Tooltip on text whose annotation type is not defined in the schema */
-  'inputs.portable-text.unknown-value.annotation': undefined, // 'Annotation not defined in the schema: {{name}}'
+  'inputs.portable-text.unknown-value.annotation': '結構描述中未定義此註解:{{name}}',
   /** Tooltip on a block whose list type is not defined in the schema */
-  'inputs.portable-text.unknown-value.list-item': undefined, // 'List type not defined in the schema: {{name}}'
+  'inputs.portable-text.unknown-value.list-item': '結構描述中未定義此清單類型:{{name}}',
   /** Tooltip on text carrying a mark that is not defined in the schema */
-  'inputs.portable-text.unknown-value.mark': undefined, // 'Mark not defined in the schema: {{name}}'
+  'inputs.portable-text.unknown-value.mark': '結構描述中未定義此標記:{{name}}',
   /** Tooltip on a block whose style is not defined in the schema */
-  'inputs.portable-text.unknown-value.style': undefined, // 'Style not defined in the schema: {{name}}'
+  'inputs.portable-text.unknown-value.style': '結構描述中未定義此樣式:{{name}}',
   /** Label for action to clear the current value of the reference field */
   'inputs.reference.action.clear': '清除',
   /** Label for action to copy the current item (used within arrays) */
@@ -1447,35 +1450,36 @@ export default removeUndefinedLocaleResources({
   /** Title of the banner shown above the login form after the studio logs the user out */
   'login.logged-out.title': '您已登出',
   /** Shown above the authorization server's reason when it refused the sign-in */
-  'login.oauth.authorization-failed': undefined, // 'Couldn\'t sign in'
+  'login.oauth.authorization-failed': '無法登入',
   /** Reference below the reason the sign-in was refused, with the OAuth error code the authorization server returned (eg `invalid_target`) */
-  'login.oauth.error-code': undefined, // 'Error code: {{code}}'
+  'login.oauth.error-code': '錯誤代碼:{{code}}',
   /** Shown in place of the authorization server's reason when it refused to sign in to the workspace's project (`invalid_target`) */
-  'login.oauth.invalid-target-hint': undefined, // 'This account doesn\'t have access to this project, or the project doesn\'t allow signing in through this Studio. Sign in with another account, or contact your project admin.'
+  'login.oauth.invalid-target-hint':
+    '此帳戶無權存取此專案,或該專案不允許透過此 Studio 登入。請使用其他帳戶登入,或聯絡您的專案管理員。',
   /** Button on the login screen of a Studio that signs in with OAuth */
-  'login.oauth.sign-in': undefined, // 'Sign in with Sanity'
+  'login.oauth.sign-in': '使用 Sanity 登入',
   /** Shown above the reason when the Studio could not start signing in with OAuth */
-  'login.oauth.sign-in-failed': undefined, // 'Couldn\'t start signing in'
+  'login.oauth.sign-in-failed': '無法開始登入',
   /** Heading on the login screen of a Studio that signs in with OAuth */
-  'login.oauth.title': undefined, // 'Sign in to continue'
+  'login.oauth.title': '登入以繼續',
 
   /** Unexpected error: `{{error}}` */
   'member-field-error.unexpected-error': '意外錯誤：{{error}}',
 
   /** Message shown in the releases and variants menus when the filter matches nothing. `{{filter}}` is the query. */
-  'navbar.filter.no-matches': undefined, // 'Nothing matches "{{filter}}"'
+  'navbar.filter.no-matches': '沒有符合「{{filter}}」的項目',
   /** Default option label when no variant is selected. */
-  'navbar.variant.default': undefined, // 'Default'
+  'navbar.variant.default': '預設',
   /** Placeholder for the variant filter input in the dropdown. */
-  'navbar.variant.filter-placeholder': undefined, // 'Find audience'
+  'navbar.variant.filter-placeholder': '尋找受眾',
   /** New audience option label for the menu item dropdown in the variants selection menu. */
-  'navbar.variant.menu.new-audience': undefined, // 'New audience'
+  'navbar.variant.menu.new-audience': '新增受眾',
   /** View all option label for the menu item dropdown in the variants selection menu. */
-  'navbar.variant.menu.view-all': undefined, // 'View all'
+  'navbar.variant.menu.view-all': '檢視全部',
   /** Tooltip for the link that opens an audience's page from the variants selection menu. */
-  'navbar.variant.menu.view-variant': undefined, // 'View audience'
+  'navbar.variant.menu.view-variant': '檢視受眾',
   /** Accessible label for the link that opens an audience's page from the variants selection menu. */
-  'navbar.variant.menu.view-variant-aria-label': undefined, // 'View audience {{title}}'
+  'navbar.variant.menu.view-variant-aria-label': '檢視受眾 {{title}}',
 
   /** Text shown in warning when browser is using HTTP1 to communicate with the Sanity API */
   'network-check.slow-protocol-warning.description':
@@ -1483,7 +1487,7 @@ export default removeUndefinedLocaleResources({
   /** Text for link that takes the user to the Sanity documentation to learn more about the HTTP1 issue */
   'network-check.slow-protocol-warning.learn-more-button.text': '了解更多',
   /** Tooltip for the link that takes the user to the Sanity documentation about the HTTP1 issue */
-  'network-check.slow-protocol-warning.learn-more-button.tooltip': undefined, // 'Opens the Sanity documentation in a new tab'
+  'network-check.slow-protocol-warning.learn-more-button.tooltip': '在新分頁中開啟 Sanity 文件',
   /** Text for link that takes the user to the Sanity documentation to learn more about the HTTP1 issue */
   'network-check.slow-protocol-warning.snooze-button.text': '本次會話不再顯示',
   /** Title text for the warning dialog when browser is using HTTP1 to communicate with the Sanity API */
@@ -1522,7 +1526,7 @@ export default removeUndefinedLocaleResources({
   'package-version.new-package-available.title': 'Sanity Studio 已準備好更新！',
 
   /** Accessible name and tooltip for the button that clears the selected global perspective */
-  'perspective.action.clear': undefined, // 'Clear selection'
+  'perspective.action.clear': '清除選取',
 
   /** Label for action to invite members to the current studio project */
   'presence.action.manage-members': '管理成員',
@@ -1537,11 +1541,11 @@ export default removeUndefinedLocaleResources({
   /** Tooltip content text for presence menu button */
   'presence.tooltip-content': '誰在這裡',
   /** Tooltip text for document previews when one user is editing the document in a release */
-  'presence.tooltip.one': undefined, // '{{displayName}} is editing this document in the "{{releaseTitle}}" release right now'
+  'presence.tooltip.one': '{{displayName}} 目前正在「{{releaseTitle}}」release 中編輯此文件',
   /** Tooltip text for document previews when one user is editing a published or draft document */
-  'presence.tooltip.one-without-release': undefined, // '{{displayName}} is editing this document right now'
+  'presence.tooltip.one-without-release': '{{displayName}} 目前正在編輯此文件',
   /** Release title used in the document preview presence tooltip when the release has no title */
-  'presence.tooltip.untitled-release': undefined, // 'Untitled'
+  'presence.tooltip.untitled-release': '未命名',
 
   /** Fallback title shown when a preview does not provide a title */
   'preview.default.title-fallback': '無標題',
@@ -1551,7 +1555,7 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': '當前正在上傳的圖片',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
-  'relative-time.compact.days-ago_other': undefined, // '{{count}} days ago'
+  'relative-time.compact.days-ago_other': '{{count}} 天前',
   'relative-time.just-now': '剛剛',
 
   /** Action message to add document to new release */
@@ -1582,7 +1586,7 @@ export default removeUndefinedLocaleResources({
   'release.action.new-release': '新發布',
   'release.action.new-release.limit-reached_other': '此工作區最多只能有 {{count}} 個發布',
   /** Action message for pausing a scheduled draft so it can be edited */
-  'release.action.pause-to-edit': undefined, // 'Pause to edit'
+  'release.action.pause-to-edit': '暫停以進行編輯',
   /** Tooltip message for not having permissions for creating new releases */
   'release.action.permission.error': '您沒有執行此操作的權限',
   /** Action message for running a scheduled draft immediately */
@@ -1667,9 +1671,11 @@ export default removeUndefinedLocaleResources({
   /** Header for the dialog confirming deletion of a scheduled draft */
   'release.dialog.delete-schedule-draft.header': '刪除排程草稿',
   /** Explanation text shown when the current draft could not be read */
-  'release.dialog.delete-schedule-draft.unresolved-draft-explanation': undefined, // 'Your current draft could not be loaded. Copying your scheduled changes will overwrite it.'
+  'release.dialog.delete-schedule-draft.unresolved-draft-explanation':
+    '無法載入您目前的草稿。複製您的排程變更將會覆寫該草稿。',
   /** Explanation text shown when the scheduled draft could not be read */
-  'release.dialog.delete-schedule-draft.unresolved-scheduled-draft-explanation': undefined, // 'Your scheduled draft could not be loaded. Copying it could overwrite your draft with the wrong content.'
+  'release.dialog.delete-schedule-draft.unresolved-scheduled-draft-explanation':
+    '無法載入您的排程草稿。複製它可能會以錯誤的內容覆寫您的草稿。',
   /** Body text for change schedule dialog */
   'release.dialog.edit-schedule.body': '選擇一個新的日期和時間來安排發布。',
   /** Confirm button text for change schedule dialog */
@@ -1712,15 +1718,15 @@ export default removeUndefinedLocaleResources({
   /** Label for draft perspective in navbar */
   'release.navbar.drafts': '草稿',
   /** Placeholder for the releases perspective filter. */
-  'release.navbar.filter-placeholder': undefined, // 'Find a version or release'
+  'release.navbar.filter-placeholder': '尋找版本或 release',
   /** Accessible name for the chevron that opens the releases menu */
-  'release.navbar.open-releases': undefined, // 'Open releases'
+  'release.navbar.open-releases': '開啟 releases',
   /** Label for published releases in navbar */
   'release.navbar.published': '已發布',
   /** Tooltip for releases navigation in navbar */
   'release.navbar.tooltip': '查看排程',
   /** Accessible label for the link that opens a release's page from the global perspective menu */
-  'release.navbar.view-release-aria-label': undefined, // 'View release {{title}}'
+  'release.navbar.view-release-aria-label': '檢視 release {{title}}',
   /** The placeholder text when the release doesn't have a title */
   'release.placeholder-untitled-release': '未命名發布',
   /** Description for warning that the published schedule time is in the past */
@@ -1759,7 +1765,8 @@ export default removeUndefinedLocaleResources({
   /** The toast title that will be shown when the user has a release perspective which is now published */
   'release.toast.published-release.title': '「{{title}}」發布已發布',
   /** The toast title shown when a link selects a release in a studio with content releases off. `{{name}}` is the release id from the link */
-  'release.toast.releases-off-perspective.title': undefined, // 'Releases are off in this studio, so this link opens without its release'
+  'release.toast.releases-off-perspective.title':
+    '此 studio 已關閉 releases,因此此連結將在沒有其 release 的情況下開啟',
   /** Error toast for rescheduling a draft */
   'release.toast.reschedule-scheduled-draft.error':
     '無法重新排程草稿文件 <strong>{{title}}</strong>：{{error}}',
@@ -1804,17 +1811,17 @@ export default removeUndefinedLocaleResources({
   'scheduled-drafts.release.title': '排程發布',
 
   /** Label for the dataset of the workspace whose schema failed to compile */
-  'schema-errors.location.dataset': undefined, // 'Dataset'
+  'schema-errors.location.dataset': 'Dataset',
   /** Label for the project ID of the workspace whose schema failed to compile */
-  'schema-errors.location.project-id': undefined, // 'Project ID'
+  'schema-errors.location.project-id': '專案 ID',
   /** Label for the source within the workspace whose schema failed to compile */
-  'schema-errors.location.source': undefined, // 'Source'
+  'schema-errors.location.source': '來源',
   /** Title for the section naming the workspace whose schema failed to compile */
-  'schema-errors.location.title': undefined, // 'Error location'
+  'schema-errors.location.title': '錯誤位置',
   /** Label for the workspace whose schema failed to compile */
-  'schema-errors.location.workspace': undefined, // 'Workspace'
+  'schema-errors.location.workspace': '工作區',
   /** Title for the schema errors screen */
-  'schema-errors.title': undefined, // 'Schema errors'
+  'schema-errors.title': '結構描述錯誤',
 
   /** Accessibility label to open search action when the search would go fullscreen (eg on narrower screens) */
   'search.action-open-aria-label': '打開搜索',
