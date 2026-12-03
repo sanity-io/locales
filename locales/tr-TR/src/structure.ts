@@ -210,7 +210,7 @@ export default removeUndefinedLocaleResources({
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': 'sürüm',
+  'banners.release.lead.release': 'release',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Belge sadece',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -261,7 +261,7 @@ export default removeUndefinedLocaleResources({
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
   'banners.variant.action.back-to-default': 'Varsayılana dön',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': 'Sürümü aç',
+  'banners.variant.action.open-release': "Release'i aç",
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
   'banners.variant.action.switch-to-drafts': 'Taslaklara geç',
   /**

@@ -224,7 +224,7 @@ export default removeUndefinedLocaleResources({
   'document-preview.history-unavailable.no-published-document':
     'Saklama politikası nedeniyle bu belgenin geçmişi artık mevcut değil',
   /** Preview title for a scheduled draft that has no document */
-  'document-preview.no-document': 'Bu sürümde belge yok',
+  'document-preview.no-document': "Bu release'de belge yok",
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
   'document-preview.no-published-document': 'Yayımlanmış belge yok',
 
@@ -387,35 +387,35 @@ export default removeUndefinedLocaleResources({
     'Bu işlem {{releaseDocumentsLength}} belge sürümünü geri alacak.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_one':
-    '{{count}} belgenin önceki durumu belge geçmişinde artık mevcut değil, bu nedenle sürüm geri alınamaz.',
+    '{{count}} belgenin önceki durumu belge geçmişinde artık mevcut değil, bu nedenle release geri alınamaz.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_other':
-    '{{count}} belgenin önceki durumu belge geçmişinde artık mevcut değil, bu nedenle sürüm geri alınamaz.',
+    '{{count}} belgenin önceki durumu belge geçmişinde artık mevcut değil, bu nedenle release geri alınamaz.',
   /** Shown in the revert dialog while the previous state of each document is being looked up */
   'revert-dialog.confirm-revert.resolving': 'Belge geçmişi kontrol ediliyor…',
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': "Release'i hemen geri al",
   /** Revert dialog summary line for documents that will be restored to a previous revision */
   'revert-dialog.confirm-revert.summary-restore_one':
-    '{{count}} belge, bu sürümden önceki son yayımlanmış revizyonuna geri yüklenecek.',
+    "{{count}} belge, bu release'ten önceki son yayımlanmış revizyonuna geri yüklenecek.",
   /** Revert dialog summary line for documents that will be restored to a previous revision */
   'revert-dialog.confirm-revert.summary-restore_other':
-    '{{count}} belge, bu sürümden önceki son yayımlanmış revizyonlarına geri yüklenecek.',
+    "{{count}} belge, bu release'ten önceki son yayımlanmış revizyonlarına geri yüklenecek.",
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
   'revert-dialog.confirm-revert.summary-unpublish_one':
-    '{{count}} belge, bu sürümden önce yayımlanmadığı için yayından kaldırılacak.',
+    "{{count}} belge, bu release'ten önce yayımlanmadığı için yayından kaldırılacak.",
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
   'revert-dialog.confirm-revert.summary-unpublish_other':
-    '{{count}} belge, bu sürümden önce yayımlanmadıkları için yayından kaldırılacak.',
+    "{{count}} belge, bu release'ten önce yayımlanmadıkları için yayından kaldırılacak.",
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title':
     "'{{title}}' release'ini geri almak istediğinizden emin misiniz?",
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
   'revert-dialog.confirm-revert.unresolved-card_one':
-    '{{count}} belgenin önceki durumu belirlenemedi, bu nedenle sürüm geri alınamaz.',
+    '{{count}} belgenin önceki durumu belirlenemedi, bu nedenle release geri alınamaz.',
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
   'revert-dialog.confirm-revert.unresolved-card_other':
-    '{{count}} belgenin önceki durumu belirlenemedi, bu nedenle sürüm geri alınamaz.',
+    '{{count}} belgenin önceki durumu belirlenemedi, bu nedenle release geri alınamaz.',
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     "Bu release'deki belgeler yayımlandıktan sonra değiştirildi. Geri alma işlemi bu değişikliklerin üzerine yazacak.",

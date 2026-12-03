@@ -255,7 +255,7 @@ export default removeUndefinedLocaleResources({
   'asset-sources.media-library.upload-dialog.title': "Media Library'ye Yükle",
 
   /** Banner shown on a document when the selected release has been archived */
-  'banners.archived-release-banner.text': "'<strong>{{title}}</strong>' sürümü arşivlendi.",
+  'banners.archived-release-banner.text': "'<strong>{{title}}</strong>' release'i arşivlendi.",
   /** Label when a release has been deleted by a different user */
   'banners.deleted-bundle-banner.text': "'<strong>{{title}}</strong>' yayını silindi.",
 
@@ -1674,7 +1674,7 @@ export default removeUndefinedLocaleResources({
   'presence.tooltip-content': 'Burada kim var',
   /** Tooltip text for document previews when one user is editing the document in a release */
   'presence.tooltip.one':
-    '{{displayName}} şu anda bu belgeyi "{{releaseTitle}}" sürümünde düzenliyor',
+    '{{displayName}} şu anda bu belgeyi "{{releaseTitle}}" release\'inde düzenliyor',
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release': '{{displayName}} şu anda bu belgeyi düzenliyor',
   /** Release title used in the document preview presence tooltip when the release has no title */
