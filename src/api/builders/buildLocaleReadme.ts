@@ -1,6 +1,9 @@
 import type {Locale} from '../../types'
 
 export function buildLocaleReadme(locale: Locale): string {
+  // Keep the locale import directly under the file-path comment. `pnpm format`
+  // sorts imports inside fenced snippets and treats a leading comment as attached
+  // to the next import, so any later import is hoisted above that comment.
   return `
 # ${locale.packageName}
 
@@ -20,8 +23,8 @@ npm install ${locale.packageName}
 
 \`\`\`ts
 // sanity.config.ts / sanity.config.js:
-import {defineConfig} from 'sanity'
 import {${locale.exportName}} from '${locale.packageName}'
+import {defineConfig} from 'sanity'
 
 export default defineConfig({
   // ...
@@ -38,8 +41,8 @@ If you want to customize the title of the locale, pass it as an option to the pl
 
 \`\`\`ts
 // sanity.config.ts / sanity.config.js:
-import {defineConfig} from 'sanity'
 import {${locale.exportName}} from '${locale.packageName}'
+import {defineConfig} from 'sanity'
 
 export default defineConfig({
   // ...

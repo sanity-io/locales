@@ -16,8 +16,8 @@ npm install @sanity/locale-th-th
 
 ```ts
 // sanity.config.ts / sanity.config.js:
-import {defineConfig} from 'sanity'
 import {thTHLocale} from '@sanity/locale-th-th'
+import {defineConfig} from 'sanity'
 
 export default defineConfig({
   // ...
@@ -34,8 +34,8 @@ If you want to customize the title of the locale, pass it as an option to the pl
 
 ```ts
 // sanity.config.ts / sanity.config.js:
-import {defineConfig} from 'sanity'
 import {thTHLocale} from '@sanity/locale-th-th'
+import {defineConfig} from 'sanity'
 
 export default defineConfig({
   // ...
