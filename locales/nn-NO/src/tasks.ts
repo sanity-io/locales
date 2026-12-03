@@ -83,7 +83,7 @@ export default removeUndefinedLocaleResources({
   'empty-state.status.list.open.subscribed.text': 'Oppgåver du abonnerer på vil dukke opp her',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': 'Ingen ansvarleg',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'Ikkje tildelt',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -111,9 +111,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'Endre status',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': 'Ferdig',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': 'Å gjere',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'Fjern målinnhald',
   /** The text used in the target input when encountering a schema error */
@@ -123,7 +123,7 @@ export default removeUndefinedLocaleResources({
   /** The placeholder text for the title input */
   'form.input.title.placeholder': 'Oppgåvetittel',
   /** The status error message presented when creating a task did not complete in time */
-  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
+  'form.status.error.creation-failed': 'Kunne ikkje opprette oppgåva. Prøv på nytt.',
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': 'Tittel er påkravd',
   /** The status message upon successful creation of a task */
@@ -160,13 +160,13 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'Utkast',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': 'Utan tittel',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'Opne oppgåver',
   /** Title of the Tasks panel   */
   'panel.title': 'Oppgåver',
   /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
-  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
+  'panel.unavailable.text': 'Oppgåver er ikkje tilgjengelege akkurat no. Prøv igjen seinare.',
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': 'Tildelt',
