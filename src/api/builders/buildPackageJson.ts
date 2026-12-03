@@ -6,10 +6,7 @@ import {getLocalePath} from '../../util/getLocalesPath'
 import {getRootPath} from '../../util/getRootPath'
 import {readJsonFile} from '../../util/readJsonFile'
 
-const MINIMUM_SANITY_VERSION_3 = '3.22.0'
-const MINIMUM_SANITY_VERSION_4 = '4.0.0-0'
-const MINIMUM_SANITY_VERSION_5 = '5.0.0-0'
-const MINIMUM_SANITY_VERSION_6 = '6.0.0-0'
+
 
 // Should match the `engines.node` range of the oldest `sanity` version allowed by the
 // peer dependency range (`sanity@3.22.0` declares `"node": ">=18"`)
@@ -64,14 +61,7 @@ export async function buildPackageJson(locale: Locale): Promise<string> {
       directory: `locales/${locale.id}`,
     },
     peerDependencies: {
-      sanity: [
-        MINIMUM_SANITY_VERSION_3,
-        MINIMUM_SANITY_VERSION_4,
-        MINIMUM_SANITY_VERSION_5,
-        MINIMUM_SANITY_VERSION_6,
-      ]
-        .map((version) => (/^(\d+|\d+\.\d+\.\d+(-\d+)?)$/.test(version) ? `^${version}` : version))
-        .join(' || '),
+      sanity: 'catalog:peer',
     },
 
     engines: {
