@@ -62,7 +62,7 @@ export default removeUndefinedLocaleResources({
     'Odpojujete <strong>“{{documentTitle}}”</strong> od Canvas.',
 
   /** The text for the "Navigate to Canvas" error message when the host fails to open Canvas. */
-  'navigate-to-canvas-doc.error.failed': undefined, // 'Failed to open Canvas'
+  'navigate-to-canvas-doc.error.failed': 'Nepodařilo se otevřít Canvas',
   /** The text for the "Navigate to Canvas" dialog error message. */
   'navigate-to-canvas-doc.error.missing-permissions': 'Chybějící oprávnění pro navigaci do Canvas',
 })
