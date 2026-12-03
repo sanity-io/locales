@@ -86,7 +86,7 @@ export default removeUndefinedLocaleResources({
     'Les tasques a les quals us subscriviu apareixeran aquí',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': 'Sense assignat',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'Sense assignar',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -114,9 +114,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'Canviar estat',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': 'Fet',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': 'Per fer',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'Eliminar contingut objectiu',
   /** The text used in the target input when encountering a schema error */
@@ -126,7 +126,7 @@ export default removeUndefinedLocaleResources({
   /** The placeholder text for the title input */
   'form.input.title.placeholder': 'Títol de la tasca',
   /** The status error message presented when creating a task did not complete in time */
-  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
+  'form.status.error.creation-failed': "No s'ha pogut crear la tasca, torna-ho a provar",
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': 'El títol és obligatori',
   /** The status message upon successful creation of a task */
@@ -164,13 +164,14 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'Esborranys',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': 'Sense títol',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'Obre les tasques',
   /** Title of the Tasks panel   */
   'panel.title': 'Tasques',
   /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
-  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
+  'panel.unavailable.text':
+    'Les tasques no estan disponibles ara mateix. Torna-ho a provar més tard.',
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': 'Assignat',
