@@ -15,9 +15,9 @@ npm install @sanity/locale-fr-fr
 ## Usage
 
 ```ts
+import {frFRLocale} from '@sanity/locale-fr-fr'
 // sanity.config.ts / sanity.config.js:
 import {defineConfig} from 'sanity'
-import {frFRLocale} from '@sanity/locale-fr-fr'
 
 export default defineConfig({
   // ...
@@ -33,9 +33,9 @@ The language should now show up in the Studio's user menu.
 If you want to customize the title of the locale, pass it as an option to the plugin:
 
 ```ts
+import {frFRLocale} from '@sanity/locale-fr-fr'
 // sanity.config.ts / sanity.config.js:
 import {defineConfig} from 'sanity'
-import {frFRLocale} from '@sanity/locale-fr-fr'
 
 export default defineConfig({
   // ...

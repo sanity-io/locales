@@ -218,15 +218,17 @@ export default removeUndefinedLocaleResources({
   'discard-version-dialog.title-release': 'Retirer de la release',
 
   /** Preview title for a scheduled draft whose document could not be loaded */
-  'document-preview.error': undefined, // 'The document could not be loaded'
+  'document-preview.error': "Le document n'a pas pu être chargé",
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
-  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  'document-preview.history-unavailable':
+    "L'historique de ce document n'est plus disponible en raison de la politique de rétention ; le document publié n'est pas affecté",
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
-  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  'document-preview.history-unavailable.no-published-document':
+    "L'historique de ce document n'est plus disponible en raison de la politique de rétention",
   /** Preview title for a scheduled draft that has no document */
-  'document-preview.no-document': undefined, // 'No document in this release'
+  'document-preview.no-document': 'Aucun document dans cette release',
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
-  'document-preview.no-published-document': undefined, // 'No published document'
+  'document-preview.no-published-document': 'Aucun document publié',
 
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} erreur de validation',
@@ -385,28 +387,36 @@ export default removeUndefinedLocaleResources({
   'revert-dialog.confirm-revert-description_other':
     'Cela annulera {{releaseDocumentsLength}} versions de document.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_one': undefined, // 'The previous state of {{count}} document is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_one':
+    "L'état précédent de {{count}} document n'est plus disponible dans l'historique du document ; la release ne peut donc pas être annulée.",
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_other': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_other':
+    "L'état précédent de {{count}} documents n'est plus disponible dans l'historique des documents ; la release ne peut donc pas être annulée.",
   /** Shown in the revert dialog while the previous state of each document is being looked up */
-  'revert-dialog.confirm-revert.resolving': undefined, // 'Checking document history…'
+  'revert-dialog.confirm-revert.resolving': "Vérification de l'historique du document…",
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'Annuler immédiatement la release',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_one': undefined, // '{{count}} document will be restored to its last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_one':
+    '{{count}} document sera restauré à sa dernière révision publiée antérieure à cette release.',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_other': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_other':
+    '{{count}} documents seront restaurés à leur dernière révision publiée antérieure à cette release.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_one': undefined, // '{{count}} document will be unpublished because it was not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_one':
+    "{{count}} document sera dépublié car il n'était pas publié avant cette release.",
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_other': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_other':
+    "{{count}} documents seront dépubliés car ils n'étaient pas publiés avant cette release.",
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title':
     'Êtes-vous sûr de vouloir annuler la release « {{title}} » ?',
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_one': undefined, // 'The previous state of {{count}} document could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_one':
+    "L'état précédent de {{count}} document n'a pas pu être déterminé ; la release ne peut donc pas être annulée.",
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_other': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_other':
+    "L'état précédent de {{count}} documents n'a pas pu être déterminé ; la release ne peut donc pas être annulée.",
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     "Des modifications ont été apportées aux documents de cette release après leur publication. L'annulation écrasera ces modifications.",
