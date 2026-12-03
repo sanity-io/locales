@@ -254,1113 +254,1228 @@ export default removeUndefinedLocaleResources({
   'settings.perspectives.title': 'Perspectivas',
 
   /** Tooltip and accessible label of the `…` buttons that open a menu of more actions */
-  'vision.actions.more': undefined, // 'More actions'
+  'vision.actions.more': 'Mais ações',
   /** Tooltip line of every control that calls Sanity Agent Actions, which bills AI credits */
-  'vision.agent-actions.credits': undefined, // 'Uses one AI credit per request'
+  'vision.agent-actions.credits': 'Usa um crédito de IA por solicitação',
   /** Under an Agent Actions control: the organization's AI credits balance this month */
-  'vision.ai-credits.balance': undefined, // '{{balance}} of {{quota}} AI credits left this month.'
+  'vision.ai-credits.balance': 'Restam {{balance}} de {{quota}} créditos de IA neste mês.',
   /** Under an Agent Actions control: the credits used beyond the plan's monthly quota */
-  'vision.ai-credits.deficit': undefined, // '{{used}} AI credits used this month, {{deficit}} more than the {{quota}} included.'
+  'vision.ai-credits.deficit':
+    '{{used}} créditos de IA usados neste mês, {{deficit}} a mais do que os {{quota}} incluídos.',
   /** Body of the out-of-credits card, with the credits used and the plan's monthly quota */
-  'vision.ai-credits.limit.description': undefined, // 'Your organization has used {{used}} of its {{quota}} AI credits this month, so Sanity Agent Actions are paused until next month or until its spending limit is raised.'
+  'vision.ai-credits.limit.description':
+    'Sua organização usou {{used}} de seus {{quota}} créditos de IA neste mês, portanto as Sanity Agent Actions ficam pausadas até o próximo mês ou até que seu limite de gastos seja aumentado.',
   /** Body of the out-of-credits card when the usage and the quota are unknown */
-  'vision.ai-credits.limit.description-unknown': undefined, // 'Your organization has reached its AI credits spending limit, so Sanity Agent Actions are paused until next month or until the limit is raised.'
+  'vision.ai-credits.limit.description-unknown':
+    'Sua organização atingiu o limite de gastos de créditos de IA, portanto as Sanity Agent Actions ficam pausadas até o próximo mês ou até que o limite seja aumentado.',
   /** Body of the out-of-credits card where a bigger plan comes with more credits */
-  'vision.ai-credits.limit.description-upgrade': undefined, // 'Your organization has used {{used}} of the {{quota}} AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade':
+    'Sua organização usou {{used}} dos {{quota}} créditos de IA incluídos no plano neste mês, portanto as Sanity Agent Actions ficam pausadas até o próximo mês ou até que o plano seja atualizado.',
   /** Body of the out-of-credits card where a bigger plan comes with more credits, when the usage and the quota are unknown */
-  'vision.ai-credits.limit.description-upgrade-unknown': undefined, // 'Your organization has used all the AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade-unknown':
+    'Sua organização usou todos os créditos de IA incluídos no plano neste mês, portanto as Sanity Agent Actions ficam pausadas até o próximo mês ou até que o plano seja atualizado.',
   /** Link in the out-of-credits card to the documentation of AI credits */
-  'vision.ai-credits.limit.learn-more': undefined, // 'How AI credits work'
+  'vision.ai-credits.limit.learn-more': 'Como funcionam os créditos de IA',
   /** Button in the out-of-credits card leading to the organization's spending limits in Manage */
-  'vision.ai-credits.limit.manage': undefined, // 'Manage AI credits'
+  'vision.ai-credits.limit.manage': 'Gerenciar créditos de IA',
   /** Title of the card shown where the organization is out of AI credits */
-  'vision.ai-credits.limit.title': undefined, // 'Out of AI credits'
+  'vision.ai-credits.limit.title': 'Sem créditos de IA',
   /** Button in the out-of-credits card opening the upsell dialog for a plan with more AI credits */
-  'vision.ai-credits.limit.upgrade': undefined, // 'Upgrade plan'
+  'vision.ai-credits.limit.upgrade': 'Atualizar plano',
   /** Link after the AI credits note, to the organization's AI usage in Manage */
-  'vision.ai-credits.usage': undefined, // 'AI usage'
+  'vision.ai-credits.usage': 'Uso de IA',
   /** Under an Agent Actions control: the credits used, on a plan without a quota */
-  'vision.ai-credits.used': undefined, // '{{used}} AI credits used this month.'
+  'vision.ai-credits.used': '{{used}} créditos de IA usados neste mês.',
   /** Button in the request column's action bar naming the API version requests go out with */
-  'vision.api-version.button': undefined, // 'API {{version}}'
+  'vision.api-version.button': 'API {{version}}',
   /** The API version button while queries go through the API CDN */
-  'vision.api-version.button-cdn': undefined, // 'API CDN {{version}}'
+  'vision.api-version.button-cdn': 'API CDN {{version}}',
   /** The API version button while the "Other" API version input holds an unfinished version */
-  'vision.api-version.button-invalid': undefined, // 'Unfinished API version'
+  'vision.api-version.button-invalid': 'Versão da API incompleta',
   /** Tooltip of the API version button */
-  'vision.api-version.tooltip': undefined, // 'Queries run against API version {{version}}. Select to change it in Options.'
+  'vision.api-version.tooltip':
+    'As consultas são executadas na versão {{version}} da API. Selecione para alterar em Opções.',
   /** Tooltip of the API version button while queries go through the API CDN */
-  'vision.api-version.tooltip-cdn': undefined, // 'Queries run against the API CDN with API version {{version}}. Select to change it in Options.'
+  'vision.api-version.tooltip-cdn':
+    'As consultas são executadas na API CDN com a versão {{version}} da API. Selecione para alterar em Opções.',
   /**
    * Tooltip of the API version button while the API CDN is asked for but the perspective, as the
    * perspective select names it, keeps queries on the API
    */
-  'vision.api-version.tooltip-cdn-blocked': undefined, // 'Queries run against the API with API version {{version}}, not the API CDN: it does not serve the {{perspective}} perspective. Select to change it in Options.'
+  'vision.api-version.tooltip-cdn-blocked':
+    'As consultas são executadas na API com a versão {{version}} da API, não na API CDN: ela não atende à perspective {{perspective}}. Selecione para alterar em Opções.',
   /** Tooltip of the API version button while the "Other" input holds an unfinished version */
-  'vision.api-version.tooltip-invalid': undefined, // 'The API version in Options is unfinished, so nothing can be fetched until it is complete.'
+  'vision.api-version.tooltip-invalid':
+    'A versão da API em Opções está incompleta, então nada pode ser buscado até que seja concluída.',
   /** Tooltip of the API version button while a selected variant forces the variants API version */
-  'vision.api-version.tooltip-locked': undefined, // 'Queries run against API version {{version}}, which the selected variant needs.'
+  'vision.api-version.tooltip-locked':
+    'As consultas são executadas na versão {{version}} da API, exigida pela variante selecionada.',
   /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
-  'vision.closed-tabs.closed-at': undefined, // 'Closed {{date}}'
+  'vision.closed-tabs.closed-at': 'Fechada em {{date}}',
   /** Menu item deleting a tab from the Restore tabs drawer for good */
-  'vision.closed-tabs.delete': undefined, // 'Delete permanently'
+  'vision.closed-tabs.delete': 'Excluir permanentemente',
   /** Empty state of the Restore tabs drawer */
-  'vision.closed-tabs.empty': undefined, // 'No closed tabs. Tabs you close are kept here for 30 days.'
+  'vision.closed-tabs.empty':
+    'Nenhuma aba fechada. As abas que você fecha são mantidas aqui por 30 dias.',
   /** Menu item reopening a tab from the Restore tabs drawer */
-  'vision.closed-tabs.restore': undefined, // 'Restore tab'
+  'vision.closed-tabs.restore': 'Restaurar aba',
   /** Copy button of a pane header, for a moment after it copied */
-  'vision.copied': undefined, // 'Copied'
+  'vision.copied': 'Copiado',
   /** Label of the document after the change in the Delta panel */
-  'vision.delta.after': undefined, // 'After'
+  'vision.delta.after': 'Depois',
   /** Label of the document before the change in the Delta panel */
-  'vision.delta.before': undefined, // 'Before'
+  'vision.delta.before': 'Antes',
   /** What the Delta panel does */
-  'vision.delta.description': undefined, // 'Runs the query in delta mode, as GROQ-powered webhooks, listeners and Sanity Functions do: before() and after() are a document before and after a change, @ is the document after it, and delta::changedAny() compares them. It runs in the browser with groq-js. An empty side means no document: the change creates or deletes it.'
+  'vision.delta.description':
+    'Executa a consulta em modo delta, como fazem os webhooks, listeners e Sanity Functions baseados em GROQ: before() e after() são um documento antes e depois de uma alteração, @ é o documento depois dela, e delta::changedAny() compara os dois. É executada no navegador com groq-js. Um lado vazio significa nenhum documento: a alteração o cria ou o exclui.',
   /** Label of the document ID field in the Delta panel */
-  'vision.delta.document-id': undefined, // 'Document ID'
+  'vision.delta.document-id': 'ID do documento',
   /** Shown when there is a query but no documents to compare */
-  'vision.delta.empty': undefined, // 'Load a document’s history, or write the documents into Before and After.'
+  'vision.delta.empty':
+    'Carregue o histórico de um documento ou escreva os documentos em Antes e Depois.',
   /** Shown when the query fails in delta mode */
-  'vision.delta.failed': undefined, // 'The query could not be run in delta mode: {{message}}'
+  'vision.delta.failed': 'Não foi possível executar a consulta em modo delta: {{message}}',
   /** Shown when the After document is not valid JSON */
-  'vision.delta.invalid-after': undefined, // 'After is not valid JSON: {{message}}'
+  'vision.delta.invalid-after': 'Depois não é um JSON válido: {{message}}',
   /** Shown when the Before document is not valid JSON */
-  'vision.delta.invalid-before': undefined, // 'Before is not valid JSON: {{message}}'
+  'vision.delta.invalid-before': 'Antes não é um JSON válido: {{message}}',
   /** Button loading the document's revisions from the History API */
-  'vision.delta.load': undefined, // 'Load history'
+  'vision.delta.load': 'Carregar histórico',
   /** Shown when the history could not be loaded */
-  'vision.delta.load-failed': undefined, // 'The history could not be loaded: {{message}}'
+  'vision.delta.load-failed': 'Não foi possível carregar o histórico: {{message}}',
   /** A delta filter that is true for the change */
-  'vision.delta.matches': undefined, // 'Matches: a webhook or function with this filter runs for this change.'
+  'vision.delta.matches':
+    'Corresponde: um webhook ou função com este filtro é executado para esta alteração.',
   /** A delta filter that is false for the change */
-  'vision.delta.no-match': undefined, // 'Does not match: a webhook or function with this filter does not run for this change.'
+  'vision.delta.no-match':
+    'Não corresponde: um webhook ou função com este filtro não é executado para esta alteração.',
   /** Shown while the query or its params cannot be sent */
-  'vision.delta.no-request': undefined, // 'Fix the query and its params to run it in delta mode.'
+  'vision.delta.no-request': 'Corrija a consulta e seus parâmetros para executá-la em modo delta.',
   /** Heading of the delta result */
-  'vision.delta.result': undefined, // 'Result'
+  'vision.delta.result': 'Resultado',
   /** The After choice for a change that deletes the document */
-  'vision.delta.revision.none-after': undefined, // 'Nothing: the change deletes the document'
+  'vision.delta.revision.none-after': 'Nada: a alteração exclui o documento',
   /** The Before choice for a change that creates the document */
-  'vision.delta.revision.none-before': undefined, // 'Nothing: the change creates the document'
+  'vision.delta.revision.none-before': 'Nada: a alteração cria o documento',
   /** A revision in the Before and After lists */
-  'vision.delta.revision.option': undefined, // '{{time}} · {{revision}}'
+  'vision.delta.revision.option': '{{time}} · {{revision}}',
   /** Accessible label for the button that closes the sidebar drawer */
-  'vision.drawer.close': undefined, // 'Close panel'
+  'vision.drawer.close': 'Fechar painel',
   /** Button under the query editor that opens the bar changing the query as described */
-  'vision.edit.button': undefined, // 'Edit'
+  'vision.edit.button': 'Editar',
   /** Explanation under the edit query field */
-  'vision.edit.description': undefined, // 'Sanity Agent Actions change the GROQ as you describe, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.edit.description':
+    'As Sanity Agent Actions alteram o GROQ conforme sua descrição, com os tipos de documento, e o Content Lake verifica cada tentativa; cada tentativa usa um crédito de IA. Isso substitui a consulta desta aba e a executa; desfazer no editor restaura a consulta anterior.',
   /** Shown when the query could not be changed, above the reason */
-  'vision.edit.failed': undefined, // 'The query could not be changed'
+  'vision.edit.failed': 'Não foi possível alterar a consulta',
   /** Accessible label of the description field in the edit query bar */
-  'vision.edit.label': undefined, // 'How should the query change?'
+  'vision.edit.label': 'Como a consulta deve mudar?',
   /** Placeholder of the description field in the edit query bar */
-  'vision.edit.placeholder': undefined, // 'Also fetch the author’s name, and only show published posts'
+  'vision.edit.placeholder': 'Buscar também o nome do autor e mostrar apenas posts publicados',
   /** Shown while the first attempt at the changed query is written */
-  'vision.edit.progress': undefined, // 'Changing the query…'
+  'vision.edit.progress': 'Alterando a query…',
   /** Button changing the query */
-  'vision.edit.submit': undefined, // 'Edit'
+  'vision.edit.submit': 'Editar',
   /** The Copy button in the corner of the query and params editors, for a few seconds after a copy */
-  'vision.editor.copied': undefined, // 'Copied'
+  'vision.editor.copied': 'Copiado',
   /** Button in the corner of the query and params editors that reformats their text */
-  'vision.editor.format': undefined, // 'Format'
+  'vision.editor.format': 'Formatar',
   /** Explanation at the top of the Explain panel */
-  'vision.explain.description': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps. Explain this to me has Sanity Agent Actions describe the query in plain words, say whether it runs well and suggest how to improve it, which uses one AI credit.'
+  'vision.explain.description':
+    'O plano da query é a forma como o Content Lake executa a query: o que lê, filtra e ordena durante a leitura e o que fica para etapas posteriores. "Explicar isto para mim" faz com que o Sanity Agent Actions descreva a query em palavras simples, diga se ela é executada bem e sugira como melhorá-la, o que usa um crédito de IA.',
   /** Explanation at the top of the Explain panel when the AI explanation is switched off */
-  'vision.explain.description-plan': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps.'
+  'vision.explain.description-plan':
+    'O plano da query é a forma como o Content Lake executa a query: o que lê, filtra e ordena durante a leitura e o que fica para etapas posteriores.',
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
-  'vision.explain.details': undefined, // 'How it runs, in detail'
+  'vision.explain.details': 'Como é executada, em detalhe',
   /** Shown in the Explain panel while there is no valid query to explain */
-  'vision.explain.empty': undefined, // 'Write a query to explain it.'
+  'vision.explain.empty': 'Escreva uma query para explicá-la.',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
-  'vision.explain.explain': undefined, // 'Explain this to me'
+  'vision.explain.explain': 'Explicar isto para mim',
   /** Shown when the explanation could not be written */
-  'vision.explain.failed': undefined, // 'The query could not be explained: {{message}}'
+  'vision.explain.failed': 'Não foi possível explicar a query: {{message}}',
   /** Button under the explanation's suggestions that has Agent Actions make them to the query */
-  'vision.explain.improve': undefined, // 'Improve query'
+  'vision.explain.improve': 'Melhorar query',
   /** Explanation under the Improve query button */
-  'vision.explain.improve.description': undefined, // 'Sanity Agent Actions make these changes to the GROQ, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.explain.improve.description':
+    'O Sanity Agent Actions faz estas alterações na GROQ, com os tipos de documento, e o Content Lake verifica cada tentativa; cada tentativa usa um crédito de IA. Isto substitui a query desta aba e a executa; desfazer no editor traz de volta a query anterior.',
   /** Shown when the query could not be improved, above the reason */
-  'vision.explain.improve.failed': undefined, // 'The query could not be improved'
+  'vision.explain.improve.failed': 'Não foi possível melhorar a query',
   /** Shown while the first attempt at the improved query is written */
-  'vision.explain.improve.progress': undefined, // 'Improving the query…'
+  'vision.explain.improve.progress': 'Melhorando a query…',
   /** A count the index computes without reading the documents */
-  'vision.explain.insight.aggregate': undefined, // 'Counted in the index, without reading the documents.'
+  'vision.explain.insight.aggregate': 'Contado no índice, sem ler os documentos.',
   /** A subquery the plan runs once for all documents */
-  'vision.explain.insight.batched-subquery': undefined, // 'The subquery runs once for all the documents, in a single batched fetch, not once per document.'
+  'vision.explain.insight.batched-subquery':
+    'A subquery é executada uma vez para todos os documentos, em uma única busca em lote, e não uma vez por documento.',
   /** Part of the filter runs in memory; the expression follows */
-  'vision.explain.insight.filter-in-memory': undefined, // 'Part of the filter runs in memory, after reading: every document the index lets through is read first, which gets slow on large datasets. Joins (->) and functions in a filter cannot use the index.'
+  'vision.explain.insight.filter-in-memory':
+    'Parte do filtro é executada em memória, após a leitura: todo documento que o índice deixa passar é lido primeiro, o que fica lento em datasets grandes. Joins (->) e funções em um filtro não podem usar o índice.',
   /** The in-memory filter when the verdict is that the query cannot be faster */
-  'vision.explain.insight.filter-in-memory.cannot-improve': undefined, // 'Part of the filter runs in memory, after the documents are read. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.filter-in-memory.cannot-improve':
+    'Parte do filtro é executada em memória, após a leitura dos documentos. Esse é o trabalho que estes dados exigem e não há uma forma mais rápida.',
   /** The index sorts and limits while reading */
-  'vision.explain.insight.index-sort-limit': undefined, // 'The index sorts and limits the documents while reading them.'
+  'vision.explain.insight.index-sort-limit':
+    'O índice ordena e limita os documentos durante a leitura.',
   /** The plan slices in memory */
-  'vision.explain.insight.slice-in-memory': undefined, // 'The slice is taken in memory after reading, not as a limit while reading.'
+  'vision.explain.insight.slice-in-memory':
+    'O slice é feito em memória após a leitura, e não como um limite durante a leitura.',
   /** The in-memory slice when the verdict is that the query cannot be faster */
-  'vision.explain.insight.slice-in-memory.cannot-improve': undefined, // 'The slice is taken in memory, after reading. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.slice-in-memory.cannot-improve':
+    'O slice é feito em memória, após a leitura. Esse é o trabalho que estes dados exigem e não há uma forma mais rápida.',
   /** The plan sorts in memory */
-  'vision.explain.insight.sort-in-memory': undefined, // 'Sorting happens in memory, after reading every match. Sort by attributes the index can sort by.'
+  'vision.explain.insight.sort-in-memory':
+    'A ordenação ocorre em memória, após a leitura de todas as correspondências. Ordene por atributos pelos quais o índice consegue ordenar.',
   /** The in-memory sort when the verdict is that the query cannot be faster */
-  'vision.explain.insight.sort-in-memory.cannot-improve': undefined, // 'Sorting happens in memory, after reading every match. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.sort-in-memory.cannot-improve':
+    'A ordenação ocorre em memória, após a leitura de todas as correspondências. Esse é o trabalho que estes dados exigem e não há uma forma mais rápida.',
   /** Link under the plan insights to the guide on fast queries */
-  'vision.explain.insights.guide': undefined, // 'High performance GROQ'
+  'vision.explain.insights.guide': 'GROQ de alto desempenho',
   /** Heading of the plan insights in the Explain panel */
-  'vision.explain.insights.title': undefined, // 'What stands out'
+  'vision.explain.insights.title': 'O que se destaca',
   /** Button in the Explain panel fetching the query plan */
-  'vision.explain.plan': undefined, // 'Show the query plan'
+  'vision.explain.plan': 'Mostrar o plano da consulta',
   /** Shown when the query plan could not be fetched */
-  'vision.explain.plan-failed': undefined, // 'The query plan could not be fetched: {{message}}'
+  'vision.explain.plan-failed': 'Não foi possível obter o plano da consulta: {{message}}',
   /** Heading of the query plan in the Explain panel */
-  'vision.explain.plan-title': undefined, // 'Query plan'
+  'vision.explain.plan-title': 'Plano da consulta',
   /** Heading of the explanation's list of changes that would make the query faster */
-  'vision.explain.suggestions.title': undefined, // 'Here are ways you can improve your query'
+  'vision.explain.suggestions.title': 'Veja como você pode melhorar sua consulta',
   /** Verdict of an explanation: the query does slow work, but there is no faster way to get its data */
-  'vision.explain.verdict.cannot-improve': undefined, // 'This query takes some work, but there isn’t really a faster way to get this data'
+  'vision.explain.verdict.cannot-improve':
+    'Esta consulta exige algum trabalho, mas na verdade não há uma forma mais rápida de obter estes dados',
   /** Verdict of an explanation: a change to the query would make it faster */
-  'vision.explain.verdict.improvable': undefined, // 'This query can be faster'
+  'vision.explain.verdict.improvable': 'Esta consulta pode ser mais rápida',
   /** Verdict of an explanation: the query runs well as it is */
-  'vision.explain.verdict.performant': undefined, // 'This is a good, fast query'
+  'vision.explain.verdict.performant': 'Esta é uma consulta boa e rápida',
   /** Toast shown after a code snippet was copied */
-  'vision.export-query.copied': undefined, // 'Snippet copied to clipboard'
+  'vision.export-query.copied': 'Trecho copiado para a área de transferência',
   /** Label for the button that copies a code snippet */
-  'vision.export-query.copy': undefined, // 'Copy snippet'
+  'vision.export-query.copy': 'Copiar trecho',
   /** Label for the button that copies every file of a code snippet, each under a comment with its path */
-  'vision.export-query.copy-all': undefined, // 'Copy all files'
+  'vision.export-query.copy-all': 'Copiar todos os arquivos',
   /** Accessible label and tooltip of the icon button in a file's header that copies that file */
-  'vision.export-query.copy-file': undefined, // 'Copy file'
+  'vision.export-query.copy-file': 'Copiar arquivo',
   /** Explanation at the top of the export query dialog */
-  'vision.export-query.description': undefined, // 'Run this query outside of the studio with one of these snippets.'
+  'vision.export-query.description': 'Execute esta consulta fora do studio com um destes trechos.',
   /** Note under the curl snippet when the query is sent as a request body rather than in the URL */
-  'vision.export-query.post-body-note': undefined, // 'The query and params come to {{size}} characters as search params; from {{limit}} on, @sanity/client sends them as a JSON body rather than in the URL, so the snippet does the same.'
+  'vision.export-query.post-body-note':
+    'A consulta e os parâmetros somam {{size}} caracteres como parâmetros de pesquisa; a partir de {{limit}}, o @sanity/client os envia como corpo JSON em vez de na URL, e o trecho faz o mesmo.',
   /** Title of the dialog that exports the query as code snippets */
-  'vision.export-query.title': undefined, // 'Export query'
+  'vision.export-query.title': 'Exportar consulta',
   /** Note under a snippet that reads an API token, because its perspective includes drafts or releases */
-  'vision.export-query.token-env-note': undefined, // 'The {{perspective}} perspective returns drafts or release versions, which only an authenticated request can read. Set SANITY_API_TOKEN to a token with read access, on the server only.'
+  'vision.export-query.token-env-note':
+    'A perspective {{perspective}} retorna rascunhos ou versões de release, que só uma requisição autenticada pode ler. Defina SANITY_API_TOKEN com um token com acesso de leitura, somente no servidor.',
   /** Toast shown after the generated code was copied */
-  'vision.export-types.copied': undefined, // 'Code copied to clipboard'
+  'vision.export-types.copied': 'Código copiado para a área de transferência',
   /** Label for the button that copies the generated code */
-  'vision.export-types.copy': undefined, // 'Copy code'
+  'vision.export-types.copy': 'Copiar código',
   /** Shown in the types dialog when there is neither a schema evaluation nor a result */
-  'vision.export-types.empty': undefined, // 'Fetch the query first so there is a result to derive types from.'
+  'vision.export-types.empty':
+    'Execute a consulta primeiro para haver um resultado do qual derivar os tipos.',
   /** Why the workspace schema could not be used for the types; shown under the result fallback note */
-  'vision.export-types.schema-unavailable': undefined, // 'The workspace schema could not be used for this query: {{message}}'
+  'vision.export-types.schema-unavailable':
+    'Não foi possível usar o schema do workspace para esta consulta: {{message}}',
   /** Note shown when the types were derived from the fetched result instead of the schema */
-  'vision.export-types.source.result': undefined, // 'Inferred from the fetched result, since the query could not be evaluated against the workspace schema.'
+  'vision.export-types.source.result':
+    'Inferido a partir do resultado obtido, pois não foi possível avaliar a consulta com o schema do workspace.',
   /** Note shown when the types were derived from the workspace schema */
-  'vision.export-types.source.schema': undefined, // 'Inferred from the workspace schema, the same way sanity typegen does it.'
+  'vision.export-types.source.schema':
+    'Inferido a partir do schema do workspace, da mesma forma que o sanity typegen faz.',
   /** Shown when the schema cannot be evaluated and the shown result belongs to an older query */
-  'vision.export-types.stale-result': undefined, // 'The result shown was fetched for a different query or params. Fetch the current query first so there is a result to derive types from.'
+  'vision.export-types.stale-result':
+    'O resultado exibido foi obtido para outra consulta ou outros parâmetros. Execute a consulta atual primeiro para haver um resultado do qual derivar os tipos.',
   /** Title of the dialog exporting TypeScript types for the result */
-  'vision.export-types.title-typescript': undefined, // 'Export TypeScript'
+  'vision.export-types.title-typescript': 'Exportar TypeScript',
   /** Title of the dialog exporting a Zod schema for the result */
-  'vision.export-types.title-zod': undefined, // 'Export Zod'
+  'vision.export-types.title-zod': 'Exportar Zod',
   /** Button of a library function the query does not declare, which declares it at the top */
-  'vision.functions.add': undefined, // 'Add to query'
+  'vision.functions.add': 'Adicionar à consulta',
   /** Shown on a library function the query declares the same way */
-  'vision.functions.declared': undefined, // 'In this query'
+  'vision.functions.declared': 'Nesta consulta',
   /** Lint action on a call of a library function the query does not declare */
-  'vision.functions.editor.add-from-library': undefined, // 'Declare it'
+  'vision.functions.editor.add-from-library': 'Declará-la',
   /** Note in a function's hover documentation: the API version it needs */
-  'vision.functions.editor.api-version': undefined, // 'Needs API version {{version}} or later'
+  'vision.functions.editor.api-version': 'Requer a versão da API {{version}} ou posterior',
   /** Detail of a completion for a custom function the query declares */
-  'vision.functions.editor.completion-declared': undefined, // 'in this query'
+  'vision.functions.editor.completion-declared': 'nesta consulta',
   /** Detail of a completion for a library function, which declares it too */
-  'vision.functions.editor.completion-library': undefined, // 'from your library'
+  'vision.functions.editor.completion-library': 'da sua biblioteca',
   /** Note in the hover documentation of a custom function the query declares */
-  'vision.functions.editor.declared-on': undefined, // 'Custom function, declared on line {{line}}'
+  'vision.functions.editor.declared-on': 'Função personalizada, declarada na linha {{line}}',
   /** Note in the hover documentation of the functions that only work in delta mode */
-  'vision.functions.editor.delta-only': undefined, // 'Only works in delta mode, where webhooks and Sanity Functions run their filters'
+  'vision.functions.editor.delta-only':
+    'Só funciona no modo delta, em que webhooks e Sanity Functions executam os seus filtros',
   /** Button over a selected projection in the query editor, turning it into a custom function */
-  'vision.functions.editor.extract': undefined, // 'Extract to function'
+  'vision.functions.editor.extract': 'Extrair para função',
   /** Note in the hover documentation of a library function the query does not declare */
-  'vision.functions.editor.in-library': undefined, // 'In your functions library, not declared in this query'
+  'vision.functions.editor.in-library':
+    'Na sua biblioteca de funções, não declarada nesta consulta',
   /** Link at the end of a built-in function's hover documentation */
-  'vision.functions.editor.reference': undefined, // 'GROQ functions reference'
+  'vision.functions.editor.reference': 'Referência de funções GROQ',
   /** Explanation under the library heading in the Functions panel */
-  'vision.functions.library.description': undefined, // 'Kept in this browser for every dataset of the project. Completions offer these functions, and lint offers to declare one a query calls.'
+  'vision.functions.library.description':
+    'Guardada neste navegador para todos os dataset do projeto. As sugestões de preenchimento oferecem estas funções, e o lint propõe declarar uma que a consulta chame.',
   /** Shown in the Functions panel while the library is empty */
-  'vision.functions.library.empty': undefined, // 'Save a function the query declares to use it in other queries.'
+  'vision.functions.library.empty':
+    'Guarde uma função declarada na consulta para a usar noutras consultas.',
   /** Heading of the functions library in the Functions panel */
-  'vision.functions.library.title': undefined, // 'Library'
+  'vision.functions.library.title': 'Biblioteca',
   /** Shown in the Functions panel while the query declares no custom functions */
-  'vision.functions.query.empty': undefined, // 'Declare custom functions at the top of the query, or put the cursor in a projection, like author->{name}, and press the extract button over the editor ({{shortcut}}).'
+  'vision.functions.query.empty':
+    'Declare funções personalizadas no início da consulta, ou coloque o cursor numa projeção, como author->{name}, e prima o botão de extração sobre o editor ({{shortcut}}).',
   /** Heading of the functions the query declares in the Functions panel */
-  'vision.functions.query.title': undefined, // 'In this query'
+  'vision.functions.query.title': 'Nesta consulta',
   /** Removes a function from the library */
-  'vision.functions.remove': undefined, // 'Remove from the library'
+  'vision.functions.remove': 'Remover da biblioteca',
   /** Button of a library function the query declares differently, which puts the library's version in */
-  'vision.functions.replace': undefined, // 'Replace in query'
+  'vision.functions.replace': 'Substituir na consulta',
   /** Accessible name of a declared function in the Functions panel, which selects it in the editor */
-  'vision.functions.reveal': undefined, // 'Show {{name}} in the editor'
+  'vision.functions.reveal': 'Mostrar {{name}} no editor',
   /** Button of a function the query declares that is not in the library yet */
-  'vision.functions.save': undefined, // 'Save to library'
+  'vision.functions.save': 'Guardar na biblioteca',
   /** Shown on a function the query declares the way the library has it */
-  'vision.functions.saved': undefined, // 'Saved'
+  'vision.functions.saved': 'Guardada',
   /** Button of a function the query declares differently from the library's version */
-  'vision.functions.update': undefined, // 'Update library'
+  'vision.functions.update': 'Atualizar biblioteca',
   /** Button over the query editor that opens the bar writing a query from a description */
-  'vision.generate.button': undefined, // 'Generate'
+  'vision.generate.button': 'Gerar',
   /** Closes the generate query bar */
-  'vision.generate.close': undefined, // 'Close'
+  'vision.generate.close': 'Fechar',
   /** Explanation under the generate query field */
-  'vision.generate.description': undefined, // 'Sanity Agent Actions write the GROQ from your description and the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.generate.description':
+    'As Sanity Agent Actions escrevem o GROQ a partir da sua descrição e dos tipos de documento, e o Content Lake verifica cada tentativa; cada tentativa usa um crédito de IA. Substitui a consulta deste separador e executa-a; desfazer no editor recupera a consulta anterior.',
   /** Shown when no query could be generated, above the reason */
-  'vision.generate.failed': undefined, // 'The query could not be generated'
+  'vision.generate.failed': 'Não foi possível gerar a consulta',
   /** Accessible label of the description field in the generate query bar */
-  'vision.generate.label': undefined, // 'What should the query fetch?'
+  'vision.generate.label': 'O que a consulta deve buscar?',
   /** Opens the last rejected attempt, without running it, to fix it by hand */
-  'vision.generate.open-anyway': undefined, // 'Open the last attempt'
+  'vision.generate.open-anyway': 'Abrir a última tentativa',
   /** Placeholder of the description field in the generate query bar */
-  'vision.generate.placeholder': undefined, // 'The 10 most recent authors, ordered by last name and then first name'
+  'vision.generate.placeholder':
+    'Os 10 autores mais recentes, ordenados por sobrenome e depois por nome',
   /** Shown while the first attempt at a query is written */
-  'vision.generate.progress': undefined, // 'Writing the query…'
+  'vision.generate.progress': 'Escrevendo a consulta…',
   /** Shown while a rejected attempt is retried */
-  'vision.generate.progress-retry': undefined, // 'Fixing the query (attempt {{attempt}} of {{max}})…'
+  'vision.generate.progress-retry': 'Corrigindo a consulta (tentativa {{attempt}} de {{max}})…',
   /** Button generating the query */
-  'vision.generate.submit': undefined, // 'Generate'
+  'vision.generate.submit': 'Gerar',
   /** Link at the bottom of a help popover, to the docs page about what it explains */
-  'vision.help.read-docs': undefined, // 'Read docs'
+  'vision.help.read-docs': 'Ler a documentação',
   /** Heading of the explanation summary an AI improvement of the query followed, in the history */
-  'vision.history.ai.explanation': undefined, // 'Explanation'
+  'vision.history.ai.explanation': 'Explicação',
   /** In a history entry, what the AI was asked when it fitted the query to the document list */
-  'vision.history.ai.fit-document-list': undefined, // 'Asked to change the query so the Documents view can list its result'
+  'vision.history.ai.fit-document-list':
+    'Solicitou-se alterar a consulta para que a vista Documentos possa listar o seu resultado',
   /** Heading of the lint findings Fix with AI was asked to fix, in the history */
-  'vision.history.ai.lint-findings': undefined, // 'Lint findings'
+  'vision.history.ai.lint-findings': 'Problemas de lint',
   /** Where a lint finding Fix with AI was asked to fix is, in the history */
-  'vision.history.ai.lint-location': undefined, // 'Line {{line}}, column {{column}}'
+  'vision.history.ai.lint-location': 'Linha {{line}}, coluna {{column}}',
   /** Heading of the description the user wrote for Generate query or Edit with AI, in the history */
-  'vision.history.ai.prompt': undefined, // 'Prompt'
+  'vision.history.ai.prompt': 'Prompt',
   /** Heading of the explanation's suggestions an AI improvement made, in the history */
-  'vision.history.ai.suggestions': undefined, // 'Suggestions'
+  'vision.history.ai.suggestions': 'Sugestões',
   /** Badge on a history entry the API CDN answered */
-  'vision.history.cdn': undefined, // 'API CDN'
+  'vision.history.cdn': 'API CDN',
   /** Badge on a history entry the API CDN answered from its cache */
-  'vision.history.cdn-cache-hit': undefined, // 'CDN cache hit'
+  'vision.history.cdn-cache-hit': 'Acerto de cache da CDN',
   /** A history entry whose result differs from the previous result, which is no longer kept */
-  'vision.history.changed': undefined, // 'Changed'
+  'vision.history.changed': 'Alterado',
   /**
    * Toggle on a history entry that shows how its request and result differ from the previous
    * successful fetch
    */
-  'vision.history.changes': undefined, // 'Changes'
+  'vision.history.changes': 'Alterações',
   /** Shown instead of the changes when they could not be loaded or rendered */
-  'vision.history.changes-failed': undefined, // 'The changes could not be shown.'
+  'vision.history.changes-failed': 'Não foi possível mostrar as alterações.',
   /** Button retrying to show the changes of a history entry */
-  'vision.history.changes-retry': undefined, // 'Retry'
+  'vision.history.changes-retry': 'Tentar novamente',
   /** Above the changes of a history entry: the fetch they are compared with */
-  'vision.history.compared-with': undefined, // 'Compared with the fetch at {{time}}'
+  'vision.history.compared-with': 'Comparado com a busca às {{time}}',
   /**
    * Label of the diff of the GROQ query in the changes of a history entry an AI action wrote: the
    * query the action started from, and the one it wrote
    */
-  'vision.history.diff.ai-query': undefined, // 'Query before and after AI'
+  'vision.history.diff.ai-query': 'Consulta antes e depois da IA',
   /** Label of the diff of the GROQ params in a history entry's changes */
-  'vision.history.diff.params': undefined, // 'Params'
+  'vision.history.diff.params': 'Parâmetros',
   /** Label of the diff of the GROQ query in a history entry's changes */
-  'vision.history.diff.query': undefined, // 'Query'
+  'vision.history.diff.query': 'Consulta',
   /** Instead of the query diff, when the two queries only differ in whitespace and line breaks */
-  'vision.history.diff.query-formatting-only': undefined, // 'Only the formatting changed'
+  'vision.history.diff.query-formatting-only': 'Apenas a formatação foi alterada',
   /** Label of the diff of the query result in a history entry's changes */
-  'vision.history.diff.result': undefined, // 'Result'
+  'vision.history.diff.result': 'Resultado',
   /**
    * Label of the diff of the request URL in a history entry's changes: the API host, version and
    * dataset, and options such as the perspective
    */
-  'vision.history.diff.url': undefined, // 'Request URL'
+  'vision.history.diff.url': 'URL da solicitação',
   /** Empty state of the history panel */
-  'vision.history.empty': undefined, // 'Nothing fetched yet'
+  'vision.history.empty': 'Nada foi buscado ainda',
   /** Status label for a failed fetch in the history */
-  'vision.history.failed': undefined, // 'Failed'
+  'vision.history.failed': 'Falhou',
   /** Button putting the hidden fields back into the diff out of a history entry's changes */
-  'vision.history.hide-hidden': undefined, // 'Hide them'
+  'vision.history.hide-hidden': 'Ocultá-los',
   /** Next to a history entry's changes: the fields the diff leaves out */
-  'vision.history.hiding': undefined, // 'Hiding {{fields}}'
+  'vision.history.hiding': 'Ocultando {{fields}}',
   /** A history entry whose result only differs from the previous one in hidden fields */
-  'vision.history.only-hidden-changed': undefined, // 'Only hidden fields changed'
+  'vision.history.only-hidden-changed': 'Apenas campos ocultos foram alterados',
   /** History reason: Edit with AI changed the tab's query as the user described, and ran it */
-  'vision.history.reason.ai.edit': undefined, // 'Edited with AI'
+  'vision.history.reason.ai.edit': 'Editado com IA',
   /** History reason: AI rewrote the query so its result lists documents, and ran it */
-  'vision.history.reason.ai.fit-document-list': undefined, // 'Updated for the document list with AI'
+  'vision.history.reason.ai.fit-document-list': 'Atualizado para a lista de documentos com IA',
   /** History reason: Fix with AI in the Lint panel fixed the query's lint findings, and ran it */
-  'vision.history.reason.ai.fix-lint': undefined, // 'Lint issues fixed with AI'
+  'vision.history.reason.ai.fix-lint': 'Problemas de lint corrigidos com IA',
   /** History reason: Generate query wrote a query from the user's description, and ran it */
-  'vision.history.reason.ai.generate': undefined, // 'Generated with AI'
+  'vision.history.reason.ai.generate': 'Gerado com IA',
   /** History reason: Improve query made the explanation's suggestions to the query, and ran it */
-  'vision.history.reason.ai.improve': undefined, // 'Improved with AI from the explanation'
+  'vision.history.reason.ai.improve': 'Melhorado com IA a partir da explicação',
   /** History reason: a tab opened with a generated query fetched it */
-  'vision.history.reason.generated': undefined, // 'Generated query'
+  'vision.history.reason.generated': 'Consulta gerada',
   /** History reason: a link to the tool named a query URL, which opened in a tab and ran */
-  'vision.history.reason.link': undefined, // 'Opened link'
+  'vision.history.reason.link': 'Link aberto',
   /** History reason: a live event matched the query's sync tags */
-  'vision.history.reason.live': undefined, // 'Live update'
+  'vision.history.reason.live': 'Atualização ao vivo',
   /** History reason: the live connection asked every client to refetch */
-  'vision.history.reason.live-restart': undefined, // 'Live connection restarted'
+  'vision.history.reason.live-restart': 'Conexão ao vivo reiniciada',
   /** History reason: a saved query was loaded into a tab that refetches automatically */
-  'vision.history.reason.load': undefined, // 'Query loaded'
+  'vision.history.reason.load': 'Consulta carregada',
   /** History reason: the fetch button was pressed */
-  'vision.history.reason.manual': undefined, // 'Fetch button'
+  'vision.history.reason.manual': 'Botão de busca',
   /** History reason: dataset, API version or perspective changed while refetching automatically */
-  'vision.history.reason.options': undefined, // 'Options changed'
+  'vision.history.reason.options': 'Opções alteradas',
   /** History reason: a query URL was pasted into the tab, which runs it */
-  'vision.history.reason.paste': undefined, // 'Pasted URL'
+  'vision.history.reason.paste': 'URL colada',
   /** History reason: a tab that refetches automatically was opened again, or the studio reloaded */
-  'vision.history.reason.resume': undefined, // 'Automatic refetching resumed'
+  'vision.history.reason.resume': 'Nova busca automática retomada',
   /** History reason: the keyboard shortcut was used */
-  'vision.history.reason.shortcut': undefined, // 'Keyboard shortcut'
+  'vision.history.reason.shortcut': 'Atalho de teclado',
   /** A history entry whose result is the same as the previous result, for a changed request */
-  'vision.history.same-result': undefined, // 'Same result'
+  'vision.history.same-result': 'Mesmo resultado',
   /** Button showing the hidden fields in a history entry's changes */
-  'vision.history.show-hidden': undefined, // 'Show them'
+  'vision.history.show-hidden': 'Mostrá-los',
   /** Next to a history entry's changes while the hidden fields are shown */
-  'vision.history.showing-hidden': undefined, // 'Showing {{fields}}, hidden by default'
+  'vision.history.showing-hidden': 'Mostrando {{fields}}, ocultos por padrão',
   /** A history entry whose result, or the previous one, is too large to compare */
-  'vision.history.too-large': undefined, // 'Too large to compare'
+  'vision.history.too-large': 'Grande demais para comparar',
   /** A history entry whose result is the same as the previous result */
-  'vision.history.unchanged': undefined, // 'No changes'
+  'vision.history.unchanged': 'Sem alterações',
   /** Shown in the Lint panel while the query has no lint findings */
-  'vision.lint.empty': undefined, // 'No lint findings. Problems the GROQ linter spots in the query are listed here as you type; pick one to select it in the editor.'
+  'vision.lint.empty':
+    'Nenhum problema de lint encontrado. Os problemas que o linter GROQ detecta na consulta são listados aqui enquanto você digita; escolha um para selecioná-lo no editor.',
   /** Button in the Lint panel that fixes the listed problems with Agent Actions */
-  'vision.lint.fix': undefined, // 'Fix with AI'
+  'vision.lint.fix': 'Corrigir com IA',
   /** Shown when the lint problems could not be fixed, above the reason */
-  'vision.lint.fix.failed': undefined, // 'The problems could not be fixed'
+  'vision.lint.fix.failed': 'Não foi possível corrigir os problemas',
   /** Opens the last rejected fix, without running it, to finish by hand */
-  'vision.lint.fix.open-anyway': undefined, // 'Open the last attempt'
+  'vision.lint.fix.open-anyway': 'Abrir a última tentativa',
   /** Shown while the fixed query is written */
-  'vision.lint.fix.progress': undefined, // 'Fixing the query…'
+  'vision.lint.fix.progress': 'Corrigindo a consulta…',
   /** Button in the Lint panel when every listed problem has a suggestion, which it writes in place without Agent Actions */
-  'vision.lint.fix.suggestions': undefined, // 'Apply suggestions'
+  'vision.lint.fix.suggestions': 'Aplicar sugestões',
   /** Where a lint finding sits in the query, shown under its message */
-  'vision.lint.position': undefined, // 'Line {{line}}, column {{column}}'
+  'vision.lint.position': 'Linha {{line}}, coluna {{column}}',
   /** Where a lint finding caused by a param's value is: the param, and the item in it (`type`, `types[1]`) */
-  'vision.lint.position-param': undefined, // 'Params · {{param}}'
+  'vision.lint.position-param': 'Parâmetros · {{param}}',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.error': undefined, // 'Error'
+  'vision.lint.severity.error': 'Erro',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.hint': undefined, // 'Hint'
+  'vision.lint.severity.hint': 'Dica',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.info': undefined, // 'Info'
+  'vision.lint.severity.info': 'Informação',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.warning': undefined, // 'Warning'
+  'vision.lint.severity.warning': 'Aviso',
   /** Lint action writing the type, field or operator a schema finding suggests */
-  'vision.lint.use-suggestion': undefined, // 'Use {{suggestion}}'
+  'vision.lint.use-suggestion': 'Usar {{suggestion}}',
   /** Button in the request column's action bar that refetches automatically */
-  'vision.live.button': undefined, // 'Live fetch'
+  'vision.live.button': 'Busca ao vivo',
   /** Tooltip of the Live button while automatic refetching is off */
-  'vision.live.button.start': undefined, // 'Fetch again whenever the documents in the result change'
+  'vision.live.button.start': 'Buscar novamente sempre que os documentos no resultado mudarem',
   /** Tooltip of the Stop live button, while the tab refetches automatically */
-  'vision.live.button.stop': undefined, // 'Stop fetching when the documents in the result change. Fetch still fetches on demand, for results no document change touches, like now()'
+  'vision.live.button.stop':
+    'Parar de buscar quando os documentos no resultado mudarem. O botão Buscar continua buscando sob demanda, para resultados que nenhuma alteração de documento afeta, como now()',
   /** Error shown when the live connection breaks */
-  'vision.live.error': undefined, // 'Live updates disconnected: {{message}}'
+  'vision.live.error': 'Atualizações ao vivo desconectadas: {{message}}',
   /** The Live fetch button while the tab refetches automatically, stopping it */
-  'vision.live.stop': undefined, // 'Stop live'
+  'vision.live.stop': 'Parar ao vivo',
   /** Button in the Mutate panel adding a mutation to the list */
-  'vision.mutate.add': undefined, // 'Add mutation'
+  'vision.mutate.add': 'Adicionar mutação',
   /** Adds a mutation creating a document, with the type of the result's first document */
-  'vision.mutate.add.create': undefined, // 'Create a document'
+  'vision.mutate.add.create': 'Criar um documento',
   /** Adds a mutation deleting a document, its ID to fill in */
-  'vision.mutate.add.delete': undefined, // 'Delete a document'
+  'vision.mutate.add.delete': 'Excluir um documento',
   /** Adds a mutation deleting the documents of the shown result */
-  'vision.mutate.add.delete-result': undefined, // 'Delete the documents in the result'
+  'vision.mutate.add.delete-result': 'Excluir os documentos no resultado',
   /** Adds a mutation patching a document, its ID to fill in */
-  'vision.mutate.add.patch': undefined, // 'Patch a document'
+  'vision.mutate.add.patch': 'Aplicar patch em um documento',
   /** Adds a mutation patching the documents of the shown result */
-  'vision.mutate.add.patch-result': undefined, // 'Patch the documents in the result'
+  'vision.mutate.add.patch-result': 'Aplicar patch nos documentos no resultado',
   /** Button applying the mutations a dry run showed */
-  'vision.mutate.apply': undefined, // 'Apply to {{dataset}}'
+  'vision.mutate.apply': 'Aplicar em {{dataset}}',
   /** Heading of the error shown when applying the mutations failed */
-  'vision.mutate.apply-failed': undefined, // 'The mutations were not applied'
+  'vision.mutate.apply-failed': 'As mutações não foram aplicadas',
   /** Next to Apply while the mutations as they are have had no dry run */
-  'vision.mutate.apply-needs-preview': undefined, // 'Apply sends what a dry run showed: run one first.'
+  'vision.mutate.apply-needs-preview':
+    'Aplicar envia o que uma simulação mostrou: execute uma primeiro.',
   /** Option giving array items without a _key one */
-  'vision.mutate.auto-keys': undefined, // 'Add a _key to array items that have none'
+  'vision.mutate.auto-keys': 'Adicionar uma _key aos itens de array que não têm',
   /** Under the option giving array items a _key */
-  'vision.mutate.auto-keys.description': undefined, // 'The studio needs one on every array item to edit it.'
+  'vision.mutate.auto-keys.description':
+    'O studio precisa de uma em cada item de array para o editar.',
   /** Button showing a document's changes in the dry run */
-  'vision.mutate.changes': undefined, // 'Changes'
+  'vision.mutate.changes': 'Alterações',
   /** Shown instead of a document's changes when they could not be loaded or rendered */
-  'vision.mutate.changes-failed': undefined, // 'The changes could not be shown.'
+  'vision.mutate.changes-failed': 'Não foi possível mostrar as alterações.',
   /** Button retrying to show a document's changes */
-  'vision.mutate.changes-retry': undefined, // 'Retry'
+  'vision.mutate.changes-retry': 'Tentar novamente',
   /** What the Mutate panel does */
-  'vision.mutate.description': undefined, // 'Write mutations as the Mutations API takes them, in a list: create, createOrReplace, createIfNotExists, delete and patch, by ID or by a GROQ query. A dry run shows what they would do to each document without changing anything; Apply then writes them to the dataset in one transaction, with your account.'
+  'vision.mutate.description':
+    'Escreva mutações como a Mutations API as aceita, numa lista: create, createOrReplace, createIfNotExists, delete e patch, por ID ou por uma consulta GROQ. Uma simulação mostra o que fariam a cada documento sem alterar nada; Aplicar escreve-as depois no dataset numa única transação, com a sua conta.',
   /** What the API says went wrong with one of the mutations */
-  'vision.mutate.failure-item': undefined, // 'Mutation {{index}}: {{message}}'
+  'vision.mutate.failure-item': 'Mutação {{index}}: {{message}}',
   /** Tooltip and accessible label of the button opening the generate mutations field */
-  'vision.mutate.generate.button': undefined, // 'Generate mutations'
+  'vision.mutate.generate.button': 'Gerar mutações',
   /** Explanation under the generate mutations field */
-  'vision.mutate.generate.description': undefined, // 'Sanity Agent Actions write the mutations from your description, the documents in the result and their types, and a dry run checks each attempt; every attempt uses one AI credit. They replace the mutations here, where undo brings these back; nothing is written until you apply them.'
+  'vision.mutate.generate.description':
+    'As Sanity Agent Actions escrevem as mutações a partir da sua descrição, dos documentos no resultado e dos respetivos tipos, e uma simulação verifica cada tentativa; cada tentativa usa um crédito de IA. Substituem as mutações aqui, onde desfazer as recupera; nada é escrito até as aplicar.',
   /** Shown when no mutations could be generated, above the reason */
-  'vision.mutate.generate.failed': undefined, // 'The mutations could not be generated'
+  'vision.mutate.generate.failed': 'Não foi possível gerar as mutações',
   /** Accessible label of the description field in the generate mutations bar */
-  'vision.mutate.generate.label': undefined, // 'What should the mutations do?'
+  'vision.mutate.generate.label': 'O que devem fazer as mutações?',
   /** Placeholder of the description field in the generate mutations bar */
-  'vision.mutate.generate.placeholder': undefined, // 'Change the title of the documents in the result to foobar'
+  'vision.mutate.generate.placeholder': 'Alterar o título dos documentos no resultado para foobar',
   /** Shown while the first attempt at the mutations is written */
-  'vision.mutate.generate.progress': undefined, // 'Writing the mutations…'
+  'vision.mutate.generate.progress': 'A escrever as mutações…',
   /** Shown while an attempt the dry run turned down is retried */
-  'vision.mutate.generate.progress-retry': undefined, // 'Fixing the mutations (attempt {{attempt}} of {{max}})…'
+  'vision.mutate.generate.progress-retry':
+    'A corrigir as mutações (tentativa {{attempt}} de {{max}})…',
   /** Under the dry run: the fields the diffs leave out */
-  'vision.mutate.hiding': undefined, // 'The changes leave out {{fields}}, as History does.'
+  'vision.mutate.hiding': 'As alterações omitem {{fields}}, tal como o Histórico.',
   /** Shown when the mutations are not valid JSON */
-  'vision.mutate.invalid-json': undefined, // 'The mutations are not valid JSON: {{message}}'
+  'vision.mutate.invalid-json': 'As mutações não são JSON válido: {{message}}',
   /** Shown when a mutation does not name exactly one thing to do */
-  'vision.mutate.invalid-mutation': undefined, // 'Mutation {{index}} needs exactly one of create, createOrReplace, createIfNotExists, delete or patch.'
+  'vision.mutate.invalid-mutation':
+    'A mutação {{index}} precisa de exatamente um de create, createOrReplace, createIfNotExists, delete ou patch.',
   /** Label of the mutations editor */
-  'vision.mutate.mutations': undefined, // 'Mutations'
+  'vision.mutate.mutations': 'Mutações',
   /** The dry run touched no documents */
-  'vision.mutate.no-documents': undefined, // 'The mutations touch no documents.'
+  'vision.mutate.no-documents': 'As mutações não afetam nenhum documento.',
   /** Shown when the JSON is not a list of mutations */
-  'vision.mutate.not-a-list': undefined, // 'Write a list of mutations, a single mutation, or a request body with a list of mutations.'
+  'vision.mutate.not-a-list':
+    'Escreva uma lista de mutações, uma única mutação ou um corpo de pedido com uma lista de mutações.',
   /** A document the mutations create */
-  'vision.mutate.operation.create': undefined, // 'Create'
+  'vision.mutate.operation.create': 'Criar',
   /** A document the mutations delete */
-  'vision.mutate.operation.delete': undefined, // 'Delete'
+  'vision.mutate.operation.delete': 'Eliminar',
   /** A document the mutations touch without changing its content */
-  'vision.mutate.operation.none': undefined, // 'No change'
+  'vision.mutate.operation.none': 'Sem alterações',
   /** A document the mutations change */
-  'vision.mutate.operation.update': undefined, // 'Update'
+  'vision.mutate.operation.update': 'Atualizar',
   /** Button running the mutations as a dry run */
-  'vision.mutate.preview': undefined, // 'Dry run'
+  'vision.mutate.preview': 'Simulação',
   /** Heading of the error shown when the dry run failed */
-  'vision.mutate.preview-failed': undefined, // 'The dry run failed'
+  'vision.mutate.preview-failed': 'A simulação falhou',
   /** Heading of the dry run's outcome */
-  'vision.mutate.preview-heading': undefined, // 'Dry run'
+  'vision.mutate.preview-heading': 'Simulação',
   /** Shown over a dry run made for other mutations, another dataset or other options */
-  'vision.mutate.stale': undefined, // 'The mutations, the dataset or the options changed after this dry run. Run it again to apply them.'
+  'vision.mutate.stale':
+    'As mutações, o dataset ou as opções foram alterados após esta simulação. Execute-a novamente para aplicá-los.',
   /** How many documents the dry run changes and leaves as they are */
-  'vision.mutate.summary': undefined, // 'Changed: {{changed}} · Unchanged: {{unchanged}}'
+  'vision.mutate.summary': 'Alterados: {{changed}} · Inalterados: {{unchanged}}',
   /** In the Response panel: whether a cache answered the query */
-  'vision.network.cache': undefined, // 'Cache'
+  'vision.network.cache': 'Cache',
   /** The API CDN answered from its cache */
-  'vision.network.cache.hit': undefined, // 'Hit'
+  'vision.network.cache.hit': 'Hit',
   /** Under the details of a CDN cache hit */
-  'vision.network.cache.hit-explained': undefined, // 'The CDN answered with a response it had cached, from a location near you; the query did not reach the API.'
+  'vision.network.cache.hit-explained':
+    'A CDN respondeu com uma resposta que tinha em cache, a partir de uma localização próxima de si; a consulta não chegou à API.',
   /** The API CDN answered with a response this session had not seen */
-  'vision.network.cache.miss': undefined, // 'Miss, as far as this session can tell'
+  'vision.network.cache.miss': 'Miss, tanto quanto esta sessão consegue saber',
   /** The API answered, which caches nothing */
-  'vision.network.cache.none': undefined, // 'None, the API answers every request with fresh content'
+  'vision.network.cache.none': 'Nenhuma, a API responde a cada pedido com conteúdo atualizado',
   /** In the Response panel: the endpoint that answered */
-  'vision.network.endpoint': undefined, // 'Answered by'
+  'vision.network.endpoint': 'Respondido por',
   /** The live API answered */
-  'vision.network.endpoint.api': undefined, // 'API'
+  'vision.network.endpoint.api': 'API',
   /** The API CDN answered */
-  'vision.network.endpoint.cdn': undefined, // 'API CDN'
+  'vision.network.endpoint.cdn': 'API CDN',
   /** In the Response panel: the HTTP method the query was sent with */
-  'vision.network.method': undefined, // 'Method'
+  'vision.network.method': 'Método',
   /** The query and its params went in the URL */
-  'vision.network.method.get': undefined, // 'GET, with the query and params in the URL'
+  'vision.network.method.get': 'GET, com a consulta e os parâmetros no URL',
   /** The query and its params went in the request body */
-  'vision.network.method.post': undefined, // 'POST, with the query and params as a JSON body'
+  'vision.network.method.post': 'POST, com a consulta e os parâmetros como corpo JSON',
   /** Under the method of a POST request: why the query was not sent in the URL */
-  'vision.network.method.post-explained': undefined, // 'The query and params come to {{size}} characters as search params; from {{limit}} on, @sanity/client sends them as a JSON body, since the API limits the length of a URL. The options stay in the URL.'
+  'vision.network.method.post-explained':
+    'A consulta e os parâmetros somam {{size}} caracteres como parâmetros de pesquisa; a partir de {{limit}}, o @sanity/client envia-os como corpo JSON, pois a API limita o comprimento de um URL. As opções permanecem no URL.',
   /** In the Response panel: the region the query ran in */
-  'vision.network.region': undefined, // 'Query ran in'
+  'vision.network.region': 'Consulta executada em',
   /** The response did not say where the query ran */
-  'vision.network.region.unknown': undefined, // 'Not reported'
+  'vision.network.region.unknown': 'Não informado',
   /** In the Response panel: the round trip and the time on the server */
-  'vision.network.timing': undefined, // 'Time'
+  'vision.network.timing': 'Tempo',
   /** In the Response panel: the trace of the request, for Sanity support */
-  'vision.network.trace': undefined, // 'Trace ID'
+  'vision.network.trace': 'ID de rastreamento',
   /** Tooltip next to the endpoint in the Response panel while queries go to the API */
-  'vision.network.use-cdn-hint': undefined, // 'Turn on Use the API CDN in Options to send queries through the CDN.'
+  'vision.network.use-cdn-hint':
+    'Ative Usar a API CDN em Opções para enviar consultas através da CDN.',
   /** Names the info button that shows how to send queries through the API CDN */
-  'vision.network.use-cdn-hint.label': undefined, // 'About the API CDN'
+  'vision.network.use-cdn-hint.label': 'Sobre a API CDN',
   /** Label of the browser's marker on the Response panel's globe, placed from its time zone */
-  'vision.network.you': undefined, // 'You'
+  'vision.network.you': 'Você',
   /** Heading of the API version list's dated versions, below its Today option */
-  'vision.options.api-version.dated': undefined, // 'Dated versions'
+  'vision.options.api-version.dated': 'Versões com data',
   /** Under vX in the API version list */
-  'vision.options.api-version.experimental': undefined, // 'Experimental'
+  'vision.options.api-version.experimental': 'Experimental',
   /** Under v1 in the API version list */
-  'vision.options.api-version.legacy': undefined, // 'Legacy, not recommended'
+  'vision.options.api-version.legacy': 'Legado, não recomendado',
   /** Under the first option of the API version list, which is today's date */
-  'vision.options.api-version.today': undefined, // 'Today'
+  'vision.options.api-version.today': 'Hoje',
   /** Under the API version content variants need, in the API version list */
-  'vision.options.api-version.variants': undefined, // 'Required for variants'
+  'vision.options.api-version.variants': 'Necessário para variantes',
   /** The first and default option of the dataset, perspective and variant menus, which follows the workspace and navbar */
-  'vision.options.auto': undefined, // 'Auto'
+  'vision.options.auto': 'Automático',
   /** What a picker's button shows while Auto is selected; the name is what Auto resolves to */
-  'vision.options.auto.button': undefined, // 'Auto ({{name}})'
+  'vision.options.auto.button': 'Automático ({{name}})',
   /** Label of the Options field that holds the API CDN switch */
-  'vision.options.caching-label': undefined, // 'Caching'
+  'vision.options.caching-label': 'Cache',
   /** Under the dataset menu's Auto option: the workspace's dataset, which it follows */
-  'vision.options.dataset.auto.subtitle': undefined, // 'Workspace dataset: {{dataset}}'
+  'vision.options.dataset.auto.subtitle': 'dataset do workspace: {{dataset}}',
   /** Shown in the dataset menu when the search matches no dataset */
-  'vision.options.dataset.no-matches': undefined, // 'No datasets match'
+  'vision.options.dataset.no-matches': 'Nenhum dataset correspondente',
   /** Heading of the dataset menu's datasets no workspace of this project uses */
-  'vision.options.dataset.other-datasets': undefined, // 'Other datasets'
+  'vision.options.dataset.other-datasets': 'Outros datasets',
   /** Placeholder of the search field at the top of the dataset menu */
-  'vision.options.dataset.search-placeholder': undefined, // 'Search datasets'
+  'vision.options.dataset.search-placeholder': 'Pesquisar datasets',
   /** Heading of the dataset menu's datasets the other workspaces of this project use */
-  'vision.options.dataset.workspace-datasets': undefined, // 'Workspace datasets'
+  'vision.options.dataset.workspace-datasets': 'datasets do workspace',
   /** Label for the "Include content source map" switch */
-  'vision.options.include-source-map': undefined, // 'Include content source map'
+  'vision.options.include-source-map': 'Incluir content source map',
   /** Description for the "Include content source map" switch, in its info tooltip */
-  'vision.options.include-source-map.description': undefined, // 'Adds resultSourceMap to the response, shown in the Content Source Map tab.'
+  'vision.options.include-source-map.description':
+    'Adiciona resultSourceMap à resposta, exibido na aba Content Source Map.',
   /** Under the perspective menu's Auto option; the name is the navbar's perspective */
-  'vision.options.perspective.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.perspective.auto.subtitle': 'Segue o studio: {{name}}',
   /** Under the perspective menu's API default option while the API version does not parse */
-  'vision.options.perspective.default.subtitle': undefined, // 'Whatever the API version defaults to'
+  'vision.options.perspective.default.subtitle': 'O padrão da versão da API',
   /**
    * Under the perspective menu's API default option: the perspective the API applies to a query
    * without one, for the selected API version
    */
-  'vision.options.perspective.default.subtitle-for-version': undefined, // 'Defaults to {{perspective}} on API version {{apiVersion}}'
+  'vision.options.perspective.default.subtitle-for-version':
+    'O padrão é {{perspective}} na versão da API {{apiVersion}}',
   /** Names the help button beside the perspective menu, which explains perspectives */
-  'vision.options.perspective.help': undefined, // 'About perspectives'
+  'vision.options.perspective.help': 'Sobre perspectives',
   /** Heading of the perspective menu's group of perspectives only Vision offers */
-  'vision.options.perspective.more': undefined, // 'More perspectives'
+  'vision.options.perspective.more': 'Mais perspectives',
   /** Shown in the perspective menu when the search matches no perspective */
-  'vision.options.perspective.no-matches': undefined, // 'No perspectives match'
+  'vision.options.perspective.no-matches': 'Nenhuma perspective correspondente',
   /** Under the perspective menu's raw option */
-  'vision.options.perspective.raw.subtitle': undefined, // 'Every document as stored, drafts and versions included'
+  'vision.options.perspective.raw.subtitle':
+    'Todos os documentos como armazenados, incluindo rascunhos e versões',
   /** Placeholder of the search field at the top of the perspective menu */
-  'vision.options.perspective.search-placeholder': undefined, // 'Search perspectives'
+  'vision.options.perspective.search-placeholder': 'Pesquisar perspectives',
   /** Label of the switch that sends queries to the API CDN */
-  'vision.options.use-cdn': undefined, // 'Use the API CDN'
+  'vision.options.use-cdn': 'Usar a API CDN',
   /** Note in the API CDN switch's info tooltip while the studio signs in with a cookie */
-  'vision.options.use-cdn.anonymous': undefined, // 'This studio signs you in with a cookie, which the API CDN never receives: it answers as it would an anonymous visitor, with what a public dataset shows.'
+  'vision.options.use-cdn.anonymous':
+    'Este studio autentica você com um cookie, que a API CDN nunca recebe: ela responde como responderia a um visitante anónimo, com o que um dataset público mostra.',
   /**
    * Why the API CDN is asked for but not used: the perspective is the one the perspective
    * select shows, such as "Global (drafts)"
    */
-  'vision.options.use-cdn.blocked': undefined, // 'The API CDN does not serve drafts or releases, so queries with the {{perspective}} perspective go to the API. With published or raw they use the CDN.'
+  'vision.options.use-cdn.blocked':
+    'A API CDN não serve rascunhos nem releases, por isso as consultas com a perspective {{perspective}} vão para a API. Com published ou raw, usam a CDN.',
   /** Heading of the notice shown while the perspective keeps queries off the API CDN */
-  'vision.options.use-cdn.blocked.title': undefined, // 'Queries go to the API, not the CDN'
+  'vision.options.use-cdn.blocked.title': 'As consultas vão para a API, não para a CDN',
   /** Description of the API CDN switch, in its info tooltip */
-  'vision.options.use-cdn.description': undefined, // 'Sends the query to the API CDN, like useCdn: true in @sanity/client, with the published and raw perspectives: drafts and releases always go to the API. Its answers are cached for up to a minute; the Response panel shows when one came from the cache.'
+  'vision.options.use-cdn.description':
+    'Envia a consulta para a API CDN, como useCdn: true no @sanity/client, com as perspectives published e raw: rascunhos e releases vão sempre para a API. As respostas ficam em cache até um minuto; o painel Response indica quando uma veio da cache.',
   /** The short line under the API CDN switch; the rest is in its tooltip */
-  'vision.options.use-cdn.summary': undefined, // 'Cached responses, for published and raw'
+  'vision.options.use-cdn.summary': 'Respostas em cache, para published e raw',
   /** Button in the API CDN notice switching the tab to the published perspective */
-  'vision.options.use-cdn.use-published': undefined, // 'Use the published perspective'
+  'vision.options.use-cdn.use-published': 'Usar a perspective published',
   /** Label of the variant field */
-  'vision.options.variant-label': undefined, // 'Variant'
+  'vision.options.variant-label': 'Variante',
   /** Under the variant menu's Auto option; the name is the navbar's variant */
-  'vision.options.variant.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.variant.auto.subtitle': 'Segue o studio: {{name}}',
   /** Under the variant menu's Auto option while the navbar has no variant selected */
-  'vision.options.variant.auto.subtitle-none': undefined, // 'Follows the studio, which has none selected'
+  'vision.options.variant.auto.subtitle-none': 'Segue o studio, que não tem nenhuma selecionada',
   /** Variant option sending no variant */
-  'vision.options.variant.none': undefined, // 'None'
+  'vision.options.variant.none': 'Nenhuma',
   /** Under the variant menu's None option */
-  'vision.options.variant.none.subtitle': undefined, // 'Queries without a variant'
+  'vision.options.variant.none.subtitle': 'Consultas sem variante',
   /**
    * Accessible name of the chip in the request column's action bar while the tab queries another
    * dataset than the workspace; the chip shows a database icon and the dataset name
    */
-  'vision.overrides.dataset.button': undefined, // 'Dataset {{dataset}}'
+  'vision.overrides.dataset.button': 'Dataset {{dataset}}',
   /** Tooltip of the dataset override chip */
-  'vision.overrides.dataset.tooltip': undefined, // 'Dataset {{dataset}} differs from the workspace dataset {{workspaceDataset}}. Select to change it in Options.'
+  'vision.overrides.dataset.tooltip':
+    'O dataset {{dataset}} é diferente do dataset do workspace {{workspaceDataset}}. Selecione para alterar em Opções.',
   /**
    * Accessible name of the chip in the request column's action bar while the tab's perspective
    * differs from the navbar's; the chip shows the perspective menu's icon and the perspective name
    */
-  'vision.overrides.perspective.button': undefined, // 'Perspective {{perspective}}'
+  'vision.overrides.perspective.button': 'Perspective {{perspective}}',
   /** Tooltip of the perspective override chip; both names as the perspective select shows them */
-  'vision.overrides.perspective.tooltip': undefined, // 'Perspective {{perspective}} differs from the global perspective {{globalPerspective}}. Select to change it in Options.'
+  'vision.overrides.perspective.tooltip':
+    'A perspective {{perspective}} é diferente da perspective global {{globalPerspective}}. Selecione para alterar em Opções.',
   /** Chip in the request column's action bar while the tab sends no variant but the navbar has one */
-  'vision.overrides.variant.button': undefined, // 'No variant'
+  'vision.overrides.variant.button': 'Sem variante',
   /** Tooltip of the variant override chip */
-  'vision.overrides.variant.tooltip': undefined, // 'Queries send no variant, which differs from the global variant {{variant}}. Select to change it in Options.'
+  'vision.overrides.variant.tooltip':
+    'As consultas não enviam variante, o que difere da variante global {{variant}}. Selecione para alterar em Opções.',
   /** Accessible label for collapsing a bottom panel */
-  'vision.panel.collapse': undefined, // 'Collapse panel'
+  'vision.panel.collapse': 'Recolher painel',
   /** Label of the Delta tab in the response panel, which tests the query in delta mode */
-  'vision.panel.delta': undefined, // 'Delta'
+  'vision.panel.delta': 'Delta',
   /** Accessible label for expanding a bottom panel */
-  'vision.panel.expand': undefined, // 'Expand panel'
+  'vision.panel.expand': 'Expandir painel',
   /** Label of the "Explain" tab in the response panel: the query plan and an explanation */
-  'vision.panel.explain': undefined, // 'Explain'
+  'vision.panel.explain': 'Explain',
   /** Label of the Functions tab in the request panel */
-  'vision.panel.functions': undefined, // 'Functions'
+  'vision.panel.functions': 'Funções',
   /** Label of the "History" tab in the response panel */
-  'vision.panel.history': undefined, // 'History'
+  'vision.panel.history': 'Histórico',
   /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
-  'vision.panel.lint': undefined, // 'Lint'
+  'vision.panel.lint': 'Lint',
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
-  'vision.panel.mutate': undefined, // 'Mutate'
+  'vision.panel.mutate': 'Mutate',
   /** Label of the "Options" panel in the request column */
-  'vision.panel.options': undefined, // 'Options'
+  'vision.panel.options': 'Opções',
   /** Label of the "Response" tab in the response panel */
-  'vision.panel.response': undefined, // 'Response'
+  'vision.panel.response': 'Resposta',
   /** Label of the "Content Source Map" tab in the response panel */
-  'vision.panel.source-map': undefined, // 'Content Source Map'
+  'vision.panel.source-map': 'Content Source Map',
   /** Button adding an item to a list param in the params form */
-  'vision.params-form.add-item': undefined, // 'Add item'
+  'vision.params-form.add-item': 'Adicionar item',
   /** Placeholder of a params form field that takes any JSON value */
-  'vision.params-form.any-placeholder': undefined, // 'Any JSON value; other text is sent as a string'
+  'vision.params-form.any-placeholder': 'Qualquer valor JSON; outro texto é enviado como string',
   /** Accessible label of the button setting a param the query treats as optional to null */
-  'vision.params-form.clear': undefined, // 'Set ${{name}} to null'
+  'vision.params-form.clear': 'Definir ${{name}} como null',
   /** Accessible label of the info icon showing a params form field's type and usages */
-  'vision.params-form.details': undefined, // 'About ${{name}}'
+  'vision.params-form.details': 'Sobre ${{name}}',
   /** Shown in the params form when the query uses no params */
-  'vision.params-form.empty': undefined, // 'The query uses no params. Each $name in it gets a field here.'
+  'vision.params-form.empty': 'A query não usa parâmetros. Cada $name nela ganha um campo aqui.',
   /** Shown in the params form while the params JSON cannot be parsed */
-  'vision.params-form.invalid-json': undefined, // 'The params are not valid JSON. Fix them in the JSON view to edit them here.'
+  'vision.params-form.invalid-json':
+    'Os parâmetros não são um JSON válido. Corrija-os na visualização JSON para editá-los aqui.',
   /** A boolean param's value is not true or false; it is sent anyway */
-  'vision.params-form.invalid.boolean': undefined, // 'Not true or false; sent as {{value}}'
+  'vision.params-form.invalid.boolean': 'Não é true nem false; enviado como {{value}}',
   /** A document type param's value is not a document type of the workspace; it is sent anyway */
-  'vision.params-form.invalid.document-type': undefined, // 'Not a document type in this workspace; sent anyway'
+  'vision.params-form.invalid.document-type':
+    'Não é um tipo de documento neste workspace; enviado mesmo assim',
   /** A whole number param (a slice bound, a count, a field of whole numbers) holds a fraction */
-  'vision.params-form.invalid.integer': undefined, // 'Not a whole number; sent anyway'
+  'vision.params-form.invalid.integer': 'Não é um número inteiro; enviado mesmo assim',
   /** A list param's value is not a list; it is sent anyway */
-  'vision.params-form.invalid.list': undefined, // 'Not a list; sent as {{value}}'
+  'vision.params-form.invalid.list': 'Não é uma lista; enviado como {{value}}',
   /** A number param's value is above the largest value the query or the schema takes */
-  'vision.params-form.invalid.max': undefined, // 'More than {{max}}; sent anyway'
+  'vision.params-form.invalid.max': 'Maior que {{max}}; enviado mesmo assim',
   /** A number param's value is below the smallest value the query or the schema takes */
-  'vision.params-form.invalid.min': undefined, // 'Less than {{min}}; sent anyway'
+  'vision.params-form.invalid.min': 'Menor que {{min}}; enviado mesmo assim',
   /** A number param's value is not a number; it is sent anyway */
-  'vision.params-form.invalid.number': undefined, // 'Not a number; sent as text'
+  'vision.params-form.invalid.number': 'Não é um número; enviado como texto',
   /** A param's value is not one of the values the schema allows; it is sent anyway */
-  'vision.params-form.invalid.option': undefined, // 'Not one of the known values; sent anyway'
+  'vision.params-form.invalid.option': 'Não é um dos valores conhecidos; enviado mesmo assim',
   /** A text param's value is not text; it is sent anyway */
-  'vision.params-form.invalid.string': undefined, // 'Not text; sent as {{value}}'
+  'vision.params-form.invalid.string': 'Não é texto; enviado como {{value}}',
   /** Accessible label of an item input of a list param in the params form */
-  'vision.params-form.item-label': undefined, // '${{name}}, item {{index}}'
+  'vision.params-form.item-label': '${{name}}, item {{index}}',
   /** Placeholder of an item input of a list param in the params form */
-  'vision.params-form.item-placeholder': undefined, // 'Item'
+  'vision.params-form.item-placeholder': 'Item',
   /** Shown in the params form when the workspace schema could not be read */
-  'vision.params-form.no-schema': undefined, // 'Types come from the query alone: the workspace schema could not be read.'
+  'vision.params-form.no-schema':
+    'Os tipos vêm apenas da query: não foi possível ler o schema do workspace.',
   /** Placeholder of a params form field without a value, and the state of an unset boolean */
-  'vision.params-form.not-set': undefined, // 'Not set'
+  'vision.params-form.not-set': 'Não definido',
   /** Placeholder of a params form field whose param is null; typing sends text instead */
-  'vision.params-form.null': undefined, // 'null'
+  'vision.params-form.null': 'null',
   /** Accessible label of the preview of an object param, which opens a dialog to edit its keys */
-  'vision.params-form.object.edit': undefined, // 'Edit {{name}}'
+  'vision.params-form.object.edit': 'Editar {{name}}',
   /** In the dialog of an object param whose keys are neither read by the query nor set */
-  'vision.params-form.object.empty': undefined, // 'The query reads no keys of this param. Use the params JSON to add some.'
+  'vision.params-form.object.empty':
+    'A query não lê nenhuma chave deste parâmetro. Use o JSON dos parâmetros para adicionar algumas.',
   /** Button removing a param the query does not use from the params */
-  'vision.params-form.remove': undefined, // 'Remove'
+  'vision.params-form.remove': 'Remover',
   /** Button removing every param the query does not use from the params */
-  'vision.params-form.remove-all': undefined, // 'Remove all'
+  'vision.params-form.remove-all': 'Remover tudo',
   /** Accessible label of the button removing an item from a list param */
-  'vision.params-form.remove-item': undefined, // 'Remove item'
+  'vision.params-form.remove-item': 'Remover item',
   /** Tooltip of the alert icon of a params form field whose param has no value */
-  'vision.params-form.required': undefined, // 'The query fails until this param has a value'
+  'vision.params-form.required': 'A consulta falha até que este parâmetro tenha um valor',
   /** Shown in the params form when the query does not parse */
-  'vision.params-form.syntax-error': undefined, // 'The query does not parse, so its params are listed without types.'
+  'vision.params-form.syntax-error':
+    'A consulta não pode ser analisada, por isso os seus parâmetros são listados sem tipos.',
   /** In the details tooltip of a params form field: the type of value the query expects */
-  'vision.params-form.type-detail': undefined, // 'type: {{type}}'
+  'vision.params-form.type-detail': 'tipo: {{type}}',
   /** Type hint of a params form field: any JSON value */
-  'vision.params-form.type.any': undefined, // 'any JSON value'
+  'vision.params-form.type.any': 'qualquer valor JSON',
   /** Type hint of a params form field: true or false */
-  'vision.params-form.type.boolean': undefined, // 'true or false'
+  'vision.params-form.type.boolean': 'verdadeiro ou falso',
   /** Type hint of a params form field: an ISO 8601 date and time */
-  'vision.params-form.type.datetime': undefined, // 'date and time (ISO 8601)'
+  'vision.params-form.type.datetime': 'data e hora (ISO 8601)',
   /** Type hint of a params form field: a document ID */
-  'vision.params-form.type.document-id': undefined, // 'document ID'
+  'vision.params-form.type.document-id': 'ID do documento',
   /** Type hint of a params form field: one of the workspace's document types */
-  'vision.params-form.type.document-type': undefined, // 'document type'
+  'vision.params-form.type.document-type': 'tipo de documento',
   /** Type hint of a params form field: a whole number */
-  'vision.params-form.type.integer': undefined, // 'whole number'
+  'vision.params-form.type.integer': 'número inteiro',
   /** Type hint of a params form field: a list of values */
-  'vision.params-form.type.list': undefined, // 'list, each {{type}}'
+  'vision.params-form.type.list': 'lista, cada {{type}}',
   /** Type hint of a params form field: a number with a largest value */
-  'vision.params-form.type.max': undefined, // '{{type}}, at most {{max}}'
+  'vision.params-form.type.max': '{{type}}, no máximo {{max}}',
   /** Type hint of a params form field: a number with a smallest value */
-  'vision.params-form.type.min': undefined, // '{{type}}, at least {{min}}'
+  'vision.params-form.type.min': '{{type}}, no mínimo {{min}}',
   /** Type hint of a params form field: a number */
-  'vision.params-form.type.number': undefined, // 'number'
+  'vision.params-form.type.number': 'número',
   /** Type hint of a params form field: an object whose keys the query reads */
-  'vision.params-form.type.object': undefined, // 'object'
+  'vision.params-form.type.object': 'objeto',
   /** Type hint of a params form field: a number between a smallest and a largest value */
-  'vision.params-form.type.range': undefined, // '{{type}}, from {{min}} to {{max}}'
+  'vision.params-form.type.range': '{{type}}, de {{min}} a {{max}}',
   /** Type hint of a params form field: text */
-  'vision.params-form.type.string': undefined, // 'text'
+  'vision.params-form.type.string': 'texto',
   /** Accessible label of the info icon by the unused params heading, about where types come from */
-  'vision.params-form.types-details': undefined, // 'About the param types'
+  'vision.params-form.types-details': 'Sobre os tipos de parâmetros',
   /** Heading of the params the query does not use, listed in the params form */
-  'vision.params-form.unused': undefined, // 'Not used by the query'
+  'vision.params-form.unused': 'Não utilizados pela consulta',
   /** Before the expressions that use a param, in the params form */
-  'vision.params-form.used-in': undefined, // 'Used in'
+  'vision.params-form.used-in': 'Utilizado em',
   /** Accessible label of the `…` menu next to the params view tabs */
-  'vision.params.actions': undefined, // 'Params actions'
+  'vision.params.actions': 'Ações dos parâmetros',
   /** Accessible label of the button next to the params view tabs that copies the params */
-  'vision.params.copy': undefined, // 'Copy params'
+  'vision.params.copy': 'Copiar parâmetros',
   /** Menu item in the params `…` menu exporting TypeScript types for the params */
-  'vision.params.export-typescript': undefined, // 'Export TypeScript…'
+  'vision.params.export-typescript': 'Exportar TypeScript…',
   /** Tooltip of the params export menu items when the query uses no params */
-  'vision.params.export-unavailable': undefined, // 'The query uses no params to export types for'
+  'vision.params.export-unavailable': 'A query não usa parâmetros para os quais exportar tipos',
   /** Menu item in the params `…` menu exporting a Zod schema for the params */
-  'vision.params.export-zod': undefined, // 'Export Zod…'
+  'vision.params.export-zod': 'Exportar Zod…',
   /** Note at the top of the dialog exporting types for the params */
-  'vision.params.export.source': undefined, // 'Inferred from how the query uses each param, against the workspace schema, the same way the params form types them.'
+  'vision.params.export.source':
+    'Inferido a partir de como a query usa cada parâmetro, em relação ao schema do workspace, da mesma forma que o formulário de parâmetros os tipifica.',
   /** Shown in the params export dialog when the workspace schema could not be read */
-  'vision.params.export.source-no-schema': undefined, // 'Inferred from how the query uses each param. The workspace schema could not be read, so params compared with fields are typed only as far as the query tells.'
+  'vision.params.export.source-no-schema':
+    'Inferido a partir de como a query usa cada parâmetro. Não foi possível ler o schema do workspace, por isso os parâmetros comparados com campos são tipificados apenas até onde a query indica.',
   /** Caution in the params export dialog when the query does not parse */
-  'vision.params.export.syntax-error': undefined, // 'The query does not parse, so its params are typed as unknown until it does.'
+  'vision.params.export.syntax-error':
+    'A query não pôde ser analisada, por isso os seus parâmetros são tipificados como unknown até que seja.',
   /** Title of the dialog exporting TypeScript types for the params */
-  'vision.params.export.title-typescript': undefined, // 'Export params as TypeScript'
+  'vision.params.export.title-typescript': 'Exportar parâmetros como TypeScript',
   /** Title of the dialog exporting a Zod schema for the params */
-  'vision.params.export.title-zod': undefined, // 'Export params as Zod'
+  'vision.params.export.title-zod': 'Exportar parâmetros como Zod',
   /** Accessible label of the button next to the params view menu that reformats the params JSON */
-  'vision.params.format': undefined, // 'Format params'
+  'vision.params.format': 'Formatar parâmetros',
   /** Accessible label of the params view dropdown, with the view it shows such as JSON */
-  'vision.params.view.button': undefined, // 'Edit params as: {{view}}'
+  'vision.params.view.button': 'Editar parâmetros como: {{view}}',
   /** Menu item editing the params as a form inferred from the query */
-  'vision.params.view.form': undefined, // 'Form'
+  'vision.params.view.form': 'Formulário',
   /** Menu item editing the params as JSON */
-  'vision.params.view.json': undefined, // 'JSON'
+  'vision.params.view.json': 'JSON',
   /** Accessible label of the menu switching how the params are edited */
-  'vision.params.view.label': undefined, // 'Edit params as'
+  'vision.params.view.label': 'Editar parâmetros como',
   /** Toast shown after a query URL was pasted and loaded into the tab */
-  'vision.paste.parsed': undefined, // 'Loaded query from pasted URL'
+  'vision.paste.parsed': 'Query carregada a partir do URL colado',
   /** Toast shown after a curl command for a query was pasted and loaded into the tab */
-  'vision.paste.parsed-curl': undefined, // 'Loaded query from pasted cURL command'
+  'vision.paste.parsed-curl': 'Query carregada a partir do comando cURL colado',
   /** Toast shown when a pasted URL used a content variant the tab does not send */
-  'vision.paste.unavailable-variant': undefined, // 'The pasted URL used the "{{variant}}" variant; select it in the navbar to run the query with it.'
+  'vision.paste.unavailable-variant':
+    'O URL colado usou a variante "{{variant}}"; selecione-a na barra de navegação para executar a query com ela.',
   /** Toast shown when the dataset of a pasted URL is not available here */
-  'vision.paste.unknown-dataset': undefined, // 'The dataset "{{dataset}}" in the pasted URL is not available here, keeping the current one.'
+  'vision.paste.unknown-dataset':
+    'O dataset "{{dataset}}" do URL colado não está disponível aqui; o atual foi mantido.',
   /** Toast shown when the perspective of a pasted URL cannot be used */
-  'vision.paste.unsupported-perspective': undefined, // 'The perspective in the pasted URL is not supported here, keeping the current one.'
+  'vision.paste.unsupported-perspective':
+    'A perspective do URL colado não é suportada aqui; a atual foi mantida.',
   /** Toast shown when a pasted URL used a content variant, but this workspace has variants switched off */
-  'vision.paste.variants-disabled': undefined, // 'The pasted URL used the "{{variant}}" variant; this workspace has variants switched off, so the query runs without it.'
+  'vision.paste.variants-disabled':
+    'O URL colado usou a variante "{{variant}}"; este workspace tem as variantes desativadas, por isso a query é executada sem ela.',
   /** Accessible label for the query actions menu */
-  'vision.query.actions': undefined, // 'Query actions'
+  'vision.query.actions': 'Ações da query',
   /** Tooltip when automatic refetching is not available for the API version */
-  'vision.query.auto-refetch.unsupported': undefined, // 'Refetching automatically needs API version v2021-03-25 or later.'
+  'vision.query.auto-refetch.unsupported':
+    'A nova obtenção automática requer a versão de API v2021-03-25 ou posterior.',
   /** Accessible label of the button in the query editor's corner that copies the query */
-  'vision.query.copy': undefined, // 'Copy query'
+  'vision.query.copy': 'Copiar query',
   /** Menu item opening the export query dialog */
-  'vision.query.export': undefined, // 'Export query…'
+  'vision.query.export': 'Exportar query…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
-  'vision.query.format': undefined, // 'Format query'
+  'vision.query.format': 'Formatar query',
   /** Toast shown when the query could not be reformatted */
-  'vision.query.prettify.failed': undefined, // 'Could not format the query'
+  'vision.query.prettify.failed': 'Não foi possível formatar a query',
   /** The Fetch button while a fetch is running, stopping it; paired with Stop live */
-  'vision.query.stop': undefined, // 'Stop'
+  'vision.query.stop': 'Parar',
   /** Tooltip and accessible label of the Stop button, which stops the running fetch only */
-  'vision.query.stop.description': undefined, // 'Stop fetching'
+  'vision.query.stop.description': 'Parar a busca',
   /**
    * Button next to Fetch in the classic tool that switches to the redesigned one
    * @deprecated no longer in use
    */
-  'vision.redesign.try': undefined, // 'Try the redesign'
+  'vision.redesign.try': 'Experimente o novo design',
   /**
    * Tooltip of the button next to Fetch in the classic tool that switches to the redesign
    * @deprecated no longer in use
    */
-  'vision.redesign.try.description': undefined, // 'Switch to the redesigned Vision, in beta. You can switch back at any time from its sidebar.'
+  'vision.redesign.try.description':
+    'Mude para o Vision redesenhado, em beta. Você pode voltar a qualquer momento pela barra lateral.',
   /** Empty state of the response panel before anything was fetched */
-  'vision.response.empty': undefined, // 'Nothing fetched yet'
+  'vision.response.empty': 'Nada foi buscado ainda',
   /** Label for the payload size in the response tab */
-  'vision.response.payload-size': undefined, // 'Payload size'
+  'vision.response.payload-size': 'Tamanho do payload',
   /** Label for the sync tags in the response tab */
-  'vision.response.sync-tags': undefined, // 'Sync tags'
+  'vision.response.sync-tags': 'Sync tags',
   /** Shown when the response carried no sync tags */
-  'vision.response.sync-tags.none': undefined, // 'No sync tags in the response'
+  'vision.response.sync-tags.none': 'Nenhuma sync tag na resposta',
   /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
-  'vision.response.sync-tags.other-dataset': undefined, // 'This tag covers the whole of the dataset “{{dataset}}”, read through a cross-dataset reference. With Sanity Live or live fetch, any change in that dataset triggers a refetch.'
+  'vision.response.sync-tags.other-dataset':
+    'Esta tag abrange todo o dataset “{{dataset}}”, lido por meio de uma referência entre datasets. Com o Sanity Live ou live fetch, qualquer alteração nesse dataset aciona uma nova busca.',
   /** Under the sync tags when looking up what they stand for failed */
-  'vision.response.sync-tags.resolve-failed': undefined, // 'Could not resolve the sync tags: {{message}}'
+  'vision.response.sync-tags.resolve-failed': 'Não foi possível resolver as sync tags: {{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */
-  'vision.response.sync-tags.resolving': undefined, // 'Resolving sync tags…'
+  'vision.response.sync-tags.resolving': 'Resolvendo sync tags…',
   /** Tooltip of the Sync tags label while it shows what the tags stand for */
-  'vision.response.sync-tags.show-raw': undefined, // 'Show the sync tags as they came'
+  'vision.response.sync-tags.show-raw': 'Mostrar as sync tags como foram recebidas',
   /** Tooltip of the Sync tags label while it shows the tags as they came */
-  'vision.response.sync-tags.show-resolved': undefined, // 'Show what the sync tags stand for'
+  'vision.response.sync-tags.show-resolved': 'Mostrar o que as sync tags representam',
   /** Tooltip of a sync tag the lookup could not resolve */
-  'vision.response.sync-tags.unresolved': undefined, // 'Not resolved: no type, slug, document or dataset the query compares or reads answered with this tag within the lookup’s {{budget}} probes.'
+  'vision.response.sync-tags.unresolved':
+    'Não resolvida: nenhum tipo, slug, documento ou dataset que a query compara ou lê respondeu com esta tag dentro das {{budget}} sondagens da consulta.',
   /** Tooltip of the sync tag that stands for the whole dataset, the `*` or `ALL` tag */
-  'vision.response.sync-tags.wildcard': undefined, // 'This tag covers the whole dataset. With Sanity Live or live fetch, any change in the dataset triggers a refetch.'
+  'vision.response.sync-tags.wildcard':
+    'Esta tag abrange todo o dataset. Com o Sanity Live ou live fetch, qualquer alteração no dataset aciona uma nova busca.',
   /** Under the query URL when the request went out as a POST body rather than that URL */
-  'vision.response.url.sent-as-post': undefined, // 'Sent as a POST body: the query and params are too long for a URL, so @sanity/client sent them as JSON. Pasting this URL into Vision still loads the query.'
+  'vision.response.url.sent-as-post':
+    'Enviado como corpo de POST: a query e os parâmetros são longos demais para uma URL, então o @sanity/client os enviou como JSON. Colar esta URL no Vision ainda carrega a query.',
   /** Toast shown after the whole result was copied from the result tree or graph */
-  'vision.result.copied': undefined, // 'Result copied to clipboard'
+  'vision.result.copied': 'Resultado copiado para a área de transferência',
   /** Toast shown after a value in the result was copied, with its path such as [0].author.name */
-  'vision.result.copied-value': undefined, // 'Copied {{path}}'
+  'vision.result.copied-value': '{{path}} copiado',
   /**
    * Button in the result's action bar copying the result as JSON
    * @deprecated no longer in use
    */
-  'vision.result.copy': undefined, // 'Copy result'
+  'vision.result.copy': 'Copiar resultado',
   /** Button next to each property in the result tree, copying its value */
-  'vision.result.copy-value': undefined, // 'Copy value'
+  'vision.result.copy-value': 'Copiar valor',
   /** Toast confirming the document list copied a document's ID */
-  'vision.result.documents.copied-id': undefined, // 'Copied {{id}}'
+  'vision.result.documents.copied-id': '{{id}} copiado',
   /** Button on a row of the document list copying the document's ID */
-  'vision.result.documents.copy-id': undefined, // 'Copy ID'
+  'vision.result.documents.copy-id': 'Copiar ID',
   /** Empty state of a document list whose result lists no documents */
-  'vision.result.documents.empty': undefined, // 'The result lists no documents'
+  'vision.result.documents.empty': 'O resultado não lista documentos',
   /** Button in the document list that has Agent Actions change the query for the list to show it */
-  'vision.result.documents.fit': undefined, // 'Update query with AI'
+  'vision.result.documents.fit': 'Atualizar query com IA',
   /** Shown beside the button over a list whose rows lack attributes the list shows, which it names */
-  'vision.result.documents.fit.description': undefined, // 'These rows have no {{fields}}. Agent Actions can add them to the query, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description':
+    'Estas linhas não têm {{fields}}. As Agent Actions podem adicioná-los à query, mantendo seu filtro e comentários; cada tentativa usa um crédito de IA.',
   /** Shown under the expected shape when the result is not a document list */
-  'vision.result.documents.fit.description-invalid': undefined, // 'Agent Actions can change the query to list documents, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description-invalid':
+    'As Agent Actions podem alterar a query para listar documentos, mantendo seu filtro e comentários; cada tentativa usa um crédito de IA.',
   /** Shown when the query could not be changed for the document list, above the reason */
-  'vision.result.documents.fit.failed': undefined, // 'The query could not be updated'
+  'vision.result.documents.fit.failed': 'Não foi possível atualizar a query',
   /** Shown while the first attempt at the query for the document list is written */
-  'vision.result.documents.fit.progress': undefined, // 'Updating the query for the list…'
+  'vision.result.documents.fit.progress': 'Atualizando a query da lista…',
   /** Shown when the result is not an array, so Documents cannot list it */
-  'vision.result.documents.invalid.not-array': undefined, // 'This result is not an array, so Documents cannot list it. _id is required. _type, title, subtitle and media are optional. Expected shape:'
+  'vision.result.documents.invalid.not-array':
+    'Este resultado não é um array, então Documents não consegue listá-lo. _id é obrigatório. _type, title, subtitle e media são opcionais. Formato esperado:',
   /** Button on a row of the document list opening the document in a new browser tab */
-  'vision.result.documents.open-new-tab': undefined, // 'Open in new tab'
+  'vision.result.documents.open-new-tab': 'Abrir em nova aba',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
-  'vision.result.edit-document': undefined, // 'Edit document'
+  'vision.result.edit-document': 'Editar documento',
   /** Empty state of the result view */
-  'vision.result.empty': undefined, // 'Run the query to see its result here'
+  'vision.result.empty': 'Execute a query para ver o resultado aqui',
   /** Menu item saving the result as a CSV file */
-  'vision.result.export-csv': undefined, // 'Save as CSV…'
+  'vision.result.export-csv': 'Salvar como CSV…',
   /** Menu item saving the result as a JSON file */
-  'vision.result.export-json': undefined, // 'Save as JSON…'
+  'vision.result.export-json': 'Salvar como JSON…',
   /** Menu item opening the TypeScript export dialog */
-  'vision.result.export-typescript': undefined, // 'Export TypeScript…'
+  'vision.result.export-typescript': 'Exportar TypeScript…',
   /** Menu item opening the Zod export dialog */
-  'vision.result.export-zod': undefined, // 'Export Zod…'
+  'vision.result.export-zod': 'Exportar Zod…',
   /** Button on a graph node hiding the objects and arrays it holds */
-  'vision.result.graph.collapse': undefined, // 'Hide what it holds'
+  'vision.result.graph.collapse': 'Ocultar o que ele contém',
   /** Button fitting the whole graph in view */
-  'vision.result.graph.fit': undefined, // 'Fit to view'
+  'vision.result.graph.fit': 'Ajustar à visualização',
   /** Accessible label of the graph, saying how to move around in it */
-  'vision.result.graph.label': undefined, // 'Result graph: drag to move, scroll to zoom; while focused, the arrow keys move, + and - zoom, 0 fits'
+  'vision.result.graph.label':
+    'Gráfico do resultado: arraste para mover, role para ampliar; com foco, as setas movem, + e - ampliam/reduzem, 0 ajusta',
   /** Ends the note on a graph that leaves part of this result out */
-  'vision.result.graph.left-out-hint': undefined, // 'The tree and JSON views show all of it.'
+  'vision.result.graph.left-out-hint': 'As visualizações de árvore e JSON mostram tudo.',
   /** Note on a graph of a result with more objects and arrays than it draws */
-  'vision.result.graph.node-limit': undefined, // 'Only the first {{nodes}} objects and arrays are drawn.'
+  'vision.result.graph.node-limit':
+    'Apenas os primeiros {{nodes}} objetos e arrays são desenhados.',
   /**
    * Note on a graph whose objects or arrays have more entries than it lists; the nodes are the
    * ones in this result, each with its number of entries
    */
-  'vision.result.graph.partial': undefined, // 'Only the first {{rows}} entries are listed for {{nodes}}.'
+  'vision.result.graph.partial':
+    'Apenas as primeiras {{rows}} entradas são listadas para {{nodes}}.',
   /** An object or array in the note, with how many entries it has (always more than listed) */
-  'vision.result.graph.partial.node': undefined, // '{{name}} ({{entries}} entries)'
+  'vision.result.graph.partial.node': '{{name}} ({{entries}} entradas)',
   /** Title of the graph node of the result itself */
-  'vision.result.graph.root': undefined, // 'result'
+  'vision.result.graph.root': 'resultado',
   /** Button zooming into the graph */
-  'vision.result.graph.zoom-in': undefined, // 'Zoom in'
+  'vision.result.graph.zoom-in': 'Ampliar',
   /** Button zooming out of the graph */
-  'vision.result.graph.zoom-out': undefined, // 'Zoom out'
+  'vision.result.graph.zoom-out': 'Reduzir',
   /** Tooltip and accessible label of the result header's menu of export and save options */
-  'vision.result.more-actions': undefined, // 'More actions'
+  'vision.result.more-actions': 'Mais ações',
   /** Accessible label of the result view dropdown, with the view it shows such as JSON */
-  'vision.result.view.button': undefined, // 'Result view: {{view}}'
+  'vision.result.view.button': 'Visualização do resultado: {{view}}',
   /** View listing a result shaped `*[]{_id, _type, title?, subtitle?, media?}` as document previews */
-  'vision.result.view.documents': undefined, // 'Documents'
+  'vision.result.view.documents': 'Documents',
   /** View showing the result as a graph of its objects and arrays */
-  'vision.result.view.graph': undefined, // 'Graph'
+  'vision.result.view.graph': 'Gráfico',
   /** View showing the result as indented JSON text, to select and copy from */
-  'vision.result.view.json': undefined, // 'JSON'
+  'vision.result.view.json': 'JSON',
   /** Accessible label of the menu that switches how the result shows */
-  'vision.result.view.label': undefined, // 'Result view'
+  'vision.result.view.label': 'Visualização do resultado',
   /** View showing the result as a tree to browse */
-  'vision.result.view.tree': undefined, // 'Tree'
+  'vision.result.view.tree': 'Árvore',
   /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
-  'vision.saved.empty-search': undefined, // 'No tabs match your search'
+  'vision.saved.empty-search': 'Nenhuma aba corresponde à sua pesquisa',
   /** Menu item loading a shared tab into the active tab */
-  'vision.saved.load-in-current-tab': undefined, // 'Load into current tab'
+  'vision.saved.load-in-current-tab': 'Carregar na aba atual',
   /** Menu item opening a shared tab in a new tab */
-  'vision.saved.open-in-new-tab': undefined, // 'Open in new tab'
+  'vision.saved.open-in-new-tab': 'Abrir em nova aba',
   /** Menu item renaming a shared tab */
-  'vision.saved.rename': undefined, // 'Rename'
+  'vision.saved.rename': 'Renomear',
   /** Toast shown when an opened shared tab used a content variant the tab does not send */
-  'vision.saved.unavailable-variant': undefined, // 'This shared tab used the "{{variant}}" variant; select it in the navbar to run the query with it.'
+  'vision.saved.unavailable-variant':
+    'Esta aba compartilhada usou a variante "{{variant}}"; selecione-a na barra de navegação para executar a consulta com ela.',
   /** Toast shown when an opened shared tab names a dataset that is not available here */
-  'vision.saved.unknown-dataset': undefined, // 'The dataset "{{dataset}}" of this shared tab is not available here, keeping the current one.'
+  'vision.saved.unknown-dataset':
+    'O dataset "{{dataset}}" desta aba compartilhada não está disponível aqui; mantendo o atual.',
   /** Toast shown when an opened shared tab used a content variant, but this workspace has variants switched off */
-  'vision.saved.variants-disabled': undefined, // 'This shared tab used the "{{variant}}" variant; this workspace has variants switched off, so the query runs without it.'
+  'vision.saved.variants-disabled':
+    'Esta aba compartilhada usou a variante "{{variant}}"; este workspace está com as variantes desativadas, então a consulta é executada sem ela.',
   /** Completion detail of a document type name without a title, in `_type == "…"` */
-  'vision.schema.editor.document-type': undefined, // 'Document type'
+  'vision.schema.editor.document-type': 'Tipo de documento',
   /** Under a field's type in its completion info and hover: the schema types that declare it */
-  'vision.schema.editor.field-of': undefined, // 'Field of {{types}}'
+  'vision.schema.editor.field-of': 'Campo de {{types}}',
   /** Link at the end of an operator's hover documentation in the query editor */
-  'vision.schema.editor.operator-reference': undefined, // 'GROQ operators reference'
+  'vision.schema.editor.operator-reference': 'Referência de operadores GROQ',
   /** Under a param's type in its hover, when the params give it no value yet */
-  'vision.schema.editor.param-not-set': undefined, // 'No value in the params yet; expected from how the query uses it'
+  'vision.schema.editor.param-not-set':
+    'Ainda sem valor nos parâmetros; esperado conforme o uso na consulta',
   /** Under a param's type in its hover: the type is its value in the params */
-  'vision.schema.editor.param-value': undefined, // 'Its value in the params'
+  'vision.schema.editor.param-value': 'Seu valor nos parâmetros',
   /** Completion detail of the fields every document or reference has (`_id`, `_ref`) */
-  'vision.schema.editor.system-field': undefined, // 'System field'
+  'vision.schema.editor.system-field': 'Campo do sistema',
   /** Explains the settings that switch Vision's AI features off */
-  'vision.settings.ai.description': undefined, // 'These features write with Sanity Agent Actions and use your organization\'s AI credits. Switch off the ones you do not want; the choice is saved in this browser.'
+  'vision.settings.ai.description':
+    'Estes recursos escrevem com o Sanity Agent Actions e usam os créditos de IA da sua organização. Desative os que você não quiser; a escolha é salva neste navegador.',
   /** Switch in the settings for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query': undefined, // 'Edit queries'
+  'vision.settings.ai.edit-query': 'Editar consultas',
   /** Description of the switch for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query.description': undefined, // 'Edit changes the query as you describe.'
+  'vision.settings.ai.edit-query.description': 'Editar altera a consulta conforme você descreve.',
   /** Switch in the settings that turns every AI feature on or off */
-  'vision.settings.ai.enabled': undefined, // 'Use AI features'
+  'vision.settings.ai.enabled': 'Usar recursos de IA',
   /** Switch in the settings for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query': undefined, // 'Explain queries'
+  'vision.settings.ai.explain-query': 'Explicar consultas',
   /** Description of the switch for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query.description': undefined, // 'Explain this to me in the Explain panel. The query plan stays available.'
+  'vision.settings.ai.explain-query.description':
+    'Explique isto para mim no painel Explain. O plano de consulta continua disponível.',
   /** Switch in the settings for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint': undefined, // 'Fix lint problems'
+  'vision.settings.ai.fix-lint': 'Corrigir problemas de lint',
   /** Description of the switch for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint.description': undefined, // 'Fix with AI in the Lint panel fixes the problems the linter found.'
+  'vision.settings.ai.fix-lint.description':
+    'Corrigir com IA no painel Lint corrige os problemas encontrados pelo linter.',
   /** Switch in the settings for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations': undefined, // 'Generate mutations'
+  'vision.settings.ai.generate-mutations': 'Gerar mutações',
   /** Description of the switch for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations.description': undefined, // 'Generate in the Mutate panel writes mutations from a description.'
+  'vision.settings.ai.generate-mutations.description':
+    'Gerar no painel Mutate escreve mutações a partir de uma descrição.',
   /** Switch in the settings for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query': undefined, // 'Generate queries'
+  'vision.settings.ai.generate-query': 'Gerar consultas',
   /** Description of the switch for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query.description': undefined, // 'Generate writes the query from a description.'
+  'vision.settings.ai.generate-query.description':
+    'Gerar escreve a consulta a partir de uma descrição.',
   /** Title of the settings that switch Vision's AI features off */
-  'vision.settings.ai.title': undefined, // 'AI features'
+  'vision.settings.ai.title': 'Funcionalidades de IA',
   /** Button in the settings dialog that clears the stored state */
-  'vision.settings.clear-storage': undefined, // 'Clear storage'
+  'vision.settings.clear-storage': 'Limpar armazenamento',
   /** Confirmation button for clearing the storage */
-  'vision.settings.clear-storage.confirm': undefined, // 'Yes, clear storage'
+  'vision.settings.clear-storage.confirm': 'Sim, limpar armazenamento',
   /** Explanation of what clearing the storage does */
-  'vision.settings.clear-storage.description': undefined, // 'Deletes the functions library and the closed tabs, and resets the open tabs and these defaults in this browser. Shared tabs are kept.'
+  'vision.settings.clear-storage.description':
+    'Exclui a biblioteca de funções e os separadores fechados, e repõe os separadores abertos e estes valores predefinidos neste navegador. Os separadores partilhados são mantidos.',
   /** Toast shown after the storage was cleared */
-  'vision.settings.clear-storage.success': undefined, // 'Storage cleared'
+  'vision.settings.clear-storage.success': 'Armazenamento limpo',
   /** Explanation at the top of the settings dialog */
-  'vision.settings.description': undefined, // 'Defaults for new tabs. Open tabs keep their own options.'
+  'vision.settings.description':
+    'Valores predefinidos para novos separadores. Os separadores abertos mantêm as suas próprias opções.',
   /** Switch in the settings that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize': undefined, // 'Auto-format GROQ on resize'
+  'vision.settings.editor.auto-format-on-resize': 'Formatar GROQ automaticamente ao redimensionar',
   /** Description of the switch that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize.description': undefined, // 'When the query editor gets wider or narrower, a query laid out by Prettify is laid out again for the new width. Queries you formatted yourself are left as they are.'
+  'vision.settings.editor.auto-format-on-resize.description':
+    'Quando o editor de consultas fica mais largo ou mais estreito, uma consulta formatada com Prettify é novamente formatada para a nova largura. As consultas que formatou manualmente permanecem como estão.',
   /** Title of the settings section about the query editor */
-  'vision.settings.editor.title': undefined, // 'Query editor'
+  'vision.settings.editor.title': 'Editor de consultas',
   /** Explains the settings that pick the snippets of the Export query dialog and their order */
-  'vision.settings.export-snippets.description': undefined, // 'The snippets the Export query dialog offers, as its tabs in this order. Switch off the ones you do not use; the choice is saved in this browser.'
+  'vision.settings.export-snippets.description':
+    'Os snippets que a caixa de diálogo Exportar consulta oferece, como separadores, por esta ordem. Desative os que não utiliza; a escolha é guardada neste navegador.',
   /** Accessible label of the button that moves an export snippet one tab later */
-  'vision.settings.export-snippets.move-down': undefined, // 'Move {{snippet}} down'
+  'vision.settings.export-snippets.move-down': 'Mover {{snippet}} para baixo',
   /** Accessible label of the button that moves an export snippet one tab earlier */
-  'vision.settings.export-snippets.move-up': undefined, // 'Move {{snippet}} up'
+  'vision.settings.export-snippets.move-up': 'Mover {{snippet}} para cima',
   /** Button that shows every export snippet again, in the default order */
-  'vision.settings.export-snippets.reset': undefined, // 'Reset to defaults'
+  'vision.settings.export-snippets.reset': 'Repor predefinições',
   /** Title of the settings that pick the snippets of the Export query dialog */
-  'vision.settings.export-snippets.title': undefined, // 'Export snippets'
+  'vision.settings.export-snippets.title': 'Exportar snippets',
   /** Explains the setting listing the fields left out of History diffs */
-  'vision.settings.history-diff.description': undefined, // 'One field path per line. A path matches at any depth of a result, so _rev hides the revision of every document in it. Each diff can still show them.'
+  'vision.settings.history-diff.description':
+    'Um caminho de campo por linha. Um caminho corresponde a qualquer profundidade de um resultado, por isso _rev oculta a revisão de todos os documentos nele. Cada diff pode continuar a mostrá-los.',
   /** Button restoring the default fields left out of History diffs */
-  'vision.settings.history-diff.reset': undefined, // 'Reset to the defaults'
+  'vision.settings.history-diff.reset': 'Repor as predefinições',
   /** Label of the setting listing the fields left out of History diffs */
-  'vision.settings.history-diff.title': undefined, // 'Fields hidden from History diffs'
+  'vision.settings.history-diff.title': 'Campos ocultos nos diffs do Histórico',
   /** Switch in the settings that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags': undefined, // 'Resolve sync tags'
+  'vision.settings.response.resolve-sync-tags': 'Resolver sync tags',
   /** Description of the switch that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags.description': undefined, // 'Show the documents each sync tag in the Response panel stands for: every document, a type, an id or a slug. Click Sync tags to switch to the tags as they came. Finding the documents sends a few extra queries to the dataset the response came from.'
+  'vision.settings.response.resolve-sync-tags.description':
+    'Mostra os documentos que cada sync tag no painel de Resposta representa: todos os documentos, um tipo, um id ou um slug. Clique em Sync tags para alternar para as tags originais. Encontrar os documentos envia algumas consultas adicionais ao dataset de onde veio a resposta.',
   /** Title of the settings section about the Response panel */
-  'vision.settings.response.title': undefined, // 'Response panel'
+  'vision.settings.response.title': 'Painel de resposta',
   /** Switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled': undefined, // 'Content Source Map features'
+  'vision.settings.source-map.enabled': 'Funcionalidades de Content Source Map',
   /** Description of the switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled.description': undefined, // 'Shows the "Include content source map" option and the Content Source Map tab. While off, queries and Export query snippets never ask for a source map.'
+  'vision.settings.source-map.enabled.description':
+    'Mostra a opção "Incluir content source map" e o separador Content Source Map. Quando desativado, as consultas e os snippets de Exportar consulta nunca pedem um source map.',
   /** Label of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format': undefined, // 'Source map format'
+  'vision.settings.source-map.format': 'Formato do source map',
   /** Option of the content source map format setting: `resultSourceMap: true` */
-  'vision.settings.source-map.format.default': undefined, // 'Standard (true)'
+  'vision.settings.source-map.format.default': 'Padrão (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format.description': undefined, // 'The resultSourceMap value sent whenever a query asks for a source map: with "Include content source map" on, from Fetch source map, and in the Export query snippets.'
+  'vision.settings.source-map.format.description':
+    'O valor de resultSourceMap enviado sempre que uma consulta solicita um source map: com "Include content source map" ativado, a partir de Fetch source map e nos snippets de Export query.',
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
-  'vision.settings.source-map.format.with-key-array-selector': undefined, // 'Array items by _key (withKeyArraySelector)'
+  'vision.settings.source-map.format.with-key-array-selector':
+    'Itens de array por _key (withKeyArraySelector)',
   /** Title of the settings section about Content Source Maps */
-  'vision.settings.source-map.title': undefined, // 'Content Source Map'
+  'vision.settings.source-map.title': 'Content Source Map',
   /** Title of the settings dialog */
-  'vision.settings.title': undefined, // 'Settings'
+  'vision.settings.title': 'Configurações',
   /** Empty state of the shared tabs panel */
-  'vision.shared.empty': undefined, // 'No shared tabs yet. To share one with everyone using this dataset, use Share tab in the More actions menu above its query.'
+  'vision.shared.empty':
+    'Ainda não há abas compartilhadas. Para compartilhar uma com todos que usam este dataset, use Share tab no menu More actions acima da consulta.',
   /** Shortcut description: close dialogs and menus */
-  'vision.shortcuts.close': undefined, // 'Close dialogs and menus'
+  'vision.shortcuts.close': 'Fechar diálogos e menus',
   /** Shortcut description: close the query tab that is showing */
-  'vision.shortcuts.close-tab': undefined, // 'Close the current tab'
+  'vision.shortcuts.close-tab': 'Fechar a aba atual',
   /** Shortcut that lists the functions matching the name being typed in the query editor */
-  'vision.shortcuts.complete': undefined, // 'Complete a function name'
+  'vision.shortcuts.complete': 'Completar o nome de uma função',
   /** Shortcut description: copy the query, or the params while they have focus */
-  'vision.shortcuts.copy-query': undefined, // 'Copy the query, or the params while they have focus'
+  'vision.shortcuts.copy-query': 'Copiar a consulta, ou os parâmetros enquanto estiverem em foco',
   /** Shortcut that turns the selected projection, or the one around the cursor, into a custom function */
-  'vision.shortcuts.extract-function': undefined, // 'Extract the projection at the cursor to a function'
+  'vision.shortcuts.extract-function': 'Extrair a projeção no cursor para uma função',
   /** Shortcut description: run the query */
-  'vision.shortcuts.fetch': undefined, // 'Fetch the query'
+  'vision.shortcuts.fetch': 'Executar a consulta',
   /** Shortcut description: open a new query tab */
-  'vision.shortcuts.new-tab': undefined, // 'Open a new tab'
+  'vision.shortcuts.new-tab': 'Abrir uma nova aba',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
-  'vision.shortcuts.next-finding': undefined, // 'Jump to the next lint finding'
+  'vision.shortcuts.next-finding': 'Ir para o próximo problema de lint',
   /** Shortcut description: show the query tab after the current one, the first after the last */
-  'vision.shortcuts.next-tab': undefined, // 'Go to the next tab'
+  'vision.shortcuts.next-tab': 'Ir para a próxima aba',
   /** Shortcut description: reformat the query, or the params JSON while it has focus */
-  'vision.shortcuts.prettify': undefined, // 'Format the query, or the params JSON while it has focus'
+  'vision.shortcuts.prettify':
+    'Formatar a consulta, ou o JSON dos parâmetros enquanto estiver em foco',
   /** Shortcut description: show the query tab before the current one, the last before the first */
-  'vision.shortcuts.previous-tab': undefined, // 'Go to the previous tab'
+  'vision.shortcuts.previous-tab': 'Ir para a aba anterior',
   /**
    * Note under the tab shortcuts in the keyboard shortcuts dialog. Browsers keep VS Code's keys
    * for their own tabs, except in an app window, which has none; `keys` lists them, eg "⌘+N, ⌘+W"
    */
-  'vision.shortcuts.tabs-app-window': undefined, // 'VS Code’s own keys for tabs work in an installed app window too: {{keys}}'
+  'vision.shortcuts.tabs-app-window':
+    'As teclas do VS Code para abas também funcionam em uma janela de aplicativo instalado: {{keys}}',
   /** Title of the keyboard shortcuts dialog */
-  'vision.shortcuts.title': undefined, // 'Keyboard shortcuts'
+  'vision.shortcuts.title': 'Atalhos de teclado',
   /** Sidebar item and drawer title for the tabs closed in the last 30 days, which can be reopened */
-  'vision.sidebar.closed-tabs': undefined, // 'Restore tabs'
+  'vision.sidebar.closed-tabs': 'Restaurar abas',
   /** Sidebar toggle: show icons only */
-  'vision.sidebar.collapse': undefined, // 'Collapse sidebar'
+  'vision.sidebar.collapse': 'Recolher barra lateral',
   /** Sidebar toggle: show labels next to the icons */
-  'vision.sidebar.expand': undefined, // 'Expand sidebar'
+  'vision.sidebar.expand': 'Expandir barra lateral',
   /** Accessible label for the sidebar navigation */
-  'vision.sidebar.label': undefined, // 'Vision sidebar'
+  'vision.sidebar.label': 'Barra lateral do Vision',
   /** Sidebar item opening the settings dialog */
-  'vision.sidebar.settings': undefined, // 'Settings'
+  'vision.sidebar.settings': 'Configurações',
   /** Sidebar item and drawer title for shared tabs, the tabs stored as shared queries */
-  'vision.sidebar.shared-queries': undefined, // 'Shared tabs'
+  'vision.sidebar.shared-queries': 'Abas compartilhadas',
   /** Sidebar item opening the keyboard shortcuts dialog */
-  'vision.sidebar.shortcuts': undefined, // 'Keyboard shortcuts'
+  'vision.sidebar.shortcuts': 'Atalhos de teclado',
   /** Empty state of the content source map panel */
-  'vision.source-map.empty': undefined, // 'This response has no content source map.'
+  'vision.source-map.empty': 'Esta resposta não tem mapa de origem do conteúdo.',
   /** Empty state of the content source map panel after "Fetch source map" came back without one */
-  'vision.source-map.empty-after-fetch': undefined, // 'The query came back without a content source map.'
+  'vision.source-map.empty-after-fetch': 'A consulta retornou sem um mapa de origem do conteúdo.',
   /** Button in the content source map panel that runs the query once with a source map */
-  'vision.source-map.fetch': undefined, // 'Fetch source map'
+  'vision.source-map.fetch': 'Obter mapa de origem',
   /** Explains the "Fetch source map" button */
-  'vision.source-map.fetch.description': undefined, // 'Runs the query once with a source map, just for this tab. The result and your options stay as they are.'
+  'vision.source-map.fetch.description':
+    'Executa a consulta uma vez com um mapa de origem, apenas para esta aba. O resultado e as suas opções permanecem como estão.',
   /** Shown when "Fetch source map" failed; `message` is the error */
-  'vision.source-map.fetch.error': undefined, // 'Could not fetch the source map: {{message}}'
+  'vision.source-map.fetch.error': 'Não foi possível obter o mapa de origem: {{message}}',
   /** Explains the "Include content source map" option, next to the button that shows it */
-  'vision.source-map.include-hint': undefined, // 'To get a source map with every fetch, turn on "Include content source map" in Options. The Export query snippets then ask for one too.'
+  'vision.source-map.include-hint':
+    'Para obter um mapa de origem em cada busca, ative "Include content source map" em Opções. Os snippets de Exportar consulta também passarão a solicitá-lo.',
   /** Beside the content source map's view menu, when the map came from "Fetch source map" */
-  'vision.source-map.one-off': undefined, // 'Fetched once, until the next fetch'
+  'vision.source-map.one-off': 'Obtido uma vez, até a próxima busca',
   /** Button in the content source map panel that opens Options on "Include content source map" */
-  'vision.source-map.show-option': undefined, // 'Show option'
+  'vision.source-map.show-option': 'Mostrar opção',
   /** Accessible label of the divider between the result and the response details panel */
-  'vision.split.bottom-panel': undefined, // 'Resize the response details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.bottom-panel':
+    'Redimensionar o painel de detalhes da resposta: arraste ou use as setas; Home e End vão aos limites, Enter redefine',
   /** Accessible label of the divider between the query editor and the params */
-  'vision.split.query-params': undefined, // 'Resize the query and params: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.query-params':
+    'Redimensionar a consulta e os parâmetros: arraste ou use as setas; Home e End vão aos limites, Enter redefine',
   /** Accessible label of the divider between the request and response panes */
-  'vision.split.request-response': undefined, // 'Resize the request and response panes: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.request-response':
+    'Redimensionar os painéis de requisição e resposta: arraste ou use as setas; Home e End vão aos limites, Enter redefine',
   /** Toast shown when the tab being shared is the same query as one already shared */
-  'vision.tabs.already-shared': undefined, // 'This tab is already shared'
+  'vision.tabs.already-shared': 'Esta aba já está compartilhada',
   /** Accessible label for the button closing a query tab */
-  'vision.tabs.close-tab': undefined, // 'Close tab'
+  'vision.tabs.close-tab': 'Fechar aba',
   /** Accessible label for the list of query tabs */
-  'vision.tabs.label': undefined, // 'Query tabs'
+  'vision.tabs.label': 'Abas de consulta',
   /** Accessible label for the button opening a new query tab */
-  'vision.tabs.new-tab': undefined, // 'New tab'
+  'vision.tabs.new-tab': 'Nova aba',
   /**
    * Menu item sharing a tab with everyone using the dataset, or sharing a shared tab again after
    * it changed, and the title of the dialog confirming a first share
    */
-  'vision.tabs.share': undefined, // 'Share tab'
+  'vision.tabs.share': 'Compartilhar aba',
   /** Toast shown when sharing a tab failed */
-  'vision.tabs.share-failed': undefined, // 'Could not share the tab'
+  'vision.tabs.share-failed': 'Não foi possível compartilhar a aba',
   /** Toast shown when a tab was shared */
-  'vision.tabs.share-success': undefined, // 'Tab shared'
+  'vision.tabs.share-success': 'Aba compartilhada',
   /** Toast shown when a shared tab was shared again, replacing what was shared */
-  'vision.tabs.share-update-success': undefined, // 'Shared tab updated'
+  'vision.tabs.share-update-success': 'Aba compartilhada atualizada',
   /** Accessible label of the icon marking a tab the user shared */
-  'vision.tabs.shared': undefined, // 'Shared tab'
+  'vision.tabs.shared': 'Aba compartilhada',
   /** Toast shown when edits to a shared tab could not be saved, so they are undone */
-  'vision.tabs.sync-failed': undefined, // 'Could not save your edits to the shared tab'
+  'vision.tabs.sync-failed': 'Não foi possível salvar suas edições na aba compartilhada',
   /** Placeholder of the input renaming a tab */
-  'vision.tabs.title-placeholder': undefined, // 'Tab title'
+  'vision.tabs.title-placeholder': 'Título da aba',
   /** Menu item that stops sharing a tab: the tab stays open, only for the user who shared it */
-  'vision.tabs.unshare': undefined, // 'Unshare tab'
+  'vision.tabs.unshare': 'Descompartilhar aba',
   /** Toast shown when unsharing a tab failed */
-  'vision.tabs.unshare-failed': undefined, // 'Could not unshare the tab'
+  'vision.tabs.unshare-failed': 'Não foi possível descompartilhar a aba',
   /** Toast shown when a tab was unshared */
-  'vision.tabs.unshare-success': undefined, // 'Tab unshared'
+  'vision.tabs.unshare-success': 'Compartilhamento da aba removido',
   /** Title of a tab whose query is still empty */
-  'vision.tabs.untitled': undefined, // 'Untitled query'
+  'vision.tabs.untitled': 'Consulta sem título',
   /** Title the browser shows for the WebMCP tool that lints a query */
-  'vision.webmcp.check-query': undefined, // 'Check a GROQ query in Vision'
+  'vision.webmcp.check-query': 'Verificar uma consulta GROQ no Vision',
   /** Title the browser shows for the WebMCP tool that describes the workspace schema */
-  'vision.webmcp.describe-schema': undefined, // 'Describe the schema in Vision'
+  'vision.webmcp.describe-schema': 'Descrever o schema no Vision',
   /** Title the browser shows for the WebMCP tool that returns a query plan */
-  'vision.webmcp.explain-query': undefined, // 'Explain a GROQ query in Vision'
+  'vision.webmcp.explain-query': 'Explicar uma consulta GROQ no Vision',
   /** Title the browser shows for the WebMCP tool that reads the active Vision tab */
-  'vision.webmcp.get-state': undefined, // 'Read the open Vision tab'
+  'vision.webmcp.get-state': 'Ler a aba aberta do Vision',
   /** Title the browser shows for the WebMCP tool that opens a query in a new tab */
-  'vision.webmcp.open-query': undefined, // 'Open a GROQ query in Vision'
+  'vision.webmcp.open-query': 'Abrir uma consulta GROQ no Vision',
   /** Title the browser shows for the WebMCP tool that runs mutations as a dry run */
-  'vision.webmcp.preview-mutations': undefined, // 'Preview mutations in Vision'
+  'vision.webmcp.preview-mutations': 'Pré-visualizar mutações no Vision',
   /** Title the browser shows for the WebMCP tool that runs a query */
-  'vision.webmcp.run-query': undefined, // 'Run a GROQ query in Vision'
+  'vision.webmcp.run-query': 'Executar uma consulta GROQ no Vision',
 })
