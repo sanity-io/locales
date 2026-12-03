@@ -15,7 +15,10 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for when schedule publish is disabled due to validation errors */
   'action.schedule-publish.disabled.validation-issues':
     'Kan inte schemalägga utkast på grund av valideringsfel i det aktuella utkastet.',
-  /** Tooltip text for when schedule publish is disabled because a variant is selected */
+  /**
+   * Tooltip text for when schedule publish is disabled because a variant is selected
+   * @deprecated no longer in use
+   */
   'action.schedule-publish.disabled.variant':
     'Schemaläggning är ännu inte tillgängligt för varianter.',
 

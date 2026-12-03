@@ -6,8 +6,6 @@ import {getLocalePath} from '../../util/getLocalesPath'
 import {getRootPath} from '../../util/getRootPath'
 import {readJsonFile} from '../../util/readJsonFile'
 
-
-
 // Should match the `engines.node` range of the oldest `sanity` version allowed by the
 // peer dependency range (`sanity@3.22.0` declares `"node": ">=18"`)
 const NODE_ENGINE_RANGE = '>=18'

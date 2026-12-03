@@ -25,6 +25,18 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.copy-to-clipboard-button.text': 'Kopier til udklipsholder',
   /** "Current version" header in version info dialog  */
   'about-dialog.version-info.current-version.header': 'Nuværende version',
+  /** Deprecation warning in About-dialog: the running (or pinned) version is deprecated */
+  'about-dialog.version-info.deprecated.current': undefined, // 'v{{version}} has been deprecated and should no longer be used.'
+  /** Deprecation warning in About-dialog: header */
+  'about-dialog.version-info.deprecated.header': undefined, // 'Deprecated version'
+  /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
+  'about-dialog.version-info.deprecated.next-step.pinned': undefined, // 'This Studio is pinned to a deprecated version. Choose a different version in Manage.'
+  /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
+  'about-dialog.version-info.deprecated.next-step.upgrade': undefined, // 'Update the sanity package to a newer version and redeploy the Studio.'
+  /** Deprecation warning in About-dialog: link to the upgrade guide for studios that are not auto-updating */
+  'about-dialog.version-info.deprecated.next-step.upgrade.learn-how': undefined, // 'Learn how to update'
+  /** Deprecation warning in About-dialog: the reason given when the version was deprecated */
+  'about-dialog.version-info.deprecated.reason': undefined, // 'Reason: {{reason}}'
   /** @deprecated "How to upgrade" link text */
   'about-dialog.version-info.how-to-upgrade': 'Opdater nu',
   /** "Latest version" header in version info dialog */
@@ -38,6 +50,8 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.reload': 'Genindlæs',
   /** "Reload to update"-tooltip when auto updates is enabled and a new version is available */
   'about-dialog.version-info.reload-to-update': 'Genindlæs Studio for at opdatere',
+  /** "Deprecated" tooltip in About-dialog */
+  'about-dialog.version-info.tooltip.deprecated': undefined, // 'Deprecated'
   /** "Development" tooltip in About-dialog */
   'about-dialog.version-info.tooltip.development': 'Udvikling',
   /** "New version available" tooltip in About-dialog */
@@ -123,6 +137,12 @@ export default removeUndefinedLocaleResources({
   'asset-source.dialog.button.cancel': 'Annuller',
   /** Select asset dialog select-button */
   'asset-source.dialog.button.select': 'Vælg',
+  /** Fallback title of the select asset dialog for files, when the input provides none */
+  'asset-source.dialog.default-title_file': undefined, // 'Select file'
+  /** Fallback title of the select asset dialog for images, when the input provides none */
+  'asset-source.dialog.default-title_image': undefined, // 'Select image'
+  /** Fallback title of the select asset dialog for videos, when the input provides none */
+  'asset-source.dialog.default-title_video': undefined, // 'Select video'
   /** Keys shared between both image asset source and file asset source */
   /** Insert asset error */
   'asset-source.dialog.insert-asset-error':
@@ -189,9 +209,16 @@ export default removeUndefinedLocaleResources({
   /** Common (all) Asset Source texts. Note that all translation keys starting with 'asset-source.' is for the built in asset source. */
   'asset-sources.common.uploader.upload-failed.description': 'Se konsollen for mere information.',
   'asset-sources.common.uploader.upload-failed.title': 'Upload mislykkedes',
+  /** Warning shown when an uploaded file already exists in the selected asset source */
+  'asset-sources.common.warning.file-already-exist.description': undefined, // 'Using the existing file found in this source.'
+  'asset-sources.common.warning.file-already-exist.title': undefined, // 'File: \'{{filename}}\' already exists'
   /** Menu Items for Dataset Asset Source (will be replaced with workspace name by default) */
   'asset-sources.dataset.file.title': 'Arbejdsområdefiler',
   'asset-sources.dataset.image.title': 'Arbejdsområdebilleder',
+  /** Accessible label for the button that closes a federated (workbench-brokered) asset source dialog */
+  'asset-sources.federated.dialog.close-label': undefined, // 'Close dialog'
+  /** Error message shown when a federated (workbench-brokered) asset source view fails to load */
+  'asset-sources.federated.error.unavailable': undefined, // 'This asset source failed to load. Close the dialog and try again.'
   /** Error messages for the Media Library Asset Source  */
   'asset-sources.media-library.error.library-could-not-be-resolved':
     'Noget gik galt i forsøget på at finde Mediebiblioteket for dette projekt.',
@@ -210,14 +237,17 @@ export default removeUndefinedLocaleResources({
     'Vælg nyt aktiv',
   /** Title for the open in source dialog */
   'asset-sources.media-library.open-in-source-dialog.title': 'Rediger aktiv',
+  /** Fallback title of the Media Library select dialog for files, when the input provides none */
+  'asset-sources.media-library.select-dialog.title_file': undefined, // 'Selecting file for {{targetTitle}}'
+  /** Fallback title of the Media Library select dialog for images, when the input provides none */
+  'asset-sources.media-library.select-dialog.title_image': undefined, // 'Selecting image for {{targetTitle}}'
+  /** Fallback title of the Media Library select dialog for videos, when the input provides none */
+  'asset-sources.media-library.select-dialog.title_video': undefined, // 'Selecting video for {{targetTitle}}'
   /** Title for the upload dialog (component mode) */
   'asset-sources.media-library.upload-dialog.title': 'Upload til Mediebiblioteket',
-  /** Warning message shown when uploading already existing files to the Media Library Asset Source */
-  'asset-sources.media-library.warning.file-already-exist.description':
-    'Bruger den eksisterende fil fundet i biblioteket.',
-  'asset-sources.media-library.warning.file-already-exist.title':
-    "Fil: '{{filename}}' eksisterer allerede",
 
+  /** Banner shown on a document when the selected release has been archived */
+  'banners.archived-release-banner.text': undefined, // 'The \'<strong>{{title}}</strong>\' release has been archived.'
   /** Label when a release has been deleted by a different user */
   'banners.deleted-bundle-banner.text':
     "Udgivelsen '<strong>{{title}}</strong>' er blevet slettet.",
@@ -434,8 +464,17 @@ export default removeUndefinedLocaleResources({
   'common.error': 'Fejl',
   /** Default text in shared loader text / spinner lockup */
   'common.loading': 'Indlæser',
+  /** The description of the reconnecting toast, explaining why documents can't be edited */
+  'common.reconnecting.toast.description': undefined, // 'Documents are read-only until the connection is restored.'
   /** The title of the reconnecting toast */
   'common.reconnecting.toast.title': 'Forsøger at forbinde…',
+
+  /** Tooltip when a variant has more than one condition that is not in the configured list. */
+  'conditions.mismatch.multiple': undefined, // 'This variant uses conditions that are no longer configured. Edit the variant to fix it.'
+  /** Tooltip when a stored condition key is not in the configured list. */
+  'conditions.mismatch.unknown-key': undefined, // 'The condition "{{key}}" is not in the configured list. Edit the variant to fix it.'
+  /** Tooltip when a stored condition value is not in the configured list for that key. */
+  'conditions.mismatch.unknown-value': undefined, // 'The value "{{value}}" is not valid for "{{key}}". Edit the variant to fix it.'
 
   /** --- Configuration issues --- */
   /** Default label text on configuration issues button */
@@ -488,8 +527,6 @@ export default removeUndefinedLocaleResources({
     '{{count}} uløste ændringer i {{versionName}}-versionen',
 
   /** --- Document inventory --- */
-  /** The label shown when dismissing the document group inventory */
-  'document-group-inventory.action.cancel': 'Annuller',
   /** The label for the button that opens the document group inventory */
   'document-group-inventory.action.manage-versions': 'Administrer versioner',
   /** The label used in the feedback dialog asking how easy the document group inventory is to use */
@@ -507,16 +544,36 @@ export default removeUndefinedLocaleResources({
   /** --- Document group --- */
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Alle brugere (Standard)',
-  /** The header label for the variant creation flow before a variant definition has been selected */
+  /** The text of the action that opens the variant creation form from the document group inventory */
   'document-group.create-variant': 'Opret variant',
-  /** The header label for the variant creation flow once a variant definition has been selected */
-  'document-group.create-variant.for-target': 'Opret variant for {{variantDefinitionName}}',
-  /** The heading for the option to create a variant as a draft */
-  'document-group.create-variant.target-drafts': 'Som kladde',
-  /** The label for the list of releases a variant can be created in */
-  'document-group.create-variant.target-releases': 'I en release',
-  /** The label for the list of existing variants that can be viewed instead of creating a new one */
-  'document-group.create-variant.view-existing-variants': 'Eller se eksisterende varianter',
+  /** Describes the variant creation form's picker for the version the new variant starts from */
+  'document-group.create-variant.base-description': undefined, // 'What it starts from'
+  /** The label of the variant creation form's picker for the version the new variant starts from */
+  'document-group.create-variant.base-label': undefined, // 'Document'
+  /** An option of the variant creation form's picker for the version to start from, while Content Variants is switched on: the version's variant and the draft, release or published bundle it is in */
+  'document-group.create-variant.base-option': undefined, // '{{variantName}} · {{bundleName}}'
+  /** The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created */
+  'document-group.create-variant.base-option-nearest': undefined, // 'Nearest version'
+  /** The text of the button that closes the variant creation form without creating anything */
+  'document-group.create-variant.cancel-button.text': undefined, // 'Cancel'
+  /**
+   * Title of the variant creation form and the text of its confirm button. The form always creates
+   * a variant, in Drafts or in a release, so it says "variant"; "Add to release" is for adding the
+   * base document to a release
+   */
+  'document-group.create-variant.confirm': undefined, // 'Create variant'
+  /** Describes the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
+  'document-group.create-variant.description': undefined, // 'A new variant of <DocumentTitle/>'
+  /** Placeholder of the filter input in the variant creation form's pickers */
+  'document-group.create-variant.filter-placeholder': undefined, // 'Search…'
+  /** Describes the variant creation form's picker for the draft or release to create the variant in */
+  'document-group.create-variant.target-description': undefined, // 'Where it lives'
+  /** The label of the variant creation form's picker for the draft or release to create the variant in */
+  'document-group.create-variant.target-label': undefined, // 'Target'
+  /** Describes the variant creation form's picker for the variant definition to create */
+  'document-group.create-variant.variant-description': undefined, // 'Who sees this variant'
+  /** The label of the variant creation form's picker for the variant definition to create */
+  'document-group.create-variant.variant-label': undefined, // 'Variant'
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action */
   'document-group.delete.cancel-button.text': 'Annuller',
   /** Used in `document-group.delete.cdr-summary.title` */
@@ -545,10 +602,8 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.cdr-table.id-copied-toast.title-failed': 'Kunne ikke kopiere dokument-ID',
   /** The header for the project ID column in the list of cross-dataset references found */
   'document-group.delete.cdr-table.project-id.label': 'Projekt-ID',
-  /** The text in the "Delete now" button in the confirm delete dialog that confirms the action (singular) */
-  'document-group.delete.confirm-button.text_one': 'Slet (1)',
-  /** The text in the "Delete now" button in the confirm delete dialog that confirms the action (plural) */
-  'document-group.delete.confirm-button.text_other': 'Slet ({{count}})',
+  /** The label given to the delete action */
+  'document-group.delete.confirm-button.text': undefined, // 'Delete'
   /** The message shown after deletion fails */
   'document-group.delete.error.message':
     'Der opstod en fejl under forsøget på at slette dette dokument. Dette betyder normalt, at der er andre dokumenter, der refererer til det.',
@@ -578,6 +633,56 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.title_one': 'Slet {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
   'document-group.delete.title_other': 'Slet {{count}} {{subject}}',
+  /** The label for the action that clears every selected variant in the document group inventory */
+  'document-group.deselect-all': undefined, // 'Deselect all'
+  /** An audience row in the versions flyout, detail: when the audience was last edited, for one that was never published ("edited 2 hr ago") */
+  'document-group.flyout.audience.detail.edited': undefined, // 'edited {{date}}'
+  /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
+  'document-group.flyout.audience.detail.in-release': undefined, // 'in {{releaseTitle}}'
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
+  'document-group.flyout.audience.detail.more-releases_one': undefined, // '+{{count}} release'
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  'document-group.flyout.audience.detail.more-releases_other': undefined, // '+{{count}} releases'
+  /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
+  'document-group.flyout.audience.detail.no-date-set': undefined, // 'no date set'
+  /** An audience row in the versions flyout, detail: the audience also has a draft, which does not go out with the scheduled release */
+  'document-group.flyout.audience.detail.unpublished-edits': undefined, // 'unpublished edits'
+  /** An audience row in the versions flyout, lead: the audience was never published and goes live for the first time when a scheduled release publishes. `date` is the release's publish time */
+  'document-group.flyout.audience.lead.first-publish-scheduled': undefined, // 'First publish scheduled {{date}}'
+  /** An audience row in the versions flyout, lead: nothing is live for this audience yet */
+  'document-group.flyout.audience.lead.not-published-yet': undefined, // 'Not published yet'
+  /** An audience row in the versions flyout, lead: published, nothing pending. `date` is a relative time ("3 wk ago") */
+  'document-group.flyout.audience.lead.published': undefined, // 'Published {{date}}'
+  /** An audience row in the versions flyout, lead: a draft that is not published yet */
+  'document-group.flyout.audience.lead.unpublished-edits': undefined, // 'Unpublished edits'
+  /** An audience row in the versions flyout, lead: what is published changes when a scheduled release publishes. `date` is the release's publish time */
+  'document-group.flyout.audience.lead.update-scheduled': undefined, // 'Update scheduled {{date}}'
+  /** An audience row in the versions flyout, lead: a published audience has an update in a release with no publish time */
+  'document-group.flyout.audience.lead.update-waiting': undefined, // 'Update waiting in {{releaseTitle}}'
+  /** An audience row in the versions flyout, lead: a scheduled release with this audience in it has gone out. `date` is a relative time ("2 hr ago") */
+  'document-group.flyout.audience.lead.updated': undefined, // 'Updated {{date}}'
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
+  'document-group.flyout.avatars.one': undefined, // '{{displayName}} is editing'
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
+  'document-group.flyout.avatars.other_one': undefined, // '{{displayName}} and {{count}} other are editing'
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  'document-group.flyout.avatars.other_other': undefined, // '{{displayName}} and {{count}} others are editing'
+  /** The accessible name of that count (singular) */
+  'document-group.flyout.footer.hidden-count.aria-label_one': undefined, // '{{count}} more'
+  /** The accessible name of that count (plural) */
+  'document-group.flyout.footer.hidden-count.aria-label_other': undefined, // '{{count}} more'
+  /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
+  'document-group.flyout.manage-all-versions': undefined, // 'Manage all versions'
+  /** Accessible name of the versions flyout on a document list row */
+  'document-group.flyout.title': undefined, // 'Versions'
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
+  'document-group.marks.label_one': undefined, // '{{count}} version'
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  'document-group.marks.label_other': undefined, // '{{count}} versions'
+  /** Last line of the document versions popover, counting the versions it does not list (singular) */
+  'document-group.status.more_one': undefined, // 'and {{count}} more version'
+  /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  'document-group.status.more_other': undefined, // 'and {{count}} more versions'
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_one': 'variant',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
@@ -586,6 +691,12 @@ export default removeUndefinedLocaleResources({
   'document-group.subject.version_one': 'version',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.version_other': 'versioner',
+  /** The label text that indicates a version in the document group is served for the selected perspective and variant */
+  'document-group.version.served': undefined, // 'Served'
+  /** The label text that indicates a base version in the document group is served because the selected variant has no version */
+  'document-group.version.served-instead': undefined, // 'Served instead'
+  /** The tooltip for the badges that indicate which version in the document group is served for the selected perspective and variant */
+  'document-group.version.served.tooltip': undefined, // 'A visitor matching the selected perspective will see this version.'
 
   /** Label to show in the document footer indicating the creation date of the document */
   'document-status.created': 'Oprettet {{date}}',
@@ -605,6 +716,10 @@ export default removeUndefinedLocaleResources({
   'document-status.revision-from': 'Revision fra <em>{{date}}</em>',
   /** Label to show in the document footer indicating that the revision was not found */
   'document-status.revision-not-found': 'Revision ikke fundet',
+  /** Accessible label of the outline diamond on a document list row: the document has no version for the selected variant, so its status marks describe the Default version. `variant` is the variant's title */
+  'document-status.variant-mark.no-version': undefined, // 'No {{variant}} version, showing Default'
+  /** Accessible label of the filled diamond on a document list row: the status marks describe the document's version for the selected variant. `variant` is the variant's title */
+  'document-status.variant-mark.version': undefined, // '{{variant}} version'
 
   /** Toast description shown when saving changes is taking longer than expected */
   'document-store.slow-commit.description': 'Dine ændringer bliver stadig gemt.',
@@ -736,6 +851,8 @@ export default removeUndefinedLocaleResources({
   'help-resources.studio-auto-update-now': 'Genindlæs for at opdatere til v{{newVersion}}',
   /** Information for what studio version the current studio is running */
   'help-resources.studio-version': 'Sanity Studio version {{studioVersion}}',
+  /** Subtitle for the studio version menu item when the running or pinned version is deprecated */
+  'help-resources.studio-version-deprecated': undefined, // 'v{{version}} is deprecated'
   /** Title for help and resources menus */
   'help-resources.title': 'Hjælp og ressourcer',
   /** Label for studio's which are up to date */
@@ -743,6 +860,8 @@ export default removeUndefinedLocaleResources({
   /** Version text */
   'help-resources.version': 'v{{version}}',
 
+  /** Accessibility label for the close button of the incoming references inspector */
+  'incoming-references.close-button-aria-label': undefined, // 'Close incoming references'
   /**Incoming references inspector title */
   'incoming-references.title': 'Indkommende referencer',
 
@@ -783,11 +902,19 @@ export default removeUndefinedLocaleResources({
   'inputs.array.action.remove': 'Fjern',
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Fjern',
+  /** Label for expanding a collapsed array to show every item */
+  'inputs.array.action.show-all-items_one': undefined, // 'Show 1 item'
+  /** Label for expanding a collapsed array to show every item */
+  'inputs.array.action.show-all-items_other': undefined, // 'Show all {{count}} items'
+  /** Label for collapsing an expanded array back to a limited number of items */
+  'inputs.array.action.show-fewer-items': undefined, // 'Show fewer items'
   /** Label for viewing the item of a specific type, eg "View Person" */
   'inputs.array.action.view': 'Vis {{itemTypeTitle}}',
   /** Error description for the array item tooltip that explains that the current item can still be moved or deleted but not edited since the schema definition is not found */
   'inputs.array.error.can-delete-but-no-edit-description':
     'Du kan stadig flytte eller slette dette element, men det kan ikke redigeres, da skemadefinitionen for dets type ikke kan findes.',
+  /** Error description for toast when array could not resolve the initial value */
+  'inputs.array.error.cannot-resolve-initial-value-description': undefined, // 'Unable to resolve initial value for type: {{schemaTypeTitle}}: {{errorMessage}}.'
   /** Error label for toast when array could not resolve the initial value */
   'inputs.array.error.cannot-resolve-initial-value-title':
     'Kan ikke fastslå den indledende værdi for typen: {{schemaTypeTitle}}: {{errorMessage}}.',
@@ -1214,6 +1341,14 @@ export default removeUndefinedLocaleResources({
   'inputs.portable-text.table.row-handle': 'Rækketag',
   /** Label for the table menu item that selects the whole table */
   'inputs.portable-text.table.select-table': 'Vælg tabel',
+  /** Tooltip on text whose annotation type is not defined in the schema */
+  'inputs.portable-text.unknown-value.annotation': undefined, // 'Annotation not defined in the schema: {{name}}'
+  /** Tooltip on a block whose list type is not defined in the schema */
+  'inputs.portable-text.unknown-value.list-item': undefined, // 'List type not defined in the schema: {{name}}'
+  /** Tooltip on text carrying a mark that is not defined in the schema */
+  'inputs.portable-text.unknown-value.mark': undefined, // 'Mark not defined in the schema: {{name}}'
+  /** Tooltip on a block whose style is not defined in the schema */
+  'inputs.portable-text.unknown-value.style': undefined, // 'Style not defined in the schema: {{name}}'
   /** Label for action to clear the current value of the reference field */
   'inputs.reference.action.clear': 'Ryd',
   /** Label for action to copy the current item (used within arrays) */
@@ -1425,15 +1560,44 @@ export default removeUndefinedLocaleResources({
   'login.logged-out.session-expired': 'Din session er udløbet. Log venligst ind igen.',
   /** Title of the banner shown above the login form after the studio logs the user out */
   'login.logged-out.title': 'Du er blevet logget ud',
+  /** Shown above the authorization server's reason when it refused the sign-in */
+  'login.oauth.authorization-failed': undefined, // 'Couldn\'t sign in'
+  /** Reference below the reason the sign-in was refused, with the OAuth error code the authorization server returned (eg `invalid_target`) */
+  'login.oauth.error-code': undefined, // 'Error code: {{code}}'
+  /** Shown in place of the authorization server's reason when it refused to sign in to the workspace's project (`invalid_target`) */
+  'login.oauth.invalid-target-hint': undefined, // 'This account doesn\'t have access to this project, or the project doesn\'t allow signing in through this Studio. Sign in with another account, or contact your project admin.'
+  /** Button on the login screen of a Studio that signs in with OAuth */
+  'login.oauth.sign-in': undefined, // 'Sign in with Sanity'
+  /** Shown above the reason when the Studio could not start signing in with OAuth */
+  'login.oauth.sign-in-failed': undefined, // 'Couldn\'t start signing in'
+  /** Heading on the login screen of a Studio that signs in with OAuth */
+  'login.oauth.title': undefined, // 'Sign in to continue'
 
   /** Unexpected error: `{{error}}` */
   'member-field-error.unexpected-error': 'Uventet fejl: {{error}}',
+
+  /** Message shown in the releases and variants menus when the filter matches nothing. `{{filter}}` is the query. */
+  'navbar.filter.no-matches': undefined, // 'Nothing matches "{{filter}}"'
+  /** Default option label when no variant is selected. */
+  'navbar.variant.default': undefined, // 'Default'
+  /** Placeholder for the variant filter input in the dropdown. */
+  'navbar.variant.filter-placeholder': undefined, // 'Find audience'
+  /** New audience option label for the menu item dropdown in the variants selection menu. */
+  'navbar.variant.menu.new-audience': undefined, // 'New audience'
+  /** View all option label for the menu item dropdown in the variants selection menu. */
+  'navbar.variant.menu.view-all': undefined, // 'View all'
+  /** Tooltip for the link that opens an audience's page from the variants selection menu. */
+  'navbar.variant.menu.view-variant': undefined, // 'View audience'
+  /** Accessible label for the link that opens an audience's page from the variants selection menu. */
+  'navbar.variant.menu.view-variant-aria-label': undefined, // 'View audience {{title}}'
 
   /** Text shown in warning when browser is using HTTP1 to communicate with the Sanity API */
   'network-check.slow-protocol-warning.description':
     'Din browser bruger en forældet HTTP-protokol til at kommunikere med Sanity. Dette kan resultere i betydeligt nedsat ydeevne.',
   /** Text for link that takes the user to the Sanity documentation to learn more about the HTTP1 issue */
   'network-check.slow-protocol-warning.learn-more-button.text': 'Lær mere',
+  /** Tooltip for the link that takes the user to the Sanity documentation about the HTTP1 issue */
+  'network-check.slow-protocol-warning.learn-more-button.tooltip': undefined, // 'Opens the Sanity documentation in a new tab'
   /** Text for link that takes the user to the Sanity documentation to learn more about the HTTP1 issue */
   'network-check.slow-protocol-warning.snooze-button.text': 'Vis ikke igen for denne session',
   /** Title text for the warning dialog when browser is using HTTP1 to communicate with the Sanity API */
@@ -1471,6 +1635,9 @@ export default removeUndefinedLocaleResources({
   /** @deprecated Title of the alert for studio users when packages in their studio are out-of-date */
   'package-version.new-package-available.title': 'Sanity Studio er klar til at opdatere!',
 
+  /** Accessible name and tooltip for the button that clears the selected global perspective */
+  'perspective.action.clear': undefined, // 'Clear selection'
+
   /** Label for action to invite members to the current studio project */
   'presence.action.manage-members': 'Administrer medlemmer',
   /** Accessibility label for presence menu button */
@@ -1483,6 +1650,12 @@ export default removeUndefinedLocaleResources({
   'presence.not-in-a-document': 'Ikke i et dokument',
   /** Tooltip content text for presence menu button */
   'presence.tooltip-content': 'Hvem er her',
+  /** Tooltip text for document previews when one user is editing the document in a release */
+  'presence.tooltip.one': undefined, // '{{displayName}} is editing this document in the "{{releaseTitle}}" release right now'
+  /** Tooltip text for document previews when one user is editing a published or draft document */
+  'presence.tooltip.one-without-release': undefined, // '{{displayName}} is editing this document right now'
+  /** Release title used in the document preview presence tooltip when the release has no title */
+  'presence.tooltip.untitled-release': undefined, // 'Untitled'
 
   /** Fallback title shown when a preview does not provide a title */
   'preview.default.title-fallback': 'Uden titel',
@@ -1491,6 +1664,10 @@ export default removeUndefinedLocaleResources({
   /** Alternative text for image being shown while image is being uploaded, in previews */
   'preview.image.file-is-being-uploaded.alt-text': 'Billedet der er ved at blive uploadet',
 
+  /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
+  'relative-time.compact.days-ago_one': undefined, // '{{count}} day ago'
+  /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  'relative-time.compact.days-ago_other': undefined, // '{{count}} days ago'
   'relative-time.just-now': 'lige nu',
 
   /** Action message to add document to new release */
@@ -1521,6 +1698,8 @@ export default removeUndefinedLocaleResources({
   'release.action.new-release': 'Ny udgivelse',
   'release.action.new-release.limit-reached_other':
     'Dette arbejdsområde er begrænset til {{count}} udgivelser',
+  /** Action message for pausing a scheduled draft so it can be edited */
+  'release.action.pause-to-edit': undefined, // 'Pause to edit'
   /** Tooltip message for not having permissions for creating new releases */
   'release.action.permission.error': 'Du har ikke tilladelse til at udføre denne handling',
   /** Action message for running a scheduled draft immediately */
@@ -1616,6 +1795,10 @@ export default removeUndefinedLocaleResources({
     'Dit planlagte udkast har andre ændringer end dit nuværende udkast.',
   /** Header for the dialog confirming deletion of a scheduled draft */
   'release.dialog.delete-schedule-draft.header': 'Slet planlagt kladde',
+  /** Explanation text shown when the current draft could not be read */
+  'release.dialog.delete-schedule-draft.unresolved-draft-explanation': undefined, // 'Your current draft could not be loaded. Copying your scheduled changes will overwrite it.'
+  /** Explanation text shown when the scheduled draft could not be read */
+  'release.dialog.delete-schedule-draft.unresolved-scheduled-draft-explanation': undefined, // 'Your scheduled draft could not be loaded. Copying it could overwrite your draft with the wrong content.'
   /** Body text for change schedule dialog */
   'release.dialog.edit-schedule.body': 'Vælg en ny dato og tid for den planlagte udgivelse.',
   /** Confirm button text for change schedule dialog */
@@ -1658,23 +1841,25 @@ export default removeUndefinedLocaleResources({
   'release.menu.view-releases': 'Se indholdsudgivelser',
   /** Label for draft perspective in navbar */
   'release.navbar.drafts': 'Kladder',
+  /** Placeholder for the releases perspective filter. */
+  'release.navbar.filter-placeholder': undefined, // 'Find a version or release'
+  /** Accessible name for the chevron that opens the releases menu */
+  'release.navbar.open-releases': undefined, // 'Open releases'
   /** Label for published releases in navbar */
   'release.navbar.published': 'Udgivet',
   /** Tooltip for releases navigation in navbar */
   'release.navbar.tooltip': 'Se planlægning',
+  /** Accessible label for the link that opens a release's page from the global perspective menu */
+  'release.navbar.view-release-aria-label': undefined, // 'View release {{title}}'
   /** The placeholder text when the release doesn't have a title */
   'release.placeholder-untitled-release': 'Udgivelse uden titel',
   /** Description for warning that the published schedule time is in the past */
   'release.schedule-dialog.publish-date-in-past-warning': 'Planlæg til en fremtidig tid og dato.',
   /** Label for date picker when scheduling a release */
   'release.schedule-dialog.select-publish-date-label': 'Udgiv den',
-  /** The toast description that will be shown when the user has a release perspective which is now archived
-   * @deprecated – no longer needed
-   * */
+  /** The toast description that will be shown when the user has a release perspective which is now archived */
   'release.toast.archived-release.description': 'Denne udgivelse er blevet frigjort',
-  /** The toast title that will be shown when the user has a release perspective which is now archived
-   * @deprecated – no longer needed
-   * */
+  /** The toast title that will be shown when the user has a release perspective which is now archived */
   'release.toast.archived-release.title': "Udgivelsen '{{title}}' blev arkiveret",
   /** The toast title that will be shown the creating a release fails */
   'release.toast.create-release-error.title': 'Kunne ikke oprette udgivelse',
@@ -1699,14 +1884,12 @@ export default removeUndefinedLocaleResources({
   /** Success toast for running a scheduled publish immediately */
   'release.toast.publish-scheduled-draft.success':
     'Det planlagte kladdedokument <strong>{{title}}</strong> er blevet udgivet.',
-  /** The toast description that will be shown when the user has a release perspective which is now published
-   * @deprecated – no longer needed
-   **/
+  /** The toast description that will be shown when the user has a release perspective which is now published */
   'release.toast.published-release.description': 'Denne udgivelse er blevet frigjort',
-  /** The toast title that will be shown when the user has a release perspective which is now deleted
-   * @deprecated – no longer needed
-   **/
+  /** The toast title that will be shown when the user has a release perspective which is now published */
   'release.toast.published-release.title': "Udgivelsen '{{title}}' blev offentliggjort",
+  /** The toast title shown when a link selects a release in a studio with content releases off. `{{name}}` is the release id from the link */
+  'release.toast.releases-off-perspective.title': undefined, // 'Releases are off in this studio, so this link opens without its release'
   /** Error toast for rescheduling a draft */
   'release.toast.reschedule-scheduled-draft.error':
     'Kunne ikke omplanlægge det planlagte kladdedokument <strong>{{title}}</strong>: {{error}}',
@@ -1717,9 +1900,7 @@ export default removeUndefinedLocaleResources({
   'release.toast.schedule-publish.error': 'Kunne ikke planlægge udkast: {{error}}',
   /** Success toast for scheduling a paused draft */
   'release.toast.schedule-publish.success': 'Udkast planlagt med succes',
-  /** The toast title that will be shown when the user has a scheduled draft perspective which is now published
-   * @deprecated – no longer needed
-   * */
+  /** The toast title that will be shown when the user has a scheduled draft perspective which is now published */
   'release.toast.scheduled-draft-published.title': 'Det planlagte udkast blev udgivet',
   /** Label for when a version of a document has already been added to the release */
   'release.tooltip.already-added': 'En version af dette dokument er allerede blevet tilføjet',
@@ -1752,6 +1933,19 @@ export default removeUndefinedLocaleResources({
 
   /** Title for a scheduled draft release */
   'scheduled-drafts.release.title': 'Planlagt offentliggørelse',
+
+  /** Label for the dataset of the workspace whose schema failed to compile */
+  'schema-errors.location.dataset': undefined, // 'Dataset'
+  /** Label for the project ID of the workspace whose schema failed to compile */
+  'schema-errors.location.project-id': undefined, // 'Project ID'
+  /** Label for the source within the workspace whose schema failed to compile */
+  'schema-errors.location.source': undefined, // 'Source'
+  /** Title for the section naming the workspace whose schema failed to compile */
+  'schema-errors.location.title': undefined, // 'Error location'
+  /** Label for the workspace whose schema failed to compile */
+  'schema-errors.location.workspace': undefined, // 'Workspace'
+  /** Title for the schema errors screen */
+  'schema-errors.title': undefined, // 'Schema errors'
 
   /** Accessibility label to open search action when the search would go fullscreen (eg on narrower screens) */
   'search.action-open-aria-label': 'Åbn søgning',
@@ -2146,10 +2340,18 @@ export default removeUndefinedLocaleResources({
     'Den valgte tidszone vil ændre hvordan datoer repræsenteres i tidsplaner.',
   'time-zone.local-time': 'lokal tid',
   'time-zone.time-zone': 'Tidszone',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-content-releases':
     'Viser udgivelser i {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Viser <em>{{title}}</em> i {{alternativeName}} GMT{{offset}}',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Viser tidsplaner i {{alternativeName}} GMT{{offset}}',
 

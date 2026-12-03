@@ -207,6 +207,17 @@ export default removeUndefinedLocaleResources({
   /** Title for dialog for discarding a version of a document */
   'discard-version-dialog.title-release': 'Eliminați din release',
 
+  /** Preview title for a scheduled draft whose document could not be loaded */
+  'document-preview.error': undefined, // 'The document could not be loaded'
+  /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
+  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
+  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  /** Preview title for a scheduled draft that has no document */
+  'document-preview.no-document': undefined, // 'No document in this release'
+  /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
+  'document-preview.no-published-document': undefined, // 'No published document'
+
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} eroare de validare',
   /** Tooltip for the validation status when a document has no errors (the "ready" state) */
@@ -319,12 +330,6 @@ export default removeUndefinedLocaleResources({
   /** Tooltip label when the user doesn't have permission for unpublishing a document */
   'permissions.error.unpublish': 'Nu aveți permisiunea de a anula publicarea acestui document',
 
-  /** Tooltip text for when one user is editing a document in a release */
-  'presence.tooltip.one':
-    '{{displayName}} editează acest document în lansarea „{{releaseTitle}}" chiar acum',
-  /** Tooltip text for when one user is editing a published or draft document */
-  'presence.tooltip.one-without-release': '{{displayName}} editează acest document chiar acum',
-
   /** Tooltip text for publish release action when there are no documents */
   'publish-action.validation.no-documents': 'Nu există documente de publicat',
 
@@ -355,10 +360,20 @@ export default removeUndefinedLocaleResources({
   /** Description for the dialog confirming the revert of a release with multiple documents */
   'revert-dialog.confirm-revert-description_one':
     'Aceasta va reveni la versiunea anterioară a {{releaseDocumentsLength}} document.',
+  /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
+  'revert-dialog.confirm-revert.history-unavailable-card_one': undefined, // 'The previous state of {{count}} document is no longer available in the document history, so the release cannot be reverted.'
+  /** Shown in the revert dialog while the previous state of each document is being looked up */
+  'revert-dialog.confirm-revert.resolving': undefined, // 'Checking document history…'
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'Revenire imediată la lansare',
+  /** Revert dialog summary line for documents that will be restored to a previous revision */
+  'revert-dialog.confirm-revert.summary-restore_one': undefined, // '{{count}} document will be restored to its last published revision from before this release.'
+  /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
+  'revert-dialog.confirm-revert.summary-unpublish_one': undefined, // '{{count}} document will be unpublished because it was not published before this release.'
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': "Sigur doriți să reveniți la lansarea '{{title}}'?",
+  /** Error card in the revert dialog when the previous state of some documents could not be determined */
+  'revert-dialog.confirm-revert.unresolved-card_one': undefined, // 'The previous state of {{count}} document could not be determined, so the release cannot be reverted.'
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     'Au fost efectuate modificări asupra documentelor din această lansare după ce au fost publicate. Revenirea va suprascrie aceste modificări.',

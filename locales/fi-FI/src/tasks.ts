@@ -81,6 +81,8 @@ export default removeUndefinedLocaleResources({
   /** The text in the tasks sidebar, in the subscribed tab, under the open details, when it's empty.*/
   'empty-state.status.list.open.subscribed.text': 'Tilaamasi tehtävät näkyvät täällä',
 
+  /** Text used in the assignee menu for the option that removes the assignee */
+  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'Ei määrätty',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -107,6 +109,10 @@ export default removeUndefinedLocaleResources({
   'form.input.description.placeholder': 'Lisää kuvaus',
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'Vaihda tilaa',
+  /** The label for the closed status in the status menu */
+  'form.input.status.closed.text': undefined, // 'Done'
+  /** The label for the open status in the status menu */
+  'form.input.status.open.text': undefined, // 'To Do'
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'Poista kohdesisältö',
   /** The text used in the target input when encountering a schema error */
@@ -152,6 +158,8 @@ export default removeUndefinedLocaleResources({
   'panel.create.title': 'Luo',
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'Luonnokset',
+  /** The title used in the drafts pulldown for a draft task that has no title */
+  'panel.drafts.untitled': undefined, // 'Untitled'
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'Avaa tehtävät',
   /** Title of the Tasks panel   */

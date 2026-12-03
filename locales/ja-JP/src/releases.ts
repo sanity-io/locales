@@ -210,6 +210,17 @@ export default removeUndefinedLocaleResources({
   /** Title for dialog for discarding a version of a document */
   'discard-version-dialog.title-release': 'リリースから削除',
 
+  /** Preview title for a scheduled draft whose document could not be loaded */
+  'document-preview.error': undefined, // 'The document could not be loaded'
+  /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
+  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
+  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  /** Preview title for a scheduled draft that has no document */
+  'document-preview.no-document': undefined, // 'No document in this release'
+  /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
+  'document-preview.no-published-document': undefined, // 'No published document'
+
   /** Label for when a document in a release has multiple validation warnings */
   'document-validation.error_other': '{{count}} 件のバリデーションエラー',
   /** Tooltip for the validation status when a document has no errors (the "ready" state) */
@@ -322,12 +333,6 @@ export default removeUndefinedLocaleResources({
   /** Tooltip label when the user doesn't have permission for unpublishing a document */
   'permissions.error.unpublish': 'このドキュメントの公開を取り消す権限がありません',
 
-  /** Tooltip text for when one user is editing a document in a release */
-  'presence.tooltip.one':
-    '{{displayName}} が現在「{{releaseTitle}}」リリースでこのドキュメントを編集しています',
-  /** Tooltip text for when one user is editing a published or draft document */
-  'presence.tooltip.one-without-release': '{{displayName}}が現在このドキュメントを編集しています',
-
   /** Tooltip text for publish release action when there are no documents */
   'publish-action.validation.no-documents': '公開するドキュメントがありません',
 
@@ -358,10 +363,20 @@ export default removeUndefinedLocaleResources({
   /** Description for the dialog confirming the revert of a release with multiple documents */
   'revert-dialog.confirm-revert-description_other':
     '{{releaseDocumentsLength}} 件のドキュメントバージョンが元に戻されます。',
+  /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
+  'revert-dialog.confirm-revert.history-unavailable-card_other': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
+  /** Shown in the revert dialog while the previous state of each document is being looked up */
+  'revert-dialog.confirm-revert.resolving': undefined, // 'Checking document history…'
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'リリースを即座に元に戻す',
+  /** Revert dialog summary line for documents that will be restored to a previous revision */
+  'revert-dialog.confirm-revert.summary-restore_other': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
+  'revert-dialog.confirm-revert.summary-unpublish_other': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': "'{{title}}' リリースを元に戻してもよろしいですか？",
+  /** Error card in the revert dialog when the previous state of some documents could not be determined */
+  'revert-dialog.confirm-revert.unresolved-card_other': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     'このリリースのドキュメントは公開後に変更されました。元に戻すと、これらの変更が上書きされます。',

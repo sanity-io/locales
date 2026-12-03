@@ -222,6 +222,8 @@ export default removeUndefinedLocaleResources({
   /** Menu Items for Dataset Asset Source (will be replaced with workspace name by default) */
   'asset-sources.dataset.file.title': 'Työtilan tiedostot',
   'asset-sources.dataset.image.title': 'Työtilan kuvat',
+  /** Accessible label for the button that closes a federated (workbench-brokered) asset source dialog */
+  'asset-sources.federated.dialog.close-label': undefined, // 'Close dialog'
   /** Error message shown when a federated (workbench-brokered) asset source view fails to load */
   'asset-sources.federated.error.unavailable':
     'Tämän resurssilähteen lataaminen epäonnistui. Sulje valintaikkuna ja yritä uudelleen.',
@@ -472,6 +474,8 @@ export default removeUndefinedLocaleResources({
   'common.error': 'Virhe',
   /** Default text in shared loader text / spinner lockup */
   'common.loading': 'Ladataan',
+  /** The description of the reconnecting toast, explaining why documents can't be edited */
+  'common.reconnecting.toast.description': undefined, // 'Documents are read-only until the connection is restored.'
   /** The title of the reconnecting toast */
   'common.reconnecting.toast.title': 'Yritetään muodostaa yhteyttä…',
 
@@ -553,7 +557,7 @@ export default removeUndefinedLocaleResources({
   /** --- Document group --- */
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Oletus',
-  /** The text of the actions that open the variant creation form and confirm the creation */
+  /** The text of the action that opens the variant creation form from the document group inventory */
   'document-group.create-variant': 'Luo versio',
   /** Describes the variant creation form's picker for the version the new variant starts from */
   'document-group.create-variant.base-description': 'Mistä se alkaa',
@@ -565,6 +569,12 @@ export default removeUndefinedLocaleResources({
   'document-group.create-variant.base-option-nearest': 'Lähin versio',
   /** The text of the button that closes the variant creation form without creating anything */
   'document-group.create-variant.cancel-button.text': 'Peruuta',
+  /**
+   * Title of the variant creation form and the text of its confirm button. The form always creates
+   * a variant, in Drafts or in a release, so it says "variant"; "Add to release" is for adding the
+   * base document to a release
+   */
+  'document-group.create-variant.confirm': undefined, // 'Create variant'
   /** Describes the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
   'document-group.create-variant.description': 'Uusi versio dokumentista <DocumentTitle/>',
   /** Placeholder of the filter input in the variant creation form's pickers */
@@ -639,6 +649,50 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.title_other': 'Poista {{count}} {{subject}}',
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': 'Poista kaikkien valinta',
+  /** An audience row in the versions flyout, detail: when the audience was last edited, for one that was never published ("edited 2 hr ago") */
+  'document-group.flyout.audience.detail.edited': undefined, // 'edited {{date}}'
+  /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
+  'document-group.flyout.audience.detail.in-release': undefined, // 'in {{releaseTitle}}'
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
+  'document-group.flyout.audience.detail.more-releases_one': undefined, // '+{{count}} release'
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  'document-group.flyout.audience.detail.more-releases_other': undefined, // '+{{count}} releases'
+  /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
+  'document-group.flyout.audience.detail.no-date-set': undefined, // 'no date set'
+  /** An audience row in the versions flyout, detail: the audience also has a draft, which does not go out with the scheduled release */
+  'document-group.flyout.audience.detail.unpublished-edits': undefined, // 'unpublished edits'
+  /** An audience row in the versions flyout, lead: the audience was never published and goes live for the first time when a scheduled release publishes. `date` is the release's publish time */
+  'document-group.flyout.audience.lead.first-publish-scheduled': undefined, // 'First publish scheduled {{date}}'
+  /** An audience row in the versions flyout, lead: nothing is live for this audience yet */
+  'document-group.flyout.audience.lead.not-published-yet': undefined, // 'Not published yet'
+  /** An audience row in the versions flyout, lead: published, nothing pending. `date` is a relative time ("3 wk ago") */
+  'document-group.flyout.audience.lead.published': undefined, // 'Published {{date}}'
+  /** An audience row in the versions flyout, lead: a draft that is not published yet */
+  'document-group.flyout.audience.lead.unpublished-edits': undefined, // 'Unpublished edits'
+  /** An audience row in the versions flyout, lead: what is published changes when a scheduled release publishes. `date` is the release's publish time */
+  'document-group.flyout.audience.lead.update-scheduled': undefined, // 'Update scheduled {{date}}'
+  /** An audience row in the versions flyout, lead: a published audience has an update in a release with no publish time */
+  'document-group.flyout.audience.lead.update-waiting': undefined, // 'Update waiting in {{releaseTitle}}'
+  /** An audience row in the versions flyout, lead: a scheduled release with this audience in it has gone out. `date` is a relative time ("2 hr ago") */
+  'document-group.flyout.audience.lead.updated': undefined, // 'Updated {{date}}'
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
+  'document-group.flyout.avatars.one': undefined, // '{{displayName}} is editing'
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
+  'document-group.flyout.avatars.other_one': undefined, // '{{displayName}} and {{count}} other are editing'
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  'document-group.flyout.avatars.other_other': undefined, // '{{displayName}} and {{count}} others are editing'
+  /** The accessible name of that count (singular) */
+  'document-group.flyout.footer.hidden-count.aria-label_one': undefined, // '{{count}} more'
+  /** The accessible name of that count (plural) */
+  'document-group.flyout.footer.hidden-count.aria-label_other': undefined, // '{{count}} more'
+  /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
+  'document-group.flyout.manage-all-versions': undefined, // 'Manage all versions'
+  /** Accessible name of the versions flyout on a document list row */
+  'document-group.flyout.title': undefined, // 'Versions'
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
+  'document-group.marks.label_one': undefined, // '{{count}} version'
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  'document-group.marks.label_other': undefined, // '{{count}} versions'
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'ja {{count}} versio lisää',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
@@ -677,6 +731,10 @@ export default removeUndefinedLocaleResources({
   'document-status.revision-from': 'Versio päivämäärästä <em>{{date}}</em>',
   /** Label to show in the document footer indicating that the revision was not found */
   'document-status.revision-not-found': 'Versiota ei löydy',
+  /** Accessible label of the outline diamond on a document list row: the document has no version for the selected variant, so its status marks describe the Default version. `variant` is the variant's title */
+  'document-status.variant-mark.no-version': undefined, // 'No {{variant}} version, showing Default'
+  /** Accessible label of the filled diamond on a document list row: the status marks describe the document's version for the selected variant. `variant` is the variant's title */
+  'document-status.variant-mark.version': undefined, // '{{variant}} version'
 
   /** Toast description shown when saving changes is taking longer than expected */
   'document-store.slow-commit.description': 'Muutoksiasi tallennetaan edelleen.',
@@ -1524,6 +1582,18 @@ export default removeUndefinedLocaleResources({
   'login.logged-out.session-expired': 'Istuntosi on vanhentunut. Kirjaudu sisään uudelleen.',
   /** Title of the banner shown above the login form after the studio logs the user out */
   'login.logged-out.title': 'Sinut on kirjattu ulos',
+  /** Shown above the authorization server's reason when it refused the sign-in */
+  'login.oauth.authorization-failed': undefined, // 'Couldn\'t sign in'
+  /** Reference below the reason the sign-in was refused, with the OAuth error code the authorization server returned (eg `invalid_target`) */
+  'login.oauth.error-code': undefined, // 'Error code: {{code}}'
+  /** Shown in place of the authorization server's reason when it refused to sign in to the workspace's project (`invalid_target`) */
+  'login.oauth.invalid-target-hint': undefined, // 'This account doesn\'t have access to this project, or the project doesn\'t allow signing in through this Studio. Sign in with another account, or contact your project admin.'
+  /** Button on the login screen of a Studio that signs in with OAuth */
+  'login.oauth.sign-in': undefined, // 'Sign in with Sanity'
+  /** Shown above the reason when the Studio could not start signing in with OAuth */
+  'login.oauth.sign-in-failed': undefined, // 'Couldn\'t start signing in'
+  /** Heading on the login screen of a Studio that signs in with OAuth */
+  'login.oauth.title': undefined, // 'Sign in to continue'
 
   /** Unexpected error: `{{error}}` */
   'member-field-error.unexpected-error': 'Odottamaton virhe: {{error}}',
@@ -1844,6 +1914,8 @@ export default removeUndefinedLocaleResources({
   'release.toast.published-release.description': 'Tämä julkaisu on poistettu kiinnityksestä',
   /** The toast title that will be shown when the user has a release perspective which is now published */
   'release.toast.published-release.title': "Julkaisu '{{title}}' on julkaistu",
+  /** The toast title shown when a link selects a release in a studio with content releases off. `{{name}}` is the release id from the link */
+  'release.toast.releases-off-perspective.title': undefined, // 'Releases are off in this studio, so this link opens without its release'
   /** Error toast for rescheduling a draft */
   'release.toast.reschedule-scheduled-draft.error':
     'Ajoitetun luonnosdokumentin <strong>{{title}}</strong> uudelleen ajoittaminen epäonnistui: {{error}}',
@@ -2296,10 +2368,18 @@ export default removeUndefinedLocaleResources({
     'Valittu aikavyöhyke muuttaa tapaa, jolla päivämäärät esitetään aikatauluissa.',
   'time-zone.local-time': 'paikallinen aika',
   'time-zone.time-zone': 'Aikavyöhyke',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-content-releases':
     'Näytetään julkaisut aikavyöhykkeessä {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Näytetään <em>{{title}}</em> aikavyöhykkeessä {{alternativeName}} GMT{{offset}}',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Näytetään aikataulut aikavyöhykkeessä {{alternativeName}} GMT{{offset}}',
 
