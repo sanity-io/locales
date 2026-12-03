@@ -216,15 +216,17 @@ export default removeUndefinedLocaleResources({
   'discard-version-dialog.title-release': 'Fjern fra udgivelse',
 
   /** Preview title for a scheduled draft whose document could not be loaded */
-  'document-preview.error': undefined, // 'The document could not be loaded'
+  'document-preview.error': 'Dokumentet kunne ikke indlæses',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
-  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  'document-preview.history-unavailable':
+    'Historikken for dette dokument er ikke længere tilgængelig på grund af opbevaringspolitikken, det publicerede dokument er ikke påvirket',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
-  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  'document-preview.history-unavailable.no-published-document':
+    'Historikken for dette dokument er ikke længere tilgængelig på grund af opbevaringspolitikken',
   /** Preview title for a scheduled draft that has no document */
-  'document-preview.no-document': undefined, // 'No document in this release'
+  'document-preview.no-document': 'Intet dokument i denne udgivelse',
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
-  'document-preview.no-published-document': undefined, // 'No published document'
+  'document-preview.no-published-document': 'Intet publiceret dokument',
 
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} valideringsfejl',
@@ -385,27 +387,35 @@ export default removeUndefinedLocaleResources({
   'revert-dialog.confirm-revert-description_other':
     'Dette vil gendanne {{releaseDocumentsLength}} dokumentversioner.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_one': undefined, // 'The previous state of {{count}} document is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_one':
+    'Den tidligere tilstand for {{count}} dokument er ikke længere tilgængelig i dokumenthistorikken, så udgivelsen kan ikke tilbageføres.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_other': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_other':
+    'Den tidligere tilstand for {{count}} dokumenter er ikke længere tilgængelig i dokumenthistorikken, så udgivelsen kan ikke tilbageføres.',
   /** Shown in the revert dialog while the previous state of each document is being looked up */
-  'revert-dialog.confirm-revert.resolving': undefined, // 'Checking document history…'
+  'revert-dialog.confirm-revert.resolving': 'Tjekker dokumenthistorik…',
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'Gendan releasen med det samme',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_one': undefined, // '{{count}} document will be restored to its last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_one':
+    '{{count}} dokument vil blive gendannet til sin sidst publicerede revision fra før denne udgivelse.',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_other': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_other':
+    '{{count}} dokumenter vil blive gendannet til deres sidst publicerede revision fra før denne udgivelse.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_one': undefined, // '{{count}} document will be unpublished because it was not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_one':
+    '{{count}} dokument vil blive afpubliceret, fordi det ikke var publiceret før denne udgivelse.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_other': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_other':
+    '{{count}} dokumenter vil blive afpubliceret, fordi de ikke var publiceret før denne udgivelse.',
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': "Er du sikker på, at du vil gendanne releasen '{{title}}'?",
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_one': undefined, // 'The previous state of {{count}} document could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_one':
+    'Den tidligere tilstand for {{count}} dokument kunne ikke fastslås, så udgivelsen kan ikke tilbageføres.',
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_other': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_other':
+    'Den tidligere tilstand for {{count}} dokumenter kunne ikke fastslås, så udgivelsen kan ikke tilbageføres.',
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     'Der blev foretaget ændringer i dokumenter i denne release, efter de blev publiceret. Gendannelse vil overskrive disse ændringer.',
