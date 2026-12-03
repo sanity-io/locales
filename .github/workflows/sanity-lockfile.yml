@@ -1,0 +1,88 @@
+---
+name: Refresh sanity lockfile
+
+on:
+  schedule:
+    # Daily, after the 07:00 and 14:00 UTC `next-major` releases of sanity
+    - cron: '30 15 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read # for checkout
+
+jobs:
+  run:
+    name: Refresh sanity lockfile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@v2
+        with:
+          runtime: node@lts
+          cache: true
+      # The `sanity` and `@sanity/vision` overrides stay `^7.0.0-0`, so only the lockfile moves.
+      # `dedupe` moves the locale packages' auto-installed `sanity` peer onto the same build.
+      - name: Refresh sanity and @sanity/vision
+        run: |
+          pnpm update --recursive --no-save sanity @sanity/vision
+          pnpm dedupe
+      - name: Only pnpm-lock.yaml may change
+        run: |
+          changed="$(git status --porcelain -- . ':!pnpm-lock.yaml')"
+          if [ -n "$changed" ]; then
+            echo "::error::The refresh changed files other than pnpm-lock.yaml:"
+            echo "$changed"
+            exit 1
+          fi
+      - name: Check whether the lockfile changed
+        id: lockfile
+        run: |
+          if git diff --quiet -- pnpm-lock.yaml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: One resolved build of each
+        if: steps.lockfile.outputs.changed == 'true'
+        run: |
+          for name in sanity @sanity/vision; do
+            builds="$(grep -oE "^  '?${name}@[^(:']+" pnpm-lock.yaml | sort -u)"
+            if [ "$(printf '%s\n' "$builds" | grep -c .)" -ne 1 ]; then
+              echo "::error::Expected one resolved build of ${name}, found:"
+              echo "$builds"
+              exit 1
+            fi
+          done
+      - name: Frozen install
+        if: steps.lockfile.outputs.changed == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Check the locked sanity ranges
+        if: steps.lockfile.outputs.changed == 'true'
+        run: pnpm exec tsx test/lockedSanityRanges
+      - uses: actions/create-github-app-token@v3
+        if: steps.lockfile.outputs.changed == 'true'
+        id: generate-token
+        with:
+          client-id: ${{ vars.ECOSPARK_CLIENT_ID }}
+          private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        if: steps.lockfile.outputs.changed == 'true'
+        with:
+          add-paths: pnpm-lock.yaml
+          author: github-actions <41898282+github-actions[bot]@users.noreply.github.com>
+          body: I ran `pnpm update --recursive --no-save sanity @sanity/vision` and `pnpm dedupe` 🧑‍💻
+          branch: actions/sanity-lockfile
+          commit-message: 'chore(deps): refresh the sanity prerelease in the lockfile'
+          labels: |
+            📦 deps
+            🤖 bot
+          title: 'chore(deps): refresh the sanity prerelease in the lockfile'
+          token: ${{ steps.generate-token.outputs.token }}
