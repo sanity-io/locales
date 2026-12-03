@@ -207,7 +207,7 @@ export default removeUndefinedLocaleResources({
   'asset-sources.dataset.file.title': 'ไฟล์ของพื้นที่ทำงาน',
   'asset-sources.dataset.image.title': 'รูปภาพของพื้นที่ทำงาน',
   /** Accessible label for the button that closes a federated (workbench-brokered) asset source dialog */
-  'asset-sources.federated.dialog.close-label': undefined, // 'Close dialog'
+  'asset-sources.federated.dialog.close-label': 'ปิดกล่องโต้ตอบ',
   /** Error message shown when a federated (workbench-brokered) asset source view fails to load */
   'asset-sources.federated.error.unavailable':
     'แหล่งที่มาของสินทรัพย์นี้โหลดไม่สำเร็จ โปรดปิดกล่องโต้ตอบแล้วลองอีกครั้ง',
@@ -443,7 +443,7 @@ export default removeUndefinedLocaleResources({
   /** Default text in shared loader text / spinner lockup */
   'common.loading': 'กำลังโหลด',
   /** The description of the reconnecting toast, explaining why documents can't be edited */
-  'common.reconnecting.toast.description': undefined, // 'Documents are read-only until the connection is restored.'
+  'common.reconnecting.toast.description': 'เอกสารจะเป็นแบบอ่านอย่างเดียวจนกว่าจะเชื่อมต่อได้อีกครั้ง',
   /** The title of the reconnecting toast */
   'common.reconnecting.toast.title': 'กำลังพยายามเชื่อมต่อ…',
 
@@ -537,7 +537,7 @@ export default removeUndefinedLocaleResources({
    * a variant, in Drafts or in a release, so it says "variant"; "Add to release" is for adding the
    * base document to a release
    */
-  'document-group.create-variant.confirm': undefined, // 'Create variant'
+  'document-group.create-variant.confirm': 'สร้างตัวแปร',
   /** Describes the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
   'document-group.create-variant.description': 'เวอร์ชันใหม่ของ <DocumentTitle/>',
   /** Placeholder of the filter input in the variant creation form's pickers */
@@ -595,41 +595,41 @@ export default removeUndefinedLocaleResources({
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': 'ยกเลิกการเลือกทั้งหมด',
   /** An audience row in the versions flyout, detail: when the audience was last edited, for one that was never published ("edited 2 hr ago") */
-  'document-group.flyout.audience.detail.edited': undefined, // 'edited {{date}}'
+  'document-group.flyout.audience.detail.edited': 'แก้ไขเมื่อ {{date}}',
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
-  'document-group.flyout.audience.detail.in-release': undefined, // 'in {{releaseTitle}}'
+  'document-group.flyout.audience.detail.in-release': 'ใน {{releaseTitle}}',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  'document-group.flyout.audience.detail.more-releases_other': undefined, // '+{{count}} releases'
+  'document-group.flyout.audience.detail.more-releases_other': '+{{count}} releases',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
-  'document-group.flyout.audience.detail.no-date-set': undefined, // 'no date set'
+  'document-group.flyout.audience.detail.no-date-set': 'ไม่ได้กำหนดวันที่',
   /** An audience row in the versions flyout, detail: the audience also has a draft, which does not go out with the scheduled release */
-  'document-group.flyout.audience.detail.unpublished-edits': undefined, // 'unpublished edits'
+  'document-group.flyout.audience.detail.unpublished-edits': 'การแก้ไขที่ยังไม่ได้เผยแพร่',
   /** An audience row in the versions flyout, lead: the audience was never published and goes live for the first time when a scheduled release publishes. `date` is the release's publish time */
-  'document-group.flyout.audience.lead.first-publish-scheduled': undefined, // 'First publish scheduled {{date}}'
+  'document-group.flyout.audience.lead.first-publish-scheduled': 'กำหนดเผยแพร่ครั้งแรก {{date}}',
   /** An audience row in the versions flyout, lead: nothing is live for this audience yet */
-  'document-group.flyout.audience.lead.not-published-yet': undefined, // 'Not published yet'
+  'document-group.flyout.audience.lead.not-published-yet': 'ยังไม่ได้เผยแพร่',
   /** An audience row in the versions flyout, lead: published, nothing pending. `date` is a relative time ("3 wk ago") */
-  'document-group.flyout.audience.lead.published': undefined, // 'Published {{date}}'
+  'document-group.flyout.audience.lead.published': 'เผยแพร่เมื่อ {{date}}',
   /** An audience row in the versions flyout, lead: a draft that is not published yet */
-  'document-group.flyout.audience.lead.unpublished-edits': undefined, // 'Unpublished edits'
+  'document-group.flyout.audience.lead.unpublished-edits': 'การแก้ไขที่ยังไม่ได้เผยแพร่',
   /** An audience row in the versions flyout, lead: what is published changes when a scheduled release publishes. `date` is the release's publish time */
-  'document-group.flyout.audience.lead.update-scheduled': undefined, // 'Update scheduled {{date}}'
+  'document-group.flyout.audience.lead.update-scheduled': 'กำหนดอัปเดต {{date}}',
   /** An audience row in the versions flyout, lead: a published audience has an update in a release with no publish time */
-  'document-group.flyout.audience.lead.update-waiting': undefined, // 'Update waiting in {{releaseTitle}}'
+  'document-group.flyout.audience.lead.update-waiting': 'การอัปเดตรออยู่ใน {{releaseTitle}}',
   /** An audience row in the versions flyout, lead: a scheduled release with this audience in it has gone out. `date` is a relative time ("2 hr ago") */
-  'document-group.flyout.audience.lead.updated': undefined, // 'Updated {{date}}'
+  'document-group.flyout.audience.lead.updated': 'อัปเดตเมื่อ {{date}}',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
-  'document-group.flyout.avatars.one': undefined, // '{{displayName}} is editing'
+  'document-group.flyout.avatars.one': '{{displayName}} กำลังแก้ไข',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  'document-group.flyout.avatars.other_other': undefined, // '{{displayName}} and {{count}} others are editing'
+  'document-group.flyout.avatars.other_other': '{{displayName}} และอีก {{count}} คนกำลังแก้ไข',
   /** The accessible name of that count (plural) */
-  'document-group.flyout.footer.hidden-count.aria-label_other': undefined, // '{{count}} more'
+  'document-group.flyout.footer.hidden-count.aria-label_other': 'อีก {{count}}',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
-  'document-group.flyout.manage-all-versions': undefined, // 'Manage all versions'
+  'document-group.flyout.manage-all-versions': 'จัดการเวอร์ชันทั้งหมด',
   /** Accessible name of the versions flyout on a document list row */
-  'document-group.flyout.title': undefined, // 'Versions'
+  'document-group.flyout.title': 'เวอร์ชัน',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  'document-group.marks.label_other': undefined, // '{{count}} versions'
+  'document-group.marks.label_other': '{{count}} เวอร์ชัน',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
   'document-group.status.more_other': 'และอีก {{count}} เวอร์ชัน',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
@@ -662,9 +662,9 @@ export default removeUndefinedLocaleResources({
   /** Label to show in the document footer indicating that the revision was not found */
   'document-status.revision-not-found': 'ไม่พบการแก้ไข',
   /** Accessible label of the outline diamond on a document list row: the document has no version for the selected variant, so its status marks describe the Default version. `variant` is the variant's title */
-  'document-status.variant-mark.no-version': undefined, // 'No {{variant}} version, showing Default'
+  'document-status.variant-mark.no-version': 'ไม่มีเวอร์ชัน {{variant}} แสดงเวอร์ชันเริ่มต้น',
   /** Accessible label of the filled diamond on a document list row: the status marks describe the document's version for the selected variant. `variant` is the variant's title */
-  'document-status.variant-mark.version': undefined, // '{{variant}} version'
+  'document-status.variant-mark.version': 'เวอร์ชัน {{variant}}',
 
   /** Toast description shown when saving changes is taking longer than expected */
   'document-store.slow-commit.description': 'การเปลี่ยนแปลงของคุณยังคงถูกบันทึกอยู่',
@@ -1459,17 +1459,18 @@ export default removeUndefinedLocaleResources({
   /** Title of the banner shown above the login form after the studio logs the user out */
   'login.logged-out.title': 'คุณได้ออกจากระบบแล้ว',
   /** Shown above the authorization server's reason when it refused the sign-in */
-  'login.oauth.authorization-failed': undefined, // 'Couldn\'t sign in'
+  'login.oauth.authorization-failed': 'ไม่สามารถลงชื่อเข้าใช้ได้',
   /** Reference below the reason the sign-in was refused, with the OAuth error code the authorization server returned (eg `invalid_target`) */
-  'login.oauth.error-code': undefined, // 'Error code: {{code}}'
+  'login.oauth.error-code': 'รหัสข้อผิดพลาด: {{code}}',
   /** Shown in place of the authorization server's reason when it refused to sign in to the workspace's project (`invalid_target`) */
-  'login.oauth.invalid-target-hint': undefined, // 'This account doesn\'t have access to this project, or the project doesn\'t allow signing in through this Studio. Sign in with another account, or contact your project admin.'
+  'login.oauth.invalid-target-hint':
+    'บัญชีนี้ไม่มีสิทธิ์เข้าถึงโปรเจกต์นี้ หรือโปรเจกต์ไม่อนุญาตให้ลงชื่อเข้าใช้ผ่าน Studio นี้ โปรดลงชื่อเข้าใช้ด้วยบัญชีอื่น หรือติดต่อผู้ดูแลโปรเจกต์ของคุณ',
   /** Button on the login screen of a Studio that signs in with OAuth */
-  'login.oauth.sign-in': undefined, // 'Sign in with Sanity'
+  'login.oauth.sign-in': 'ลงชื่อเข้าใช้ด้วย Sanity',
   /** Shown above the reason when the Studio could not start signing in with OAuth */
-  'login.oauth.sign-in-failed': undefined, // 'Couldn\'t start signing in'
+  'login.oauth.sign-in-failed': 'ไม่สามารถเริ่มการลงชื่อเข้าใช้ได้',
   /** Heading on the login screen of a Studio that signs in with OAuth */
-  'login.oauth.title': undefined, // 'Sign in to continue'
+  'login.oauth.title': 'ลงชื่อเข้าใช้เพื่อดำเนินการต่อ',
 
   /** Unexpected error: `{{error}}` */
   'member-field-error.unexpected-error': 'เกิดข้อผิดพลาดที่ไม่คาดคิด: {{error}}',
@@ -1776,7 +1777,7 @@ export default removeUndefinedLocaleResources({
   /** The toast title that will be shown when the user has a release perspective which is now published */
   'release.toast.published-release.title': "release '{{title}}' ถูกเผยแพร่แล้ว",
   /** The toast title shown when a link selects a release in a studio with content releases off. `{{name}}` is the release id from the link */
-  'release.toast.releases-off-perspective.title': undefined, // 'Releases are off in this studio, so this link opens without its release'
+  'release.toast.releases-off-perspective.title': 'Studio นี้ปิดใช้งานรีลีส ลิงก์นี้จึงเปิดโดยไม่มีรีลีส',
   /** Error toast for rescheduling a draft */
   'release.toast.reschedule-scheduled-draft.error':
     'ไม่สามารถเปลี่ยนกำหนดการเอกสารร่างที่กำหนดการไว้ <strong>{{title}}</strong>: {{error}}',
