@@ -20,8 +20,8 @@ npm install ${locale.packageName}
 
 \`\`\`ts
 // sanity.config.ts / sanity.config.js:
-import {defineConfig} from 'sanity'
 import {${locale.exportName}} from '${locale.packageName}'
+import {defineConfig} from 'sanity'
 
 export default defineConfig({
   // ...
@@ -38,8 +38,8 @@ If you want to customize the title of the locale, pass it as an option to the pl
 
 \`\`\`ts
 // sanity.config.ts / sanity.config.js:
-import {defineConfig} from 'sanity'
 import {${locale.exportName}} from '${locale.packageName}'
+import {defineConfig} from 'sanity'
 
 export default defineConfig({
   // ...
