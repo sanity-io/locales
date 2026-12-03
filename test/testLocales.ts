@@ -3,10 +3,13 @@ import {describe, test} from 'node:test'
 import {pathToFileURL} from 'node:url'
 
 import {expect} from 'expect'
-import type {LocaleDefinition, LocaleResourceRecord, PluginOptions} from 'sanity'
+import type {LocaleDefinition, PluginOptions} from 'sanity'
 
 import {getLocaleRegistry} from '../src/api/registry'
 import {getBaseNamespaces} from '../src/util/getBaseNamespaces'
+
+// Studio v7 no longer exports `LocaleResourceRecord` from the `sanity` root
+type LocaleResourceRecord = Record<string, unknown>
 
 const isDefaultRecord = (theMod: unknown): theMod is {default: LocaleResourceRecord} =>
   typeof theMod === 'object' && theMod !== null && 'default' in theMod
