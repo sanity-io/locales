@@ -34,5 +34,5 @@ overrides:
   # Move back to overriding to catalog once v7 is reached GA 7.0.0 on the `@latest` dist tag
   # '@sanity/vision': 'catalog:'
   # sanity: 'catalog:'
-  '@sanity/vision': ^7.0.0-0
-  sanity: ^7.0.0-0
+  '@sanity/vision': ^7.0.0-next-major.20261203175628
+  sanity: ^7.0.0-next-major.20261203175628
