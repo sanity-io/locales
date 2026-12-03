@@ -27,7 +27,7 @@ export function buildResourceBundle(resources: Resource[]): string {
   // Sorta correctly formatted code, but should be run through a formatter
   const resourcesObject = `{\n  ${props.join('\n').trimStart()}\n}`
   const defaultExport = `export default removeUndefinedLocaleResources(${resourcesObject})\n`
-  const moduleCode = `import {removeUndefinedLocaleResources} from 'sanity'\n\n${defaultExport}`
+  const moduleCode = `import {removeUndefinedLocaleResources} from 'sanity/i18n'\n\n${defaultExport}`
 
   return moduleCode
 }

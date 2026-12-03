@@ -1,4 +1,5 @@
-import {defineLocale, definePlugin, type LocaleDefinition} from 'sanity'
+import {definePlugin} from 'sanity'
+import {defineLocale, type LocaleDefinition} from 'sanity/i18n'
 
 const locale = defineLocale({
   id: 'ka-GE',

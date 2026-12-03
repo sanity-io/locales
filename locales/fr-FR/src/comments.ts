@@ -1,4 +1,4 @@
-import {removeUndefinedLocaleResources} from 'sanity'
+import {removeUndefinedLocaleResources} from 'sanity/i18n'
 
 export default removeUndefinedLocaleResources({
   /** The close comments button text */

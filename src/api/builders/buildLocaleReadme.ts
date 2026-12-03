@@ -16,6 +16,8 @@ This is a community maintained language plugin. Initial translations were done b
 npm install ${locale.packageName}
 \`\`\`
 
+Requires Sanity Studio v6.27 or later, including v7. For older versions of Sanity Studio, install version 1 of this package (\`npm install ${locale.packageName}@1\`).
+
 ## Usage
 
 \`\`\`ts

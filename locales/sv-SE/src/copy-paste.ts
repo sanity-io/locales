@@ -1,4 +1,4 @@
-import {removeUndefinedLocaleResources} from 'sanity'
+import {removeUndefinedLocaleResources} from 'sanity/i18n'
 
 export default removeUndefinedLocaleResources({
   /** Text on the field action button to copy a document */

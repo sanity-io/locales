@@ -1,4 +1,4 @@
-import {removeUndefinedLocaleResources} from 'sanity'
+import {removeUndefinedLocaleResources} from 'sanity/i18n'
 
 export default removeUndefinedLocaleResources({
   /** Label for action "Copy to clipboard", tied to the "Query URL" field. Also used for accessibility purposes on button */

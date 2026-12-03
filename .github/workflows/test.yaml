@@ -61,3 +61,4 @@ jobs:
           runtime: node@${{ matrix.node }}
           cache: true
       - run: pnpm test
+      - run: pnpm test:v7

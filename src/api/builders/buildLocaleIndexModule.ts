@@ -1,4 +1,4 @@
-import {isRecord, type LocaleDefinition} from 'sanity'
+import type {LocaleDefinition} from 'sanity/i18n'
 
 import {weekInfoSchema} from '../../schemas'
 import type {Locale} from '../../types'
@@ -12,7 +12,8 @@ export async function buildLocaleIndexModule(locale: Locale): Promise<string> {
     namespaces.length > 0 ? `\n${namespaces.map(getBundleTemplate).join(',\n')},\n` : ''
 
   return `
-    import {defineLocale, definePlugin, type LocaleDefinition} from 'sanity'
+    import {definePlugin} from 'sanity'
+    import {defineLocale, type LocaleDefinition} from 'sanity/i18n'
 
     const locale = defineLocale({
       id: ${buildStringLiteral(id)},
@@ -58,7 +59,7 @@ function getWeekInfo(forLocale: Locale): LocaleDefinition['weekInfo'] {
   let info: unknown = {}
   if ('getWeekInfo' in locale && typeof locale.getWeekInfo === 'function') {
     info = locale.getWeekInfo()
-  } else if ('weekInfo' in locale && isRecord(locale.weekInfo)) {
+  } else if ('weekInfo' in locale) {
     info = locale.weekInfo
   }
 

@@ -1,4 +1,5 @@
 import {glob, readFile} from 'node:fs/promises'
+import {join as joinPath} from 'node:path'
 
 import {parse} from '@babel/parser'
 import traverse from '@babel/traverse'
@@ -8,8 +9,12 @@ import type {BaseResource, ResourceBundle} from '../types'
 import {getRootPath} from './getRootPath'
 import {memoizeAsyncFunction} from './memoizeAsyncFunction'
 
-const DEPENDENCIES = ['sanity', '@sanity/vision']
-const GLOB_PATTERN = `node_modules/{${DEPENDENCIES.join(',')}}/lib/**/*.js`
+/**
+ * Locale packages support more than one Studio major, so the strings of every supported major are
+ * extracted: `sanity-v7` and `sanity-vision-v7` are npm aliases of the v7 releases. When majors
+ * define the same key, the first package listed here provides its English value.
+ */
+const DEPENDENCIES = ['sanity', '@sanity/vision', 'sanity-v7', 'sanity-vision-v7']
 const LOCALE_DEF_FN_NAME = 'defineLocalesResources'
 
 /**
@@ -23,29 +28,29 @@ const LOCALE_DEF_FN_NAME = 'defineLocalesResources'
 
 export const getBaseBundles = memoizeAsyncFunction(async function getBaseBundles() {
   const rootPath = await getRootPath()
-  const files = glob(GLOB_PATTERN, {cwd: rootPath})
-
-  let fileCount = 0
 
   const bundles: ResourceBundle[] = []
-  for await (const file of files) {
-    fileCount++
+  for (const dependency of DEPENDENCIES) {
+    let fileCount = 0
+    for await (const file of glob(`node_modules/${dependency}/lib/**/*.js`, {cwd: rootPath})) {
+      fileCount++
 
-    const ast = parse(await readFile(file, 'utf-8'), {
-      sourceFilename: file,
-      sourceType: 'module',
-    })
+      const ast = parse(await readFile(joinPath(rootPath, file), 'utf-8'), {
+        sourceFilename: file,
+        sourceType: 'module',
+      })
 
-    const resourceDefName = getLocaleResourceImportName(ast) || getLocaleResourceDefinerFn(ast)
-    if (!resourceDefName) {
-      continue
+      const resourceDefName = getLocaleResourceImportName(ast) || getLocaleResourceDefinerFn(ast)
+      if (!resourceDefName) {
+        continue
+      }
+
+      bundles.push(...extractResources(ast, resourceDefName, file))
     }
 
-    bundles.push(...extractResources(ast, resourceDefName, file))
-  }
-
-  if (fileCount === 0) {
-    throw new Error('No files found for dependencies - did you install dependencies?')
+    if (fileCount === 0) {
+      throw new Error(`No files found for ${dependency} - did you install dependencies?`)
+    }
   }
 
   if (bundles.length === 0) {
@@ -236,11 +241,12 @@ function sortResources(resources: BaseResource[]) {
 }
 
 /**
- * Dependencies may (due to code-splitting/chunking) end up defining the same
- * namespace across multiple files, eg because a resource file gets duplicated
- * in the build output. Merge such bundles into a single one per namespace, so
- * namespaces aren't reported more than once, and their resources are the
- * union of what's defined across all occurrences.
+ * The same namespace is defined by every supported Studio major, and may (due to
+ * code-splitting/chunking) be defined across multiple files of one dependency,
+ * eg because a resource file gets duplicated in the build output. Merge such
+ * bundles into a single one per namespace, so namespaces aren't reported more
+ * than once, and their resources are the union of what's defined across all
+ * occurrences.
  */
 function mergeBundlesByNamespace(bundles: ResourceBundle[]): ResourceBundle[] {
   const byNamespace = new Map<string, Map<string, BaseResource>>()
