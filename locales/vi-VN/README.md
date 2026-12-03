@@ -15,8 +15,8 @@ npm install @sanity/locale-vi-vn
 ## Usage
 
 ```ts
-import {viVNLocale} from '@sanity/locale-vi-vn'
 // sanity.config.ts / sanity.config.js:
+import {viVNLocale} from '@sanity/locale-vi-vn'
 import {defineConfig} from 'sanity'
 
 export default defineConfig({
@@ -33,8 +33,8 @@ The language should now show up in the Studio's user menu.
 If you want to customize the title of the locale, pass it as an option to the plugin:
 
 ```ts
-import {viVNLocale} from '@sanity/locale-vi-vn'
 // sanity.config.ts / sanity.config.js:
+import {viVNLocale} from '@sanity/locale-vi-vn'
 import {defineConfig} from 'sanity'
 
 export default defineConfig({

@@ -15,8 +15,8 @@ npm install @sanity/locale-ca-es
 ## Usage
 
 ```ts
-import {caESLocale} from '@sanity/locale-ca-es'
 // sanity.config.ts / sanity.config.js:
+import {caESLocale} from '@sanity/locale-ca-es'
 import {defineConfig} from 'sanity'
 
 export default defineConfig({
@@ -33,8 +33,8 @@ The language should now show up in the Studio's user menu.
 If you want to customize the title of the locale, pass it as an option to the plugin:
 
 ```ts
-import {caESLocale} from '@sanity/locale-ca-es'
 // sanity.config.ts / sanity.config.js:
+import {caESLocale} from '@sanity/locale-ca-es'
 import {defineConfig} from 'sanity'
 
 export default defineConfig({

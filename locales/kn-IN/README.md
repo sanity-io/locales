@@ -15,8 +15,8 @@ npm install @sanity/locale-kn-in
 ## Usage
 
 ```ts
-import {knINLocale} from '@sanity/locale-kn-in'
 // sanity.config.ts / sanity.config.js:
+import {knINLocale} from '@sanity/locale-kn-in'
 import {defineConfig} from 'sanity'
 
 export default defineConfig({
@@ -33,8 +33,8 @@ The language should now show up in the Studio's user menu.
 If you want to customize the title of the locale, pass it as an option to the plugin:
 
 ```ts
-import {knINLocale} from '@sanity/locale-kn-in'
 // sanity.config.ts / sanity.config.js:
+import {knINLocale} from '@sanity/locale-kn-in'
 import {defineConfig} from 'sanity'
 
 export default defineConfig({

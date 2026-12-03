@@ -15,8 +15,8 @@ npm install @sanity/locale-be-by
 ## Usage
 
 ```ts
-import {beBYLocale} from '@sanity/locale-be-by'
 // sanity.config.ts / sanity.config.js:
+import {beBYLocale} from '@sanity/locale-be-by'
 import {defineConfig} from 'sanity'
 
 export default defineConfig({
@@ -33,8 +33,8 @@ The language should now show up in the Studio's user menu.
 If you want to customize the title of the locale, pass it as an option to the plugin:
 
 ```ts
-import {beBYLocale} from '@sanity/locale-be-by'
 // sanity.config.ts / sanity.config.js:
+import {beBYLocale} from '@sanity/locale-be-by'
 import {defineConfig} from 'sanity'
 
 export default defineConfig({
