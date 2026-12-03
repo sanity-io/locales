@@ -77,7 +77,7 @@ export default removeUndefinedLocaleResources({
   'empty-state.status.list.open.subscribed.text': '구독한 작업이 여기에 표시됩니다',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': '담당자 없음',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': '할당되지 않음',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -105,9 +105,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': '상태 변경',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': '완료',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': '할 일',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': '대상 콘텐츠 제거',
   /** The text used in the target input when encountering a schema error */
@@ -154,7 +154,7 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': '초안',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': '제목 없음',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': '작업 열기',
   /** Title of the Tasks panel   */

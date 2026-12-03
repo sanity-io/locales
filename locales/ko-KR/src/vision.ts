@@ -253,7 +253,7 @@ export default removeUndefinedLocaleResources({
   'settings.perspectives.title': '관점들',
 
   /** Tooltip and accessible label of the `…` buttons that open a menu of more actions */
-  'vision.actions.more': undefined, // 'More actions'
+  'vision.actions.more': '더 많은 작업',
   /** Tooltip line of every control that calls Sanity Agent Actions, which bills AI credits */
   'vision.agent-actions.credits': '요청당 AI 크레딧 1개가 사용됩니다',
   /** Under an Agent Actions control: the organization's AI credits balance this month */
@@ -268,9 +268,11 @@ export default removeUndefinedLocaleResources({
   'vision.ai-credits.limit.description-unknown':
     '귀하의 조직이 AI 크레딧 지출 한도에 도달했으므로, 다음 달까지 또는 한도가 상향될 때까지 Sanity Agent Actions가 일시 중지됩니다.',
   /** Body of the out-of-credits card where a bigger plan comes with more credits */
-  'vision.ai-credits.limit.description-upgrade': undefined, // 'Your organization has used {{used}} of the {{quota}} AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade':
+    '조직이 이번 달 요금제에 포함된 AI 크레딧 {{quota}}개 중 {{used}}개를 사용하여, 다음 달까지 또는 요금제를 업그레이드할 때까지 Sanity Agent Actions가 일시 중지됩니다.',
   /** Body of the out-of-credits card where a bigger plan comes with more credits, when the usage and the quota are unknown */
-  'vision.ai-credits.limit.description-upgrade-unknown': undefined, // 'Your organization has used all the AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade-unknown':
+    '조직이 이번 달 요금제에 포함된 AI 크레딧을 모두 사용하여, 다음 달까지 또는 요금제를 업그레이드할 때까지 Sanity Agent Actions가 일시 중지됩니다.',
   /** Link in the out-of-credits card to the documentation of AI credits */
   'vision.ai-credits.limit.learn-more': 'AI 크레딧 작동 방식',
   /** Button in the out-of-credits card leading to the organization's spending limits in Manage */
@@ -278,7 +280,7 @@ export default removeUndefinedLocaleResources({
   /** Title of the card shown where the organization is out of AI credits */
   'vision.ai-credits.limit.title': 'AI 크레딧 소진',
   /** Button in the out-of-credits card opening the upsell dialog for a plan with more AI credits */
-  'vision.ai-credits.limit.upgrade': undefined, // 'Upgrade plan'
+  'vision.ai-credits.limit.upgrade': '요금제 업그레이드',
   /** Link after the AI credits note, to the organization's AI usage in Manage */
   'vision.ai-credits.usage': 'AI 사용량',
   /** Under an Agent Actions control: the credits used, on a plan without a quota */
@@ -308,15 +310,15 @@ export default removeUndefinedLocaleResources({
   'vision.api-version.tooltip-locked':
     '쿼리는 선택된 변형이 필요로 하는 API 버전 {{version}}에 대해 실행됩니다.',
   /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
-  'vision.closed-tabs.closed-at': undefined, // 'Closed {{date}}'
+  'vision.closed-tabs.closed-at': '{{date}}에 닫음',
   /** Menu item deleting a tab from the Restore tabs drawer for good */
-  'vision.closed-tabs.delete': undefined, // 'Delete permanently'
+  'vision.closed-tabs.delete': '영구 삭제',
   /** Empty state of the Restore tabs drawer */
-  'vision.closed-tabs.empty': undefined, // 'No closed tabs. Tabs you close are kept here for 30 days.'
+  'vision.closed-tabs.empty': '닫은 탭이 없습니다. 닫은 탭은 30일 동안 여기에 보관됩니다.',
   /** Menu item reopening a tab from the Restore tabs drawer */
-  'vision.closed-tabs.restore': undefined, // 'Restore tab'
+  'vision.closed-tabs.restore': '탭 복원',
   /** Copy button of a pane header, for a moment after it copied */
-  'vision.copied': undefined, // 'Copied'
+  'vision.copied': '복사됨',
   /** Label of the document after the change in the Delta panel */
   'vision.delta.after': '이후',
   /** Label of the document before the change in the Delta panel */
@@ -356,30 +358,32 @@ export default removeUndefinedLocaleResources({
   /** Accessible label for the button that closes the sidebar drawer */
   'vision.drawer.close': '패널 닫기',
   /** Button under the query editor that opens the bar changing the query as described */
-  'vision.edit.button': undefined, // 'Edit'
+  'vision.edit.button': '편집',
   /** Explanation under the edit query field */
-  'vision.edit.description': undefined, // 'Sanity Agent Actions change the GROQ as you describe, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.edit.description':
+    'Sanity Agent Actions가 설명하신 대로 문서 유형을 함께 사용하여 GROQ를 변경하며, Content Lake가 각 시도를 검사합니다. 시도할 때마다 AI 크레딧이 1개 사용됩니다. 이 탭의 쿼리를 대체하고 실행하며, 편집기에서 실행 취소하면 이전 쿼리로 돌아갑니다.',
   /** Shown when the query could not be changed, above the reason */
-  'vision.edit.failed': undefined, // 'The query could not be changed'
+  'vision.edit.failed': '쿼리를 변경할 수 없습니다',
   /** Accessible label of the description field in the edit query bar */
-  'vision.edit.label': undefined, // 'How should the query change?'
+  'vision.edit.label': '쿼리를 어떻게 변경할까요?',
   /** Placeholder of the description field in the edit query bar */
-  'vision.edit.placeholder': undefined, // 'Also fetch the author’s name, and only show published posts'
+  'vision.edit.placeholder': '작성자의 이름도 가져오고, 게시된 글만 표시해 주세요',
   /** Shown while the first attempt at the changed query is written */
-  'vision.edit.progress': undefined, // 'Changing the query…'
+  'vision.edit.progress': '쿼리를 변경하는 중…',
   /** Button changing the query */
-  'vision.edit.submit': undefined, // 'Edit'
+  'vision.edit.submit': '편집',
   /** The Copy button in the corner of the query and params editors, for a few seconds after a copy */
-  'vision.editor.copied': undefined, // 'Copied'
+  'vision.editor.copied': '복사됨',
   /** Button in the corner of the query and params editors that reformats their text */
-  'vision.editor.format': undefined, // 'Format'
+  'vision.editor.format': '서식',
   /** Explanation at the top of the Explain panel */
   'vision.explain.description':
     "쿼리 플랜은 Content Lake가 쿼리를 실행하는 방식입니다: 읽는 동안 무엇을 읽고, 필터링하고, 정렬하는지, 그리고 이후 단계로 남겨지는 작업이 무엇인지를 보여줍니다. '이것을 설명해줘'를 사용하면 Sanity Agent Actions가 쿼리와 그 플랜을 쉬운 말로 설명해 주며, 이때 AI 크레딧 1개가 사용됩니다.",
   /** Explanation at the top of the Explain panel when the AI explanation is switched off */
-  'vision.explain.description-plan': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps.'
+  'vision.explain.description-plan':
+    '쿼리 플랜은 Content Lake가 쿼리를 실행하는 방식으로, 무엇을 읽는지, 읽는 동안 무엇을 필터링하고 정렬하는지, 이후 단계에 무엇이 남는지를 보여줍니다.',
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
-  'vision.explain.details': undefined, // 'How it runs, in detail'
+  'vision.explain.details': '실행 방식 자세히 보기',
   /** Shown in the Explain panel while there is no valid query to explain */
   'vision.explain.empty': '설명할 쿼리를 작성하세요.',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
@@ -387,13 +391,14 @@ export default removeUndefinedLocaleResources({
   /** Shown when the explanation could not be written */
   'vision.explain.failed': '쿼리를 설명할 수 없습니다: {{message}}',
   /** Button under the explanation's suggestions that has Agent Actions make them to the query */
-  'vision.explain.improve': undefined, // 'Improve query'
+  'vision.explain.improve': '쿼리 개선',
   /** Explanation under the Improve query button */
-  'vision.explain.improve.description': undefined, // 'Sanity Agent Actions make these changes to the GROQ, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.explain.improve.description':
+    'Sanity Agent Actions가 문서 유형을 함께 사용하여 GROQ에 이러한 변경을 적용하며, Content Lake가 각 시도를 검사합니다. 시도할 때마다 AI 크레딧이 1개 사용됩니다. 이 탭의 쿼리를 대체하고 실행하며, 편집기에서 실행 취소하면 이전 쿼리로 돌아갑니다.',
   /** Shown when the query could not be improved, above the reason */
-  'vision.explain.improve.failed': undefined, // 'The query could not be improved'
+  'vision.explain.improve.failed': '쿼리를 개선할 수 없습니다',
   /** Shown while the first attempt at the improved query is written */
-  'vision.explain.improve.progress': undefined, // 'Improving the query…'
+  'vision.explain.improve.progress': '쿼리를 개선하는 중…',
   /** A count the index computes without reading the documents */
   'vision.explain.insight.aggregate': '문서를 읽지 않고 인덱스에서 개수를 계산했습니다.',
   /** A subquery the plan runs once for all documents */
@@ -403,19 +408,22 @@ export default removeUndefinedLocaleResources({
   'vision.explain.insight.filter-in-memory':
     '필터의 일부는 읽은 후 메모리에서 실행됩니다: 인덱스를 통과한 모든 문서가 먼저 읽히며, 이는 대용량 데이터셋에서 느려질 수 있습니다. 필터 내의 조인(->)과 함수는 인덱스를 사용할 수 없습니다.',
   /** The in-memory filter when the verdict is that the query cannot be faster */
-  'vision.explain.insight.filter-in-memory.cannot-improve': undefined, // 'Part of the filter runs in memory, after the documents are read. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.filter-in-memory.cannot-improve':
+    '필터의 일부는 문서를 읽은 후 메모리에서 실행됩니다. 이는 이 데이터에 필요한 작업이며, 더 빠른 방법은 없습니다.',
   /** The index sorts and limits while reading */
   'vision.explain.insight.index-sort-limit': '인덱스는 문서를 읽는 동안 정렬하고 제한합니다.',
   /** The plan slices in memory */
   'vision.explain.insight.slice-in-memory':
     '슬라이스는 읽는 동안 제한으로 적용되는 것이 아니라, 읽은 후 메모리에서 처리됩니다.',
   /** The in-memory slice when the verdict is that the query cannot be faster */
-  'vision.explain.insight.slice-in-memory.cannot-improve': undefined, // 'The slice is taken in memory, after reading. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.slice-in-memory.cannot-improve':
+    '슬라이스는 읽은 후 메모리에서 처리됩니다. 이 데이터에 필요한 작업이며, 더 빠른 방법은 없습니다.',
   /** The plan sorts in memory */
   'vision.explain.insight.sort-in-memory':
     '정렬은 모든 일치 항목을 읽은 후 메모리에서 이루어집니다. 인덱스가 정렬할 수 있는 속성으로 정렬하세요.',
   /** The in-memory sort when the verdict is that the query cannot be faster */
-  'vision.explain.insight.sort-in-memory.cannot-improve': undefined, // 'Sorting happens in memory, after reading every match. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.sort-in-memory.cannot-improve':
+    '정렬은 모든 일치 항목을 읽은 후 메모리에서 수행됩니다. 이 데이터에 필요한 작업이며, 더 빠른 방법은 없습니다.',
   /** Link under the plan insights to the guide on fast queries */
   'vision.explain.insights.guide': '고성능 GROQ',
   /** Heading of the plan insights in the Explain panel */
@@ -427,21 +435,22 @@ export default removeUndefinedLocaleResources({
   /** Heading of the query plan in the Explain panel */
   'vision.explain.plan-title': '쿼리 플랜',
   /** Heading of the explanation's list of changes that would make the query faster */
-  'vision.explain.suggestions.title': undefined, // 'Here are ways you can improve your query'
+  'vision.explain.suggestions.title': '쿼리를 개선할 수 있는 방법은 다음과 같습니다',
   /** Verdict of an explanation: the query does slow work, but there is no faster way to get its data */
-  'vision.explain.verdict.cannot-improve': undefined, // 'This query takes some work, but there isn’t really a faster way to get this data'
+  'vision.explain.verdict.cannot-improve':
+    '이 쿼리는 다소 작업이 필요하지만, 이 데이터를 가져오는 더 빠른 방법은 사실상 없습니다',
   /** Verdict of an explanation: a change to the query would make it faster */
-  'vision.explain.verdict.improvable': undefined, // 'This query can be faster'
+  'vision.explain.verdict.improvable': '이 쿼리는 더 빠르게 만들 수 있습니다',
   /** Verdict of an explanation: the query runs well as it is */
-  'vision.explain.verdict.performant': undefined, // 'This is a good, fast query'
+  'vision.explain.verdict.performant': '좋고 빠른 쿼리입니다',
   /** Toast shown after a code snippet was copied */
   'vision.export-query.copied': '스니펫이 클립보드에 복사되었습니다',
   /** Label for the button that copies a code snippet */
   'vision.export-query.copy': '스니펫 복사',
   /** Label for the button that copies every file of a code snippet, each under a comment with its path */
-  'vision.export-query.copy-all': undefined, // 'Copy all files'
+  'vision.export-query.copy-all': '모든 파일 복사',
   /** Accessible label and tooltip of the icon button in a file's header that copies that file */
-  'vision.export-query.copy-file': undefined, // 'Copy file'
+  'vision.export-query.copy-file': '파일 복사',
   /** Explanation at the top of the export query dialog */
   'vision.export-query.description':
     '다음 스니펫 중 하나를 사용하여 스튜디오 외부에서 이 쿼리를 실행하세요.',
@@ -451,7 +460,8 @@ export default removeUndefinedLocaleResources({
   /** Title of the dialog that exports the query as code snippets */
   'vision.export-query.title': '쿼리 내보내기',
   /** Note under a snippet that reads an API token, because its perspective includes drafts or releases */
-  'vision.export-query.token-env-note': undefined, // 'The {{perspective}} perspective returns drafts or release versions, which only an authenticated request can read. Set SANITY_API_TOKEN to a token with read access, on the server only.'
+  'vision.export-query.token-env-note':
+    '{{perspective}} perspective는 초안 또는 릴리스 버전을 반환하며, 이는 인증된 요청만 읽을 수 있습니다. 서버에서만 SANITY_API_TOKEN을 읽기 권한이 있는 토큰으로 설정하세요.',
   /** Toast shown after the generated code was copied */
   'vision.export-types.copied': '코드가 클립보드에 복사되었습니다',
   /** Label for the button that copies the generated code */
@@ -459,7 +469,8 @@ export default removeUndefinedLocaleResources({
   /** Shown in the types dialog when there is neither a schema evaluation nor a result */
   'vision.export-types.empty': '타입을 도출할 결과가 있도록 먼저 쿼리를 가져오세요.',
   /** Why the workspace schema could not be used for the types; shown under the result fallback note */
-  'vision.export-types.schema-unavailable': undefined, // 'The workspace schema could not be used for this query: {{message}}'
+  'vision.export-types.schema-unavailable':
+    '이 쿼리에 워크스페이스 스키마를 사용할 수 없습니다: {{message}}',
   /** Note shown when the types were derived from the fetched result instead of the schema */
   'vision.export-types.source.result':
     '쿼리를 워크스페이스 스키마에 대해 평가할 수 없었기 때문에 가져온 결과로부터 추론되었습니다.',
@@ -542,19 +553,20 @@ export default removeUndefinedLocaleResources({
   /** Button generating the query */
   'vision.generate.submit': '생성',
   /** Link at the bottom of a help popover, to the docs page about what it explains */
-  'vision.help.read-docs': undefined, // 'Read docs'
+  'vision.help.read-docs': '문서 읽기',
   /** Heading of the explanation summary an AI improvement of the query followed, in the history */
-  'vision.history.ai.explanation': undefined, // 'Explanation'
+  'vision.history.ai.explanation': '설명',
   /** In a history entry, what the AI was asked when it fitted the query to the document list */
-  'vision.history.ai.fit-document-list': undefined, // 'Asked to change the query so the Documents view can list its result'
+  'vision.history.ai.fit-document-list':
+    '문서 보기에서 결과를 나열할 수 있도록 쿼리를 변경해 달라고 요청함',
   /** Heading of the lint findings Fix with AI was asked to fix, in the history */
-  'vision.history.ai.lint-findings': undefined, // 'Lint findings'
+  'vision.history.ai.lint-findings': 'Lint 결과',
   /** Where a lint finding Fix with AI was asked to fix is, in the history */
-  'vision.history.ai.lint-location': undefined, // 'Line {{line}}, column {{column}}'
+  'vision.history.ai.lint-location': '{{line}}행, {{column}}열',
   /** Heading of the description the user wrote for Generate query or Edit with AI, in the history */
-  'vision.history.ai.prompt': undefined, // 'Prompt'
+  'vision.history.ai.prompt': '프롬프트',
   /** Heading of the explanation's suggestions an AI improvement made, in the history */
-  'vision.history.ai.suggestions': undefined, // 'Suggestions'
+  'vision.history.ai.suggestions': '제안',
   /** Badge on a history entry the API CDN answered */
   'vision.history.cdn': 'API CDN',
   /** Badge on a history entry the API CDN answered from its cache */
@@ -576,7 +588,7 @@ export default removeUndefinedLocaleResources({
    * Label of the diff of the GROQ query in the changes of a history entry an AI action wrote: the
    * query the action started from, and the one it wrote
    */
-  'vision.history.diff.ai-query': undefined, // 'Query before and after AI'
+  'vision.history.diff.ai-query': 'AI 적용 전후 쿼리',
   /** Label of the diff of the GROQ params in a history entry's changes */
   'vision.history.diff.params': '매개변수',
   /** Label of the diff of the GROQ query in a history entry's changes */
@@ -601,15 +613,15 @@ export default removeUndefinedLocaleResources({
   /** A history entry whose result only differs from the previous one in hidden fields */
   'vision.history.only-hidden-changed': '숨겨진 필드만 변경되었습니다',
   /** History reason: Edit with AI changed the tab's query as the user described, and ran it */
-  'vision.history.reason.ai.edit': undefined, // 'Edited with AI'
+  'vision.history.reason.ai.edit': 'AI로 편집됨',
   /** History reason: AI rewrote the query so its result lists documents, and ran it */
-  'vision.history.reason.ai.fit-document-list': undefined, // 'Updated for the document list with AI'
+  'vision.history.reason.ai.fit-document-list': 'AI로 문서 목록에 맞게 업데이트됨',
   /** History reason: Fix with AI in the Lint panel fixed the query's lint findings, and ran it */
-  'vision.history.reason.ai.fix-lint': undefined, // 'Lint issues fixed with AI'
+  'vision.history.reason.ai.fix-lint': 'AI로 Lint 문제 수정됨',
   /** History reason: Generate query wrote a query from the user's description, and ran it */
-  'vision.history.reason.ai.generate': undefined, // 'Generated with AI'
+  'vision.history.reason.ai.generate': 'AI로 생성됨',
   /** History reason: Improve query made the explanation's suggestions to the query, and ran it */
-  'vision.history.reason.ai.improve': undefined, // 'Improved with AI from the explanation'
+  'vision.history.reason.ai.improve': '설명을 바탕으로 AI로 개선됨',
   /** History reason: a tab opened with a generated query fetched it */
   'vision.history.reason.generated': '생성된 쿼리',
   /** History reason: a link to the tool named a query URL, which opened in a tab and ran */
@@ -644,19 +656,19 @@ export default removeUndefinedLocaleResources({
   'vision.lint.empty':
     '린트 결과 없음. GROQ 린터가 쿼리에서 발견한 문제가 입력하는 동안 여기에 표시됩니다. 항목을 선택하면 에디터에서 해당 위치가 선택됩니다.',
   /** Button in the Lint panel that fixes the listed problems with Agent Actions */
-  'vision.lint.fix': undefined, // 'Fix with AI'
+  'vision.lint.fix': 'AI로 수정',
   /** Shown when the lint problems could not be fixed, above the reason */
-  'vision.lint.fix.failed': undefined, // 'The problems could not be fixed'
+  'vision.lint.fix.failed': '문제를 수정할 수 없었습니다',
   /** Opens the last rejected fix, without running it, to finish by hand */
-  'vision.lint.fix.open-anyway': undefined, // 'Open the last attempt'
+  'vision.lint.fix.open-anyway': '마지막 시도 열기',
   /** Shown while the fixed query is written */
-  'vision.lint.fix.progress': undefined, // 'Fixing the query…'
+  'vision.lint.fix.progress': '쿼리를 수정하는 중…',
   /** Button in the Lint panel when every listed problem has a suggestion, which it writes in place without Agent Actions */
-  'vision.lint.fix.suggestions': undefined, // 'Apply suggestions'
+  'vision.lint.fix.suggestions': '제안 적용',
   /** Where a lint finding sits in the query, shown under its message */
   'vision.lint.position': '{{line}}번째 줄, {{column}}번째 열',
   /** Where a lint finding caused by a param's value is: the param, and the item in it (`type`, `types[1]`) */
-  'vision.lint.position-param': undefined, // 'Params · {{param}}'
+  'vision.lint.position-param': '매개변수 · {{param}}',
   /** Severity badge of a lint finding */
   'vision.lint.severity.error': '오류',
   /** Severity badge of a lint finding */
@@ -798,59 +810,60 @@ export default removeUndefinedLocaleResources({
   /** Tooltip next to the endpoint in the Response panel while queries go to the API */
   'vision.network.use-cdn-hint': '옵션에서 API CDN 사용을 켜면 쿼리가 CDN을 통해 전송됩니다.',
   /** Names the info button that shows how to send queries through the API CDN */
-  'vision.network.use-cdn-hint.label': undefined, // 'About the API CDN'
+  'vision.network.use-cdn-hint.label': 'API CDN 정보',
   /** Label of the browser's marker on the Response panel's globe, placed from its time zone */
   'vision.network.you': '사용자',
   /** Heading of the API version list's dated versions, below its Today option */
-  'vision.options.api-version.dated': undefined, // 'Dated versions'
+  'vision.options.api-version.dated': '날짜별 버전',
   /** Under vX in the API version list */
-  'vision.options.api-version.experimental': undefined, // 'Experimental'
+  'vision.options.api-version.experimental': '실험적',
   /** Under v1 in the API version list */
-  'vision.options.api-version.legacy': undefined, // 'Legacy, not recommended'
+  'vision.options.api-version.legacy': '레거시, 권장하지 않음',
   /** Under the first option of the API version list, which is today's date */
-  'vision.options.api-version.today': undefined, // 'Today'
+  'vision.options.api-version.today': '오늘',
   /** Under the API version content variants need, in the API version list */
-  'vision.options.api-version.variants': undefined, // 'Required for variants'
+  'vision.options.api-version.variants': '변형에 필요',
   /** The first and default option of the dataset, perspective and variant menus, which follows the workspace and navbar */
-  'vision.options.auto': undefined, // 'Auto'
+  'vision.options.auto': '자동',
   /** What a picker's button shows while Auto is selected; the name is what Auto resolves to */
-  'vision.options.auto.button': undefined, // 'Auto ({{name}})'
+  'vision.options.auto.button': '자동 ({{name}})',
   /** Label of the Options field that holds the API CDN switch */
-  'vision.options.caching-label': undefined, // 'Caching'
+  'vision.options.caching-label': '캐싱',
   /** Under the dataset menu's Auto option: the workspace's dataset, which it follows */
-  'vision.options.dataset.auto.subtitle': undefined, // 'Workspace dataset: {{dataset}}'
+  'vision.options.dataset.auto.subtitle': '워크스페이스 dataset: {{dataset}}',
   /** Shown in the dataset menu when the search matches no dataset */
-  'vision.options.dataset.no-matches': undefined, // 'No datasets match'
+  'vision.options.dataset.no-matches': '일치하는 dataset 없음',
   /** Heading of the dataset menu's datasets no workspace of this project uses */
-  'vision.options.dataset.other-datasets': undefined, // 'Other datasets'
+  'vision.options.dataset.other-datasets': '기타 dataset',
   /** Placeholder of the search field at the top of the dataset menu */
-  'vision.options.dataset.search-placeholder': undefined, // 'Search datasets'
+  'vision.options.dataset.search-placeholder': 'dataset 검색',
   /** Heading of the dataset menu's datasets the other workspaces of this project use */
-  'vision.options.dataset.workspace-datasets': undefined, // 'Workspace datasets'
+  'vision.options.dataset.workspace-datasets': '워크스페이스 dataset',
   /** Label for the "Include content source map" switch */
   'vision.options.include-source-map': '콘텐츠 소스 맵 포함',
   /** Description for the "Include content source map" switch, in its info tooltip */
   'vision.options.include-source-map.description':
     '응답에 resultSourceMap을 추가하며, 콘텐츠 소스 맵 탭에 표시됩니다.',
   /** Under the perspective menu's Auto option; the name is the navbar's perspective */
-  'vision.options.perspective.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.perspective.auto.subtitle': '스튜디오를 따름: {{name}}',
   /** Under the perspective menu's API default option while the API version does not parse */
-  'vision.options.perspective.default.subtitle': undefined, // 'Whatever the API version defaults to'
+  'vision.options.perspective.default.subtitle': 'API 버전의 기본값에 따름',
   /**
    * Under the perspective menu's API default option: the perspective the API applies to a query
    * without one, for the selected API version
    */
-  'vision.options.perspective.default.subtitle-for-version': undefined, // 'Defaults to {{perspective}} on API version {{apiVersion}}'
+  'vision.options.perspective.default.subtitle-for-version':
+    'API 버전 {{apiVersion}}에서 기본값은 {{perspective}}',
   /** Names the help button beside the perspective menu, which explains perspectives */
-  'vision.options.perspective.help': undefined, // 'About perspectives'
+  'vision.options.perspective.help': 'perspective 정보',
   /** Heading of the perspective menu's group of perspectives only Vision offers */
-  'vision.options.perspective.more': undefined, // 'More perspectives'
+  'vision.options.perspective.more': '추가 perspective',
   /** Shown in the perspective menu when the search matches no perspective */
-  'vision.options.perspective.no-matches': undefined, // 'No perspectives match'
+  'vision.options.perspective.no-matches': '일치하는 perspective 없음',
   /** Under the perspective menu's raw option */
-  'vision.options.perspective.raw.subtitle': undefined, // 'Every document as stored, drafts and versions included'
+  'vision.options.perspective.raw.subtitle': '초안과 버전을 포함해 저장된 그대로의 모든 문서',
   /** Placeholder of the search field at the top of the perspective menu */
-  'vision.options.perspective.search-placeholder': undefined, // 'Search perspectives'
+  'vision.options.perspective.search-placeholder': 'perspective 검색',
   /** Label of the switch that sends queries to the API CDN */
   'vision.options.use-cdn': 'API CDN 사용',
   /** Note in the API CDN switch's info tooltip while the studio signs in with a cookie */
@@ -868,37 +881,40 @@ export default removeUndefinedLocaleResources({
   'vision.options.use-cdn.description':
     '@sanity/client의 useCdn: true와 같이, 게시됨 및 원본 관점으로 쿼리를 API CDN에 전송합니다: 초안과 릴리스는 항상 API로 전송됩니다. 응답은 최대 1분 동안 캐시되며, 네트워크 패널에서 캐시에서 가져온 응답을 확인할 수 있습니다.',
   /** The short line under the API CDN switch; the rest is in its tooltip */
-  'vision.options.use-cdn.summary': undefined, // 'Cached responses, for published and raw'
+  'vision.options.use-cdn.summary': '게시된 항목 및 raw에 대한 캐시된 응답',
   /** Button in the API CDN notice switching the tab to the published perspective */
   'vision.options.use-cdn.use-published': '게시됨 관점 사용',
   /** Label of the variant field */
   'vision.options.variant-label': '변형',
   /** Under the variant menu's Auto option; the name is the navbar's variant */
-  'vision.options.variant.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.variant.auto.subtitle': '스튜디오를 따름: {{name}}',
   /** Under the variant menu's Auto option while the navbar has no variant selected */
-  'vision.options.variant.auto.subtitle-none': undefined, // 'Follows the studio, which has none selected'
+  'vision.options.variant.auto.subtitle-none': '스튜디오를 따르며, 선택된 항목이 없습니다',
   /** Variant option sending no variant */
   'vision.options.variant.none': '없음',
   /** Under the variant menu's None option */
-  'vision.options.variant.none.subtitle': undefined, // 'Queries without a variant'
+  'vision.options.variant.none.subtitle': 'variant 없이 쿼리',
   /**
    * Accessible name of the chip in the request column's action bar while the tab queries another
    * dataset than the workspace; the chip shows a database icon and the dataset name
    */
-  'vision.overrides.dataset.button': undefined, // 'Dataset {{dataset}}'
+  'vision.overrides.dataset.button': 'Dataset {{dataset}}',
   /** Tooltip of the dataset override chip */
-  'vision.overrides.dataset.tooltip': undefined, // 'Dataset {{dataset}} differs from the workspace dataset {{workspaceDataset}}. Select to change it in Options.'
+  'vision.overrides.dataset.tooltip':
+    'Dataset {{dataset}}은(는) 워크스페이스 dataset {{workspaceDataset}}과(와) 다릅니다. 옵션에서 변경하려면 선택하세요.',
   /**
    * Accessible name of the chip in the request column's action bar while the tab's perspective
    * differs from the navbar's; the chip shows the perspective menu's icon and the perspective name
    */
-  'vision.overrides.perspective.button': undefined, // 'Perspective {{perspective}}'
+  'vision.overrides.perspective.button': 'Perspective {{perspective}}',
   /** Tooltip of the perspective override chip; both names as the perspective select shows them */
-  'vision.overrides.perspective.tooltip': undefined, // 'Perspective {{perspective}} differs from the global perspective {{globalPerspective}}. Select to change it in Options.'
+  'vision.overrides.perspective.tooltip':
+    'Perspective {{perspective}}은(는) 전역 perspective {{globalPerspective}}과(와) 다릅니다. 옵션에서 변경하려면 선택하세요.',
   /** Chip in the request column's action bar while the tab sends no variant but the navbar has one */
-  'vision.overrides.variant.button': undefined, // 'No variant'
+  'vision.overrides.variant.button': 'variant 없음',
   /** Tooltip of the variant override chip */
-  'vision.overrides.variant.tooltip': undefined, // 'Queries send no variant, which differs from the global variant {{variant}}. Select to change it in Options.'
+  'vision.overrides.variant.tooltip':
+    '쿼리가 variant를 보내지 않으며, 이는 전역 variant {{variant}}과(와) 다릅니다. 옵션에서 변경하려면 선택하세요.',
   /** Accessible label for collapsing a bottom panel */
   'vision.panel.collapse': '패널 접기',
   /** Label of the Delta tab in the response panel, which tests the query in delta mode */
@@ -926,9 +942,9 @@ export default removeUndefinedLocaleResources({
   /** Placeholder of a params form field that takes any JSON value */
   'vision.params-form.any-placeholder': '모든 JSON 값; 그 외 텍스트는 문자열로 전송됩니다',
   /** Accessible label of the button setting a param the query treats as optional to null */
-  'vision.params-form.clear': undefined, // 'Set ${{name}} to null'
+  'vision.params-form.clear': '${{name}}을(를) null로 설정',
   /** Accessible label of the info icon showing a params form field's type and usages */
-  'vision.params-form.details': undefined, // 'About ${{name}}'
+  'vision.params-form.details': '${{name}} 정보',
   /** Shown in the params form when the query uses no params */
   'vision.params-form.empty':
     '쿼리에서 파라미터를 사용하지 않습니다. 쿼리에 있는 각 $name마다 여기에 필드가 생성됩니다.',
@@ -945,9 +961,9 @@ export default removeUndefinedLocaleResources({
   /** A list param's value is not a list; it is sent anyway */
   'vision.params-form.invalid.list': '목록이 아님; {{value}}(으)로 전송됩니다',
   /** A number param's value is above the largest value the query or the schema takes */
-  'vision.params-form.invalid.max': undefined, // 'More than {{max}}; sent anyway'
+  'vision.params-form.invalid.max': '{{max}} 초과, 그대로 전송됨',
   /** A number param's value is below the smallest value the query or the schema takes */
-  'vision.params-form.invalid.min': undefined, // 'Less than {{min}}; sent anyway'
+  'vision.params-form.invalid.min': '{{min}} 미만, 그대로 전송됨',
   /** A number param's value is not a number; it is sent anyway */
   'vision.params-form.invalid.number': '숫자가 아님; 텍스트로 전송됩니다',
   /** A param's value is not one of the values the schema allows; it is sent anyway */
@@ -964,23 +980,24 @@ export default removeUndefinedLocaleResources({
   /** Placeholder of a params form field without a value, and the state of an unset boolean */
   'vision.params-form.not-set': '설정되지 않음',
   /** Placeholder of a params form field whose param is null; typing sends text instead */
-  'vision.params-form.null': undefined, // 'null'
+  'vision.params-form.null': 'null',
   /** Accessible label of the preview of an object param, which opens a dialog to edit its keys */
-  'vision.params-form.object.edit': undefined, // 'Edit {{name}}'
+  'vision.params-form.object.edit': '{{name}} 편집',
   /** In the dialog of an object param whose keys are neither read by the query nor set */
-  'vision.params-form.object.empty': undefined, // 'The query reads no keys of this param. Use the params JSON to add some.'
+  'vision.params-form.object.empty':
+    '쿼리가 이 param의 키를 읽지 않습니다. params JSON을 사용하여 키를 추가하세요.',
   /** Button removing a param the query does not use from the params */
   'vision.params-form.remove': '제거',
   /** Button removing every param the query does not use from the params */
-  'vision.params-form.remove-all': undefined, // 'Remove all'
+  'vision.params-form.remove-all': '모두 제거',
   /** Accessible label of the button removing an item from a list param */
   'vision.params-form.remove-item': '항목 제거',
   /** Tooltip of the alert icon of a params form field whose param has no value */
-  'vision.params-form.required': undefined, // 'The query fails until this param has a value'
+  'vision.params-form.required': '이 param에 값이 있을 때까지 쿼리가 실패합니다',
   /** Shown in the params form when the query does not parse */
   'vision.params-form.syntax-error': '쿼리가 파싱되지 않아 매개변수가 유형 없이 나열됩니다.',
   /** In the details tooltip of a params form field: the type of value the query expects */
-  'vision.params-form.type-detail': undefined, // 'type: {{type}}'
+  'vision.params-form.type-detail': '유형: {{type}}',
   /** Type hint of a params form field: any JSON value */
   'vision.params-form.type.any': '모든 JSON 값',
   /** Type hint of a params form field: true or false */
@@ -996,47 +1013,50 @@ export default removeUndefinedLocaleResources({
   /** Type hint of a params form field: a list of values */
   'vision.params-form.type.list': '목록, 각 항목은 {{type}}',
   /** Type hint of a params form field: a number with a largest value */
-  'vision.params-form.type.max': undefined, // '{{type}}, at most {{max}}'
+  'vision.params-form.type.max': '{{type}}, 최대 {{max}}',
   /** Type hint of a params form field: a number with a smallest value */
-  'vision.params-form.type.min': undefined, // '{{type}}, at least {{min}}'
+  'vision.params-form.type.min': '{{type}}, 최소 {{min}}',
   /** Type hint of a params form field: a number */
   'vision.params-form.type.number': '숫자',
   /** Type hint of a params form field: an object whose keys the query reads */
-  'vision.params-form.type.object': undefined, // 'object'
+  'vision.params-form.type.object': '객체',
   /** Type hint of a params form field: a number between a smallest and a largest value */
-  'vision.params-form.type.range': undefined, // '{{type}}, from {{min}} to {{max}}'
+  'vision.params-form.type.range': '{{type}}, {{min}}에서 {{max}}까지',
   /** Type hint of a params form field: text */
   'vision.params-form.type.string': '텍스트',
   /** Accessible label of the info icon by the unused params heading, about where types come from */
-  'vision.params-form.types-details': undefined, // 'About the param types'
+  'vision.params-form.types-details': '파라미터 유형 정보',
   /** Heading of the params the query does not use, listed in the params form */
   'vision.params-form.unused': '쿼리에서 사용되지 않음',
   /** Before the expressions that use a param, in the params form */
   'vision.params-form.used-in': '다음에서 사용됨',
   /** Accessible label of the `…` menu next to the params view tabs */
-  'vision.params.actions': undefined, // 'Params actions'
+  'vision.params.actions': '파라미터 작업',
   /** Accessible label of the button next to the params view tabs that copies the params */
-  'vision.params.copy': undefined, // 'Copy params'
+  'vision.params.copy': '파라미터 복사',
   /** Menu item in the params `…` menu exporting TypeScript types for the params */
-  'vision.params.export-typescript': undefined, // 'Export TypeScript…'
+  'vision.params.export-typescript': 'TypeScript 내보내기…',
   /** Tooltip of the params export menu items when the query uses no params */
-  'vision.params.export-unavailable': undefined, // 'The query uses no params to export types for'
+  'vision.params.export-unavailable': '이 쿼리는 유형을 내보낼 파라미터를 사용하지 않습니다',
   /** Menu item in the params `…` menu exporting a Zod schema for the params */
-  'vision.params.export-zod': undefined, // 'Export Zod…'
+  'vision.params.export-zod': 'Zod 내보내기…',
   /** Note at the top of the dialog exporting types for the params */
-  'vision.params.export.source': undefined, // 'Inferred from how the query uses each param, against the workspace schema, the same way the params form types them.'
+  'vision.params.export.source':
+    '파라미터 폼이 유형을 지정하는 방식과 동일하게, 쿼리가 각 파라미터를 사용하는 방식과 워크스페이스 스키마를 기준으로 추론했습니다.',
   /** Shown in the params export dialog when the workspace schema could not be read */
-  'vision.params.export.source-no-schema': undefined, // 'Inferred from how the query uses each param. The workspace schema could not be read, so params compared with fields are typed only as far as the query tells.'
+  'vision.params.export.source-no-schema':
+    '쿼리가 각 파라미터를 사용하는 방식에서 추론했습니다. 워크스페이스 스키마를 읽을 수 없어 필드와 비교되는 파라미터는 쿼리에서 알 수 있는 범위까지만 유형이 지정됩니다.',
   /** Caution in the params export dialog when the query does not parse */
-  'vision.params.export.syntax-error': undefined, // 'The query does not parse, so its params are typed as unknown until it does.'
+  'vision.params.export.syntax-error':
+    '쿼리를 파싱할 수 없으므로 파싱될 때까지 파라미터는 unknown 유형으로 지정됩니다.',
   /** Title of the dialog exporting TypeScript types for the params */
-  'vision.params.export.title-typescript': undefined, // 'Export params as TypeScript'
+  'vision.params.export.title-typescript': '파라미터를 TypeScript로 내보내기',
   /** Title of the dialog exporting a Zod schema for the params */
-  'vision.params.export.title-zod': undefined, // 'Export params as Zod'
+  'vision.params.export.title-zod': '파라미터를 Zod로 내보내기',
   /** Accessible label of the button next to the params view menu that reformats the params JSON */
-  'vision.params.format': undefined, // 'Format params'
+  'vision.params.format': '파라미터 서식 지정',
   /** Accessible label of the params view dropdown, with the view it shows such as JSON */
-  'vision.params.view.button': undefined, // 'Edit params as: {{view}}'
+  'vision.params.view.button': '파라미터 편집 형식: {{view}}',
   /** Menu item editing the params as a form inferred from the query */
   'vision.params.view.form': '폼',
   /** Menu item editing the params as JSON */
@@ -1069,7 +1089,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item opening the export query dialog */
   'vision.query.export': '쿼리 내보내기…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
-  'vision.query.format': undefined, // 'Format query'
+  'vision.query.format': '쿼리 서식 지정',
   /** Toast shown when the query could not be reformatted */
   'vision.query.prettify.failed': '쿼리를 정리할 수 없습니다',
   /** The Fetch button while a fetch is running, stopping it; paired with Stop live */
@@ -1096,19 +1116,22 @@ export default removeUndefinedLocaleResources({
   /** Shown when the response carried no sync tags */
   'vision.response.sync-tags.none': '응답에 동기화 태그가 없습니다',
   /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
-  'vision.response.sync-tags.other-dataset': undefined, // 'This tag covers the whole of the dataset “{{dataset}}”, read through a cross-dataset reference. With Sanity Live or live fetch, any change in that dataset triggers a refetch.'
+  'vision.response.sync-tags.other-dataset':
+    '이 태그는 데이터셋 “{{dataset}}” 전체를 포함하며, 데이터셋 간 참조를 통해 읽습니다. Sanity Live 또는 live fetch를 사용하면 해당 dataset의 모든 변경이 다시 가져오기를 트리거합니다.',
   /** Under the sync tags when looking up what they stand for failed */
-  'vision.response.sync-tags.resolve-failed': undefined, // 'Could not resolve the sync tags: {{message}}'
+  'vision.response.sync-tags.resolve-failed': '싱크 태그를 확인할 수 없습니다: {{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */
-  'vision.response.sync-tags.resolving': undefined, // 'Resolving sync tags…'
+  'vision.response.sync-tags.resolving': '싱크 태그 확인 중…',
   /** Tooltip of the Sync tags label while it shows what the tags stand for */
-  'vision.response.sync-tags.show-raw': undefined, // 'Show the sync tags as they came'
+  'vision.response.sync-tags.show-raw': '싱크 태그를 원본 그대로 표시',
   /** Tooltip of the Sync tags label while it shows the tags as they came */
-  'vision.response.sync-tags.show-resolved': undefined, // 'Show what the sync tags stand for'
+  'vision.response.sync-tags.show-resolved': '싱크 태그가 나타내는 대상 표시',
   /** Tooltip of a sync tag the lookup could not resolve */
-  'vision.response.sync-tags.unresolved': undefined, // 'Not resolved: no type, slug, document or dataset the query compares or reads answered with this tag within the lookup’s {{budget}} probes.'
+  'vision.response.sync-tags.unresolved':
+    '확인되지 않음: 쿼리가 비교하거나 읽는 유형, 슬러그, 문서, 데이터셋 중 어느 것도 조회 시도 {{budget}}회 내에 이 태그로 응답하지 않았습니다.',
   /** Tooltip of the sync tag that stands for the whole dataset, the `*` or `ALL` tag */
-  'vision.response.sync-tags.wildcard': undefined, // 'This tag covers the whole dataset. With Sanity Live or live fetch, any change in the dataset triggers a refetch.'
+  'vision.response.sync-tags.wildcard':
+    '이 태그는 전체 dataset을 포함합니다. Sanity Live 또는 live fetch를 사용하면 dataset의 모든 변경이 다시 가져오기를 트리거합니다.',
   /** Under the query URL when the request went out as a POST body rather than that URL */
   'vision.response.url.sent-as-post':
     'POST 본문으로 전송됨: 쿼리와 매개변수가 URL에 담기에 너무 길어서 @sanity/client가 이를 JSON으로 전송했습니다. 이 URL을 Vision에 붙여넣어도 쿼리는 그대로 로드됩니다.',
@@ -1124,27 +1147,30 @@ export default removeUndefinedLocaleResources({
   /** Button next to each property in the result tree, copying its value */
   'vision.result.copy-value': '값 복사',
   /** Toast confirming the document list copied a document's ID */
-  'vision.result.documents.copied-id': undefined, // 'Copied {{id}}'
+  'vision.result.documents.copied-id': '{{id}} 복사됨',
   /** Button on a row of the document list copying the document's ID */
-  'vision.result.documents.copy-id': undefined, // 'Copy ID'
+  'vision.result.documents.copy-id': 'ID 복사',
   /** Empty state of a document list whose result lists no documents */
-  'vision.result.documents.empty': undefined, // 'The result lists no documents'
+  'vision.result.documents.empty': '결과에 문서가 없습니다',
   /** Button in the document list that has Agent Actions change the query for the list to show it */
-  'vision.result.documents.fit': undefined, // 'Update query with AI'
+  'vision.result.documents.fit': 'AI로 쿼리 업데이트',
   /** Shown beside the button over a list whose rows lack attributes the list shows, which it names */
-  'vision.result.documents.fit.description': undefined, // 'These rows have no {{fields}}. Agent Actions can add them to the query, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description':
+    '이 행에는 {{fields}}이(가) 없습니다. Agent Actions가 필터와 주석을 유지한 채 쿼리에 이를 추가할 수 있습니다. 시도할 때마다 AI 크레딧이 1개 사용됩니다.',
   /** Shown under the expected shape when the result is not a document list */
-  'vision.result.documents.fit.description-invalid': undefined, // 'Agent Actions can change the query to list documents, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description-invalid':
+    'Agent Actions가 필터와 주석을 유지한 채 문서를 나열하도록 쿼리를 변경할 수 있습니다. 시도할 때마다 AI 크레딧이 1개 사용됩니다.',
   /** Shown when the query could not be changed for the document list, above the reason */
-  'vision.result.documents.fit.failed': undefined, // 'The query could not be updated'
+  'vision.result.documents.fit.failed': '쿼리를 업데이트할 수 없습니다',
   /** Shown while the first attempt at the query for the document list is written */
-  'vision.result.documents.fit.progress': undefined, // 'Updating the query for the list…'
+  'vision.result.documents.fit.progress': '목록에 맞게 쿼리를 업데이트하는 중…',
   /** Shown when the result is not an array, so Documents cannot list it */
-  'vision.result.documents.invalid.not-array': undefined, // 'This result is not an array, so Documents cannot list it. _id is required. _type, title, subtitle and media are optional. Expected shape:'
+  'vision.result.documents.invalid.not-array':
+    '이 결과는 배열이 아니므로 Documents에서 나열할 수 없습니다. _id는 필수입니다. _type, title, subtitle, media는 선택 사항입니다. 예상 형태:',
   /** Button on a row of the document list opening the document in a new browser tab */
-  'vision.result.documents.open-new-tab': undefined, // 'Open in new tab'
+  'vision.result.documents.open-new-tab': '새 탭에서 열기',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
-  'vision.result.edit-document': undefined, // 'Edit document'
+  'vision.result.edit-document': '문서 편집',
   /** Empty state of the result view */
   'vision.result.empty': '쿼리를 실행하면 결과가 여기에 표시됩니다',
   /** Menu item saving the result as a CSV file */
@@ -1180,11 +1206,11 @@ export default removeUndefinedLocaleResources({
   /** Button zooming out of the graph */
   'vision.result.graph.zoom-out': '축소',
   /** Tooltip and accessible label of the result header's menu of export and save options */
-  'vision.result.more-actions': undefined, // 'More actions'
+  'vision.result.more-actions': '더 많은 작업',
   /** Accessible label of the result view dropdown, with the view it shows such as JSON */
-  'vision.result.view.button': undefined, // 'Result view: {{view}}'
+  'vision.result.view.button': '결과 보기: {{view}}',
   /** View listing a result shaped `*[]{_id, _type, title?, subtitle?, media?}` as document previews */
-  'vision.result.view.documents': undefined, // 'Documents'
+  'vision.result.view.documents': 'Documents',
   /** View showing the result as a graph of its objects and arrays */
   'vision.result.view.graph': '그래프',
   /** View showing the result as indented JSON text, to select and copy from */
@@ -1211,43 +1237,48 @@ export default removeUndefinedLocaleResources({
   'vision.saved.variants-disabled':
     '이 저장된 쿼리는 "{{variant}}" 변형을 사용했지만, 이 워크스페이스는 변형 기능이 꺼져 있어 변형 없이 쿼리가 실행됩니다.',
   /** Completion detail of a document type name without a title, in `_type == "…"` */
-  'vision.schema.editor.document-type': undefined, // 'Document type'
+  'vision.schema.editor.document-type': '문서 유형',
   /** Under a field's type in its completion info and hover: the schema types that declare it */
-  'vision.schema.editor.field-of': undefined, // 'Field of {{types}}'
+  'vision.schema.editor.field-of': '{{types}}의 필드',
   /** Link at the end of an operator's hover documentation in the query editor */
-  'vision.schema.editor.operator-reference': undefined, // 'GROQ operators reference'
+  'vision.schema.editor.operator-reference': 'GROQ 연산자 참조',
   /** Under a param's type in its hover, when the params give it no value yet */
-  'vision.schema.editor.param-not-set': undefined, // 'No value in the params yet; expected from how the query uses it'
+  'vision.schema.editor.param-not-set':
+    'params에 아직 값이 없습니다. 쿼리에서의 사용 방식에 따라 예상된 값입니다',
   /** Under a param's type in its hover: the type is its value in the params */
-  'vision.schema.editor.param-value': undefined, // 'Its value in the params'
+  'vision.schema.editor.param-value': 'params에 있는 값',
   /** Completion detail of the fields every document or reference has (`_id`, `_ref`) */
-  'vision.schema.editor.system-field': undefined, // 'System field'
+  'vision.schema.editor.system-field': '시스템 필드',
   /** Explains the settings that switch Vision's AI features off */
-  'vision.settings.ai.description': undefined, // 'These features write with Sanity Agent Actions and use your organization\'s AI credits. Switch off the ones you do not want; the choice is saved in this browser.'
+  'vision.settings.ai.description':
+    '이 기능은 Sanity Agent Actions로 작성하며 조직의 AI 크레딧을 사용합니다. 원하지 않는 기능은 끄세요. 선택 사항은 이 브라우저에 저장됩니다.',
   /** Switch in the settings for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query': undefined, // 'Edit queries'
+  'vision.settings.ai.edit-query': '쿼리 편집',
   /** Description of the switch for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query.description': undefined, // 'Edit changes the query as you describe.'
+  'vision.settings.ai.edit-query.description': 'Edit은 설명하신 대로 쿼리를 변경합니다.',
   /** Switch in the settings that turns every AI feature on or off */
-  'vision.settings.ai.enabled': undefined, // 'Use AI features'
+  'vision.settings.ai.enabled': 'AI 기능 사용',
   /** Switch in the settings for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query': undefined, // 'Explain queries'
+  'vision.settings.ai.explain-query': '쿼리 설명',
   /** Description of the switch for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query.description': undefined, // 'Explain this to me in the Explain panel. The query plan stays available.'
+  'vision.settings.ai.explain-query.description':
+    'Explain 패널에서 Explain this to me를 사용할 수 있습니다. 쿼리 플랜은 계속 사용할 수 있습니다.',
   /** Switch in the settings for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint': undefined, // 'Fix lint problems'
+  'vision.settings.ai.fix-lint': 'Lint 문제 수정',
   /** Description of the switch for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint.description': undefined, // 'Fix with AI in the Lint panel fixes the problems the linter found.'
+  'vision.settings.ai.fix-lint.description':
+    'Lint 패널의 Fix with AI는 린터가 찾은 문제를 수정합니다.',
   /** Switch in the settings for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations': undefined, // 'Generate mutations'
+  'vision.settings.ai.generate-mutations': '뮤테이션 생성',
   /** Description of the switch for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations.description': undefined, // 'Generate in the Mutate panel writes mutations from a description.'
+  'vision.settings.ai.generate-mutations.description':
+    'Mutate 패널의 생성 기능은 설명을 바탕으로 mutation을 작성합니다.',
   /** Switch in the settings for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query': undefined, // 'Generate queries'
+  'vision.settings.ai.generate-query': '쿼리 생성',
   /** Description of the switch for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query.description': undefined, // 'Generate writes the query from a description.'
+  'vision.settings.ai.generate-query.description': '생성 기능은 설명을 바탕으로 쿼리를 작성합니다.',
   /** Title of the settings that switch Vision's AI features off */
-  'vision.settings.ai.title': undefined, // 'AI features'
+  'vision.settings.ai.title': 'AI 기능',
   /** Button in the settings dialog that clears the stored state */
   'vision.settings.clear-storage': '저장소 지우기',
   /** Confirmation button for clearing the storage */
@@ -1260,21 +1291,23 @@ export default removeUndefinedLocaleResources({
   /** Explanation at the top of the settings dialog */
   'vision.settings.description': '새 탭의 기본값입니다. 열려 있는 탭은 각자의 옵션을 유지합니다.',
   /** Switch in the settings that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize': undefined, // 'Auto-format GROQ on resize'
+  'vision.settings.editor.auto-format-on-resize': '크기 조절 시 GROQ 자동 서식 지정',
   /** Description of the switch that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize.description': undefined, // 'When the query editor gets wider or narrower, a query laid out by Prettify is laid out again for the new width. Queries you formatted yourself are left as they are.'
+  'vision.settings.editor.auto-format-on-resize.description':
+    '쿼리 편집기의 너비가 넓어지거나 좁아지면 Prettify로 정리된 쿼리가 새 너비에 맞게 다시 정리됩니다. 직접 서식을 지정한 쿼리는 그대로 유지됩니다.',
   /** Title of the settings section about the query editor */
-  'vision.settings.editor.title': undefined, // 'Query editor'
+  'vision.settings.editor.title': '쿼리 편집기',
   /** Explains the settings that pick the snippets of the Export query dialog and their order */
-  'vision.settings.export-snippets.description': undefined, // 'The snippets the Export query dialog offers, as its tabs in this order. Switch off the ones you do not use; the choice is saved in this browser.'
+  'vision.settings.export-snippets.description':
+    'Export query 대화 상자에서 제공하는 스니펫이며, 이 순서대로 탭으로 표시됩니다. 사용하지 않는 항목은 끄세요. 선택 사항은 이 브라우저에 저장됩니다.',
   /** Accessible label of the button that moves an export snippet one tab later */
-  'vision.settings.export-snippets.move-down': undefined, // 'Move {{snippet}} down'
+  'vision.settings.export-snippets.move-down': '{{snippet}} 아래로 이동',
   /** Accessible label of the button that moves an export snippet one tab earlier */
-  'vision.settings.export-snippets.move-up': undefined, // 'Move {{snippet}} up'
+  'vision.settings.export-snippets.move-up': '{{snippet}} 위로 이동',
   /** Button that shows every export snippet again, in the default order */
-  'vision.settings.export-snippets.reset': undefined, // 'Reset to defaults'
+  'vision.settings.export-snippets.reset': '기본값으로 재설정',
   /** Title of the settings that pick the snippets of the Export query dialog */
-  'vision.settings.export-snippets.title': undefined, // 'Export snippets'
+  'vision.settings.export-snippets.title': '스니펫 내보내기',
   /** Explains the setting listing the fields left out of History diffs */
   'vision.settings.history-diff.description':
     '줄마다 하나의 필드 경로를 입력하세요. 경로는 결과의 어느 깊이에서든 일치하므로, _rev를 입력하면 그 안의 모든 문서의 리비전이 숨겨집니다. 각 diff에서는 여전히 표시할 수 있습니다.',
@@ -1283,25 +1316,29 @@ export default removeUndefinedLocaleResources({
   /** Label of the setting listing the fields left out of History diffs */
   'vision.settings.history-diff.title': 'History diff에서 숨겨진 필드',
   /** Switch in the settings that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags': undefined, // 'Resolve sync tags'
+  'vision.settings.response.resolve-sync-tags': 'Sync tag 해석',
   /** Description of the switch that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags.description': undefined, // 'Show the documents each sync tag in the Response panel stands for: every document, a type, an id or a slug. Click Sync tags to switch to the tags as they came. Finding the documents sends a few extra queries to the dataset the response came from.'
+  'vision.settings.response.resolve-sync-tags.description':
+    'Response 패널의 각 sync tag가 나타내는 문서(모든 문서, 타입, id 또는 slug)를 표시합니다. Sync tags를 클릭하면 원래의 태그 상태로 전환됩니다. 문서를 찾기 위해 응답을 받은 dataset에 몇 가지 추가 쿼리를 보냅니다.',
   /** Title of the settings section about the Response panel */
-  'vision.settings.response.title': undefined, // 'Response panel'
+  'vision.settings.response.title': 'Response 패널',
   /** Switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled': undefined, // 'Content Source Map features'
+  'vision.settings.source-map.enabled': 'Content Source Map 기능',
   /** Description of the switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled.description': undefined, // 'Shows the "Include content source map" option and the Content Source Map tab. While off, queries and Export query snippets never ask for a source map.'
+  'vision.settings.source-map.enabled.description':
+    '"Include content source map" 옵션과 Content Source Map 탭을 표시합니다. 끄면 쿼리와 Export query 스니펫이 소스 맵을 요청하지 않습니다.',
   /** Label of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format': undefined, // 'Source map format'
+  'vision.settings.source-map.format': '소스 맵 형식',
   /** Option of the content source map format setting: `resultSourceMap: true` */
-  'vision.settings.source-map.format.default': undefined, // 'Standard (true)'
+  'vision.settings.source-map.format.default': '표준 (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format.description': undefined, // 'The resultSourceMap value sent whenever a query asks for a source map: with "Include content source map" on, from Fetch source map, and in the Export query snippets.'
+  'vision.settings.source-map.format.description':
+    '쿼리가 소스 맵을 요청할 때마다 전송되는 resultSourceMap 값입니다. "Include content source map"을 켠 경우, Fetch source map, Export query 스니펫에 적용됩니다.',
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
-  'vision.settings.source-map.format.with-key-array-selector': undefined, // 'Array items by _key (withKeyArraySelector)'
+  'vision.settings.source-map.format.with-key-array-selector':
+    '_key 기준 배열 항목 (withKeyArraySelector)',
   /** Title of the settings section about Content Source Maps */
-  'vision.settings.source-map.title': undefined, // 'Content Source Map'
+  'vision.settings.source-map.title': 'Content Source Map',
   /** Title of the settings dialog */
   'vision.settings.title': '설정',
   /** Empty state of the shared tabs panel */
@@ -1310,7 +1347,7 @@ export default removeUndefinedLocaleResources({
   /** Shortcut description: close dialogs and menus */
   'vision.shortcuts.close': '대화 상자와 메뉴 닫기',
   /** Shortcut description: close the query tab that is showing */
-  'vision.shortcuts.close-tab': undefined, // 'Close the current tab'
+  'vision.shortcuts.close-tab': '현재 탭 닫기',
   /** Shortcut that lists the functions matching the name being typed in the query editor */
   'vision.shortcuts.complete': '함수 이름 자동 완성',
   /** Shortcut description: copy the query, or the params while they have focus */
@@ -1320,24 +1357,25 @@ export default removeUndefinedLocaleResources({
   /** Shortcut description: run the query */
   'vision.shortcuts.fetch': '쿼리 가져오기',
   /** Shortcut description: open a new query tab */
-  'vision.shortcuts.new-tab': undefined, // 'Open a new tab'
+  'vision.shortcuts.new-tab': '새 탭 열기',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
   'vision.shortcuts.next-finding': '다음 린트 결과로 이동',
   /** Shortcut description: show the query tab after the current one, the first after the last */
-  'vision.shortcuts.next-tab': undefined, // 'Go to the next tab'
+  'vision.shortcuts.next-tab': '다음 탭으로 이동',
   /** Shortcut description: reformat the query, or the params JSON while it has focus */
   'vision.shortcuts.prettify': '쿼리 서식 정리',
   /** Shortcut description: show the query tab before the current one, the last before the first */
-  'vision.shortcuts.previous-tab': undefined, // 'Go to the previous tab'
+  'vision.shortcuts.previous-tab': '이전 탭으로 이동',
   /**
    * Note under the tab shortcuts in the keyboard shortcuts dialog. Browsers keep VS Code's keys
    * for their own tabs, except in an app window, which has none; `keys` lists them, eg "⌘+N, ⌘+W"
    */
-  'vision.shortcuts.tabs-app-window': undefined, // 'VS Code’s own keys for tabs work in an installed app window too: {{keys}}'
+  'vision.shortcuts.tabs-app-window':
+    'VS Code의 자체 탭 단축키는 설치된 앱 창에서도 작동합니다: {{keys}}',
   /** Title of the keyboard shortcuts dialog */
   'vision.shortcuts.title': '키보드 단축키',
   /** Sidebar item and drawer title for the tabs closed in the last 30 days, which can be reopened */
-  'vision.sidebar.closed-tabs': undefined, // 'Restore tabs'
+  'vision.sidebar.closed-tabs': '탭 복원',
   /** Sidebar toggle: show icons only */
   'vision.sidebar.collapse': '사이드바 접기',
   /** Sidebar toggle: show labels next to the icons */
@@ -1354,29 +1392,32 @@ export default removeUndefinedLocaleResources({
   'vision.source-map.empty':
     '응답에 콘텐츠 소스 맵이 없습니다. 옵션에서 "콘텐츠 소스 맵 포함"을 켜고 다시 가져오세요.',
   /** Empty state of the content source map panel after "Fetch source map" came back without one */
-  'vision.source-map.empty-after-fetch': undefined, // 'The query came back without a content source map.'
+  'vision.source-map.empty-after-fetch': '쿼리 결과에 콘텐츠 소스 맵이 없습니다.',
   /** Button in the content source map panel that runs the query once with a source map */
-  'vision.source-map.fetch': undefined, // 'Fetch source map'
+  'vision.source-map.fetch': '소스 맵 가져오기',
   /** Explains the "Fetch source map" button */
-  'vision.source-map.fetch.description': undefined, // 'Runs the query once with a source map, just for this tab. The result and your options stay as they are.'
+  'vision.source-map.fetch.description':
+    '이 탭에 한해 소스 맵과 함께 쿼리를 한 번 실행합니다. 결과와 옵션은 그대로 유지됩니다.',
   /** Shown when "Fetch source map" failed; `message` is the error */
-  'vision.source-map.fetch.error': undefined, // 'Could not fetch the source map: {{message}}'
+  'vision.source-map.fetch.error': '소스 맵을 가져올 수 없습니다: {{message}}',
   /** Explains the "Include content source map" option, next to the button that shows it */
-  'vision.source-map.include-hint': undefined, // 'To get a source map with every fetch, turn on "Include content source map" in Options. The Export query snippets then ask for one too.'
+  'vision.source-map.include-hint':
+    '가져올 때마다 소스 맵을 받으려면 옵션에서 "콘텐츠 소스 맵 포함"을 켜세요. 그러면 쿼리 스니펫 내보내기에서도 소스 맵을 요청합니다.',
   /** Beside the content source map's view menu, when the map came from "Fetch source map" */
-  'vision.source-map.one-off': undefined, // 'Fetched once, until the next fetch'
+  'vision.source-map.one-off': '한 번 가져온 것이며, 다음 가져오기 전까지 유지됩니다',
   /** Button in the content source map panel that opens Options on "Include content source map" */
-  'vision.source-map.show-option': undefined, // 'Show option'
+  'vision.source-map.show-option': '옵션 보기',
   /** Accessible label of the divider between the result and the response details panel */
   'vision.split.bottom-panel':
     '응답 세부 정보 패널 크기 조정: 드래그하거나 화살표 키를 사용하세요. Home과 End는 경계로 이동하고, Enter는 초기화합니다',
   /** Accessible label of the divider between the query editor and the params */
-  'vision.split.query-params': undefined, // 'Resize the query and params: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.query-params':
+    '쿼리와 params 크기 조절: 드래그하거나 화살표 키를 사용하세요. Home과 End는 최소/최대 크기로 이동하고, Enter는 초기화합니다',
   /** Accessible label of the divider between the request and response panes */
   'vision.split.request-response':
     '요청 및 응답 패널 크기 조정: 드래그하거나 화살표 키를 사용하세요. Home과 End는 경계로 이동하고, Enter는 초기화합니다',
   /** Toast shown when the tab being shared is the same query as one already shared */
-  'vision.tabs.already-shared': undefined, // 'This tab is already shared'
+  'vision.tabs.already-shared': '이 탭은 이미 공유되었습니다',
   /** Accessible label for the button closing a query tab */
   'vision.tabs.close-tab': '탭 닫기',
   /** Accessible label for the list of query tabs */
@@ -1387,25 +1428,25 @@ export default removeUndefinedLocaleResources({
    * Menu item sharing a tab with everyone using the dataset, or sharing a shared tab again after
    * it changed, and the title of the dialog confirming a first share
    */
-  'vision.tabs.share': undefined, // 'Share tab'
+  'vision.tabs.share': '탭 공유',
   /** Toast shown when sharing a tab failed */
-  'vision.tabs.share-failed': undefined, // 'Could not share the tab'
+  'vision.tabs.share-failed': '탭을 공유할 수 없습니다',
   /** Toast shown when a tab was shared */
-  'vision.tabs.share-success': undefined, // 'Tab shared'
+  'vision.tabs.share-success': '탭이 공유되었습니다',
   /** Toast shown when a shared tab was shared again, replacing what was shared */
-  'vision.tabs.share-update-success': undefined, // 'Shared tab updated'
+  'vision.tabs.share-update-success': '공유된 탭이 업데이트되었습니다',
   /** Accessible label of the icon marking a tab the user shared */
-  'vision.tabs.shared': undefined, // 'Shared tab'
+  'vision.tabs.shared': '공유된 탭',
   /** Toast shown when edits to a shared tab could not be saved, so they are undone */
-  'vision.tabs.sync-failed': undefined, // 'Could not save your edits to the shared tab'
+  'vision.tabs.sync-failed': '공유된 탭의 편집 내용을 저장할 수 없습니다',
   /** Placeholder of the input renaming a tab */
   'vision.tabs.title-placeholder': '탭 제목',
   /** Menu item that stops sharing a tab: the tab stays open, only for the user who shared it */
-  'vision.tabs.unshare': undefined, // 'Unshare tab'
+  'vision.tabs.unshare': '탭 공유 해제',
   /** Toast shown when unsharing a tab failed */
-  'vision.tabs.unshare-failed': undefined, // 'Could not unshare the tab'
+  'vision.tabs.unshare-failed': '탭 공유를 해제할 수 없습니다',
   /** Toast shown when a tab was unshared */
-  'vision.tabs.unshare-success': undefined, // 'Tab unshared'
+  'vision.tabs.unshare-success': '탭 공유가 해제되었습니다',
   /** Title of a tab whose query is still empty */
   'vision.tabs.untitled': '제목 없는 쿼리',
   /** Title the browser shows for the WebMCP tool that lints a query */

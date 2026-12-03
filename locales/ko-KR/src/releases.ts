@@ -207,15 +207,17 @@ export default removeUndefinedLocaleResources({
   'discard-version-dialog.title-release': '릴리스에서 제거',
 
   /** Preview title for a scheduled draft whose document could not be loaded */
-  'document-preview.error': undefined, // 'The document could not be loaded'
+  'document-preview.error': '문서를 불러올 수 없습니다',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
-  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  'document-preview.history-unavailable':
+    '보존 정책으로 인해 이 문서의 기록을 더 이상 사용할 수 없습니다. 게시된 문서는 영향을 받지 않습니다.',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
-  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  'document-preview.history-unavailable.no-published-document':
+    '보존 정책으로 인해 이 문서의 기록을 더 이상 사용할 수 없습니다.',
   /** Preview title for a scheduled draft that has no document */
-  'document-preview.no-document': undefined, // 'No document in this release'
+  'document-preview.no-document': '이 릴리스에 문서가 없습니다',
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
-  'document-preview.no-published-document': undefined, // 'No published document'
+  'document-preview.no-published-document': '게시된 문서 없음',
 
   /** Label for when a document in a release has multiple validation warnings */
   'document-validation.error_other': '유효성 검사 오류 {{count}}개',

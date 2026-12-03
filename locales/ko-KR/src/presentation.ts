@@ -11,7 +11,7 @@ export default removeUndefinedLocaleResources({
   'channel.status_reconnecting': '재연결 중',
 
   /** The text shown in the breadcrumb for a document without a title */
-  'document-breadcrumb.untitled.text': undefined, // 'Untitled'
+  'document-breadcrumb.untitled.text': '제목 없음',
 
   /** The title shown above the document list */
   'document-list-pane.document-list.title': '이 페이지의 문서',
@@ -64,19 +64,21 @@ export default removeUndefinedLocaleResources({
   /** The text shown on the button for dismissing the error overlay after a timeout */
   'preview-frame.continue-button.text': '그래도 계속하기',
   /** The `aria-label` for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.aria-label': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.aria-label': '문서 패널 전환',
   /** The tooltip text for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.tooltip': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.tooltip': '문서 패널 전환',
   /** The label for the loader's connection status */
   'preview-frame.loader.connection-status.label': 'Loader 연결 상태',
   /** The text shown on the button that dismisses the missing permissions card and shows the preview without draft content */
-  'preview-frame.missing-permissions.continue-button.text': undefined, // 'Continue without drafts'
+  'preview-frame.missing-permissions.continue-button.text': '초안 없이 계속',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.description': undefined, // 'You don\'t have permission to open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description':
+    '초안 콘텐츠가 포함된 미리보기를 열 권한이 없습니다. 프로젝트 관리자에게 문서를 편집할 수 있는 역할을 요청하거나 이 미리보기를 공유해 달라고 요청하세요.',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off. `roles` is a list of the user's role titles */
-  'preview-frame.missing-permissions.description_roles': undefined, // 'Your role ({{roles}}) can\'t open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description_roles':
+    '현재 역할({{roles}})로는 초안 콘텐츠가 포함된 미리보기를 열 수 없습니다. 프로젝트 관리자에게 문서를 편집할 수 있는 역할을 요청하거나 이 미리보기를 공유해 달라고 요청하세요.',
   /** The title of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.title': undefined, // 'You don\'t have access to the preview'
+  'preview-frame.missing-permissions.title': '미리보기에 대한 액세스 권한이 없습니다',
   /** The `aria-label` for the navigator toggle button */
   'preview-frame.navigator.toggle-button.aria-label': '내비게이터 토글',
   /** The tooltip text for the navigator toggle button */
