@@ -1,5 +1,5 @@
 ---
-"@sanity/locale-tr-tr": patch
+'@sanity/locale-tr-tr': patch
 ---
 
 Automated translation updates

@@ -15,9 +15,9 @@ npm install @sanity/locale-ja-jp
 ## Usage
 
 ```ts
+import {jaJPLocale} from '@sanity/locale-ja-jp'
 // sanity.config.ts / sanity.config.js:
 import {defineConfig} from 'sanity'
-import {jaJPLocale} from '@sanity/locale-ja-jp'
 
 export default defineConfig({
   // ...
@@ -33,9 +33,9 @@ The language should now show up in the Studio's user menu.
 If you want to customize the title of the locale, pass it as an option to the plugin:
 
 ```ts
+import {jaJPLocale} from '@sanity/locale-ja-jp'
 // sanity.config.ts / sanity.config.js:
 import {defineConfig} from 'sanity'
-import {jaJPLocale} from '@sanity/locale-ja-jp'
 
 export default defineConfig({
   // ...
