@@ -1,51 +1,24 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":maintainLockFilesMonthly"],
-  "dependencyDashboard": true,
-  "schedule": ["before 3am on Monday"],
-  "semanticCommitType": "chore",
-  "rangeStrategy": "bump",
-  "minimumReleaseAge": "3 days",
+  "extends": ["github>sanity-io/renovate-config", "github>sanity-io/renovate-config:min-age-3days"],
   "packageRules": [
     {
-      "matchUpdateTypes": ["major"],
+      "description": "Dependencies here are private tooling, and the published locale packages only peer-depend on `sanity`, so updates are always chore and never need a release",
+      "matchManagers": ["npm"],
       "semanticCommitType": "chore",
-      "automerge": false,
-      "dependencyDashboardApproval": true
+      "group": {"semanticCommitType": "chore"}
     },
     {
+      "description": "Group and automerge minor/patch updates to Sanity packages at any time instead of waiting for the schedule",
+      "extends": ["github>sanity-io/renovate-config:packages-sanity"],
       "matchUpdateTypes": ["minor", "patch"],
-      "matchPackageNames": [
-        "@sanity/icons",
-        "@sanity/presentation",
-        "@sanity/ui",
-        "@sanity/vision",
-        "groq",
-        "sanity"
-      ],
       "groupName": "sanity dependencies",
       "groupSlug": "sanity-dependencies",
       "automerge": true,
-      "automergeType": "pr",
-      "automergeStrategy": "squash",
-      "schedule": ["at any time"],
-      "semanticCommitType": "chore"
+      "schedule": ["at any time"]
     },
     {
-      "matchUpdateTypes": ["minor", "patch"],
-      "semanticCommitType": "chore",
-      "schedule": ["before 3am on Monday"],
-      "automerge": false,
-      "matchPackageNames": [
-        "!@sanity/icons",
-        "!@sanity/presentation",
-        "!@sanity/ui",
-        "!@sanity/vision",
-        "!groq",
-        "!sanity"
-      ]
-    },
-    {
+      "description": "The locale packages declare the range of Studio versions they support, which must not be rewritten when a new `sanity` release comes out",
       "matchPackageNames": ["sanity"],
       "matchDepTypes": ["peerDependencies"],
       "enabled": false
