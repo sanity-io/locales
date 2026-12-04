@@ -1,5 +1,4 @@
 version: 1
-mode: observe
 # Approvals wants double quotes on every purpose, pattern, condition and "!" item; oxfmt would make them single.
 # prettier-ignore
 rules:
@@ -7,13 +6,19 @@ rules:
     paths: ["**/REVIEW.md", "CLAUDE.md", "AGENTS.md", "CODEOWNERS", "**/.claude/**", "**/.agents/**", "**/.codex/**", "**/.cursor/**", ".github/**"]
     nested: inherit
     verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
-  - purpose: "Every change except dependency manifests takes one person who isn't an author"
-    paths: ["**", "!**/package.json", "!pnpm-lock.yaml", "!pnpm-workspace.yaml"]
+  - purpose: "Every change except dependency manifests and locale translation files takes one person who isn't an author"
+    paths: ["**", "!**/package.json", "!pnpm-lock.yaml", "!pnpm-workspace.yaml", "!locales/*/src/**", "!locales/*/README.md", "!.changeset/**"]
     nested: inherit
     verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
-  - purpose: "Dependency manifests take one person who isn't an author, unless squiggler-app only bumps allowlisted Sanity packages on main or next-major, and then Claude approves with no person"
+  - purpose: "Dependency manifests take one person who isn't an author, unless squiggler-app only bumps allowlisted Sanity packages on main, and then Claude approves with no person"
     paths: ["**/package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
     nested: inherit
     verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
     override:
-      - { if: "ALL pr/authors = bot:squiggler-app AND (pr/base = 'main' OR pr/base = 'next-major') AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/sanity_deps_only = allowed", verdict: { claude: approves, seats: 0 } }
+      - { if: "ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/sanity_deps_only = allowed", verdict: { claude: approves, seats: 0 } }
+  - purpose: "Locale translation changes take one person who isn't an author, unless squiggler-app is auto-translating a locale that has no maintainers, and then Claude approves with no person"
+    paths: ["locales/*/src/**", "locales/*/README.md", ".changeset/**"]
+    nested: inherit
+    verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
+    override:
+      - { if: "ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/maintainerless_autotranslate = allowed", verdict: { claude: approves, seats: 0 } }

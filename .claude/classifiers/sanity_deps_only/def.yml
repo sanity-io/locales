@@ -49,7 +49,7 @@ prompt: |
   - catalog: or catalog:<name> may only change if the catalog name is unchanged
   - workspace: protocol may only change if it was already a workspace: specifier for the same package
 
-  Answer other if any specifier is added, removed, or changed to (or between) npm: (except the ui5 case above), git:, github:, git+ssh:, https:, http:, file:, link:, portal:, or a tarball URL. Switching an allowlisted name onto a different package is not allowed.
+  Answer other if any specifier is added, removed, or changed to (or between) npm:, git:, github:, git+ssh:, https:, http:, file:, link:, portal:, or a tarball URL. Switching an allowlisted name onto a different package is not allowed.
 
   Answer allowed only when all of these hold:
 
@@ -61,7 +61,7 @@ prompt: |
 
   For pnpm-workspace.yaml in the diff:
   - The only changes allowed are version numbers or version ranges of dependencies that are on the allowlist, in the default catalog or in overrides.
-  - Any change under catalogs: (named catalogs such as peer, peer-next-major, legacy or next) is not allowed, even for an allowlisted package.
+  - Any change under catalogs: (this repository's only named catalog is peer) is not allowed, even for an allowlisted package.
   - No entry is added or removed, even if it is on the allowlist.
   - No other key changes: not packages, allowBuilds, onlyBuiltDependencies, patchedDependencies, packageExtensions or any other setting.
 
