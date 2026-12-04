@@ -1812,7 +1812,9 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': '数据集',
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': '项目 ID',
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
   'schema-errors.location.source': '来源',
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': '错误位置',

@@ -977,6 +977,8 @@ export default removeUndefinedLocaleResources({
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema':
     '유형은 쿼리에서만 가져옵니다: 워크스페이스 스키마를 읽을 수 없습니다.',
+  /** Shown in the params form while the params JSON is valid but not an object, such as a list; fields would replace it */
+  'vision.params-form.not-an-object': undefined, // 'The params are not a JSON object, so they are sent as {}. Change them to an object in the JSON view to edit them here.'
   /** Placeholder of a params form field without a value, and the state of an unset boolean */
   'vision.params-form.not-set': '설정되지 않음',
   /** Placeholder of a params form field whose param is null; typing sends text instead */
@@ -1356,6 +1358,11 @@ export default removeUndefinedLocaleResources({
   'vision.shortcuts.extract-function': '커서 위치의 프로젝션을 함수로 추출',
   /** Shortcut description: run the query */
   'vision.shortcuts.fetch': '쿼리 가져오기',
+  /**
+   * Note under the editor shortcuts in the keyboard shortcuts dialog. Tab indents inside the code
+   * editors, so the keyboard needs another way out of them
+   */
+  'vision.shortcuts.leave-editor': undefined, // 'Tab indents inside an editor. To leave one with the keyboard, press Esc, then Tab or Shift+Tab within two seconds.'
   /** Shortcut description: open a new query tab */
   'vision.shortcuts.new-tab': '새 탭 열기',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
