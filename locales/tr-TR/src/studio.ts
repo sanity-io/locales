@@ -1966,7 +1966,9 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': 'Dataset',
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': 'Proje kimliği',
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
   'schema-errors.location.source': 'Kaynak',
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': 'Hata konumu',

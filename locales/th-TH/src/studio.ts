@@ -1825,7 +1825,9 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': 'ชุดข้อมูล',
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': 'รหัสโปรเจ็กต์',
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
   'schema-errors.location.source': 'แหล่งที่มา',
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': 'ตำแหน่งที่เกิดข้อผิดพลาด',

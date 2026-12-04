@@ -985,6 +985,8 @@ export default removeUndefinedLocaleResources({
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema':
     'Türler yalnızca sorgudan alınır: çalışma alanı şeması okunamadı.',
+  /** Shown in the params form while the params JSON is valid but not an object, such as a list; fields would replace it */
+  'vision.params-form.not-an-object': undefined, // 'The params are not a JSON object, so they are sent as {}. Change them to an object in the JSON view to edit them here.'
   /** Placeholder of a params form field without a value, and the state of an unset boolean */
   'vision.params-form.not-set': 'Ayarlanmadı',
   /** Placeholder of a params form field whose param is null; typing sends text instead */
@@ -1369,6 +1371,11 @@ export default removeUndefinedLocaleResources({
   'vision.shortcuts.extract-function': 'İmlecin bulunduğu projeksiyonu bir fonksiyona çıkar',
   /** Shortcut description: run the query */
   'vision.shortcuts.fetch': 'Sorguyu getir',
+  /**
+   * Note under the editor shortcuts in the keyboard shortcuts dialog. Tab indents inside the code
+   * editors, so the keyboard needs another way out of them
+   */
+  'vision.shortcuts.leave-editor': undefined, // 'Tab indents inside an editor. To leave one with the keyboard, press Esc, then Tab or Shift+Tab within two seconds.'
   /** Shortcut description: open a new query tab */
   'vision.shortcuts.new-tab': 'Yeni sekme aç',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */

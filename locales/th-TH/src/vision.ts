@@ -964,6 +964,8 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.item-placeholder': 'รายการ',
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema': 'ประเภทข้อมูลมาจากคิวรีเพียงอย่างเดียว: ไม่สามารถอ่านสคีมาของพื้นที่ทำงานได้',
+  /** Shown in the params form while the params JSON is valid but not an object, such as a list; fields would replace it */
+  'vision.params-form.not-an-object': undefined, // 'The params are not a JSON object, so they are sent as {}. Change them to an object in the JSON view to edit them here.'
   /** Placeholder of a params form field without a value, and the state of an unset boolean */
   'vision.params-form.not-set': 'ยังไม่ได้ตั้งค่า',
   /** Placeholder of a params form field whose param is null; typing sends text instead */
@@ -1337,6 +1339,11 @@ export default removeUndefinedLocaleResources({
   'vision.shortcuts.extract-function': 'แยก projection ที่ตำแหน่งเคอร์เซอร์ออกเป็นฟังก์ชัน',
   /** Shortcut description: run the query */
   'vision.shortcuts.fetch': 'ดึงข้อมูลคิวรี',
+  /**
+   * Note under the editor shortcuts in the keyboard shortcuts dialog. Tab indents inside the code
+   * editors, so the keyboard needs another way out of them
+   */
+  'vision.shortcuts.leave-editor': undefined, // 'Tab indents inside an editor. To leave one with the keyboard, press Esc, then Tab or Shift+Tab within two seconds.'
   /** Shortcut description: open a new query tab */
   'vision.shortcuts.new-tab': 'เปิดแท็บใหม่',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
