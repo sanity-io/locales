@@ -16,9 +16,10 @@ rules:
     verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
     override:
       - { if: "ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/sanity_deps_only = allowed", verdict: { claude: approves, seats: 0 } }
-  - purpose: "Locale translation changes take one person who isn't an author, unless squiggler-app is auto-translating a locale that has no maintainers, and then Claude approves with no person"
+  - purpose: "Locale translation changes take one person who isn't an author, unless squiggler-app is auto-translating a locale that has no maintainers or opened a mechanical reconcile pull request, and then Claude approves with no person"
     paths: ["locales/*/src/**", "locales/*/README.md", ".changeset/**"]
     nested: inherit
     verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
     override:
       - { if: "ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/maintainerless_autotranslate = allowed", verdict: { claude: approves, seats: 0 } }
+      - { if: "pr/opened_by = bot:squiggler-app AND ALL pr/authors = [bot:squiggler-app, bot:github-actions] AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/reconcile_mechanical = allowed", verdict: { claude: approves, seats: 0 } }
