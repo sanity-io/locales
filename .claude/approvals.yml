@@ -30,5 +30,5 @@ rules:
     override:
       - { if: "ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/maintainerless_autotranslate = allowed", verdict: { claude: approves, seats: 0 } }
       - { if: "pr/opened_by = bot:squiggler-app AND ALL pr/authors = [bot:squiggler-app, bot:github-actions] AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/reconcile_mechanical = allowed", verdict: { claude: approves, seats: 0 } }
-      - { if: "pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/maintainer_approved_translation = allowed", verdict: { claude: approves, seats: 0 } }
+      - { if: "pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/maintainer_approved_translation.scope = allowed", verdict: { claude: approves, seats: 0 } }
       - { if: "pr/opened_by = bot:squiggler-app AND ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND pr/files_added = 0 AND repo/version_packages = allowed", verdict: { claude: approves, seats: 0 } }
