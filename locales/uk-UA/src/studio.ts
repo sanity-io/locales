@@ -1868,9 +1868,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2261,18 +2259,10 @@ export default removeUndefinedLocaleResources({
     'Обраний часовий пояс змінить спосіб відображення дат у розкладах.',
   'time-zone.local-time': 'місцевий час',
   'time-zone.time-zone': 'Часовий пояс',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     'Відображення релізів у {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Відображення <em>{{title}}</em> у {{alternativeName}} GMT{{offset}}',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Відображення розкладів у {{alternativeName}} GMT{{offset}}',
 

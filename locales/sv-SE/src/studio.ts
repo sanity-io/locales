@@ -1947,9 +1947,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2351,18 +2349,10 @@ export default removeUndefinedLocaleResources({
     'Den valda tidszonen kommer att ändra hur datum representeras i schemaläggningar.',
   'time-zone.local-time': 'lokal tid',
   'time-zone.time-zone': 'Tidszon',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     'Visar utgåvor i {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Visar <em>{{title}}</em> i {{alternativeName}} GMT{{offset}}',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Visar scheman i {{alternativeName}} GMT{{offset}}',
 

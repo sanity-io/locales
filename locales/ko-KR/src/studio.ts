@@ -1911,9 +1911,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': '데이터셋',
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': '프로젝트 ID',
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': '소스',
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': '오류 위치',
@@ -2330,17 +2328,9 @@ export default removeUndefinedLocaleResources({
     '선택된 시간대는 일정에 표시되는 날짜를 변경합니다.',
   'time-zone.local-time': '현지 시간',
   'time-zone.time-zone': '시간대',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases': '{{alternativeName}} GMT{{offset}}에 릴리스 표시',
   'time-zone.time-zone-tooltip-input':
     '{{alternativeName}} GMT{{offset}}에 <em>{{title}}</em> 표시',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     '{{alternativeName}} GMT{{offset}}에 일정 표시',
 

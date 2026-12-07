@@ -1871,9 +1871,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2265,18 +2263,10 @@ export default removeUndefinedLocaleResources({
     'Fusul orar selectat va schimba modul în care datele sunt reprezentate în programe.',
   'time-zone.local-time': 'ora locală',
   'time-zone.time-zone': 'Fus orar',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     'Afișarea lansărilor în {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Afișarea <em>{{title}}</em> în {{alternativeName}} GMT{{offset}}',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Afișarea programelor în {{alternativeName}} GMT{{offset}}',
 

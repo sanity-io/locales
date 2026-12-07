@@ -1966,9 +1966,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': 'Dataset',
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': 'Proje kimliği',
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': 'Kaynak',
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': 'Hata konumu',
@@ -2372,18 +2370,10 @@ export default removeUndefinedLocaleResources({
     'Seçilen zaman dilimi, zamanlamalarda tarihlerin nasıl gösterileceğini değiştirecektir.',
   'time-zone.local-time': 'yerel zaman',
   'time-zone.time-zone': 'Zaman dilimi',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     '{{alternativeName}} GMT{{offset}} göre sürümleri gösteriyor',
   'time-zone.time-zone-tooltip-input':
     '<em>{{title}}</em> {{alternativeName}} GMT{{offset}} göre gösteriliyor',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Zamanlamalar {{alternativeName}} GMT{{offset}} göre gösteriliyor',
 

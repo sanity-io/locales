@@ -1910,9 +1910,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2326,18 +2324,10 @@ export default removeUndefinedLocaleResources({
     '選択されたタイムゾーンは、スケジュールでの日付の表示方法を変更します。',
   'time-zone.local-time': '現地時間',
   'time-zone.time-zone': 'タイムゾーン',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     '{{alternativeName}} GMT{{offset}}でリリースを表示',
   'time-zone.time-zone-tooltip-input':
     '{{alternativeName}} GMT{{offset}}で<em>{{title}}</em>を表示',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     '{{alternativeName}} GMT{{offset}}でスケジュールを表示',
 
