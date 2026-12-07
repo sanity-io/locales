@@ -217,15 +217,17 @@ export default removeUndefinedLocaleResources({
   'discard-version-dialog.title-release': 'Ukloni iz izdanja',
 
   /** Preview title for a scheduled draft whose document could not be loaded */
-  'document-preview.error': undefined, // 'The document could not be loaded'
+  'document-preview.error': 'Dokument nije moguće učitati',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
-  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  'document-preview.history-unavailable':
+    'Povijest ovog dokumenta više nije dostupna zbog pravila o zadržavanju, objavljeni dokument nije zahvaćen',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
-  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  'document-preview.history-unavailable.no-published-document':
+    'Povijest ovog dokumenta više nije dostupna zbog pravila o zadržavanju',
   /** Preview title for a scheduled draft that has no document */
-  'document-preview.no-document': undefined, // 'No document in this release'
+  'document-preview.no-document': 'Nema dokumenta u ovom izdanju',
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
-  'document-preview.no-published-document': undefined, // 'No published document'
+  'document-preview.no-published-document': 'Nema objavljenog dokumenta',
 
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} greška validacije',
@@ -385,27 +387,35 @@ export default removeUndefinedLocaleResources({
   'revert-dialog.confirm-revert-description_other':
     'Ovo će vratiti {{releaseDocumentsLength}} verzija dokumenata.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_one': undefined, // 'The previous state of {{count}} document is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_one':
+    'Prethodno stanje {{count}} dokumenta više nije dostupno u povijesti dokumenta, pa se izdanje ne može vratiti.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_other': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_other':
+    'Prethodno stanje {{count}} dokumenata više nije dostupno u povijesti dokumenata, pa se izdanje ne može vratiti.',
   /** Shown in the revert dialog while the previous state of each document is being looked up */
-  'revert-dialog.confirm-revert.resolving': undefined, // 'Checking document history…'
+  'revert-dialog.confirm-revert.resolving': 'Provjera povijesti dokumenta…',
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'Odmah vrati izdanje',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_one': undefined, // '{{count}} document will be restored to its last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_one':
+    '{{count}} dokument bit će vraćen na svoju posljednju objavljenu reviziju prije ovog izdanja.',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_other': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_other':
+    '{{count}} dokumenata bit će vraćeno na njihovu posljednju objavljenu reviziju prije ovog izdanja.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_one': undefined, // '{{count}} document will be unpublished because it was not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_one':
+    '{{count}} dokument bit će povučen s objave jer nije bio objavljen prije ovog izdanja.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_other': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_other':
+    '{{count}} dokumenata bit će povučeno s objave jer nisu bili objavljeni prije ovog izdanja.',
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': "Jeste li sigurni da želite vratiti izdanje '{{title}}'?",
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_one': undefined, // 'The previous state of {{count}} document could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_one':
+    'Prethodno stanje {{count}} dokumenta nije moguće utvrditi, pa se izdanje ne može vratiti.',
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_other': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_other':
+    'Prethodno stanje {{count}} dokumenata nije moguće utvrditi, pa se izdanje ne može vratiti.',
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     'Dokumenti u ovom izdanju su izmijenjeni nakon što su objavljeni. Vraćanje će prebrisati te izmjene.',
