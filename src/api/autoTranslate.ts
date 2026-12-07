@@ -38,6 +38,11 @@ const ANTHROPIC_EFFORT = 'low'
 const ANTHROPIC_MAX_TOKENS = 16000
 
 /**
+ * How many times to request a batch when the model submits an empty `translations` array.
+ */
+const MAX_BATCH_ATTEMPTS = 3
+
+/**
  * Prefix that preceeds the name of the auto-translated locale branch
  * (or `translate` for the complete set)
  *
@@ -155,9 +160,30 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
         batches,
         async function translateBatch(currentBatch, index) {
           const tpl = templateMissingResources(ns.indexedResources, currentBatch)
+          const batchLabel = `batch ${index + 1} of namespace ${ns.namespace}`
           const startTime = Date.now()
-          const translation = await translateText(tpl, localeName)
+          let translation: Record<string, string> = {}
+          for (let attempt = 1; attempt <= MAX_BATCH_ATTEMPTS; attempt++) {
+            translation = await translateText(tpl, localeName)
+            if (Object.keys(translation).length > 0) {
+              break
+            }
+            logger(
+              `[${locale.id}] [WARN] Model returned no translations for ${batchLabel} (attempt ${attempt}/${MAX_BATCH_ATTEMPTS})`,
+            )
+          }
           const duration = prettyMs(Date.now() - startTime)
+
+          // The keys stay missing, so the next run picks them up again. Failing here
+          // would throw away every other locale's translations from this run.
+          if (Object.keys(translation).length === 0) {
+            logger(
+              `[${locale.id}] [WARN] Skipping ${batchLabel} after ${MAX_BATCH_ATTEMPTS} empty responses, ` +
+                `leaving ${currentBatch.length} keys untranslated: ${currentBatch.map(({key}) => key).join(', ')}`,
+            )
+            return 0
+          }
+
           logger(`[${locale.id}] Translated batch ${index + 1} in ${duration}`)
 
           // Set the values from translation into the namespace
@@ -180,14 +206,14 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
             batchTranslated++
           }
 
-          // A batch where _none_ of the requested keys came back means the model
-          // returned a differently shaped/keyed payload, not that individual
-          // translations are missing. Fail loudly (with what was actually returned)
-          // instead of letting the run "succeed" without translating anything.
+          // Translations came back, but under none of the requested keys: the model
+          // returned a differently keyed payload, not that individual translations are
+          // missing. Fail loudly (with what was actually returned) instead of letting the
+          // run "succeed" without translating anything.
           if (batchExpected > 0 && batchTranslated === 0) {
             throw new Error(
-              `[${locale.id}] Model returned no matching translations for batch ${index + 1} ` +
-                `of namespace ${ns.namespace}. Returned keys: ${JSON.stringify(Object.keys(translation))}`,
+              `[${locale.id}] Model returned no matching translations for ${batchLabel}. ` +
+                `Returned keys: ${JSON.stringify(Object.keys(translation))}`,
             )
           }
 
@@ -217,8 +243,9 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
  * @param indexedResources - Base resources, eg english variants
  * @param missingKeys - The keys that are missing from the target locale
  * @returns A template string that can be translated
+ * @internal
  */
-function templateMissingResources(
+export function templateMissingResources(
   indexedResources: Record<string, Resource | undefined>,
   missingKeys: {key: string; pluralizable: boolean}[],
 ): string {
@@ -227,12 +254,24 @@ function templateMissingResources(
   missingKeys.forEach((entry) => {
     const val = indexedResources[entry.key]
     if (val) {
-      tpl += `  // ${(val.comments ?? []).join(',')}\n`
+      tpl += `  // ${(val.comments ?? []).map(flattenBlockComment).join(' ')}\n`
       tpl += `  ${JSON.stringify(entry.key)}: ${JSON.stringify(val.baseValue)},\n`
     }
   })
   tpl += `};\n`
   return tpl
+}
+
+/**
+ * Block comment values keep their newlines and JSDoc `*` gutters. Collapse them to a
+ * single line, so they cannot spill out of the `//` comment in the template.
+ */
+function flattenBlockComment(comment: string): string {
+  return comment
+    .split('\n')
+    .map((line) => line.trim().replace(/^\*+\s*/, ''))
+    .filter(Boolean)
+    .join(' ')
 }
 
 /**
@@ -291,6 +330,9 @@ async function translateText(
           properties: {
             translations: {
               type: 'array',
+              // Strict mode enforces this (only 0 or 1 is supported), which stops the
+              // model from submitting an empty array.
+              minItems: 1,
               items: {
                 type: 'object',
                 properties: {
@@ -347,6 +389,7 @@ function getSystemPrompt(): string {
 Rules:
 - Submit one entry per resource, copying each key exactly as given - including any dots, underscores and plural suffixes (like "_one" or "_other").
 - Translate only the values.
+- Translate every resource, including ones whose comment marks them as deprecated.
 - If there is nothing to translate, submit the input values as-is.
 - The values may contain branded feature names of the Sanity.io platform, such as "dataset", "webhook", "GROQ", "perspective", "Content Lake" etc. Do not translate these branded terms.`
 }
