@@ -11,7 +11,7 @@ export default removeUndefinedLocaleResources({
   'channel.status_reconnecting': 'Újracsatlakozás',
 
   /** The text shown in the breadcrumb for a document without a title */
-  'document-breadcrumb.untitled.text': undefined, // 'Untitled'
+  'document-breadcrumb.untitled.text': 'Cím nélkül',
 
   /** The title shown above the document list */
   'document-list-pane.document-list.title': 'Dokumentumok ezen az oldalon',
@@ -66,19 +66,21 @@ export default removeUndefinedLocaleResources({
   /** The text shown on the button for dismissing the error overlay after a timeout */
   'preview-frame.continue-button.text': 'Folytatás mindenképpen',
   /** The `aria-label` for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.aria-label': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.aria-label': 'Dokumentumpanel be- és kikapcsolása',
   /** The tooltip text for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.tooltip': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.tooltip': 'Dokumentumpanel be- és kikapcsolása',
   /** The label for the loader's connection status */
   'preview-frame.loader.connection-status.label': 'Loader kapcsolat állapota',
   /** The text shown on the button that dismisses the missing permissions card and shows the preview without draft content */
-  'preview-frame.missing-permissions.continue-button.text': undefined, // 'Continue without drafts'
+  'preview-frame.missing-permissions.continue-button.text': 'Folytatás piszkozatok nélkül',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.description': undefined, // 'You don\'t have permission to open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description':
+    'Nincs jogosultsága az előnézet piszkozattartalommal történő megnyitásához. Kérjen egy projektadminisztrátortól dokumentumszerkesztésre jogosító szerepkört, vagy kérje meg, hogy ossza meg ezt az előnézetet.',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off. `roles` is a list of the user's role titles */
-  'preview-frame.missing-permissions.description_roles': undefined, // 'Your role ({{roles}}) can\'t open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description_roles':
+    'A szerepköre ({{roles}}) nem nyithatja meg az előnézetet piszkozattartalommal. Kérjen egy projektadminisztrátortól dokumentumszerkesztésre jogosító szerepkört, vagy kérje meg, hogy ossza meg ezt az előnézetet.',
   /** The title of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.title': undefined, // 'You don\'t have access to the preview'
+  'preview-frame.missing-permissions.title': 'Nincs hozzáférése az előnézethez',
   /** The `aria-label` for the navigator toggle button */
   'preview-frame.navigator.toggle-button.aria-label': 'Navigátor váltása',
   /** The tooltip text for the navigator toggle button */
