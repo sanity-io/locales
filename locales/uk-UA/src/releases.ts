@@ -208,15 +208,17 @@ export default removeUndefinedLocaleResources({
   'discard-version-dialog.title-release': 'Видалити з релізу',
 
   /** Preview title for a scheduled draft whose document could not be loaded */
-  'document-preview.error': undefined, // 'The document could not be loaded'
+  'document-preview.error': 'Не вдалося завантажити документ',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
-  'document-preview.history-unavailable': undefined, // 'The history of this document is not available anymore due to retention policy, the published document is not affected'
+  'document-preview.history-unavailable':
+    'Історія цього документа більше недоступна через політику зберігання, опублікований документ це не стосується',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
-  'document-preview.history-unavailable.no-published-document': undefined, // 'The history of this document is not available anymore due to retention policy'
+  'document-preview.history-unavailable.no-published-document':
+    'Історія цього документа більше недоступна через політику зберігання',
   /** Preview title for a scheduled draft that has no document */
-  'document-preview.no-document': undefined, // 'No document in this release'
+  'document-preview.no-document': 'У цьому випуску немає документа',
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
-  'document-preview.no-published-document': undefined, // 'No published document'
+  'document-preview.no-published-document': 'Немає опублікованого документа',
 
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} помилка валідації',
@@ -360,19 +362,23 @@ export default removeUndefinedLocaleResources({
   'revert-dialog.confirm-revert-description_one':
     'Це відновить {{releaseDocumentsLength}} версію документа.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_one': undefined, // 'The previous state of {{count}} document is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_one':
+    'Попередній стан {{count}} документа більше недоступний в історії документа, тому випуск неможливо відкотити.',
   /** Shown in the revert dialog while the previous state of each document is being looked up */
-  'revert-dialog.confirm-revert.resolving': undefined, // 'Checking document history…'
+  'revert-dialog.confirm-revert.resolving': 'Перевірка історії документів…',
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'Негайно відновити реліз',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_one': undefined, // '{{count}} document will be restored to its last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_one':
+    '{{count}} документ буде відновлено до його останньої опублікованої версії до цього випуску.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_one': undefined, // '{{count}} document will be unpublished because it was not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_one':
+    'Публікацію {{count}} документа буде скасовано, оскільки він не був опублікований до цього випуску.',
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': "Ви впевнені, що хочете відновити реліз '{{title}}'?",
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_one': undefined, // 'The previous state of {{count}} document could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_one':
+    'Не вдалося визначити попередній стан {{count}} документа, тому випуск неможливо відкотити.',
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     'Після публікації до документів у цьому релізі були внесені зміни. Відновлення перезапише ці зміни.',
