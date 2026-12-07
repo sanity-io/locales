@@ -1,0 +1,56 @@
+name: Maintainer approval
+
+# Claude Approvals doesn't see approvals from accounts with read access only, which most locale
+# maintainers have. This verifies them against locales/registry.ts on the default branch and, when
+# one holds, approves the head commit as github-actions[bot], which the Approvals policy counts.
+on:
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  pull_request_review_comment:
+    types: [created, edited, deleted]
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.event.issue.number }}
+
+jobs:
+  verify:
+    name: Verify maintainer approval
+    if: >-
+      (github.event.pull_request && github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event.issue.pull_request && github.event.comment.user.type != 'Bot')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # for checkout
+      pull-requests: write # to approve as, and dismiss approvals from, github-actions[bot]
+    steps:
+      # Always the default branch: this job holds write tokens and must never run the pull request's code.
+      - name: Check out the default branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Install pnpm, Node.js and dependencies
+        uses: pnpm/setup@v2
+        with:
+          runtime: node@lts
+          cache: true
+
+      - name: Generate GitHub App token
+        uses: actions/create-github-app-token@v3
+        id: generate-token
+        with:
+          client-id: ${{ vars.ECOSPARK_CLIENT_ID }}
+          private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
+
+      - name: Verify maintainer approval
+        run: pnpm run ci:maintainer-approval
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.generate-token.outputs.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
