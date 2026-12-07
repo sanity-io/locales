@@ -46,7 +46,7 @@
     "@babel/parser": "^7.29.17",
     "@babel/traverse": "^7.29.17",
     "@babel/types": "^7.29.17",
-    "@sanity/pkg-utils": "^14.3.4",
+    "@sanity/pkg-utils": "^14.3.5",
     "@sanity/vision": "catalog:",
     "@types/babel__generator": "^7.27.0",
     "@types/babel__traverse": "^7.28.0",
