@@ -179,9 +179,10 @@ export default removeUndefinedLocaleResources({
   'banners.published-release.description':
     'Bạn đang xem một tài liệu chỉ đọc đã được xuất bản như một phần của <VersionBadge>{{title}}</VersionBadge>. Không thể chỉnh sửa tài liệu này',
   /** Action that switches from the published perspective to drafts */
-  'banners.published.see-draft.action': undefined, // 'View draft'
+  'banners.published.see-draft.action': 'Xem bản nháp',
   /** Banner shown for non-live-edit documents with a published sibling in the published perspective */
-  'banners.published.see-draft.text': undefined, // 'This is a published document. Switch to drafts to edit it.'
+  'banners.published.see-draft.text':
+    'Đây là tài liệu đã xuất bản. Hãy chuyển sang bản nháp để chỉnh sửa.',
   /** The text for the reload button */
   'banners.reference-changed-banner.reason-changed.reload-button.text': 'Tải lại tham chiếu',
   /** The text for the reference change banner if the reason is that the reference has been changed */
@@ -204,12 +205,12 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': 'Lỗi khi thêm tài liệu vào bản phát hành',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': undefined, // 'bundle'
+  'banners.release.lead.bundle': 'gói',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': undefined, // 'release'
+  'banners.release.lead.release': 'bản phát hành',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Tài liệu chỉ tồn tại trong',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -229,9 +230,11 @@ export default removeUndefinedLocaleResources({
   'banners.release.not-in-release':
     'Không nằm trong bản phát hành <VersionBadge>{{title}}</VersionBadge>.',
   /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
-  'banners.release.not-in-release-scheduled': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge>.'
+  'banners.release.not-in-release-scheduled':
+    'Tài liệu này không nằm trong <VersionBadge>{{title}}</VersionBadge>.',
   /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
-  'banners.release.not-in-release-yet': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge> yet.'
+  'banners.release.not-in-release-yet':
+    'Tài liệu này chưa nằm trong <VersionBadge>{{title}}</VersionBadge>.',
   /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
   'banners.release.waiting.description':
     'Vui lòng chờ trong khi tài liệu được thêm vào bản phát hành. Quá trình này không nên mất nhiều hơn vài giây.',
@@ -252,11 +255,11 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Tạo biến thể',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': undefined, // 'Back to Default'
+  'banners.variant.action.back-to-default': 'Quay lại Mặc định',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': undefined, // 'Open release'
+  'banners.variant.action.open-release': 'Mở bản phát hành',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
-  'banners.variant.action.switch-to-drafts': undefined, // 'Switch to Drafts'
+  'banners.variant.action.switch-to-drafts': 'Chuyển sang Bản nháp',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
    * @deprecated no longer in use
@@ -264,7 +267,7 @@ export default removeUndefinedLocaleResources({
   'banners.variant.definition-not-found':
     'Không tìm thấy biến thể đã chọn <VariantName>{{name}}</VariantName>.',
   /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
-  'banners.variant.definition-not-found-unknown': undefined, // 'The selected variant no longer exists.'
+  'banners.variant.definition-not-found-unknown': 'Biến thể đã chọn không còn tồn tại.',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description': 'Đã xảy ra lỗi khi thêm tài liệu vào biến thể: {{message}}',
   /** Toast title in case an error occurs when adding a document to a variant */
@@ -273,9 +276,9 @@ export default removeUndefinedLocaleResources({
    * Added after the variant banner's sentence while the document inventory is open: the banner
    * drops its own Create variant action and points to the inventory's instead
    */
-  'banners.variant.finish-in-document-inventory': undefined, // 'Finish creating it in the document inventory.'
+  'banners.variant.finish-in-document-inventory': 'Hoàn tất việc tạo trong kho tài liệu.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
-  'banners.variant.lead.variant': undefined, // 'variant'
+  'banners.variant.lead.variant': 'biến thể',
   /**
    * The text for the banner that appears when a document is not in the selected variant
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
@@ -287,28 +290,38 @@ export default removeUndefinedLocaleResources({
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
    */
-  'banners.variant.not-in-variant-drafts': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-drafts':
+    'Tài liệu này chưa có bản nháp cho <VariantBadge>{{variantTitle}}</VariantBadge>. Hãy tạo một bản để bắt đầu chỉnh sửa.',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
-  'banners.variant.not-in-variant-locked-release': undefined, // 'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.'
+  'banners.variant.not-in-variant-locked-release':
+    '<ReleaseBadge>{{releaseTitle}}</ReleaseBadge> đã lên lịch đang bị khóa. Hãy hủy lịch để thêm phiên bản cho <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
-  'banners.variant.not-in-variant-published': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-published':
+    'Tài liệu này chưa có phiên bản đã xuất bản cho <VariantBadge>{{variantTitle}}</VariantBadge>. Hãy tạo một phiên bản để bắt đầu chỉnh sửa.',
   /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
-  'banners.variant.not-in-variant-published-create-in-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.'
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    'Tài liệu này chưa có phiên bản đã xuất bản cho <VariantBadge>{{variantTitle}}</VariantBadge>. Hãy tạo một phiên bản trong <DraftsBadge>{{draftsTitle}}</DraftsBadge> để bắt đầu chỉnh sửa.',
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
-  'banners.variant.not-in-variant-published-switch-to-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.'
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    'Tài liệu này chưa có phiên bản đã xuất bản cho <VariantBadge>{{variantTitle}}</VariantBadge>. Bản nháp của nó nằm trong <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the pointer to the
    * document inventory while the inventory is open
    */
-  'banners.variant.statement.no-draft': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-draft':
+    'Tài liệu này chưa có bản nháp cho <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner's sentence in Published without its instruction, followed by the pointer to the document inventory while the inventory is open */
-  'banners.variant.statement.no-published-version': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-published-version':
+    'Tài liệu này chưa có phiên bản đã xuất bản cho <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in an open release (at a time, not yet scheduled): its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version':
+    'Tài liệu này chưa có phiên bản cho <VariantBadge>{{variantTitle}}</VariantBadge> trong <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner in an ASAP release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-asap':
+    'Tài liệu này chưa có phiên bản cho <VariantBadge>{{variantTitle}}</VariantBadge> trong <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ASAP.',
   /** The variant banner in an undecided release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-undecided':
+    'Tài liệu này chưa có phiên bản cho <VariantBadge>{{variantTitle}}</VariantBadge> trong <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> chưa quyết định.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'Vui lòng chờ trong khi tài liệu đang được thêm vào biến thể. Quá trình này sẽ không mất quá vài giây.',
@@ -522,56 +535,58 @@ export default removeUndefinedLocaleResources({
   'document-inspector.view-mode.raw-json': 'JSON thô',
 
   /** Placeholder of the filter input in the variants and releases menus of the document header */
-  'document-panel-navigation.filter-placeholder': undefined, // 'Find'
+  'document-panel-navigation.filter-placeholder': 'Tìm',
   /** Label of the releases menu trigger in the document header when no release is selected */
-  'document-panel-navigation.releases.button.text': undefined, // 'Releases'
+  'document-panel-navigation.releases.button.text': 'Bản phát hành',
   /** Placeholder of the search field in the releases menu of the document header */
-  'document-panel-navigation.releases.filter-placeholder': undefined, // 'Search releases…'
+  'document-panel-navigation.releases.filter-placeholder': 'Tìm kiếm bản phát hành…',
   /** A scheduled release in the releases menu of the document header: its title and publish date */
-  'document-panel-navigation.releases.item.title-with-date': undefined, // '{{title}} · {{date}}'
+  'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
   /** Section header listing the releases the document can be added to, when it is in none yet */
-  'document-panel-navigation.releases.section.add-to': undefined, // 'Add this document to'
+  'document-panel-navigation.releases.section.add-to': 'Thêm tài liệu này vào',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
-  'document-panel-navigation.releases.section.add-to-more': undefined, // 'Add to more releases'
+  'document-panel-navigation.releases.section.add-to-more': 'Thêm vào các bản phát hành khác',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_other': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_other': 'Trong {{count}} bản phát hành',
   /**
    * Tooltip on the "In 0 releases" section header of the releases menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.no-releases-tooltip': undefined, // 'This document isn\'t in any release yet. Pick one below to add it.'
+  'document-panel-navigation.releases.section.no-releases-tooltip':
+    'Tài liệu này chưa thuộc bản phát hành nào. Hãy chọn một bản bên dưới để thêm vào.',
   /**
    * Section header listing the releases the document has no version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.other': undefined, // 'Other releases'
+  'document-panel-navigation.releases.section.other': 'Các bản phát hành khác',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
-  'document-panel-navigation.scheduled-drafts.button.text': undefined, // 'Scheduled drafts'
+  'document-panel-navigation.scheduled-drafts.button.text': 'Bản nháp đã lên lịch',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
-  'document-panel-navigation.scheduled-drafts.filter-placeholder': undefined, // 'Search scheduled drafts…'
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Tìm kiếm bản nháp đã lên lịch…',
   /** Section header listing the dates the scheduled drafts of the document go out */
-  'document-panel-navigation.scheduled-drafts.section.scheduled-for': undefined, // 'Scheduled for'
+  'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Lên lịch cho',
   /** Label of the variants menu trigger in the document header when no variant is selected */
-  'document-panel-navigation.variants.button.text': undefined, // 'Variants'
+  'document-panel-navigation.variants.button.text': 'Biến thể',
   /** Placeholder of the search field in the variants menu of the document header */
-  'document-panel-navigation.variants.filter-placeholder': undefined, // 'Search variant definitions…'
+  'document-panel-navigation.variants.filter-placeholder': 'Tìm kiếm định nghĩa biến thể…',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_other': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_other': 'Có {{count}} biến thể',
   /**
    * Tooltip on the "Has no variants" section header of the variants menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.no-variants-tooltip': undefined, // 'This document doesn\'t have any variants yet. Pick one below to create a variant'
+  'document-panel-navigation.variants.section.no-variants-tooltip':
+    'Tài liệu này chưa có biến thể nào. Hãy chọn một biến thể bên dưới để tạo.',
   /** Section header listing the variants the document has no version in */
-  'document-panel-navigation.variants.section.other': undefined, // 'Other variants'
+  'document-panel-navigation.variants.section.other': 'Các biến thể khác',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_other': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_other': '{{count}} phiên bản: {{bundles}}',
 
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'Mẫu này bị ẩn',
@@ -605,9 +620,9 @@ export default removeUndefinedLocaleResources({
   /** The description for the document unfavorite action */
   'document.favorites.remove-from-favorites': 'Xóa khỏi mục yêu thích',
   /** Details about a singleton document */
-  'document.singleton.details': undefined, // 'This is a singleton document with id "{{documentGroupId}}"'
+  'document.singleton.details': 'Đây là tài liệu singleton với id "{{documentGroupId}}"',
   /** The label describing singleton documents */
-  'document.singleton.label': undefined, // 'Singleton'
+  'document.singleton.label': 'Singleton',
 
   /** The description for the events inspector when we can't load the document so we default to compare with published */
   'events.compare-with-published.description':
@@ -818,7 +833,7 @@ export default removeUndefinedLocaleResources({
   /** Default message shown while resolving the structure definition for an asynchronous node */
   'panes.resolving.default-message': 'Đang tải…',
   /** Message shown in place of the structure while a document opened from a link is being found in it */
-  'panes.resolving.finding-document-message': undefined, // 'Finding the document in the structure…'
+  'panes.resolving.finding-document-message': 'Đang tìm tài liệu trong cấu trúc…',
   /** Message shown while resolving the structure definition for an asynchronous node and it is taking a while (more than 5s) */
   'panes.resolving.slow-resolve-message': 'Vẫn đang tải…',
   /** The text to display when type is missing */
