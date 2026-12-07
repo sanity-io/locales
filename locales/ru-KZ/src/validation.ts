@@ -46,11 +46,11 @@ export default removeUndefinedLocaleResources({
   'number.non-integer': 'Должно быть целым числом',
 
   /** Asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted': undefined, // 'File type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted': 'Тип файла "{{mimeType}}" не принимается',
   /** File asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_file': undefined, // 'File type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted_file': 'Тип файла "{{mimeType}}" не принимается',
   /** Image asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_image': undefined, // 'Image type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted_image': 'Тип изображения "{{mimeType}}" не принимается',
   /** Object is missing a reference to an asset document in its `asset` field */
   'object.asset-required': 'Требуется ресурс',
   /** Object is missing a reference to a file asset document in its `asset` field */
@@ -67,7 +67,8 @@ export default removeUndefinedLocaleResources({
   'object.reference-not-published':
     'Документ, на который указывает ссылка, должен быть опубликован',
   /** Reference target type is not among the types declared by the reference field */
-  'object.reference-target-type-mismatch': undefined, // 'Referenced document has type "{{actualType}}"; expected one of: {{allowedTypes}}'
+  'object.reference-target-type-mismatch':
+    'Документ, на который указывает ссылка, имеет тип "{{actualType}}"; ожидается один из следующих: {{allowedTypes}}',
 
   /** Accessibility label for closing the validation panel */
   'panel.close-button-aria-label': 'Закрыть панель валидации',
