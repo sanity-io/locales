@@ -11,7 +11,7 @@ export default removeUndefinedLocaleResources({
   'channel.status_reconnecting': 'Reconnectant',
 
   /** The text shown in the breadcrumb for a document without a title */
-  'document-breadcrumb.untitled.text': undefined, // 'Untitled'
+  'document-breadcrumb.untitled.text': 'Sense títol',
 
   /** The title shown above the document list */
   'document-list-pane.document-list.title': "Documents d'aquesta pàgina",
@@ -66,19 +66,21 @@ export default removeUndefinedLocaleResources({
   /** The text shown on the button for dismissing the error overlay after a timeout */
   'preview-frame.continue-button.text': 'Continua igualment',
   /** The `aria-label` for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.aria-label': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.aria-label': 'Mostra o amaga el panell del document',
   /** The tooltip text for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.tooltip': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.tooltip': 'Mostra o amaga el panell del document',
   /** The label for the loader's connection status */
   'preview-frame.loader.connection-status.label': 'Estat de connexió del carregador',
   /** The text shown on the button that dismisses the missing permissions card and shows the preview without draft content */
-  'preview-frame.missing-permissions.continue-button.text': undefined, // 'Continue without drafts'
+  'preview-frame.missing-permissions.continue-button.text': 'Continua sense esborranys',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.description': undefined, // 'You don\'t have permission to open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description':
+    "No tens permís per obrir la previsualització amb contingut d'esborrany. Demana a un administrador del projecte un rol que pugui editar documents, o que comparteixi aquesta previsualització.",
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off. `roles` is a list of the user's role titles */
-  'preview-frame.missing-permissions.description_roles': undefined, // 'Your role ({{roles}}) can\'t open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description_roles':
+    "El teu rol ({{roles}}) no pot obrir la previsualització amb contingut d'esborrany. Demana a un administrador del projecte un rol que pugui editar documents, o que comparteixi aquesta previsualització.",
   /** The title of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.title': undefined, // 'You don\'t have access to the preview'
+  'preview-frame.missing-permissions.title': 'No tens accés a la previsualització',
   /** The `aria-label` for the navigator toggle button */
   'preview-frame.navigator.toggle-button.aria-label': 'Commuta el navegador',
   /** The tooltip text for the navigator toggle button */
