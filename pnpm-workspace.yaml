@@ -29,14 +29,7 @@ minimumReleaseAgeExclude:
   - get-it
   - '@vitejs/plugin-react@6.3.1'
   - vite@8.4.1
-  # Fresh releases that the sanity prerelease requires as its minimum, so no older version satisfies it
-  - '@tanstack/react-virtual@3.14.32'
-  - '@tanstack/virtual-core@3.19.17'
-  - use-device-pixel-ratio@2.0.0
 
 overrides:
-  # Move back to overriding to catalog once v7 is reached GA 7.0.0 on the `@latest` dist tag
-  # '@sanity/vision': 'catalog:'
-  # sanity: 'catalog:'
-  '@sanity/vision': ^7.0.0-0
-  sanity: ^7.0.0-0
+  '@sanity/vision': 'catalog:'
+  sanity: 'catalog:'

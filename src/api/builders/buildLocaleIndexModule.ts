@@ -1,4 +1,4 @@
-import type {LocaleDefinition} from 'sanity'
+import type {LocaleDefinition} from 'sanity/i18n'
 
 import {weekInfoSchema} from '../../schemas'
 import type {Locale} from '../../types'
