@@ -27,7 +27,9 @@ prompt: |
   - Any change outside the exported resource object, such as the imports, the `removeUndefinedLocaleResources` call, or added code.
   - A comment change that is not a JSDoc or English reference comment copied from the source catalog.
 
+  These pull requests can touch every locale and run to tens of thousands of diff lines, mostly removed keys. Read the diff one file at a time instead of all at once. Check every added line. A removed key or comment line inside the exported resource object needs a closer look only where the same key also appears among that file's added lines, because removing a key is allowed. Any removed line outside the exported resource object, such as an import, still makes the answer other. The same change usually repeats across locales, but still check each file's added lines.
+
   When two answers fit, or you cannot tell, answer other.
 outputs:
   scope: {type: criteria, values: [allowed, other]}
-budget: {time: 300, cost: 5}
+budget: {time: 1800, cost: 10}

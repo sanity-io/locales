@@ -6,20 +6,29 @@ rules:
     paths: ["**/REVIEW.md", "CLAUDE.md", "AGENTS.md", "CODEOWNERS", "**/.claude/**", "**/.agents/**", "**/.codex/**", "**/.cursor/**", ".github/**"]
     nested: inherit
     verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
-  - purpose: "Every change except dependency manifests and locale translation files takes one person who isn't an author"
-    paths: ["**", "!**/package.json", "!pnpm-lock.yaml", "!pnpm-workspace.yaml", "!locales/*/src/**", "!locales/*/README.md", "!.changeset/**"]
+  - purpose: "Every change except dependency manifests, locale translation files and locale changelogs takes one person who isn't an author"
+    paths: ["**", "!**/package.json", "!pnpm-lock.yaml", "!pnpm-workspace.yaml", "!locales/*/src/**", "!locales/*/README.md", "!locales/*/CHANGELOG.md", "!.changeset/*.md"]
     nested: inherit
     verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
-  - purpose: "Dependency manifests take one person who isn't an author, unless squiggler-app only bumps allowlisted Sanity packages on main, and then Claude approves with no person"
+  - purpose: "Locale changelogs take one person who isn't an author, unless squiggler-app opened a Changesets release pull request that only versions locale packages, and then Claude approves with no person"
+    paths: ["locales/*/CHANGELOG.md"]
+    nested: inherit
+    verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
+    override:
+      - { if: "pr/opened_by = bot:squiggler-app AND ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND pr/files_added = 0 AND repo/version_packages = allowed", verdict: { claude: approves, seats: 0 } }
+  - purpose: "Dependency manifests take one person who isn't an author, unless squiggler-app only bumps allowlisted Sanity packages on main, or opened a Changesets release pull request that only versions locale packages, and then Claude approves with no person"
     paths: ["**/package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
     nested: inherit
     verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
     override:
       - { if: "ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/sanity_deps_only = allowed", verdict: { claude: approves, seats: 0 } }
-  - purpose: "Locale translation changes take one person who isn't an author, unless squiggler-app is auto-translating a locale that has no maintainers or opened a mechanical reconcile pull request, and then Claude approves with no person"
-    paths: ["locales/*/src/**", "locales/*/README.md", ".changeset/**"]
+      - { if: "pr/opened_by = bot:squiggler-app AND ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND pr/files_added = 0 AND repo/version_packages = allowed", verdict: { claude: approves, seats: 0 } }
+  - purpose: "Locale translation changes take one person who isn't an author, unless squiggler-app is auto-translating a locale that has no maintainers, opened a mechanical reconcile pull request or opened a Changesets release pull request that only versions locale packages, or a maintainer of the one locale changed approved the latest commit with no change asked and nothing left open, and then Claude approves with no person"
+    paths: ["locales/*/src/**", "locales/*/README.md", ".changeset/*.md"]
     nested: inherit
     verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
     override:
       - { if: "ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/maintainerless_autotranslate = allowed", verdict: { claude: approves, seats: 0 } }
       - { if: "pr/opened_by = bot:squiggler-app AND ALL pr/authors = [bot:squiggler-app, bot:github-actions] AND pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/reconcile_mechanical = allowed", verdict: { claude: approves, seats: 0 } }
+      - { if: "pr/base = 'main' AND rule/files_changed = pr/files_changed AND rule/files_added = pr/files_added AND rule/files_removed = pr/files_removed AND repo/maintainer_approved_translation = allowed", verdict: { claude: approves, seats: 0 } }
+      - { if: "pr/opened_by = bot:squiggler-app AND ALL pr/authors = bot:squiggler-app AND pr/base = 'main' AND pr/files_added = 0 AND repo/version_packages = allowed", verdict: { claude: approves, seats: 0 } }
