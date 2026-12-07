@@ -46,11 +46,11 @@ export default removeUndefinedLocaleResources({
   'number.non-integer': 'Muss eine ganze Zahl sein',
 
   /** Asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted': undefined, // 'File type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted': 'Dateityp "{{mimeType}}" wird nicht akzeptiert',
   /** File asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_file': undefined, // 'File type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted_file': 'Dateityp "{{mimeType}}" wird nicht akzeptiert',
   /** Image asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_image': undefined, // 'Image type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted_image': 'Bildtyp "{{mimeType}}" wird nicht akzeptiert',
   /** Object is missing a reference to an asset document in its `asset` field */
   'object.asset-required': 'Asset ist erforderlich',
   /** Object is missing a reference to a file asset document in its `asset` field */
@@ -66,7 +66,8 @@ export default removeUndefinedLocaleResources({
   /** Object references a document which is not published */
   'object.reference-not-published': 'Referenziertes Dokument muss veröffentlicht sein',
   /** Reference target type is not among the types declared by the reference field */
-  'object.reference-target-type-mismatch': undefined, // 'Referenced document has type "{{actualType}}"; expected one of: {{allowedTypes}}'
+  'object.reference-target-type-mismatch':
+    'Das referenzierte Dokument hat den Typ "{{actualType}}"; erwartet wurde einer von: {{allowedTypes}}',
 
   /** Accessibility label for closing the validation panel */
   'panel.close-button-aria-label': 'Validierung schließen',
