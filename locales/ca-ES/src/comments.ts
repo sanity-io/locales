@@ -82,7 +82,8 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'Alguna cosa ha anat malament en carregar els comentaris',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text':
+    'Els comentaris no estan disponibles ara mateix. Torna-ho a provar més tard.',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': 'Vés al camp {{field}}',
