@@ -1969,9 +1969,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': 'Dataset',
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': 'Projektin tunnus',
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': 'Lähde',
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': 'Virheen sijainti',
@@ -2375,18 +2373,10 @@ export default removeUndefinedLocaleResources({
     'Valittu aikavyöhyke muuttaa tapaa, jolla päivämäärät esitetään aikatauluissa.',
   'time-zone.local-time': 'paikallinen aika',
   'time-zone.time-zone': 'Aikavyöhyke',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     'Näytetään julkaisut aikavyöhykkeessä {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Näytetään <em>{{title}}</em> aikavyöhykkeessä {{alternativeName}} GMT{{offset}}',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Näytetään aikataulut aikavyöhykkeessä {{alternativeName}} GMT{{offset}}',
 
