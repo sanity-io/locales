@@ -1916,9 +1916,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2320,18 +2318,10 @@ export default removeUndefinedLocaleResources({
     'ಆಯ್ದ ಸಮಯ ವಲಯವು ವೇಳಾಪಟ್ಟಿಗಳಲ್ಲಿ ದಿನಾಂಕಗಳನ್ನು ಹೇಗೆ ಪ್ರತಿನಿಧಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ.',
   'time-zone.local-time': 'ಸ್ಥಳೀಯ ಸಮಯ',
   'time-zone.time-zone': 'ಸಮಯ ವಲಯ',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     '{{alternativeName}} GMT{{offset}} ನಲ್ಲಿ ಬಿಡುಗಡೆಗಳನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತಿದೆ',
   'time-zone.time-zone-tooltip-input':
     '{{alternativeName}} GMT{{offset}} ನಲ್ಲಿ <em>{{title}}</em> ಅನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತಿದೆ',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     '{{alternativeName}} GMT{{offset}} ನಲ್ಲಿ ವೇಳಾಪಟ್ಟಿಗಳನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತಿದೆ',
 

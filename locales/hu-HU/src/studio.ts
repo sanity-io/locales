@@ -1953,9 +1953,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2362,18 +2360,10 @@ export default removeUndefinedLocaleResources({
     'A kiválasztott időzóna megváltoztatja, hogy hogyan jelennek meg a dátumok az ütemezésekben.',
   'time-zone.local-time': 'helyi idő',
   'time-zone.time-zone': 'Időzóna',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     'Kiadások megjelenítése {{alternativeName}} GMT{{offset}} szerint',
   'time-zone.time-zone-tooltip-input':
     '<em>{{title}}</em> megjelenítése {{alternativeName}} GMT{{offset}} szerint',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Ütemezések megjelenítése {{alternativeName}} GMT{{offset}} szerint',
 

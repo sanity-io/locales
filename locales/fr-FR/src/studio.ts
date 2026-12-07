@@ -1967,9 +1967,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2387,18 +2385,10 @@ export default removeUndefinedLocaleResources({
     'Le fuseau horaire sélectionné changera la manière dont les dates sont représentées dans les planifications.',
   'time-zone.local-time': 'heure locale',
   'time-zone.time-zone': 'Fuseau horaire',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     'Affichage des publications dans {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Affichage de <em>{{title}}</em> dans {{alternativeName}} GMT{{offset}}',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Affichage des planifications dans {{alternativeName}} GMT{{offset}}',
 

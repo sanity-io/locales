@@ -1938,9 +1938,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2342,18 +2340,10 @@ export default removeUndefinedLocaleResources({
     'Den valgte tidszone vil ændre hvordan datoer repræsenteres i tidsplaner.',
   'time-zone.local-time': 'lokal tid',
   'time-zone.time-zone': 'Tidszone',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     'Viser udgivelser i {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Viser <em>{{title}}</em> i {{alternativeName}} GMT{{offset}}',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Viser tidsplaner i {{alternativeName}} GMT{{offset}}',
 

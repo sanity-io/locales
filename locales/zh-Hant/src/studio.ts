@@ -1807,9 +1807,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2168,17 +2166,9 @@ export default removeUndefinedLocaleResources({
   'time-zone.dialog-info.scheduled-publishing': '選擇的時區將改變排程中的日期表示方式。',
   'time-zone.local-time': '本地時間',
   'time-zone.time-zone': '時區',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases': '在 {{alternativeName}} GMT{{offset}} 顯示發布',
   'time-zone.time-zone-tooltip-input':
     '在 {{alternativeName}} GMT{{offset}} 顯示 <em>{{title}}</em>',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     '在 {{alternativeName}} GMT{{offset}} 顯示排程',
 
