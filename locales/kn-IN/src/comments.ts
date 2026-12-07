@@ -81,7 +81,7 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text': 'ಕಾಮೆಂಟ್‌ಗಳು ಈಗ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': '{{field}} ಕ್ಷೇತ್ರಕ್ಕೆ ಹೋಗಿ',
@@ -120,9 +120,9 @@ export default removeUndefinedLocaleResources({
   /** The aria label for the comments menu button to open the actions menu */
   'list-item.open-menu-aria-label': 'ಕಾಮೆಂಟ್ ಕ್ರಿಯಾಕಲಾಪಗಳ ಮೆನು ತೆರೆಯಿರಿ',
   /** Badge shown when a comment was created on the draft but is viewed elsewhere */
-  'list-item.origin.draft': undefined, // 'From draft'
+  'list-item.origin.draft': 'ಡ್ರಾಫ್ಟ್‌ನಿಂದ',
   /** Badge shown when a comment was created on the published document but is viewed elsewhere */
-  'list-item.origin.published': undefined, // 'From published'
+  'list-item.origin.published': 'ಪ್ರಕಟಿತದಿಂದ',
   /** The button text to re-open a resolved comment  */
   'list-item.re-open-resolved': 'ಮರುತೆರೆಯಿರಿ',
   /** The button aria label to re-open a comment that is resolved */
