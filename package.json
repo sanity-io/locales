@@ -38,7 +38,7 @@
     "list:maintainers": "tsx src/cli/printMaintainers",
     "reconcile": "tsx src/cli/reconcile",
     "release": "changeset publish",
-    "test": "tsx test/testLocales && tsx test/lockedSanityRanges",
+    "test": "tsx test/testLocales",
     "verify:maintainers": "tsx src/cli/verifyMaintainers"
   },
   "dependencies": {

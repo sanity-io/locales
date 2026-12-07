@@ -22,14 +22,6 @@
       "matchPackageNames": ["sanity"],
       "matchDepTypes": ["peerDependencies"],
       "enabled": false
-    },
-    {
-      "description": "The `sanity` and `@sanity/vision` overrides in `pnpm-workspace.yaml` keep their `^7.0.0-0` range on purpose, so the lockfile decides which v7 prerelease is installed",
-      "matchManagers": ["npm"],
-      "matchFileNames": ["pnpm-workspace.yaml"],
-      "matchDepTypes": ["pnpm-workspace.overrides"],
-      "matchPackageNames": ["sanity", "@sanity/vision"],
-      "enabled": false
     }
   ]
 }
