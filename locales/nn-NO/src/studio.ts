@@ -1962,9 +1962,7 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': 'Dataset',
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': 'Prosjekt-ID',
-  /** Label for the source within the workspace whose schema failed to compile
-   * @deprecated no longer in use
-   */
+  /** Label for the source within the workspace whose schema failed to compile */
   'schema-errors.location.source': 'Kjelde',
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': 'Feilstad',
@@ -2367,18 +2365,10 @@ export default removeUndefinedLocaleResources({
     'Den valde tidssonen vil endre korleis datoar blir representerte i tidsplanar.',
   'time-zone.local-time': 'lokal tid',
   'time-zone.time-zone': 'Tidssone',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-content-releases':
     'Viser utgjevingar i {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Viser <em>{{title}}</em> i {{alternativeName}} GMT{{offset}}',
-  /**
-   * Tooltip content for the time zone dialog
-   * @deprecated no longer in use
-   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Viser tidsplanar i {{alternativeName}} GMT{{offset}}',
 
