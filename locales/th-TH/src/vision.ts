@@ -308,6 +308,11 @@ export default removeUndefinedLocaleResources({
     'เวอร์ชัน API ในตัวเลือกยังไม่สมบูรณ์ จึงไม่สามารถดึงข้อมูลได้จนกว่าจะกรอกให้ครบถ้วน',
   /** Tooltip of the API version button while a selected variant forces the variants API version */
   'vision.api-version.tooltip-locked': 'คิวรีรันกับ API เวอร์ชัน {{version}} ซึ่ง variant ที่เลือกต้องการ',
+  /**
+   * Tooltip of the API version button while the API version is too old for the tab's perspective,
+   * which is left off the queries; the perspective is named as the perspective select names it
+   */
+  'vision.api-version.tooltip-perspective-not-sent': undefined, // 'Queries run against API version {{version}} without the {{perspective}} perspective, which this version does not support. Select to see why in Options.'
   /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
   'vision.closed-tabs.closed-at': 'ปิดเมื่อ {{date}}',
   /** Menu item deleting a tab from the Restore tabs drawer for good */
@@ -382,7 +387,7 @@ export default removeUndefinedLocaleResources({
     'แผนคิวรีคือวิธีที่ Content Lake รันคิวรี: สิ่งที่อ่าน กรอง และเรียงลำดับระหว่างอ่าน และสิ่งที่เหลือไว้สำหรับขั้นตอนถัดไป',
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
   'vision.explain.details': 'วิธีการรันโดยละเอียด',
-  /** Shown in the Explain panel while there is no valid query to explain */
+  /** Shown in the Explain panel while the query is empty */
   'vision.explain.empty': 'เขียนคิวรีเพื่ออธิบาย',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
   'vision.explain.explain': 'อธิบายให้ฉันฟัง',
@@ -426,6 +431,10 @@ export default removeUndefinedLocaleResources({
   'vision.explain.insights.guide': 'GROQ ประสิทธิภาพสูง',
   /** Heading of the plan insights in the Explain panel */
   'vision.explain.insights.title': 'สิ่งที่น่าสนใจ',
+  /** Shown in the Explain panel while there is a query but an option, the API version, is unfinished */
+  'vision.explain.invalid-options': undefined, // 'Fix the API version in Options to explain the query.'
+  /** Shown in the Explain panel while there is a query but the params are not valid */
+  'vision.explain.invalid-params': undefined, // 'Fix the errors in Params to explain the query.'
   /** Button in the Explain panel fetching the query plan */
   'vision.explain.plan': 'แสดงแผนการคิวรี',
   /** Shown when the query plan could not be fetched */
@@ -851,6 +860,18 @@ export default removeUndefinedLocaleResources({
   'vision.options.perspective.more': 'perspective เพิ่มเติม',
   /** Shown in the perspective menu when the search matches no perspective */
   'vision.options.perspective.no-matches': 'ไม่พบ perspective ที่ตรงกัน',
+  /**
+   * Notice in Options while the API version is too old for any perspective, so queries go out
+   * without one. The perspective is named as the perspective select names it; the required
+   * version is the first one that takes perspectives.
+   */
+  'vision.options.perspective.not-sent': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
+  /**
+   * Notice in Options while the API version is too old for release perspectives (a pinned
+   * release, scheduled drafts), so queries go out without a perspective. The required version is
+   * the first one that takes releases in a perspective.
+   */
+  'vision.options.perspective.not-sent-release': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support release perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
   /** Under the perspective menu's raw option */
   'vision.options.perspective.raw.subtitle': 'ทุกเอกสารตามที่จัดเก็บ รวมฉบับร่างและเวอร์ชัน',
   /** Placeholder of the search field at the top of the perspective menu */
@@ -1022,6 +1043,8 @@ export default removeUndefinedLocaleResources({
   'vision.params.actions': 'การดำเนินการพารามิเตอร์',
   /** Accessible label of the button next to the params view tabs that copies the params */
   'vision.params.copy': 'คัดลอกพารามิเตอร์',
+  /** Accessible name of the params JSON editor */
+  'vision.params.editor': undefined, // 'Query params, JSON'
   /** Menu item in the params `…` menu exporting TypeScript types for the params */
   'vision.params.export-typescript': 'ส่งออก TypeScript…',
   /** Tooltip of the params export menu items when the query uses no params */
@@ -1073,6 +1096,8 @@ export default removeUndefinedLocaleResources({
     'การดึงข้อมูลซ้ำโดยอัตโนมัติต้องใช้ API เวอร์ชัน v2021-03-25 หรือใหม่กว่า',
   /** Accessible label of the button in the query editor's corner that copies the query */
   'vision.query.copy': 'คัดลอกคิวรี',
+  /** Accessible name of the query editor */
+  'vision.query.editor': undefined, // 'GROQ query'
   /** Menu item opening the export query dialog */
   'vision.query.export': 'ส่งออกคิวรี…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
@@ -1158,6 +1183,8 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.open-new-tab': 'เปิดในแท็บใหม่',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
   'vision.result.edit-document': 'แก้ไขเอกสาร',
+  /** Accessible name of the read-only editor showing the result as JSON */
+  'vision.result.editor': undefined, // 'Result, JSON'
   /** Empty state of the result view */
   'vision.result.empty': 'เรียกใช้คิวรีเพื่อดูผลลัพธ์ที่นี่',
   /** Menu item saving the result as a CSV file */
@@ -1208,6 +1235,14 @@ export default removeUndefinedLocaleResources({
   'vision.result.view.tree': 'ต้นไม้',
   /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
   'vision.saved.empty-search': 'ไม่พบคิวรีที่ตรงกับการค้นหาของคุณ',
+  /** Toast shown when a shared link names an API version that does not exist */
+  'vision.saved.link-invalid-api-version': undefined, // 'This shared link could not be opened: "{{apiVersion}}" is not a valid API version.'
+  /** Toast shown when a shared link has a parameter whose value is not valid JSON */
+  'vision.saved.link-invalid-params': undefined, // 'This shared link could not be opened: the value of the parameter "{{param}}" is not valid JSON.'
+  /** Toast shown when a shared link carries no query */
+  'vision.saved.link-missing-query': undefined, // 'This shared link could not be opened: it has no query.'
+  /** Toast shown when a shared link is not the URL of a Content Lake query */
+  'vision.saved.link-not-a-query-url': undefined, // 'This shared link could not be opened: it is not the URL of a query.'
   /** Menu item loading a shared tab into the active tab */
   'vision.saved.load-in-current-tab': 'โหลดเข้าแท็บปัจจุบัน',
   /** Menu item opening a shared tab in a new tab */
@@ -1376,6 +1411,8 @@ export default removeUndefinedLocaleResources({
   'vision.sidebar.shared-queries': 'คิวรีที่แชร์',
   /** Sidebar item opening the keyboard shortcuts dialog */
   'vision.sidebar.shortcuts': 'แป้นพิมพ์ลัด',
+  /** Accessible name of the read-only editor showing the content source map as JSON */
+  'vision.source-map.editor': undefined, // 'Content source map, JSON'
   /** Empty state of the content source map panel */
   'vision.source-map.empty':
     'ไม่มีแผนที่แหล่งที่มาเนื้อหาในการตอบกลับ เปิด "รวมแผนที่แหล่งที่มาเนื้อหา" ภายใต้ตัวเลือก แล้วดึงข้อมูลอีกครั้ง',
@@ -1401,6 +1438,8 @@ export default removeUndefinedLocaleResources({
   /** Accessible label of the divider between the query editor and the params */
   'vision.split.query-params':
     'ปรับขนาดคิวรีและพารามิเตอร์: ลากหรือใช้ปุ่มลูกศร; Home และ End ไปยังขอบเขต, Enter เพื่อรีเซ็ต',
+  /** Accessible label of the divider between the query editor and the request details panel */
+  'vision.split.request-bottom-panel': undefined, // 'Resize the request details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
   /** Accessible label of the divider between the request and response panes */
   'vision.split.request-response':
     'ปรับขนาดแผงคำขอและการตอบกลับ: ลากหรือใช้ปุ่มลูกศร; Home และ End ไปยังขอบเขต, Enter รีเซ็ต',

@@ -310,6 +310,11 @@ export default removeUndefinedLocaleResources({
   /** Tooltip of the API version button while a selected variant forces the variants API version */
   'vision.api-version.tooltip-locked':
     'Spørringar køyrer mot API-versjon {{version}}, som den valde varianten treng.',
+  /**
+   * Tooltip of the API version button while the API version is too old for the tab's perspective,
+   * which is left off the queries; the perspective is named as the perspective select names it
+   */
+  'vision.api-version.tooltip-perspective-not-sent': undefined, // 'Queries run against API version {{version}} without the {{perspective}} perspective, which this version does not support. Select to see why in Options.'
   /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
   'vision.closed-tabs.closed-at': 'Lukka {{date}}',
   /** Menu item deleting a tab from the Restore tabs drawer for good */
@@ -387,7 +392,7 @@ export default removeUndefinedLocaleResources({
     'Spørjeplanen er korleis Content Lake køyrer spørjinga: kva han les, filtrerer og sorterer medan han les, og kva som er att til seinare steg.',
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
   'vision.explain.details': 'Korleis ho køyrer, i detalj',
-  /** Shown in the Explain panel while there is no valid query to explain */
+  /** Shown in the Explain panel while the query is empty */
   'vision.explain.empty': 'Skriv ei spørjing for å forklare ho.',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
   'vision.explain.explain': 'Forklar dette for meg',
@@ -432,6 +437,10 @@ export default removeUndefinedLocaleResources({
   'vision.explain.insights.guide': 'Høgytande GROQ',
   /** Heading of the plan insights in the Explain panel */
   'vision.explain.insights.title': 'Kva som skil seg ut',
+  /** Shown in the Explain panel while there is a query but an option, the API version, is unfinished */
+  'vision.explain.invalid-options': undefined, // 'Fix the API version in Options to explain the query.'
+  /** Shown in the Explain panel while there is a query but the params are not valid */
+  'vision.explain.invalid-params': undefined, // 'Fix the errors in Params to explain the query.'
   /** Button in the Explain panel fetching the query plan */
   'vision.explain.plan': 'Vis spørjeplanen',
   /** Shown when the query plan could not be fetched */
@@ -868,6 +877,18 @@ export default removeUndefinedLocaleResources({
   'vision.options.perspective.more': 'Fleire perspective',
   /** Shown in the perspective menu when the search matches no perspective */
   'vision.options.perspective.no-matches': 'Ingen perspective samsvarer',
+  /**
+   * Notice in Options while the API version is too old for any perspective, so queries go out
+   * without one. The perspective is named as the perspective select names it; the required
+   * version is the first one that takes perspectives.
+   */
+  'vision.options.perspective.not-sent': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
+  /**
+   * Notice in Options while the API version is too old for release perspectives (a pinned
+   * release, scheduled drafts), so queries go out without a perspective. The required version is
+   * the first one that takes releases in a perspective.
+   */
+  'vision.options.perspective.not-sent-release': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support release perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
   /** Under the perspective menu's raw option */
   'vision.options.perspective.raw.subtitle':
     'Alle dokument slik dei er lagra, medrekna utkast og versjonar',
@@ -1047,6 +1068,8 @@ export default removeUndefinedLocaleResources({
   'vision.params.actions': 'Parameterhandlingar',
   /** Accessible label of the button next to the params view tabs that copies the params */
   'vision.params.copy': 'Kopier parameterar',
+  /** Accessible name of the params JSON editor */
+  'vision.params.editor': undefined, // 'Query params, JSON'
   /** Menu item in the params `…` menu exporting TypeScript types for the params */
   'vision.params.export-typescript': 'Eksporter TypeScript…',
   /** Tooltip of the params export menu items when the query uses no params */
@@ -1099,6 +1122,8 @@ export default removeUndefinedLocaleResources({
     'Automatisk ny henting krev API-versjon v2021-03-25 eller nyare.',
   /** Accessible label of the button in the query editor's corner that copies the query */
   'vision.query.copy': 'Kopier spørjing',
+  /** Accessible name of the query editor */
+  'vision.query.editor': undefined, // 'GROQ query'
   /** Menu item opening the export query dialog */
   'vision.query.export': 'Eksporter spørjing…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
@@ -1185,6 +1210,8 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.open-new-tab': 'Opne i ny fane',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
   'vision.result.edit-document': 'Rediger dokument',
+  /** Accessible name of the read-only editor showing the result as JSON */
+  'vision.result.editor': undefined, // 'Result, JSON'
   /** Empty state of the result view */
   'vision.result.empty': 'Køyr spørjinga for å sjå resultatet her',
   /** Menu item saving the result as a CSV file */
@@ -1235,6 +1262,14 @@ export default removeUndefinedLocaleResources({
   'vision.result.view.tree': 'Tre',
   /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
   'vision.saved.empty-search': 'Ingen fanar samsvarar med søket ditt',
+  /** Toast shown when a shared link names an API version that does not exist */
+  'vision.saved.link-invalid-api-version': undefined, // 'This shared link could not be opened: "{{apiVersion}}" is not a valid API version.'
+  /** Toast shown when a shared link has a parameter whose value is not valid JSON */
+  'vision.saved.link-invalid-params': undefined, // 'This shared link could not be opened: the value of the parameter "{{param}}" is not valid JSON.'
+  /** Toast shown when a shared link carries no query */
+  'vision.saved.link-missing-query': undefined, // 'This shared link could not be opened: it has no query.'
+  /** Toast shown when a shared link is not the URL of a Content Lake query */
+  'vision.saved.link-not-a-query-url': undefined, // 'This shared link could not be opened: it is not the URL of a query.'
   /** Menu item loading a shared tab into the active tab */
   'vision.saved.load-in-current-tab': 'Last inn i gjeldande fane',
   /** Menu item opening a shared tab in a new tab */
@@ -1407,6 +1442,8 @@ export default removeUndefinedLocaleResources({
   'vision.sidebar.shared-queries': 'Delte fanar',
   /** Sidebar item opening the keyboard shortcuts dialog */
   'vision.sidebar.shortcuts': 'Tastatursnarvegar',
+  /** Accessible name of the read-only editor showing the content source map as JSON */
+  'vision.source-map.editor': undefined, // 'Content source map, JSON'
   /** Empty state of the content source map panel */
   'vision.source-map.empty': 'Dette svaret har ikkje noko innhaldskjeldekart.',
   /** Empty state of the content source map panel after "Fetch source map" came back without one */
@@ -1431,6 +1468,8 @@ export default removeUndefinedLocaleResources({
   /** Accessible label of the divider between the query editor and the params */
   'vision.split.query-params':
     'Endre storleiken på spørjinga og parameterane: dra eller bruk piltastane; Home og End går til grensene, Enter nullstiller',
+  /** Accessible label of the divider between the query editor and the request details panel */
+  'vision.split.request-bottom-panel': undefined, // 'Resize the request details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
   /** Accessible label of the divider between the request and response panes */
   'vision.split.request-response':
     'Endre storleiken på førespurnads- og svarpanela: dra eller bruk piltastane; Home og End går til grensene, Enter nullstiller',

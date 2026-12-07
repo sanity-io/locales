@@ -309,6 +309,11 @@ export default removeUndefinedLocaleResources({
   /** Tooltip of the API version button while a selected variant forces the variants API version */
   'vision.api-version.tooltip-locked':
     '쿼리는 선택된 변형이 필요로 하는 API 버전 {{version}}에 대해 실행됩니다.',
+  /**
+   * Tooltip of the API version button while the API version is too old for the tab's perspective,
+   * which is left off the queries; the perspective is named as the perspective select names it
+   */
+  'vision.api-version.tooltip-perspective-not-sent': undefined, // 'Queries run against API version {{version}} without the {{perspective}} perspective, which this version does not support. Select to see why in Options.'
   /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
   'vision.closed-tabs.closed-at': '{{date}}에 닫음',
   /** Menu item deleting a tab from the Restore tabs drawer for good */
@@ -384,7 +389,7 @@ export default removeUndefinedLocaleResources({
     '쿼리 플랜은 Content Lake가 쿼리를 실행하는 방식으로, 무엇을 읽는지, 읽는 동안 무엇을 필터링하고 정렬하는지, 이후 단계에 무엇이 남는지를 보여줍니다.',
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
   'vision.explain.details': '실행 방식 자세히 보기',
-  /** Shown in the Explain panel while there is no valid query to explain */
+  /** Shown in the Explain panel while the query is empty */
   'vision.explain.empty': '설명할 쿼리를 작성하세요.',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
   'vision.explain.explain': '이것을 설명해줘',
@@ -428,6 +433,10 @@ export default removeUndefinedLocaleResources({
   'vision.explain.insights.guide': '고성능 GROQ',
   /** Heading of the plan insights in the Explain panel */
   'vision.explain.insights.title': '주목할 점',
+  /** Shown in the Explain panel while there is a query but an option, the API version, is unfinished */
+  'vision.explain.invalid-options': undefined, // 'Fix the API version in Options to explain the query.'
+  /** Shown in the Explain panel while there is a query but the params are not valid */
+  'vision.explain.invalid-params': undefined, // 'Fix the errors in Params to explain the query.'
   /** Button in the Explain panel fetching the query plan */
   'vision.explain.plan': '쿼리 플랜 보기',
   /** Shown when the query plan could not be fetched */
@@ -860,6 +869,18 @@ export default removeUndefinedLocaleResources({
   'vision.options.perspective.more': '추가 perspective',
   /** Shown in the perspective menu when the search matches no perspective */
   'vision.options.perspective.no-matches': '일치하는 perspective 없음',
+  /**
+   * Notice in Options while the API version is too old for any perspective, so queries go out
+   * without one. The perspective is named as the perspective select names it; the required
+   * version is the first one that takes perspectives.
+   */
+  'vision.options.perspective.not-sent': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
+  /**
+   * Notice in Options while the API version is too old for release perspectives (a pinned
+   * release, scheduled drafts), so queries go out without a perspective. The required version is
+   * the first one that takes releases in a perspective.
+   */
+  'vision.options.perspective.not-sent-release': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support release perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
   /** Under the perspective menu's raw option */
   'vision.options.perspective.raw.subtitle': '초안과 버전을 포함해 저장된 그대로의 모든 문서',
   /** Placeholder of the search field at the top of the perspective menu */
@@ -1036,6 +1057,8 @@ export default removeUndefinedLocaleResources({
   'vision.params.actions': '파라미터 작업',
   /** Accessible label of the button next to the params view tabs that copies the params */
   'vision.params.copy': '파라미터 복사',
+  /** Accessible name of the params JSON editor */
+  'vision.params.editor': undefined, // 'Query params, JSON'
   /** Menu item in the params `…` menu exporting TypeScript types for the params */
   'vision.params.export-typescript': 'TypeScript 내보내기…',
   /** Tooltip of the params export menu items when the query uses no params */
@@ -1088,6 +1111,8 @@ export default removeUndefinedLocaleResources({
     '자동 다시 가져오기는 API 버전 v2021-03-25 이상이 필요합니다.',
   /** Accessible label of the button in the query editor's corner that copies the query */
   'vision.query.copy': '쿼리 복사',
+  /** Accessible name of the query editor */
+  'vision.query.editor': undefined, // 'GROQ query'
   /** Menu item opening the export query dialog */
   'vision.query.export': '쿼리 내보내기…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
@@ -1173,6 +1198,8 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.open-new-tab': '새 탭에서 열기',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
   'vision.result.edit-document': '문서 편집',
+  /** Accessible name of the read-only editor showing the result as JSON */
+  'vision.result.editor': undefined, // 'Result, JSON'
   /** Empty state of the result view */
   'vision.result.empty': '쿼리를 실행하면 결과가 여기에 표시됩니다',
   /** Menu item saving the result as a CSV file */
@@ -1223,6 +1250,14 @@ export default removeUndefinedLocaleResources({
   'vision.result.view.tree': '트리',
   /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
   'vision.saved.empty-search': '검색과 일치하는 쿼리가 없습니다',
+  /** Toast shown when a shared link names an API version that does not exist */
+  'vision.saved.link-invalid-api-version': undefined, // 'This shared link could not be opened: "{{apiVersion}}" is not a valid API version.'
+  /** Toast shown when a shared link has a parameter whose value is not valid JSON */
+  'vision.saved.link-invalid-params': undefined, // 'This shared link could not be opened: the value of the parameter "{{param}}" is not valid JSON.'
+  /** Toast shown when a shared link carries no query */
+  'vision.saved.link-missing-query': undefined, // 'This shared link could not be opened: it has no query.'
+  /** Toast shown when a shared link is not the URL of a Content Lake query */
+  'vision.saved.link-not-a-query-url': undefined, // 'This shared link could not be opened: it is not the URL of a query.'
   /** Menu item loading a shared tab into the active tab */
   'vision.saved.load-in-current-tab': '현재 탭에 불러오기',
   /** Menu item opening a shared tab in a new tab */
@@ -1395,6 +1430,8 @@ export default removeUndefinedLocaleResources({
   'vision.sidebar.shared-queries': '공유된 쿼리',
   /** Sidebar item opening the keyboard shortcuts dialog */
   'vision.sidebar.shortcuts': '키보드 단축키',
+  /** Accessible name of the read-only editor showing the content source map as JSON */
+  'vision.source-map.editor': undefined, // 'Content source map, JSON'
   /** Empty state of the content source map panel */
   'vision.source-map.empty':
     '응답에 콘텐츠 소스 맵이 없습니다. 옵션에서 "콘텐츠 소스 맵 포함"을 켜고 다시 가져오세요.',
@@ -1420,6 +1457,8 @@ export default removeUndefinedLocaleResources({
   /** Accessible label of the divider between the query editor and the params */
   'vision.split.query-params':
     '쿼리와 params 크기 조절: 드래그하거나 화살표 키를 사용하세요. Home과 End는 최소/최대 크기로 이동하고, Enter는 초기화합니다',
+  /** Accessible label of the divider between the query editor and the request details panel */
+  'vision.split.request-bottom-panel': undefined, // 'Resize the request details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
   /** Accessible label of the divider between the request and response panes */
   'vision.split.request-response':
     '요청 및 응답 패널 크기 조정: 드래그하거나 화살표 키를 사용하세요. Home과 End는 경계로 이동하고, Enter는 초기화합니다',

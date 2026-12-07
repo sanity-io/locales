@@ -304,6 +304,11 @@ export default removeUndefinedLocaleResources({
   /** Tooltip of the API version button while a selected variant forces the variants API version */
   'vision.api-version.tooltip-locked':
     '查询将针对 API 版本 {{version}} 运行,这是所选变体所需的版本。',
+  /**
+   * Tooltip of the API version button while the API version is too old for the tab's perspective,
+   * which is left off the queries; the perspective is named as the perspective select names it
+   */
+  'vision.api-version.tooltip-perspective-not-sent': undefined, // 'Queries run against API version {{version}} without the {{perspective}} perspective, which this version does not support. Select to see why in Options.'
   /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
   'vision.closed-tabs.closed-at': undefined, // 'Closed {{date}}'
   /** Menu item deleting a tab from the Restore tabs drawer for good */
@@ -376,7 +381,7 @@ export default removeUndefinedLocaleResources({
   'vision.explain.description-plan': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps.'
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
   'vision.explain.details': undefined, // 'How it runs, in detail'
-  /** Shown in the Explain panel while there is no valid query to explain */
+  /** Shown in the Explain panel while the query is empty */
   'vision.explain.empty': '编写一个查询以进行解释。',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
   'vision.explain.explain': '向我解释这个',
@@ -416,6 +421,10 @@ export default removeUndefinedLocaleResources({
   'vision.explain.insights.guide': '高性能 GROQ',
   /** Heading of the plan insights in the Explain panel */
   'vision.explain.insights.title': '亮点',
+  /** Shown in the Explain panel while there is a query but an option, the API version, is unfinished */
+  'vision.explain.invalid-options': undefined, // 'Fix the API version in Options to explain the query.'
+  /** Shown in the Explain panel while there is a query but the params are not valid */
+  'vision.explain.invalid-params': undefined, // 'Fix the errors in Params to explain the query.'
   /** Button in the Explain panel fetching the query plan */
   'vision.explain.plan': '显示查询计划',
   /** Shown when the query plan could not be fetched */
@@ -840,6 +849,18 @@ export default removeUndefinedLocaleResources({
   'vision.options.perspective.more': undefined, // 'More perspectives'
   /** Shown in the perspective menu when the search matches no perspective */
   'vision.options.perspective.no-matches': undefined, // 'No perspectives match'
+  /**
+   * Notice in Options while the API version is too old for any perspective, so queries go out
+   * without one. The perspective is named as the perspective select names it; the required
+   * version is the first one that takes perspectives.
+   */
+  'vision.options.perspective.not-sent': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
+  /**
+   * Notice in Options while the API version is too old for release perspectives (a pinned
+   * release, scheduled drafts), so queries go out without a perspective. The required version is
+   * the first one that takes releases in a perspective.
+   */
+  'vision.options.perspective.not-sent-release': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support release perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
   /** Under the perspective menu's raw option */
   'vision.options.perspective.raw.subtitle': undefined, // 'Every document as stored, drafts and versions included'
   /** Placeholder of the search field at the top of the perspective menu */
@@ -1008,6 +1029,8 @@ export default removeUndefinedLocaleResources({
   'vision.params.actions': undefined, // 'Params actions'
   /** Accessible label of the button next to the params view tabs that copies the params */
   'vision.params.copy': undefined, // 'Copy params'
+  /** Accessible name of the params JSON editor */
+  'vision.params.editor': undefined, // 'Query params, JSON'
   /** Menu item in the params `…` menu exporting TypeScript types for the params */
   'vision.params.export-typescript': undefined, // 'Export TypeScript…'
   /** Tooltip of the params export menu items when the query uses no params */
@@ -1055,6 +1078,8 @@ export default removeUndefinedLocaleResources({
   'vision.query.auto-refetch.unsupported': '自动重新获取需要 API 版本 v2021-03-25 或更高版本。',
   /** Accessible label of the button in the query editor's corner that copies the query */
   'vision.query.copy': '复制查询',
+  /** Accessible name of the query editor */
+  'vision.query.editor': undefined, // 'GROQ query'
   /** Menu item opening the export query dialog */
   'vision.query.export': '导出查询…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
@@ -1134,6 +1159,8 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.open-new-tab': undefined, // 'Open in new tab'
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
   'vision.result.edit-document': undefined, // 'Edit document'
+  /** Accessible name of the read-only editor showing the result as JSON */
+  'vision.result.editor': undefined, // 'Result, JSON'
   /** Empty state of the result view */
   'vision.result.empty': '运行查询以在此处查看结果',
   /** Menu item saving the result as a CSV file */
@@ -1184,6 +1211,14 @@ export default removeUndefinedLocaleResources({
   'vision.result.view.tree': '树形',
   /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
   'vision.saved.empty-search': '没有符合搜索条件的查询',
+  /** Toast shown when a shared link names an API version that does not exist */
+  'vision.saved.link-invalid-api-version': undefined, // 'This shared link could not be opened: "{{apiVersion}}" is not a valid API version.'
+  /** Toast shown when a shared link has a parameter whose value is not valid JSON */
+  'vision.saved.link-invalid-params': undefined, // 'This shared link could not be opened: the value of the parameter "{{param}}" is not valid JSON.'
+  /** Toast shown when a shared link carries no query */
+  'vision.saved.link-missing-query': undefined, // 'This shared link could not be opened: it has no query.'
+  /** Toast shown when a shared link is not the URL of a Content Lake query */
+  'vision.saved.link-not-a-query-url': undefined, // 'This shared link could not be opened: it is not the URL of a query.'
   /** Menu item loading a shared tab into the active tab */
   'vision.saved.load-in-current-tab': '加载到当前标签页',
   /** Menu item opening a shared tab in a new tab */
@@ -1343,6 +1378,8 @@ export default removeUndefinedLocaleResources({
   'vision.sidebar.shared-queries': '共享查询',
   /** Sidebar item opening the keyboard shortcuts dialog */
   'vision.sidebar.shortcuts': '键盘快捷键',
+  /** Accessible name of the read-only editor showing the content source map as JSON */
+  'vision.source-map.editor': undefined, // 'Content source map, JSON'
   /** Empty state of the content source map panel */
   'vision.source-map.empty':
     '响应中没有内容来源映射。请在“选项”中打开“包含内容来源映射”后重新获取。',
@@ -1365,6 +1402,8 @@ export default removeUndefinedLocaleResources({
     '调整响应详情面板大小：拖动或使用方向键；Home 和 End 可到达边界，Enter 可重置',
   /** Accessible label of the divider between the query editor and the params */
   'vision.split.query-params': undefined, // 'Resize the query and params: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  /** Accessible label of the divider between the query editor and the request details panel */
+  'vision.split.request-bottom-panel': undefined, // 'Resize the request details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
   /** Accessible label of the divider between the request and response panes */
   'vision.split.request-response':
     '调整请求和响应面板大小：拖动或使用方向键；Home 和 End 可到达边界，Enter 可重置',
