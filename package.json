@@ -70,7 +70,7 @@
     "@changesets/cli": "^3.1.0",
     "@sanity/tsconfig": "^2.2.1",
     "@types/js-yaml": "^4.0.9",
-    "dotenv": "^17.4.2",
+    "dotenv": "^18.0.10",
     "expect": "^30.5.2",
     "knip": "^6.51.1",
     "oxlint": "^1.96.0",
