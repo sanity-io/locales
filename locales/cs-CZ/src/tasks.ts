@@ -81,7 +81,7 @@ export default removeUndefinedLocaleResources({
   'empty-state.status.list.open.subscribed.text': 'Úkoly, na které jste přihlášeni, se zobrazí zde',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': 'Žádný přiřazený uživatel',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'Nepřiřazeno',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -109,9 +109,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'Změnit stav',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': 'Hotovo',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': 'K udělání',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'Odstranit cílový obsah',
   /** The text used in the target input when encountering a schema error */
@@ -121,7 +121,7 @@ export default removeUndefinedLocaleResources({
   /** The placeholder text for the title input */
   'form.input.title.placeholder': 'Název úkolu',
   /** The status error message presented when creating a task did not complete in time */
-  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
+  'form.status.error.creation-failed': 'Úkol se nepodařilo vytvořit, zkuste to prosím znovu',
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': 'Název je vyžadován',
   /** The status message upon successful creation of a task */
@@ -158,13 +158,13 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'Koncepty',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': 'Bez názvu',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'Otevřít úkoly',
   /** Title of the Tasks panel   */
   'panel.title': 'Úkoly',
   /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
-  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
+  'panel.unavailable.text': 'Úkoly jsou momentálně nedostupné. Zkuste to znovu později.',
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': 'Přiřazeno',
