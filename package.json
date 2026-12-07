@@ -42,10 +42,10 @@
     "verify:maintainers": "tsx src/cli/verifyMaintainers"
   },
   "dependencies": {
-    "@babel/generator": "^7.29.17",
-    "@babel/parser": "^7.29.17",
-    "@babel/traverse": "^7.29.17",
-    "@babel/types": "^7.29.17",
+    "@babel/generator": "^8.1.5",
+    "@babel/parser": "^8.1.5",
+    "@babel/traverse": "^8.1.5",
+    "@babel/types": "^8.1.5",
     "@sanity/pkg-utils": "^14.3.5",
     "@sanity/vision": "catalog:",
     "@types/babel__generator": "^7.27.0",
