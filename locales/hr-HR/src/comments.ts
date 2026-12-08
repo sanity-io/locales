@@ -82,7 +82,7 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'Došlo je do pogreške prilikom učitavanja komentara',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text': 'Komentari trenutačno nisu dostupni. Pokušajte ponovno kasnije.',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': 'Idi na polje {{field}}',
