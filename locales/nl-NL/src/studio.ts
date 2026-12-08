@@ -1958,7 +1958,9 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2363,10 +2365,18 @@ export default removeUndefinedLocaleResources({
     "De geselecteerde tijdzone zal veranderen hoe data wordt weergegeven in schema's.",
   'time-zone.local-time': 'lokale tijd',
   'time-zone.time-zone': 'Tijdzone',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-content-releases':
     'Releases worden weergegeven in {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     '<em>{{title}}</em> wordt weergegeven in {{alternativeName}} GMT{{offset}}',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     "Schema's worden weergegeven in {{alternativeName}} GMT{{offset}}",
 

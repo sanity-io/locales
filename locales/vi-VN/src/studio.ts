@@ -1855,7 +1855,9 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2222,10 +2224,18 @@ export default removeUndefinedLocaleResources({
     'Múi giờ được chọn sẽ thay đổi cách ngày tháng được biểu diễn trong các lịch trình.',
   'time-zone.local-time': 'giờ địa phương',
   'time-zone.time-zone': 'Múi giờ',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-content-releases':
     'Hiển thị các bản phát hành trong {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Hiển thị <em>{{title}}</em> trong {{alternativeName}} GMT{{offset}}',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Hiển thị các lịch trình trong {{alternativeName}} GMT{{offset}}',
 

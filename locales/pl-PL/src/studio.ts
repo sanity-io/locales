@@ -1864,7 +1864,9 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2257,10 +2259,18 @@ export default removeUndefinedLocaleResources({
     'Wybrana strefa czasowa zmieni sposób wyświetlania dat w harmonogramach.',
   'time-zone.local-time': 'czas lokalny',
   'time-zone.time-zone': 'Strefa czasowa',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-content-releases':
     'Wyświetlanie wydań w {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Wyświetlanie <em>{{title}}</em> w {{alternativeName}} GMT{{offset}}',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Wyświetlanie harmonogramów w {{alternativeName}} GMT{{offset}}',
 
