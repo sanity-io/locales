@@ -82,7 +82,7 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'Eitthvað fór úrskeiðis við að hlaða inn athugasemdum',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text': 'Athugasemdir eru ekki tiltækar núna. Reyndu aftur síðar.',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': 'Farðu í {{field}} reit',
