@@ -353,8 +353,12 @@ export default removeUndefinedLocaleResources({
     'Błąd wartości: Wartość jest typu "<code>{{actualType}}</code>", oczekiwano "<code>{{expectedType}}</code>"',
   /** File diff: Fallback title for the meta info section when there is no original filename to use  */
   'changes.file.meta-info-fallback-title': 'Bez tytułu',
+  /** The base-variant mark's tooltip, before the chips naming the base variant and the compared version: "Differs from [Default] [Draft]" */
+  'changes.from-base-variant.differs-from': undefined, // 'Differs from'
   /** The label displayed to indicate a document's value is different to its base variant. */
   'changes.from-base-variant.label': 'Zmieniono w stosunku do wariantu bazowego',
+  /** In the comparison view, the field mark's tooltip chip naming the version the field is compared with: "Differs from [Reference]" */
+  'changes.from-reference.reference': undefined, // 'Reference'
   /** Image diff: Text shown in tooltip when hovering hotspot that has changed in diff view */
   'changes.image.crop-changed': 'Zmieniono kadrowanie',
   /** Image diff: Text shown if the previous image asset was deleted (shouldn't theoretically happen) */

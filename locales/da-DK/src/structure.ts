@@ -405,11 +405,25 @@ export default removeUndefinedLocaleResources({
   /** The error message shown when document versions or variants failed to load */
   'compare-version.error.loadVersions.title': 'Kunne ikke indlæse versioner',
 
+  /** The title used when comparing versions of a document, with Content Variants on */
+  'compare-versions.comparison-view.title': undefined, // 'Comparison view'
+  /** The next side of Compare versions before a version is picked to compare with */
+  'compare-versions.empty.description': undefined, // 'Pick a version above to compare with'
   /** The text for the tooltip when the "Compare versions" action for a document is disabled */
   'compare-versions.menu-item.disabled-reason':
     'Der er ingen andre versioner af dette dokument at sammenligne med.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': 'Sammenlign versioner',
+  /** A side of Compare versions whose version no longer exists */
+  'compare-versions.missing-version': undefined, // 'This version no longer exists. Pick another one above.'
+  /** A side's picker in Compare versions when the URL names a version that does not exist */
+  'compare-versions.picker.missing': undefined, // 'Missing version'
+  /** The next side's picker in Compare versions before a version is picked */
+  'compare-versions.picker.placeholder': undefined, // 'Pick a version'
+  /** The label before the right side's picker in Compare versions: the version whose changes are marked */
+  'compare-versions.side.compared': undefined, // 'Comparing with'
+  /** The label before the left side's picker in Compare versions: the version the other side is compared against */
+  'compare-versions.side.reference': undefined, // 'Reference'
   /** The string used to label draft documents */
   'compare-versions.status.draft': 'Kladde',
   /** The string used to label published documents */

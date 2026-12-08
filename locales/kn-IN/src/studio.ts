@@ -365,8 +365,12 @@ export default removeUndefinedLocaleResources({
     'ಮೌಲ್ಯ ದೋಷ: ಮೌಲ್ಯವು "<code>{{actualType}}</code>" ಪ್ರಕಾರದಲ್ಲಿದೆ, "<code>{{expectedType}}</code>" ಪ್ರಕಾರದಲ್ಲಿರಬೇಕಿತ್ತು',
   /** File diff: Fallback title for the meta info section when there is no original filename to use  */
   'changes.file.meta-info-fallback-title': 'ಶೀರ್ಷಿಕೆ ಇಲ್ಲದ',
+  /** The base-variant mark's tooltip, before the chips naming the base variant and the compared version: "Differs from [Default] [Draft]" */
+  'changes.from-base-variant.differs-from': undefined, // 'Differs from'
   /** The label displayed to indicate a document's value is different to its base variant. */
   'changes.from-base-variant.label': 'ಮೂಲ ವೇರಿಯಂಟ್‌ನಿಂದ ಬದಲಾಗಿದೆ',
+  /** In the comparison view, the field mark's tooltip chip naming the version the field is compared with: "Differs from [Reference]" */
+  'changes.from-reference.reference': undefined, // 'Reference'
   /** Image diff: Text shown in tooltip when hovering hotspot that has changed in diff view */
   'changes.image.crop-changed': 'ಕ್ರಾಪ್ ಬದಲಾಗಿದೆ',
   /** Image diff: Text shown if the previous image asset was deleted (shouldn't theoretically happen) */
