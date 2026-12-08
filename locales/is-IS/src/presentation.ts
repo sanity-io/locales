@@ -11,7 +11,7 @@ export default removeUndefinedLocaleResources({
   'channel.status_reconnecting': 'Endurtengjast',
 
   /** The text shown in the breadcrumb for a document without a title */
-  'document-breadcrumb.untitled.text': undefined, // 'Untitled'
+  'document-breadcrumb.untitled.text': 'Án titils',
 
   /** The title shown above the document list */
   'document-list-pane.document-list.title': 'Skjöl á þessari síðu',
@@ -66,19 +66,21 @@ export default removeUndefinedLocaleResources({
   /** The text shown on the button for dismissing the error overlay after a timeout */
   'preview-frame.continue-button.text': 'Halda áfram engu að síður',
   /** The `aria-label` for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.aria-label': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.aria-label': 'Víxla skjalaspjaldi',
   /** The tooltip text for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.tooltip': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.tooltip': 'Víxla skjalaspjaldi',
   /** The label for the loader's connection status */
   'preview-frame.loader.connection-status.label': 'Tengiststaða hleðslutækis',
   /** The text shown on the button that dismisses the missing permissions card and shows the preview without draft content */
-  'preview-frame.missing-permissions.continue-button.text': undefined, // 'Continue without drafts'
+  'preview-frame.missing-permissions.continue-button.text': 'Halda áfram án uppkasta',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.description': undefined, // 'You don\'t have permission to open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description':
+    'Þú hefur ekki heimild til að opna forskoðunina með uppkastsefni. Biddu stjórnanda verkefnisins um hlutverk sem getur breytt skjölum, eða um að deila þessari forskoðun.',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off. `roles` is a list of the user's role titles */
-  'preview-frame.missing-permissions.description_roles': undefined, // 'Your role ({{roles}}) can\'t open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description_roles':
+    'Hlutverk þitt ({{roles}}) getur ekki opnað forskoðunina með uppkastsefni. Biddu stjórnanda verkefnisins um hlutverk sem getur breytt skjölum, eða um að deila þessari forskoðun.',
   /** The title of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.title': undefined, // 'You don\'t have access to the preview'
+  'preview-frame.missing-permissions.title': 'Þú hefur ekki aðgang að forskoðuninni',
   /** The `aria-label` for the navigator toggle button */
   'preview-frame.navigator.toggle-button.aria-label': 'Kveikja/slökkva á yfirliti',
   /** The tooltip text for the navigator toggle button */
