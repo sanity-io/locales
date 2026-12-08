@@ -46,11 +46,11 @@ export default removeUndefinedLocaleResources({
   'number.non-integer': 'Ha de ser un nombre enter',
 
   /** Asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted': undefined, // 'File type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted': 'El tipus de fitxer "{{mimeType}}" no s\'accepta',
   /** File asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_file': undefined, // 'File type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted_file': 'El tipus de fitxer "{{mimeType}}" no s\'accepta',
   /** Image asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_image': undefined, // 'Image type "{{mimeType}}" is not accepted'
+  'object.asset-not-accepted_image': 'El tipus d\'imatge "{{mimeType}}" no s\'accepta',
   /** Object is missing a reference to an asset document in its `asset` field */
   'object.asset-required': 'Es requereix un actiu',
   /** Object is missing a reference to a file asset document in its `asset` field */
@@ -67,7 +67,8 @@ export default removeUndefinedLocaleResources({
   /** Object references a document which is not published */
   'object.reference-not-published': 'El document referenciat ha de ser publicat',
   /** Reference target type is not among the types declared by the reference field */
-  'object.reference-target-type-mismatch': undefined, // 'Referenced document has type "{{actualType}}"; expected one of: {{allowedTypes}}'
+  'object.reference-target-type-mismatch':
+    'El document referenciat és del tipus "{{actualType}}"; s\'esperava un d\'aquests: {{allowedTypes}}',
 
   /** Accessibility label for closing the validation panel */
   'panel.close-button-aria-label': 'Tanca la validació',
