@@ -185,9 +185,10 @@ export default removeUndefinedLocaleResources({
   'banners.published-release.description':
     'Prohlížíte dokument pouze pro čtení, který byl publikován jako součást <VersionBadge>{{title}}</VersionBadge>. Nelze ho upravit',
   /** Action that switches from the published perspective to drafts */
-  'banners.published.see-draft.action': undefined, // 'View draft'
+  'banners.published.see-draft.action': 'Zobrazit koncept',
   /** Banner shown for non-live-edit documents with a published sibling in the published perspective */
-  'banners.published.see-draft.text': undefined, // 'This is a published document. Switch to drafts to edit it.'
+  'banners.published.see-draft.text':
+    'Toto je publikovaný dokument. Chcete-li jej upravit, přepněte na koncepty.',
   /** The text for the reload button */
   'banners.reference-changed-banner.reason-changed.reload-button.text': 'Znovu načíst referenci',
   /** The text for the reference change banner if the reason is that the reference has been changed */
@@ -210,12 +211,12 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': 'Chyba při přidávání dokumentu do release',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': undefined, // 'bundle'
+  'banners.release.lead.bundle': 'balíček',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': undefined, // 'release'
+  'banners.release.lead.release': 'release',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Dokument existuje pouze ve',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -239,9 +240,11 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document is not in the current global release */
   'banners.release.not-in-release': 'Není ve vydání <VersionBadge>{{title}}</VersionBadge>.',
   /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
-  'banners.release.not-in-release-scheduled': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge>.'
+  'banners.release.not-in-release-scheduled':
+    'Tento dokument není v <VersionBadge>{{title}}</VersionBadge>.',
   /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
-  'banners.release.not-in-release-yet': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge> yet.'
+  'banners.release.not-in-release-yet':
+    'Tento dokument zatím není v <VersionBadge>{{title}}</VersionBadge>.',
   /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
   'banners.release.waiting.description':
     'Vyčkejte prosím, než bude dokument přidán do release. Nemělo by to trvat déle než několik sekund.',
@@ -262,11 +265,11 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Vytvořit variantu',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': undefined, // 'Back to Default'
+  'banners.variant.action.back-to-default': 'Zpět na výchozí',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': undefined, // 'Open release'
+  'banners.variant.action.open-release': 'Otevřít release',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
-  'banners.variant.action.switch-to-drafts': undefined, // 'Switch to Drafts'
+  'banners.variant.action.switch-to-drafts': 'Přepnout na koncepty',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
    * @deprecated no longer in use
@@ -274,7 +277,7 @@ export default removeUndefinedLocaleResources({
   'banners.variant.definition-not-found':
     'Vybraná varianta <VariantName>{{name}}</VariantName> nebyla nalezena.',
   /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
-  'banners.variant.definition-not-found-unknown': undefined, // 'The selected variant no longer exists.'
+  'banners.variant.definition-not-found-unknown': 'Vybraná varianta již neexistuje.',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description':
     'Při přidávání dokumentu do varianty došlo k chybě: {{message}}',
@@ -284,9 +287,9 @@ export default removeUndefinedLocaleResources({
    * Added after the variant banner's sentence while the document inventory is open: the banner
    * drops its own Create variant action and points to the inventory's instead
    */
-  'banners.variant.finish-in-document-inventory': undefined, // 'Finish creating it in the document inventory.'
+  'banners.variant.finish-in-document-inventory': 'Dokončete její vytvoření v inventáři dokumentů.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
-  'banners.variant.lead.variant': undefined, // 'variant'
+  'banners.variant.lead.variant': 'varianta',
   /**
    * The text for the banner that appears when a document is not in the selected variant
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
@@ -298,28 +301,38 @@ export default removeUndefinedLocaleResources({
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
    */
-  'banners.variant.not-in-variant-drafts': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-drafts':
+    'Tento dokument zatím nemá koncept pro <VariantBadge>{{variantTitle}}</VariantBadge>. Vytvořte jej a začněte upravovat.',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
-  'banners.variant.not-in-variant-locked-release': undefined, // 'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.'
+  'banners.variant.not-in-variant-locked-release':
+    'Naplánovaný <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> je uzamčen. Zrušte jeho naplánování, abyste mohli přidat verzi pro <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
-  'banners.variant.not-in-variant-published': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-published':
+    'Tento dokument zatím nemá publikovanou verzi pro <VariantBadge>{{variantTitle}}</VariantBadge>. Vytvořte ji a začněte upravovat.',
   /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
-  'banners.variant.not-in-variant-published-create-in-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.'
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    'Tento dokument zatím nemá publikovanou verzi pro <VariantBadge>{{variantTitle}}</VariantBadge>. Vytvořte ji v <DraftsBadge>{{draftsTitle}}</DraftsBadge> a začněte upravovat.',
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
-  'banners.variant.not-in-variant-published-switch-to-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.'
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    'Tento dokument zatím nemá publikovanou verzi pro <VariantBadge>{{variantTitle}}</VariantBadge>. Jeho koncept je v <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the pointer to the
    * document inventory while the inventory is open
    */
-  'banners.variant.statement.no-draft': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-draft':
+    'Tento dokument zatím nemá koncept pro <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner's sentence in Published without its instruction, followed by the pointer to the document inventory while the inventory is open */
-  'banners.variant.statement.no-published-version': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-published-version':
+    'Tento dokument zatím nemá publikovanou verzi pro <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in an open release (at a time, not yet scheduled): its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version':
+    'Tento dokument zatím nemá verzi pro <VariantBadge>{{variantTitle}}</VariantBadge> v <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner in an ASAP release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-asap':
+    'Tento dokument zatím nemá verzi pro <VariantBadge>{{variantTitle}}</VariantBadge> v release ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner in an undecided release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-undecided':
+    'Tento dokument zatím nemá verzi pro <VariantBadge>{{variantTitle}}</VariantBadge> v nerozhodnutém <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'Chvíli strpení, dokument se přidává do varianty. Nemělo by to trvat déle než několik sekund.',
@@ -404,24 +417,24 @@ export default removeUndefinedLocaleResources({
   'compare-version.error.loadVersions.title': 'Načtení verzí se nezdařilo',
 
   /** The title used when comparing versions of a document, with Content Variants on */
-  'compare-versions.comparison-view.title': undefined, // 'Comparison view'
+  'compare-versions.comparison-view.title': 'Zobrazení porovnání',
   /** The next side of Compare versions before a version is picked to compare with */
-  'compare-versions.empty.description': undefined, // 'Pick a version above to compare with'
+  'compare-versions.empty.description': 'Vyberte výše verzi, se kterou chcete porovnávat',
   /** The text for the tooltip when the "Compare versions" action for a document is disabled */
   'compare-versions.menu-item.disabled-reason':
     'Neexistují žádné další verze tohoto dokumentu ke srovnání.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': 'Porovnat verze',
   /** A side of Compare versions whose version no longer exists */
-  'compare-versions.missing-version': undefined, // 'This version no longer exists. Pick another one above.'
+  'compare-versions.missing-version': 'Tato verze již neexistuje. Vyberte výše jinou.',
   /** A side's picker in Compare versions when the URL names a version that does not exist */
-  'compare-versions.picker.missing': undefined, // 'Missing version'
+  'compare-versions.picker.missing': 'Chybějící verze',
   /** The next side's picker in Compare versions before a version is picked */
-  'compare-versions.picker.placeholder': undefined, // 'Pick a version'
+  'compare-versions.picker.placeholder': 'Vyberte verzi',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
-  'compare-versions.side.compared': undefined, // 'Comparing with'
+  'compare-versions.side.compared': 'Porovnáno s',
   /** The label before the left side's picker in Compare versions: the version the other side is compared against */
-  'compare-versions.side.reference': undefined, // 'Reference'
+  'compare-versions.side.reference': 'Reference',
   /** The string used to label draft documents */
   'compare-versions.status.draft': 'Koncept',
   /** The string used to label published documents */
@@ -566,68 +579,70 @@ export default removeUndefinedLocaleResources({
   'document-inspector.view-mode.raw-json': 'Surový JSON',
 
   /** Placeholder of the filter input in the variants and releases menus of the document header */
-  'document-panel-navigation.filter-placeholder': undefined, // 'Find'
+  'document-panel-navigation.filter-placeholder': 'Najít',
   /** Label of the releases menu trigger in the document header when no release is selected */
-  'document-panel-navigation.releases.button.text': undefined, // 'Releases'
+  'document-panel-navigation.releases.button.text': 'Vydání',
   /** Placeholder of the search field in the releases menu of the document header */
-  'document-panel-navigation.releases.filter-placeholder': undefined, // 'Search releases…'
+  'document-panel-navigation.releases.filter-placeholder': 'Hledat vydání…',
   /** A scheduled release in the releases menu of the document header: its title and publish date */
-  'document-panel-navigation.releases.item.title-with-date': undefined, // '{{title}} · {{date}}'
+  'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
   /** Section header listing the releases the document can be added to, when it is in none yet */
-  'document-panel-navigation.releases.section.add-to': undefined, // 'Add this document to'
+  'document-panel-navigation.releases.section.add-to': 'Přidat tento dokument do',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
-  'document-panel-navigation.releases.section.add-to-more': undefined, // 'Add to more releases'
+  'document-panel-navigation.releases.section.add-to-more': 'Přidat do dalších vydání',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_one': undefined, // 'In {{count}} release'
+  'document-panel-navigation.releases.section.in-releases_one': 'V {{count}} vydání',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_other': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_other': 'Ve {{count}} vydáních',
   /**
    * Tooltip on the "In 0 releases" section header of the releases menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.no-releases-tooltip': undefined, // 'This document isn\'t in any release yet. Pick one below to add it.'
+  'document-panel-navigation.releases.section.no-releases-tooltip':
+    'Tento dokument zatím není v žádném vydání. Vyberte níže vydání, do kterého ho přidáte.',
   /**
    * Section header listing the releases the document has no version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.other': undefined, // 'Other releases'
+  'document-panel-navigation.releases.section.other': 'Další vydání',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
-  'document-panel-navigation.scheduled-drafts.button.text': undefined, // 'Scheduled drafts'
+  'document-panel-navigation.scheduled-drafts.button.text': 'Naplánované koncepty',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
-  'document-panel-navigation.scheduled-drafts.filter-placeholder': undefined, // 'Search scheduled drafts…'
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Hledat naplánované koncepty…',
   /** Section header listing the dates the scheduled drafts of the document go out */
-  'document-panel-navigation.scheduled-drafts.section.scheduled-for': undefined, // 'Scheduled for'
+  'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Naplánováno na',
   /** Label of the variants menu trigger in the document header when no variant is selected */
-  'document-panel-navigation.variants.button.text': undefined, // 'Variants'
+  'document-panel-navigation.variants.button.text': 'Varianty',
   /** Placeholder of the search field in the variants menu of the document header */
-  'document-panel-navigation.variants.filter-placeholder': undefined, // 'Search variant definitions…'
+  'document-panel-navigation.variants.filter-placeholder': 'Hledat definice variant…',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_one': undefined, // 'Has {{count}} variant'
+  'document-panel-navigation.variants.section.has-variants_one': 'Má {{count}} variantu',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_other': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_other': 'Má {{count}} variant',
   /**
    * Tooltip on the "Has no variants" section header of the variants menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.no-variants-tooltip': undefined, // 'This document doesn\'t have any variants yet. Pick one below to create a variant'
+  'document-panel-navigation.variants.section.no-variants-tooltip':
+    'Tento dokument zatím nemá žádné varianty. Vyberte níže variantu, kterou vytvoříte.',
   /** Section header listing the variants the document has no version in */
-  'document-panel-navigation.variants.section.other': undefined, // 'Other variants'
+  'document-panel-navigation.variants.section.other': 'Další varianty',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_one': undefined, // '{{count}} version: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_one': '{{count}} verze: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_other': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_other': '{{count}} verzí: {{bundles}}',
 
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'Tento formulář je skrytý',
@@ -661,9 +676,9 @@ export default removeUndefinedLocaleResources({
   /** The description for the document unfavorite action */
   'document.favorites.remove-from-favorites': 'Odebrat z oblíbených',
   /** Details about a singleton document */
-  'document.singleton.details': undefined, // 'This is a singleton document with id "{{documentGroupId}}"'
+  'document.singleton.details': 'Toto je singleton dokument s ID „{{documentGroupId}}“',
   /** The label describing singleton documents */
-  'document.singleton.label': undefined, // 'Singleton'
+  'document.singleton.label': 'Singleton',
 
   /** The description for the events inspector when we can't load the document so we default to compare with published */
   'events.compare-with-published.description':
@@ -875,7 +890,7 @@ export default removeUndefinedLocaleResources({
   /** Default message shown while resolving the structure definition for an asynchronous node */
   'panes.resolving.default-message': 'Načítání…',
   /** Message shown in place of the structure while a document opened from a link is being found in it */
-  'panes.resolving.finding-document-message': undefined, // 'Finding the document in the structure…'
+  'panes.resolving.finding-document-message': 'Hledání dokumentu ve struktuře…',
   /** Message shown while resolving the structure definition for an asynchronous node and it is taking a while (more than 5s) */
   'panes.resolving.slow-resolve-message': 'Stále se načítá…',
   /** The text to display when type is missing */
