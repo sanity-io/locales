@@ -82,7 +82,8 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'Beim Laden der Kommentare ist ein Fehler aufgetreten',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text':
+    'Kommentare sind derzeit nicht verfügbar. Versuchen Sie es später erneut.',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': 'Zum {{field}} Feld gehen',
