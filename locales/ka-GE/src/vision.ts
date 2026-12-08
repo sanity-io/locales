@@ -254,1166 +254,1295 @@ export default removeUndefinedLocaleResources({
   'settings.perspectives.title': 'Perspectives',
 
   /** Tooltip and accessible label of the `…` buttons that open a menu of more actions */
-  'vision.actions.more': undefined, // 'More actions'
+  'vision.actions.more': 'მეტი მოქმედება',
   /** Tooltip line of every control that calls Sanity Agent Actions, which bills AI credits */
-  'vision.agent-actions.credits': undefined, // 'Uses one AI credit per request'
+  'vision.agent-actions.credits': 'თითო მოთხოვნაზე იხარჯება ერთი AI კრედიტი',
   /** Under an Agent Actions control: the organization's AI credits balance this month */
-  'vision.ai-credits.balance': undefined, // '{{balance}} of {{quota}} AI credits left this month.'
+  'vision.ai-credits.balance': 'ამ თვეში დარჩა {{balance}} AI კრედიტი {{quota}}-დან.',
   /** Under an Agent Actions control: the credits used beyond the plan's monthly quota */
-  'vision.ai-credits.deficit': undefined, // '{{used}} AI credits used this month, {{deficit}} more than the {{quota}} included.'
+  'vision.ai-credits.deficit':
+    'ამ თვეში გამოყენებულია {{used}} AI კრედიტი, რაც {{deficit}}-ით აღემატება შეტანილ {{quota}}-ს.',
   /** Body of the out-of-credits card, with the credits used and the plan's monthly quota */
-  'vision.ai-credits.limit.description': undefined, // 'Your organization has used {{used}} of its {{quota}} AI credits this month, so Sanity Agent Actions are paused until next month or until its spending limit is raised.'
+  'vision.ai-credits.limit.description':
+    'თქვენმა ორგანიზაციამ ამ თვეში გამოიყენა {{used}} AI კრედიტი {{quota}}-დან, ამიტომ Sanity Agent Actions შეჩერებულია მომდევნო თვემდე ან ხარჯვის ლიმიტის გაზრდამდე.',
   /** Body of the out-of-credits card when the usage and the quota are unknown */
-  'vision.ai-credits.limit.description-unknown': undefined, // 'Your organization has reached its AI credits spending limit, so Sanity Agent Actions are paused until next month or until the limit is raised.'
+  'vision.ai-credits.limit.description-unknown':
+    'თქვენმა ორგანიზაციამ AI კრედიტების ხარჯვის ლიმიტს მიაღწია, ამიტომ Sanity Agent Actions შეჩერებულია მომდევნო თვემდე ან ლიმიტის გაზრდამდე.',
   /** Body of the out-of-credits card where a bigger plan comes with more credits */
-  'vision.ai-credits.limit.description-upgrade': undefined, // 'Your organization has used {{used}} of the {{quota}} AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade':
+    'თქვენმა ორგანიზაციამ ამ თვეში გამოიყენა {{used}} AI კრედიტი პაკეტში შემავალი {{quota}}-დან, ამიტომ Sanity Agent Actions შეჩერებულია მომდევნო თვემდე ან პაკეტის გაუმჯობესებამდე.',
   /** Body of the out-of-credits card where a bigger plan comes with more credits, when the usage and the quota are unknown */
-  'vision.ai-credits.limit.description-upgrade-unknown': undefined, // 'Your organization has used all the AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade-unknown':
+    'თქვენმა ორგანიზაციამ ამ თვეში გამოიყენა პაკეტში შემავალი ყველა AI კრედიტი, ამიტომ Sanity Agent Actions შეჩერებულია მომდევნო თვემდე ან პაკეტის გაუმჯობესებამდე.',
   /** Link in the out-of-credits card to the documentation of AI credits */
-  'vision.ai-credits.limit.learn-more': undefined, // 'How AI credits work'
+  'vision.ai-credits.limit.learn-more': 'როგორ მუშაობს AI კრედიტები',
   /** Button in the out-of-credits card leading to the organization's spending limits in Manage */
-  'vision.ai-credits.limit.manage': undefined, // 'Manage AI credits'
+  'vision.ai-credits.limit.manage': 'AI კრედიტების მართვა',
   /** Title of the card shown where the organization is out of AI credits */
-  'vision.ai-credits.limit.title': undefined, // 'Out of AI credits'
+  'vision.ai-credits.limit.title': 'AI კრედიტები ამოიწურა',
   /** Button in the out-of-credits card opening the upsell dialog for a plan with more AI credits */
-  'vision.ai-credits.limit.upgrade': undefined, // 'Upgrade plan'
+  'vision.ai-credits.limit.upgrade': 'პაკეტის გაუმჯობესება',
   /** Link after the AI credits note, to the organization's AI usage in Manage */
-  'vision.ai-credits.usage': undefined, // 'AI usage'
+  'vision.ai-credits.usage': 'AI-ის გამოყენება',
   /** Under an Agent Actions control: the credits used, on a plan without a quota */
-  'vision.ai-credits.used': undefined, // '{{used}} AI credits used this month.'
+  'vision.ai-credits.used': 'ამ თვეში გამოყენებულია {{used}} AI კრედიტი.',
   /** Button in the request column's action bar naming the API version requests go out with */
-  'vision.api-version.button': undefined, // 'API {{version}}'
+  'vision.api-version.button': 'API {{version}}',
   /** The API version button while queries go through the API CDN */
-  'vision.api-version.button-cdn': undefined, // 'API CDN {{version}}'
+  'vision.api-version.button-cdn': 'API CDN {{version}}',
   /** The API version button while the "Other" API version input holds an unfinished version */
-  'vision.api-version.button-invalid': undefined, // 'Unfinished API version'
+  'vision.api-version.button-invalid': 'დაუსრულებელი API ვერსია',
   /** Tooltip of the API version button */
-  'vision.api-version.tooltip': undefined, // 'Queries run against API version {{version}}. Select to change it in Options.'
+  'vision.api-version.tooltip':
+    'მოთხოვნები სრულდება API ვერსიაზე {{version}}. შესაცვლელად აირჩიეთ პარამეტრებში.',
   /** Tooltip of the API version button while queries go through the API CDN */
-  'vision.api-version.tooltip-cdn': undefined, // 'Queries run against the API CDN with API version {{version}}. Select to change it in Options.'
+  'vision.api-version.tooltip-cdn':
+    'მოთხოვნები სრულდება API CDN-ზე API ვერსიით {{version}}. შესაცვლელად აირჩიეთ პარამეტრებში.',
   /**
    * Tooltip of the API version button while the API CDN is asked for but the perspective, as the
    * perspective select names it, keeps queries on the API
    */
-  'vision.api-version.tooltip-cdn-blocked': undefined, // 'Queries run against the API with API version {{version}}, not the API CDN: it does not serve the {{perspective}} perspective. Select to change it in Options.'
+  'vision.api-version.tooltip-cdn-blocked':
+    'მოთხოვნები სრულდება API-ზე API ვერსიით {{version}}, და არა API CDN-ზე: ის არ ემსახურება {{perspective}} perspective-ს. შესაცვლელად აირჩიეთ პარამეტრებში.',
   /** Tooltip of the API version button while the "Other" input holds an unfinished version */
-  'vision.api-version.tooltip-invalid': undefined, // 'The API version in Options is unfinished, so nothing can be fetched until it is complete.'
+  'vision.api-version.tooltip-invalid':
+    'პარამეტრებში API ვერსია დაუსრულებელია, ამიტომ მისი დასრულებამდე არაფრის მიღება შეიძლება.',
   /** Tooltip of the API version button while a selected variant forces the variants API version */
-  'vision.api-version.tooltip-locked': undefined, // 'Queries run against API version {{version}}, which the selected variant needs.'
+  'vision.api-version.tooltip-locked':
+    'მოთხოვნები სრულდება API ვერსიაზე {{version}}, რომელიც არჩეულ ვარიანტს სჭირდება.',
   /**
    * Tooltip of the API version button while the API version is too old for the tab's perspective,
    * which is left off the queries; the perspective is named as the perspective select names it
    */
-  'vision.api-version.tooltip-perspective-not-sent': undefined, // 'Queries run against API version {{version}} without the {{perspective}} perspective, which this version does not support. Select to see why in Options.'
+  'vision.api-version.tooltip-perspective-not-sent':
+    'მოთხოვნები სრულდება API ვერსიაზე {{version}} {{perspective}} perspective-ის გარეშე, რადგან ეს ვერსია მას არ უჭერს მხარს. მიზეზის სანახავად აირჩიეთ პარამეტრებში.',
   /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
-  'vision.closed-tabs.closed-at': undefined, // 'Closed {{date}}'
+  'vision.closed-tabs.closed-at': 'დაიხურა {{date}}',
   /** Menu item deleting a tab from the Restore tabs drawer for good */
-  'vision.closed-tabs.delete': undefined, // 'Delete permanently'
+  'vision.closed-tabs.delete': 'სამუდამოდ წაშლა',
   /** Empty state of the Restore tabs drawer */
-  'vision.closed-tabs.empty': undefined, // 'No closed tabs. Tabs you close are kept here for 30 days.'
+  'vision.closed-tabs.empty':
+    'დახურული ჩანართები არ არის. თქვენ მიერ დახურული ჩანართები აქ 30 დღის განმავლობაში ინახება.',
   /** Menu item reopening a tab from the Restore tabs drawer */
-  'vision.closed-tabs.restore': undefined, // 'Restore tab'
+  'vision.closed-tabs.restore': 'ჩანართის აღდგენა',
   /** Copy button of a pane header, for a moment after it copied */
-  'vision.copied': undefined, // 'Copied'
+  'vision.copied': 'დაკოპირდა',
   /** Label of the document after the change in the Delta panel */
-  'vision.delta.after': undefined, // 'After'
+  'vision.delta.after': 'შემდეგ',
   /** Label of the document before the change in the Delta panel */
-  'vision.delta.before': undefined, // 'Before'
+  'vision.delta.before': 'მანამდე',
   /** What the Delta panel does */
-  'vision.delta.description': undefined, // 'Runs the query in delta mode, as GROQ-powered webhooks, listeners and Sanity Functions do: before() and after() are a document before and after a change, @ is the document after it, and delta::changedAny() compares them. It runs in the browser with groq-js. An empty side means no document: the change creates or deletes it.'
+  'vision.delta.description':
+    'აწარმოებს მოთხოვნას delta რეჟიმში, ისევე როგორც GROQ-ზე დაფუძნებული webhook-ები, მსმენელები და Sanity Functions: before() და after() არის დოკუმენტი ცვლილებამდე და მის შემდეგ, @ არის დოკუმენტი ცვლილების შემდეგ, ხოლო delta::changedAny() ადარებს მათ. ის სრულდება ბრაუზერში groq-js-ით. ცარიელი მხარე ნიშნავს დოკუმენტის არარსებობას: ცვლილება მას ქმნის ან შლის.',
   /** Label of the document ID field in the Delta panel */
-  'vision.delta.document-id': undefined, // 'Document ID'
+  'vision.delta.document-id': 'დოკუმენტის ID',
   /** Shown when there is a query but no documents to compare */
-  'vision.delta.empty': undefined, // 'Load a document’s history, or write the documents into Before and After.'
+  'vision.delta.empty':
+    'ჩატვირთეთ დოკუმენტის ისტორია ან ჩაწერეთ დოკუმენტები „მანამდე“ და „შემდეგ“ ველებში.',
   /** Shown when the query fails in delta mode */
-  'vision.delta.failed': undefined, // 'The query could not be run in delta mode: {{message}}'
+  'vision.delta.failed': 'მოთხოვნის delta რეჟიმში გაშვება ვერ მოხერხდა: {{message}}',
   /** Shown when the After document is not valid JSON */
-  'vision.delta.invalid-after': undefined, // 'After is not valid JSON: {{message}}'
+  'vision.delta.invalid-after': '„შემდეგ“ არ არის სწორი JSON: {{message}}',
   /** Shown when the Before document is not valid JSON */
-  'vision.delta.invalid-before': undefined, // 'Before is not valid JSON: {{message}}'
+  'vision.delta.invalid-before': '„მანამდე“ არ არის სწორი JSON: {{message}}',
   /** Button loading the document's revisions from the History API */
-  'vision.delta.load': undefined, // 'Load history'
+  'vision.delta.load': 'ისტორიის ჩატვირთვა',
   /** Shown when the history could not be loaded */
-  'vision.delta.load-failed': undefined, // 'The history could not be loaded: {{message}}'
+  'vision.delta.load-failed': 'ისტორიის ჩატვირთვა ვერ მოხერხდა: {{message}}',
   /** A delta filter that is true for the change */
-  'vision.delta.matches': undefined, // 'Matches: a webhook or function with this filter runs for this change.'
+  'vision.delta.matches':
+    'ემთხვევა: ამ ფილტრის მქონე webhook ან ფუნქცია ამ ცვლილებისთვის გაეშვება.',
   /** A delta filter that is false for the change */
-  'vision.delta.no-match': undefined, // 'Does not match: a webhook or function with this filter does not run for this change.'
+  'vision.delta.no-match':
+    'არ ემთხვევა: ამ ფილტრის მქონე webhook ან ფუნქცია ამ ცვლილებისთვის არ გაეშვება.',
   /** Shown while the query or its params cannot be sent */
-  'vision.delta.no-request': undefined, // 'Fix the query and its params to run it in delta mode.'
+  'vision.delta.no-request': 'delta რეჟიმში გასაშვებად გაასწორეთ მოთხოვნა და მისი პარამეტრები.',
   /** Heading of the delta result */
-  'vision.delta.result': undefined, // 'Result'
+  'vision.delta.result': 'შედეგი',
   /** The After choice for a change that deletes the document */
-  'vision.delta.revision.none-after': undefined, // 'Nothing: the change deletes the document'
+  'vision.delta.revision.none-after': 'არაფერი: ცვლილება შლის დოკუმენტს',
   /** The Before choice for a change that creates the document */
-  'vision.delta.revision.none-before': undefined, // 'Nothing: the change creates the document'
+  'vision.delta.revision.none-before': 'არაფერი: ცვლილება ქმნის დოკუმენტს',
   /** A revision in the Before and After lists */
-  'vision.delta.revision.option': undefined, // '{{time}} · {{revision}}'
+  'vision.delta.revision.option': '{{time}} · {{revision}}',
   /** Accessible label for the button that closes the sidebar drawer */
-  'vision.drawer.close': undefined, // 'Close panel'
+  'vision.drawer.close': 'პანელის დახურვა',
   /** Button under the query editor that opens the bar changing the query as described */
-  'vision.edit.button': undefined, // 'Edit'
+  'vision.edit.button': 'რედაქტირება',
   /** Explanation under the edit query field */
-  'vision.edit.description': undefined, // 'Sanity Agent Actions change the GROQ as you describe, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.edit.description':
+    'Sanity Agent Actions ცვლის GROQ-ს თქვენი აღწერის მიხედვით, დოკუმენტის ტიპების გათვალისწინებით, ხოლო Content Lake ამოწმებს თითოეულ მცდელობას; თითო მცდელობა ხარჯავს ერთ AI კრედიტს. ის ანაცვლებს ამ ჩანართის მოთხოვნას და გაუშვებს მას; რედაქტორში გაუქმება წინა მოთხოვნას დააბრუნებს.',
   /** Shown when the query could not be changed, above the reason */
-  'vision.edit.failed': undefined, // 'The query could not be changed'
+  'vision.edit.failed': 'მოთხოვნის შეცვლა ვერ მოხერხდა',
   /** Accessible label of the description field in the edit query bar */
-  'vision.edit.label': undefined, // 'How should the query change?'
+  'vision.edit.label': 'როგორ უნდა შეიცვალოს მოთხოვნა?',
   /** Placeholder of the description field in the edit query bar */
-  'vision.edit.placeholder': undefined, // 'Also fetch the author’s name, and only show published posts'
+  'vision.edit.placeholder': 'ასევე მოიტანე ავტორის სახელი და აჩვენე მხოლოდ გამოქვეყნებული პოსტები',
   /** Shown while the first attempt at the changed query is written */
-  'vision.edit.progress': undefined, // 'Changing the query…'
+  'vision.edit.progress': 'მოთხოვნა იცვლება…',
   /** Button changing the query */
-  'vision.edit.submit': undefined, // 'Edit'
+  'vision.edit.submit': 'რედაქტირება',
   /** The Copy button in the corner of the query and params editors, for a few seconds after a copy */
-  'vision.editor.copied': undefined, // 'Copied'
+  'vision.editor.copied': 'დაკოპირდა',
   /** Button in the corner of the query and params editors that reformats their text */
-  'vision.editor.format': undefined, // 'Format'
+  'vision.editor.format': 'ფორმატირება',
   /** Explanation at the top of the Explain panel */
-  'vision.explain.description': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps. Explain this to me has Sanity Agent Actions describe the query in plain words, say whether it runs well and suggest how to improve it, which uses one AI credit.'
+  'vision.explain.description':
+    'მოთხოვნის გეგმა აჩვენებს, როგორ ასრულებს Content Lake მოთხოვნას: რას კითხულობს, რას ფილტრავს და ახარისხებს კითხვისას და რა რჩება შემდგომი ნაბიჯებისთვის. ღილაკი „ამიხსენი ეს“ აიძულებს Sanity Agent Actions-ს აღწეროს მოთხოვნა მარტივი სიტყვებით, თქვას, კარგად მუშაობს თუ არა, და შესთავაზოს გაუმჯობესების გზები. ეს ხარჯავს ერთ AI კრედიტს.',
   /** Explanation at the top of the Explain panel when the AI explanation is switched off */
-  'vision.explain.description-plan': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps.'
+  'vision.explain.description-plan':
+    'მოთხოვნის გეგმა აჩვენებს, როგორ ასრულებს Content Lake მოთხოვნას: რას კითხულობს, რას ფილტრავს და ახარისხებს კითხვისას და რა რჩება შემდგომი ნაბიჯებისთვის.',
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
-  'vision.explain.details': undefined, // 'How it runs, in detail'
+  'vision.explain.details': 'როგორ სრულდება, დეტალურად',
   /** Shown in the Explain panel while the query is empty */
-  'vision.explain.empty': undefined, // 'Write a query to explain it.'
+  'vision.explain.empty': 'ახსნისთვის დაწერეთ მოთხოვნა.',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
-  'vision.explain.explain': undefined, // 'Explain this to me'
+  'vision.explain.explain': 'ამიხსენი ეს',
   /** Shown when the explanation could not be written */
-  'vision.explain.failed': undefined, // 'The query could not be explained: {{message}}'
+  'vision.explain.failed': 'მოთხოვნის ახსნა ვერ მოხერხდა: {{message}}',
   /** Button under the explanation's suggestions that has Agent Actions make them to the query */
-  'vision.explain.improve': undefined, // 'Improve query'
+  'vision.explain.improve': 'მოთხოვნის გაუმჯობესება',
   /** Explanation under the Improve query button */
-  'vision.explain.improve.description': undefined, // 'Sanity Agent Actions make these changes to the GROQ, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.explain.improve.description':
+    'Sanity Agent Actions ამ ცვლილებებს შეიტანს GROQ-ში დოკუმენტის ტიპების გათვალისწინებით, ხოლო Content Lake ამოწმებს თითოეულ ცდას; ყოველი ცდა ხარჯავს ერთ AI კრედიტს. ის ანაცვლებს ამ ჩანართის მოთხოვნას და ასრულებს მას; რედაქტორში გაუქმება წინა მოთხოვნას დააბრუნებს.',
   /** Shown when the query could not be improved, above the reason */
-  'vision.explain.improve.failed': undefined, // 'The query could not be improved'
+  'vision.explain.improve.failed': 'მოთხოვნის გაუმჯობესება ვერ მოხერხდა',
   /** Shown while the first attempt at the improved query is written */
-  'vision.explain.improve.progress': undefined, // 'Improving the query…'
+  'vision.explain.improve.progress': 'მოთხოვნა უმჯობესდება…',
   /** A count the index computes without reading the documents */
-  'vision.explain.insight.aggregate': undefined, // 'Counted in the index, without reading the documents.'
+  'vision.explain.insight.aggregate': 'დათვლილია ინდექსში, დოკუმენტების წაკითხვის გარეშე.',
   /** A subquery the plan runs once for all documents */
-  'vision.explain.insight.batched-subquery': undefined, // 'The subquery runs once for all the documents, in a single batched fetch, not once per document.'
+  'vision.explain.insight.batched-subquery':
+    'ქვემოთხოვნა სრულდება ერთხელ ყველა დოკუმენტისთვის, ერთ ჯგუფურ მოძიებაში და არა თითო დოკუმენტზე ცალკე.',
   /** Part of the filter runs in memory; the expression follows */
-  'vision.explain.insight.filter-in-memory': undefined, // 'Part of the filter runs in memory, after reading: every document the index lets through is read first, which gets slow on large datasets. Joins (->) and functions in a filter cannot use the index.'
+  'vision.explain.insight.filter-in-memory':
+    'ფილტრის ნაწილი სრულდება მეხსიერებაში, წაკითხვის შემდეგ: ჯერ იკითხება ყველა დოკუმენტი, რომელსაც ინდექსი გაატარებს, რაც დიდ dataset-ებზე ნელია. შეერთებები (->) და ფუნქციები ფილტრში ინდექსს ვერ იყენებს.',
   /** The in-memory filter when the verdict is that the query cannot be faster */
-  'vision.explain.insight.filter-in-memory.cannot-improve': undefined, // 'Part of the filter runs in memory, after the documents are read. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.filter-in-memory.cannot-improve':
+    'ფილტრის ნაწილი სრულდება მეხსიერებაში, დოკუმენტების წაკითხვის შემდეგ. ეს არის სამუშაო, რასაც ეს მონაცემები მოითხოვს, და უფრო სწრაფი გზა არ არსებობს.',
   /** The index sorts and limits while reading */
-  'vision.explain.insight.index-sort-limit': undefined, // 'The index sorts and limits the documents while reading them.'
+  'vision.explain.insight.index-sort-limit': 'ინდექსი დოკუმენტებს კითხვისას ახარისხებს და ზღუდავს.',
   /** The plan slices in memory */
-  'vision.explain.insight.slice-in-memory': undefined, // 'The slice is taken in memory after reading, not as a limit while reading.'
+  'vision.explain.insight.slice-in-memory':
+    'ამონაჭრი მეხსიერებაში მიიღება წაკითხვის შემდეგ და არა როგორც ლიმიტი კითხვისას.',
   /** The in-memory slice when the verdict is that the query cannot be faster */
-  'vision.explain.insight.slice-in-memory.cannot-improve': undefined, // 'The slice is taken in memory, after reading. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.slice-in-memory.cannot-improve':
+    'ამონაჭრი მეხსიერებაში მიიღება წაკითხვის შემდეგ. ეს არის სამუშაო, რასაც ეს მონაცემები მოითხოვს, და უფრო სწრაფი გზა არ არსებობს.',
   /** The plan sorts in memory */
-  'vision.explain.insight.sort-in-memory': undefined, // 'Sorting happens in memory, after reading every match. Sort by attributes the index can sort by.'
+  'vision.explain.insight.sort-in-memory':
+    'დახარისხება ხდება მეხსიერებაში, ყველა შესატყვისის წაკითხვის შემდეგ. დაალაგეთ ატრიბუტებით, რომლებითაც ინდექსს შეუძლია დახარისხება.',
   /** The in-memory sort when the verdict is that the query cannot be faster */
-  'vision.explain.insight.sort-in-memory.cannot-improve': undefined, // 'Sorting happens in memory, after reading every match. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.sort-in-memory.cannot-improve':
+    'დახარისხება ხდება მეხსიერებაში, ყველა შესატყვისის წაკითხვის შემდეგ. ეს არის სამუშაო, რასაც ეს მონაცემები მოითხოვს, და უფრო სწრაფი გზა არ არსებობს.',
   /** Link under the plan insights to the guide on fast queries */
-  'vision.explain.insights.guide': undefined, // 'High performance GROQ'
+  'vision.explain.insights.guide': 'მაღალი წარმადობის GROQ',
   /** Heading of the plan insights in the Explain panel */
-  'vision.explain.insights.title': undefined, // 'What stands out'
+  'vision.explain.insights.title': 'რა გამოირჩევა',
   /** Shown in the Explain panel while there is a query but an option, the API version, is unfinished */
-  'vision.explain.invalid-options': undefined, // 'Fix the API version in Options to explain the query.'
+  'vision.explain.invalid-options':
+    'შეასწორეთ API ვერსია პარამეტრებში (Options), რომ მოთხოვნის ახსნა შესაძლებელი გახდეს.',
   /** Shown in the Explain panel while there is a query but the params are not valid */
-  'vision.explain.invalid-params': undefined, // 'Fix the errors in Params to explain the query.'
+  'vision.explain.invalid-params':
+    'შეასწორეთ შეცდომები Params-ში, რომ მოთხოვნის ახსნა შესაძლებელი გახდეს.',
   /** Button in the Explain panel fetching the query plan */
-  'vision.explain.plan': undefined, // 'Show the query plan'
+  'vision.explain.plan': 'მოთხოვნის გეგმის ჩვენება',
   /** Shown when the query plan could not be fetched */
-  'vision.explain.plan-failed': undefined, // 'The query plan could not be fetched: {{message}}'
+  'vision.explain.plan-failed': 'მოთხოვნის გეგმის მიღება ვერ მოხერხდა: {{message}}',
   /** Heading of the query plan in the Explain panel */
-  'vision.explain.plan-title': undefined, // 'Query plan'
+  'vision.explain.plan-title': 'მოთხოვნის გეგმა',
   /** Heading of the explanation's list of changes that would make the query faster */
-  'vision.explain.suggestions.title': undefined, // 'Here are ways you can improve your query'
+  'vision.explain.suggestions.title': 'აი, როგორ შეგიძლიათ თქვენი მოთხოვნის გაუმჯობესება',
   /** Verdict of an explanation: the query does slow work, but there is no faster way to get its data */
-  'vision.explain.verdict.cannot-improve': undefined, // 'This query takes some work, but there isn’t really a faster way to get this data'
+  'vision.explain.verdict.cannot-improve':
+    'ეს მოთხოვნა გარკვეულ მუშაობას საჭიროებს, მაგრამ ამ მონაცემების მისაღებად უფრო სწრაფი გზა ფაქტობრივად არ არსებობს',
   /** Verdict of an explanation: a change to the query would make it faster */
-  'vision.explain.verdict.improvable': undefined, // 'This query can be faster'
+  'vision.explain.verdict.improvable': 'ეს მოთხოვნა შეიძლება უფრო სწრაფი იყოს',
   /** Verdict of an explanation: the query runs well as it is */
-  'vision.explain.verdict.performant': undefined, // 'This is a good, fast query'
+  'vision.explain.verdict.performant': 'ეს კარგი და სწრაფი მოთხოვნაა',
   /** Toast shown after a code snippet was copied */
-  'vision.export-query.copied': undefined, // 'Snippet copied to clipboard'
+  'vision.export-query.copied': 'ფრაგმენტი დაკოპირდა გაცვლის ბუფერში',
   /** Label for the button that copies a code snippet */
-  'vision.export-query.copy': undefined, // 'Copy snippet'
+  'vision.export-query.copy': 'ფრაგმენტის კოპირება',
   /** Label for the button that copies every file of a code snippet, each under a comment with its path */
-  'vision.export-query.copy-all': undefined, // 'Copy all files'
+  'vision.export-query.copy-all': 'ყველა ფაილის კოპირება',
   /** Accessible label and tooltip of the icon button in a file's header that copies that file */
-  'vision.export-query.copy-file': undefined, // 'Copy file'
+  'vision.export-query.copy-file': 'ფაილის კოპირება',
   /** Explanation at the top of the export query dialog */
-  'vision.export-query.description': undefined, // 'Run this query outside of the studio with one of these snippets.'
+  'vision.export-query.description':
+    'გაუშვით ეს მოთხოვნა სტუდიის გარეთ ამ ფრაგმენტებიდან ერთ-ერთით.',
   /** Note under the curl snippet when the query is sent as a request body rather than in the URL */
-  'vision.export-query.post-body-note': undefined, // 'The query and params come to {{size}} characters as search params; from {{limit}} on, @sanity/client sends them as a JSON body rather than in the URL, so the snippet does the same.'
+  'vision.export-query.post-body-note':
+    'მოთხოვნა და პარამეტრები საძიებო პარამეტრების სახით შეადგენს {{size}} სიმბოლოს; {{limit}}-დან დაწყებული, @sanity/client მათ URL-ში ჩასმის ნაცვლად JSON სხეულის სახით აგზავნის, ამიტომ ფრაგმენტიც იგივეს აკეთებს.',
   /** Title of the dialog that exports the query as code snippets */
-  'vision.export-query.title': undefined, // 'Export query'
+  'vision.export-query.title': 'მოთხოვნის ექსპორტი',
   /** Note under a snippet that reads an API token, because its perspective includes drafts or releases */
-  'vision.export-query.token-env-note': undefined, // 'The {{perspective}} perspective returns drafts or release versions, which only an authenticated request can read. Set SANITY_API_TOKEN to a token with read access, on the server only.'
+  'vision.export-query.token-env-note':
+    '{{perspective}} perspective აბრუნებს დრაფტებს ან რელიზის ვერსიებს, რომელთა წაკითხვაც მხოლოდ ავტორიზებულ მოთხოვნას შეუძლია. დააყენეთ SANITY_API_TOKEN წაკითხვის უფლების მქონე ტოკენზე, მხოლოდ სერვერზე.',
   /** Toast shown after the generated code was copied */
-  'vision.export-types.copied': undefined, // 'Code copied to clipboard'
+  'vision.export-types.copied': 'კოდი დაკოპირდა გაცვლის ბუფერში',
   /** Label for the button that copies the generated code */
-  'vision.export-types.copy': undefined, // 'Copy code'
+  'vision.export-types.copy': 'კოდის კოპირება',
   /** Shown in the types dialog when there is neither a schema evaluation nor a result */
-  'vision.export-types.empty': undefined, // 'Fetch the query first so there is a result to derive types from.'
+  'vision.export-types.empty':
+    'ჯერ მიიღეთ მოთხოვნის შედეგი, რომ ტიპების გამოსაყვანად შედეგი არსებობდეს.',
   /** Why the workspace schema could not be used for the types; shown under the result fallback note */
-  'vision.export-types.schema-unavailable': undefined, // 'The workspace schema could not be used for this query: {{message}}'
+  'vision.export-types.schema-unavailable':
+    'სამუშაო სივრცის სქემის გამოყენება ამ მოთხოვნისთვის ვერ მოხერხდა: {{message}}',
   /** Note shown when the types were derived from the fetched result instead of the schema */
-  'vision.export-types.source.result': undefined, // 'Inferred from the fetched result, since the query could not be evaluated against the workspace schema.'
+  'vision.export-types.source.result':
+    'გამოყვანილია მიღებული შედეგიდან, რადგან მოთხოვნის შეფასება სამუშაო სივრცის სქემასთან ვერ მოხერხდა.',
   /** Note shown when the types were derived from the workspace schema */
-  'vision.export-types.source.schema': undefined, // 'Inferred from the workspace schema, the same way sanity typegen does it.'
+  'vision.export-types.source.schema':
+    'გამოყვანილია სამუშაო სივრცის სქემიდან, ისევე, როგორც ამას sanity typegen აკეთებს.',
   /** Shown when the schema cannot be evaluated and the shown result belongs to an older query */
-  'vision.export-types.stale-result': undefined, // 'The result shown was fetched for a different query or params. Fetch the current query first so there is a result to derive types from.'
+  'vision.export-types.stale-result':
+    'ნაჩვენები შედეგი მიღებულია სხვა მოთხოვნით ან პარამეტრებით. ჯერ მიიღეთ მიმდინარე მოთხოვნის შედეგი, რომ ტიპების გამოსაყვანად შედეგი არსებობდეს.',
   /** Title of the dialog exporting TypeScript types for the result */
-  'vision.export-types.title-typescript': undefined, // 'Export TypeScript'
+  'vision.export-types.title-typescript': 'TypeScript-ის ექსპორტი',
   /** Title of the dialog exporting a Zod schema for the result */
-  'vision.export-types.title-zod': undefined, // 'Export Zod'
+  'vision.export-types.title-zod': 'Zod-ის ექსპორტი',
   /** Button of a library function the query does not declare, which declares it at the top */
-  'vision.functions.add': undefined, // 'Add to query'
+  'vision.functions.add': 'მოთხოვნაში დამატება',
   /** Shown on a library function the query declares the same way */
-  'vision.functions.declared': undefined, // 'In this query'
+  'vision.functions.declared': 'ამ მოთხოვნაში',
   /** Lint action on a call of a library function the query does not declare */
-  'vision.functions.editor.add-from-library': undefined, // 'Declare it'
+  'vision.functions.editor.add-from-library': 'გამოაცხადე',
   /** Note in a function's hover documentation: the API version it needs */
-  'vision.functions.editor.api-version': undefined, // 'Needs API version {{version}} or later'
+  'vision.functions.editor.api-version': 'საჭიროა API-ის ვერსია {{version}} ან უფრო ახალი',
   /** Detail of a completion for a custom function the query declares */
-  'vision.functions.editor.completion-declared': undefined, // 'in this query'
+  'vision.functions.editor.completion-declared': 'ამ მოთხოვნაში',
   /** Detail of a completion for a library function, which declares it too */
-  'vision.functions.editor.completion-library': undefined, // 'from your library'
+  'vision.functions.editor.completion-library': 'თქვენი ბიბლიოთეკიდან',
   /** Note in the hover documentation of a custom function the query declares */
-  'vision.functions.editor.declared-on': undefined, // 'Custom function, declared on line {{line}}'
+  'vision.functions.editor.declared-on': 'მორგებული ფუნქცია, გამოცხადებულია {{line}}-ე ხაზზე',
   /** Note in the hover documentation of the functions that only work in delta mode */
-  'vision.functions.editor.delta-only': undefined, // 'Only works in delta mode, where webhooks and Sanity Functions run their filters'
+  'vision.functions.editor.delta-only':
+    'მუშაობს მხოლოდ delta რეჟიმში, სადაც webhook-ები და Sanity Functions თავიანთ ფილტრებს ასრულებენ',
   /** Button over a selected projection in the query editor, turning it into a custom function */
-  'vision.functions.editor.extract': undefined, // 'Extract to function'
+  'vision.functions.editor.extract': 'ფუნქციად გამოყოფა',
   /** Note in the hover documentation of a library function the query does not declare */
-  'vision.functions.editor.in-library': undefined, // 'In your functions library, not declared in this query'
+  'vision.functions.editor.in-library':
+    'თქვენს ფუნქციათა ბიბლიოთეკაშია, ამ მოთხოვნაში არ არის გამოცხადებული',
   /** Link at the end of a built-in function's hover documentation */
-  'vision.functions.editor.reference': undefined, // 'GROQ functions reference'
+  'vision.functions.editor.reference': 'GROQ ფუნქციების დოკუმენტაცია',
   /** Explanation under the library heading in the Functions panel */
-  'vision.functions.library.description': undefined, // 'Kept in this browser for every dataset of the project. Completions offer these functions, and lint offers to declare one a query calls.'
+  'vision.functions.library.description':
+    'ინახება ამ ბრაუზერში პროექტის ყველა dataset-ისთვის. ავტოდასრულება ამ ფუნქციებს გთავაზობთ, ხოლო lint გთავაზობთ მოთხოვნის მიერ გამოძახებული ფუნქციის გამოცხადებას.',
   /** Shown in the Functions panel while the library is empty */
-  'vision.functions.library.empty': undefined, // 'Save a function the query declares to use it in other queries.'
+  'vision.functions.library.empty':
+    'შეინახეთ მოთხოვნაში გამოცხადებული ფუნქცია, რომ სხვა მოთხოვნებშიც გამოიყენოთ.',
   /** Heading of the functions library in the Functions panel */
-  'vision.functions.library.title': undefined, // 'Library'
+  'vision.functions.library.title': 'ბიბლიოთეკა',
   /** Shown in the Functions panel while the query declares no custom functions */
-  'vision.functions.query.empty': undefined, // 'Declare custom functions at the top of the query, or put the cursor in a projection, like author->{name}, and press the extract button over the editor ({{shortcut}}).'
+  'vision.functions.query.empty':
+    'გამოაცხადეთ მორგებული ფუნქციები მოთხოვნის დასაწყისში ან დააყენეთ კურსორი პროექციაში, მაგალითად author->{name}, და დააჭირეთ რედაქტორის ზემოთ არსებულ გამოყოფის ღილაკს ({{shortcut}}).',
   /** Heading of the functions the query declares in the Functions panel */
-  'vision.functions.query.title': undefined, // 'In this query'
+  'vision.functions.query.title': 'ამ მოთხოვნაში',
   /** Removes a function from the library */
-  'vision.functions.remove': undefined, // 'Remove from the library'
+  'vision.functions.remove': 'ბიბლიოთეკიდან წაშლა',
   /** Button of a library function the query declares differently, which puts the library's version in */
-  'vision.functions.replace': undefined, // 'Replace in query'
+  'vision.functions.replace': 'მოთხოვნაში ჩანაცვლება',
   /** Accessible name of a declared function in the Functions panel, which selects it in the editor */
-  'vision.functions.reveal': undefined, // 'Show {{name}} in the editor'
+  'vision.functions.reveal': '{{name}}-ის ჩვენება რედაქტორში',
   /** Button of a function the query declares that is not in the library yet */
-  'vision.functions.save': undefined, // 'Save to library'
+  'vision.functions.save': 'ბიბლიოთეკაში შენახვა',
   /** Shown on a function the query declares the way the library has it */
-  'vision.functions.saved': undefined, // 'Saved'
+  'vision.functions.saved': 'შენახულია',
   /** Button of a function the query declares differently from the library's version */
-  'vision.functions.update': undefined, // 'Update library'
+  'vision.functions.update': 'ბიბლიოთეკის განახლება',
   /** Button over the query editor that opens the bar writing a query from a description */
-  'vision.generate.button': undefined, // 'Generate'
+  'vision.generate.button': 'გენერირება',
   /** Closes the generate query bar */
-  'vision.generate.close': undefined, // 'Close'
+  'vision.generate.close': 'დახურვა',
   /** Explanation under the generate query field */
-  'vision.generate.description': undefined, // 'Sanity Agent Actions write the GROQ from your description and the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.generate.description':
+    'Sanity Agent Actions წერს GROQ-ს თქვენი აღწერისა და დოკუმენტის ტიპების მიხედვით, ხოლო Content Lake ამოწმებს თითოეულ მცდელობას; ყოველი მცდელობა ხარჯავს ერთ AI კრედიტს. ის ცვლის ამ ჩანართის მოთხოვნას და ასრულებს მას; რედაქტორში გაუქმება წინა მოთხოვნას დააბრუნებს.',
   /** Shown when no query could be generated, above the reason */
-  'vision.generate.failed': undefined, // 'The query could not be generated'
+  'vision.generate.failed': 'მოთხოვნის გენერირება ვერ მოხერხდა',
   /** Accessible label of the description field in the generate query bar */
-  'vision.generate.label': undefined, // 'What should the query fetch?'
+  'vision.generate.label': 'რა უნდა მოიტანოს მოთხოვნამ?',
   /** Opens the last rejected attempt, without running it, to fix it by hand */
-  'vision.generate.open-anyway': undefined, // 'Open the last attempt'
+  'vision.generate.open-anyway': 'ბოლო მცდელობის გახსნა',
   /** Placeholder of the description field in the generate query bar */
-  'vision.generate.placeholder': undefined, // 'The 10 most recent authors, ordered by last name and then first name'
+  'vision.generate.placeholder':
+    '10 ყველაზე ახალი ავტორი, დალაგებული გვარის, შემდეგ კი სახელის მიხედვით',
   /** Shown while the first attempt at a query is written */
-  'vision.generate.progress': undefined, // 'Writing the query…'
+  'vision.generate.progress': 'მოთხოვნა იწერება…',
   /** Shown while a rejected attempt is retried */
-  'vision.generate.progress-retry': undefined, // 'Fixing the query (attempt {{attempt}} of {{max}})…'
+  'vision.generate.progress-retry': 'მოთხოვნა სწორდება (მცდელობა {{attempt}}/{{max}})…',
   /** Button generating the query */
-  'vision.generate.submit': undefined, // 'Generate'
+  'vision.generate.submit': 'გენერირება',
   /** Link at the bottom of a help popover, to the docs page about what it explains */
-  'vision.help.read-docs': undefined, // 'Read docs'
+  'vision.help.read-docs': 'დოკუმენტაციის წაკითხვა',
   /** Heading of the explanation summary an AI improvement of the query followed, in the history */
-  'vision.history.ai.explanation': undefined, // 'Explanation'
+  'vision.history.ai.explanation': 'ახსნა',
   /** In a history entry, what the AI was asked when it fitted the query to the document list */
-  'vision.history.ai.fit-document-list': undefined, // 'Asked to change the query so the Documents view can list its result'
+  'vision.history.ai.fit-document-list':
+    'მოთხოვნილი იყო მოთხოვნის შეცვლა, რათა დოკუმენტების ხედს მისი შედეგის ჩვენება შეძლოს',
   /** Heading of the lint findings Fix with AI was asked to fix, in the history */
-  'vision.history.ai.lint-findings': undefined, // 'Lint findings'
+  'vision.history.ai.lint-findings': 'Lint-ის აღმოჩენები',
   /** Where a lint finding Fix with AI was asked to fix is, in the history */
-  'vision.history.ai.lint-location': undefined, // 'Line {{line}}, column {{column}}'
+  'vision.history.ai.lint-location': 'ხაზი {{line}}, სვეტი {{column}}',
   /** Heading of the description the user wrote for Generate query or Edit with AI, in the history */
-  'vision.history.ai.prompt': undefined, // 'Prompt'
+  'vision.history.ai.prompt': 'პრომპტი',
   /** Heading of the explanation's suggestions an AI improvement made, in the history */
-  'vision.history.ai.suggestions': undefined, // 'Suggestions'
+  'vision.history.ai.suggestions': 'შეთავაზებები',
   /** Badge on a history entry the API CDN answered */
-  'vision.history.cdn': undefined, // 'API CDN'
+  'vision.history.cdn': 'API CDN',
   /** Badge on a history entry the API CDN answered from its cache */
-  'vision.history.cdn-cache-hit': undefined, // 'CDN cache hit'
+  'vision.history.cdn-cache-hit': 'CDN ქეშის დამთხვევა',
   /** A history entry whose result differs from the previous result, which is no longer kept */
-  'vision.history.changed': undefined, // 'Changed'
+  'vision.history.changed': 'შეცვლილია',
   /**
    * Toggle on a history entry that shows how its request and result differ from the previous
    * successful fetch
    */
-  'vision.history.changes': undefined, // 'Changes'
+  'vision.history.changes': 'ცვლილებები',
   /** Shown instead of the changes when they could not be loaded or rendered */
-  'vision.history.changes-failed': undefined, // 'The changes could not be shown.'
+  'vision.history.changes-failed': 'ცვლილებების ჩვენება ვერ მოხერხდა.',
   /** Button retrying to show the changes of a history entry */
-  'vision.history.changes-retry': undefined, // 'Retry'
+  'vision.history.changes-retry': 'ხელახლა ცდა',
   /** Above the changes of a history entry: the fetch they are compared with */
-  'vision.history.compared-with': undefined, // 'Compared with the fetch at {{time}}'
+  'vision.history.compared-with': 'შედარებულია {{time}}-ზე შესრულებულ მოთხოვნასთან',
   /**
    * Label of the diff of the GROQ query in the changes of a history entry an AI action wrote: the
    * query the action started from, and the one it wrote
    */
-  'vision.history.diff.ai-query': undefined, // 'Query before and after AI'
+  'vision.history.diff.ai-query': 'მოთხოვნა AI-მდე და მის შემდეგ',
   /** Label of the diff of the GROQ params in a history entry's changes */
-  'vision.history.diff.params': undefined, // 'Params'
+  'vision.history.diff.params': 'პარამეტრები',
   /** Label of the diff of the GROQ query in a history entry's changes */
-  'vision.history.diff.query': undefined, // 'Query'
+  'vision.history.diff.query': 'მოთხოვნა',
   /** Instead of the query diff, when the two queries only differ in whitespace and line breaks */
-  'vision.history.diff.query-formatting-only': undefined, // 'Only the formatting changed'
+  'vision.history.diff.query-formatting-only': 'შეიცვალა მხოლოდ ფორმატირება',
   /** Label of the diff of the query result in a history entry's changes */
-  'vision.history.diff.result': undefined, // 'Result'
+  'vision.history.diff.result': 'შედეგი',
   /**
    * Label of the diff of the request URL in a history entry's changes: the API host, version and
    * dataset, and options such as the perspective
    */
-  'vision.history.diff.url': undefined, // 'Request URL'
+  'vision.history.diff.url': 'მოთხოვნის URL',
   /** Empty state of the history panel */
-  'vision.history.empty': undefined, // 'Nothing fetched yet'
+  'vision.history.empty': 'ჯერ არაფერი მოძიებულა',
   /** Status label for a failed fetch in the history */
-  'vision.history.failed': undefined, // 'Failed'
+  'vision.history.failed': 'ჩავარდა',
   /** Button putting the hidden fields back into the diff out of a history entry's changes */
-  'vision.history.hide-hidden': undefined, // 'Hide them'
+  'vision.history.hide-hidden': 'დამალვა',
   /** Next to a history entry's changes: the fields the diff leaves out */
-  'vision.history.hiding': undefined, // 'Hiding {{fields}}'
+  'vision.history.hiding': 'დამალულია: {{fields}}',
   /** A history entry whose result only differs from the previous one in hidden fields */
-  'vision.history.only-hidden-changed': undefined, // 'Only hidden fields changed'
+  'vision.history.only-hidden-changed': 'შეიცვალა მხოლოდ დამალული ველები',
   /** History reason: Edit with AI changed the tab's query as the user described, and ran it */
-  'vision.history.reason.ai.edit': undefined, // 'Edited with AI'
+  'vision.history.reason.ai.edit': 'რედაქტირებულია AI-ით',
   /** History reason: AI rewrote the query so its result lists documents, and ran it */
-  'vision.history.reason.ai.fit-document-list': undefined, // 'Updated for the document list with AI'
+  'vision.history.reason.ai.fit-document-list': 'განახლებულია დოკუმენტების სიისთვის AI-ით',
   /** History reason: Fix with AI in the Lint panel fixed the query's lint findings, and ran it */
-  'vision.history.reason.ai.fix-lint': undefined, // 'Lint issues fixed with AI'
+  'vision.history.reason.ai.fix-lint': 'Lint-ის პრობლემები გასწორდა AI-ით',
   /** History reason: Generate query wrote a query from the user's description, and ran it */
-  'vision.history.reason.ai.generate': undefined, // 'Generated with AI'
+  'vision.history.reason.ai.generate': 'შექმნილია AI-ით',
   /** History reason: Improve query made the explanation's suggestions to the query, and ran it */
-  'vision.history.reason.ai.improve': undefined, // 'Improved with AI from the explanation'
+  'vision.history.reason.ai.improve': 'გაუმჯობესდა AI-ით განმარტების საფუძველზე',
   /** History reason: a tab opened with a generated query fetched it */
-  'vision.history.reason.generated': undefined, // 'Generated query'
+  'vision.history.reason.generated': 'გენერირებული მოთხოვნა',
   /** History reason: a link to the tool named a query URL, which opened in a tab and ran */
-  'vision.history.reason.link': undefined, // 'Opened link'
+  'vision.history.reason.link': 'გახსნილი ბმული',
   /** History reason: a live event matched the query's sync tags */
-  'vision.history.reason.live': undefined, // 'Live update'
+  'vision.history.reason.live': 'პირდაპირი განახლება',
   /** History reason: the live connection asked every client to refetch */
-  'vision.history.reason.live-restart': undefined, // 'Live connection restarted'
+  'vision.history.reason.live-restart': 'პირდაპირი კავშირი გადაიტვირთა',
   /** History reason: a saved query was loaded into a tab that refetches automatically */
-  'vision.history.reason.load': undefined, // 'Query loaded'
+  'vision.history.reason.load': 'მოთხოვნა ჩაიტვირთა',
   /** History reason: the fetch button was pressed */
-  'vision.history.reason.manual': undefined, // 'Fetch button'
+  'vision.history.reason.manual': 'მოძიების ღილაკი',
   /** History reason: dataset, API version or perspective changed while refetching automatically */
-  'vision.history.reason.options': undefined, // 'Options changed'
+  'vision.history.reason.options': 'პარამეტრები შეიცვალა',
   /** History reason: a query URL was pasted into the tab, which runs it */
-  'vision.history.reason.paste': undefined, // 'Pasted URL'
+  'vision.history.reason.paste': 'ჩასმული URL',
   /** History reason: a tab that refetches automatically was opened again, or the studio reloaded */
-  'vision.history.reason.resume': undefined, // 'Automatic refetching resumed'
+  'vision.history.reason.resume': 'ავტომატური ხელახლა მოძიება განახლდა',
   /** History reason: the keyboard shortcut was used */
-  'vision.history.reason.shortcut': undefined, // 'Keyboard shortcut'
+  'vision.history.reason.shortcut': 'კლავიატურის მალსახმობი',
   /** A history entry whose result is the same as the previous result, for a changed request */
-  'vision.history.same-result': undefined, // 'Same result'
+  'vision.history.same-result': 'იგივე შედეგი',
   /** Button showing the hidden fields in a history entry's changes */
-  'vision.history.show-hidden': undefined, // 'Show them'
+  'vision.history.show-hidden': 'აჩვენე ისინი',
   /** Next to a history entry's changes while the hidden fields are shown */
-  'vision.history.showing-hidden': undefined, // 'Showing {{fields}}, hidden by default'
+  'vision.history.showing-hidden': 'ნაჩვენებია {{fields}}, რომლებიც ნაგულისხმევად დამალულია',
   /** A history entry whose result, or the previous one, is too large to compare */
-  'vision.history.too-large': undefined, // 'Too large to compare'
+  'vision.history.too-large': 'შესადარებლად ზედმეტად დიდია',
   /** A history entry whose result is the same as the previous result */
-  'vision.history.unchanged': undefined, // 'No changes'
+  'vision.history.unchanged': 'ცვლილებების გარეშე',
   /** Shown in the Lint panel while the query has no lint findings */
-  'vision.lint.empty': undefined, // 'No lint findings. Problems the GROQ linter spots in the query are listed here as you type; pick one to select it in the editor.'
+  'vision.lint.empty':
+    'Lint-ის შედეგები არ არის. GROQ-ის linter-ის მიერ მოთხოვნაში აღმოჩენილი პრობლემები აქ ჩამოიწერება ბეჭდვისას; აირჩიეთ ერთ-ერთი, რომ რედაქტორში მონიშნოთ.',
   /** Button in the Lint panel that fixes the listed problems with Agent Actions */
-  'vision.lint.fix': undefined, // 'Fix with AI'
+  'vision.lint.fix': 'გაასწორე AI-ით',
   /** Shown when the lint problems could not be fixed, above the reason */
-  'vision.lint.fix.failed': undefined, // 'The problems could not be fixed'
+  'vision.lint.fix.failed': 'პრობლემების გასწორება ვერ მოხერხდა',
   /** Opens the last rejected fix, without running it, to finish by hand */
-  'vision.lint.fix.open-anyway': undefined, // 'Open the last attempt'
+  'vision.lint.fix.open-anyway': 'გახსენი ბოლო მცდელობა',
   /** Shown while the fixed query is written */
-  'vision.lint.fix.progress': undefined, // 'Fixing the query…'
+  'vision.lint.fix.progress': 'მოთხოვნა სწორდება…',
   /** Button in the Lint panel when every listed problem has a suggestion, which it writes in place without Agent Actions */
-  'vision.lint.fix.suggestions': undefined, // 'Apply suggestions'
+  'vision.lint.fix.suggestions': 'შემოთავაზებების გამოყენება',
   /** Where a lint finding sits in the query, shown under its message */
-  'vision.lint.position': undefined, // 'Line {{line}}, column {{column}}'
+  'vision.lint.position': 'ხაზი {{line}}, სვეტი {{column}}',
   /** Where a lint finding caused by a param's value is: the param, and the item in it (`type`, `types[1]`) */
-  'vision.lint.position-param': undefined, // 'Params · {{param}}'
+  'vision.lint.position-param': 'Params · {{param}}',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.error': undefined, // 'Error'
+  'vision.lint.severity.error': 'შეცდომა',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.hint': undefined, // 'Hint'
+  'vision.lint.severity.hint': 'მინიშნება',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.info': undefined, // 'Info'
+  'vision.lint.severity.info': 'ინფო',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.warning': undefined, // 'Warning'
+  'vision.lint.severity.warning': 'გაფრთხილება',
   /** Lint action writing the type, field or operator a schema finding suggests */
-  'vision.lint.use-suggestion': undefined, // 'Use {{suggestion}}'
+  'vision.lint.use-suggestion': 'გამოიყენე {{suggestion}}',
   /** Button in the request column's action bar that refetches automatically */
-  'vision.live.button': undefined, // 'Live fetch'
+  'vision.live.button': 'Live-მიღება',
   /** Tooltip of the Live button while automatic refetching is off */
-  'vision.live.button.start': undefined, // 'Fetch again whenever the documents in the result change'
+  'vision.live.button.start': 'ხელახლა მიიღე, როცა შედეგში დოკუმენტები იცვლება',
   /** Tooltip of the Stop live button, while the tab refetches automatically */
-  'vision.live.button.stop': undefined, // 'Stop fetching when the documents in the result change. Fetch still fetches on demand, for results no document change touches, like now()'
+  'vision.live.button.stop':
+    'შეწყვიტე მიღება, როცა შედეგში დოკუმენტები იცვლება. Fetch კვლავ მუშაობს მოთხოვნით, იმ შედეგებისთვის, რომლებზეც დოკუმენტების ცვლილება არ მოქმედებს, მაგალითად now()',
   /** Error shown when the live connection breaks */
-  'vision.live.error': undefined, // 'Live updates disconnected: {{message}}'
+  'vision.live.error': 'Live განახლებების კავშირი გაწყდა: {{message}}',
   /** The Live fetch button while the tab refetches automatically, stopping it */
-  'vision.live.stop': undefined, // 'Stop live'
+  'vision.live.stop': 'Live-ის შეჩერება',
   /** Button in the Mutate panel adding a mutation to the list */
-  'vision.mutate.add': undefined, // 'Add mutation'
+  'vision.mutate.add': 'მუტაციის დამატება',
   /** Adds a mutation creating a document, with the type of the result's first document */
-  'vision.mutate.add.create': undefined, // 'Create a document'
+  'vision.mutate.add.create': 'დოკუმენტის შექმნა',
   /** Adds a mutation deleting a document, its ID to fill in */
-  'vision.mutate.add.delete': undefined, // 'Delete a document'
+  'vision.mutate.add.delete': 'დოკუმენტის წაშლა',
   /** Adds a mutation deleting the documents of the shown result */
-  'vision.mutate.add.delete-result': undefined, // 'Delete the documents in the result'
+  'vision.mutate.add.delete-result': 'შედეგში არსებული დოკუმენტების წაშლა',
   /** Adds a mutation patching a document, its ID to fill in */
-  'vision.mutate.add.patch': undefined, // 'Patch a document'
+  'vision.mutate.add.patch': 'დოკუმენტის პატჩი',
   /** Adds a mutation patching the documents of the shown result */
-  'vision.mutate.add.patch-result': undefined, // 'Patch the documents in the result'
+  'vision.mutate.add.patch-result': 'შედეგში არსებული დოკუმენტების პატჩი',
   /** Button applying the mutations a dry run showed */
-  'vision.mutate.apply': undefined, // 'Apply to {{dataset}}'
+  'vision.mutate.apply': 'გამოყენება: {{dataset}}',
   /** Heading of the error shown when applying the mutations failed */
-  'vision.mutate.apply-failed': undefined, // 'The mutations were not applied'
+  'vision.mutate.apply-failed': 'მუტაციები არ გამოიყენებულა',
   /** Next to Apply while the mutations as they are have had no dry run */
-  'vision.mutate.apply-needs-preview': undefined, // 'Apply sends what a dry run showed: run one first.'
+  'vision.mutate.apply-needs-preview':
+    'გამოყენება აგზავნის იმას, რაც სატესტო გაშვებამ აჩვენა: ჯერ გაუშვით ის.',
   /** Option giving array items without a _key one */
-  'vision.mutate.auto-keys': undefined, // 'Add a _key to array items that have none'
+  'vision.mutate.auto-keys': 'დაემატოს _key მასივის იმ ელემენტებს, რომლებსაც ის არ აქვს',
   /** Under the option giving array items a _key */
-  'vision.mutate.auto-keys.description': undefined, // 'The studio needs one on every array item to edit it.'
+  'vision.mutate.auto-keys.description':
+    'სტუდიას ეს სჭირდება მასივის ყველა ელემენტზე მის სარედაქტირებლად.',
   /** Button showing a document's changes in the dry run */
-  'vision.mutate.changes': undefined, // 'Changes'
+  'vision.mutate.changes': 'ცვლილებები',
   /** Shown instead of a document's changes when they could not be loaded or rendered */
-  'vision.mutate.changes-failed': undefined, // 'The changes could not be shown.'
+  'vision.mutate.changes-failed': 'ცვლილებების ჩვენება ვერ მოხერხდა.',
   /** Button retrying to show a document's changes */
-  'vision.mutate.changes-retry': undefined, // 'Retry'
+  'vision.mutate.changes-retry': 'ხელახლა ცდა',
   /** What the Mutate panel does */
-  'vision.mutate.description': undefined, // 'Write mutations as the Mutations API takes them, in a list: create, createOrReplace, createIfNotExists, delete and patch, by ID or by a GROQ query. A dry run shows what they would do to each document without changing anything; Apply then writes them to the dataset in one transaction, with your account.'
+  'vision.mutate.description':
+    'დაწერეთ მუტაციები ისე, როგორც Mutations API იღებს მათ, სიის სახით: create, createOrReplace, createIfNotExists, delete და patch, ID-ით ან GROQ მოთხოვნით. სატესტო გაშვება აჩვენებს, რას უზამდა თითოეულ დოკუმენტს, არაფრის შეცვლის გარეშე; გამოყენება კი ჩაწერს მათ dataset-ში ერთი ტრანზაქციით, თქვენი ანგარიშით.',
   /** What the API says went wrong with one of the mutations */
-  'vision.mutate.failure-item': undefined, // 'Mutation {{index}}: {{message}}'
+  'vision.mutate.failure-item': 'მუტაცია {{index}}: {{message}}',
   /** Tooltip and accessible label of the button opening the generate mutations field */
-  'vision.mutate.generate.button': undefined, // 'Generate mutations'
+  'vision.mutate.generate.button': 'მუტაციების გენერირება',
   /** Explanation under the generate mutations field */
-  'vision.mutate.generate.description': undefined, // 'Sanity Agent Actions write the mutations from your description, the documents in the result and their types, and a dry run checks each attempt; every attempt uses one AI credit. They replace the mutations here, where undo brings these back; nothing is written until you apply them.'
+  'vision.mutate.generate.description':
+    'Sanity Agent Actions წერს მუტაციებს თქვენი აღწერის, შედეგში არსებული დოკუმენტებისა და მათი ტიპების მიხედვით, ხოლო სატესტო გაშვება ამოწმებს თითოეულ მცდელობას; ყოველი მცდელობა ხარჯავს ერთ AI კრედიტს. ისინი ანაცვლებს აქ არსებულ მუტაციებს, ხოლო გაუქმება მათ დააბრუნებს; არაფერი ჩაიწერება, სანამ არ გამოიყენებთ.',
   /** Shown when no mutations could be generated, above the reason */
-  'vision.mutate.generate.failed': undefined, // 'The mutations could not be generated'
+  'vision.mutate.generate.failed': 'მუტაციების გენერირება ვერ მოხერხდა',
   /** Accessible label of the description field in the generate mutations bar */
-  'vision.mutate.generate.label': undefined, // 'What should the mutations do?'
+  'vision.mutate.generate.label': 'რა უნდა გააკეთონ მუტაციებმა?',
   /** Placeholder of the description field in the generate mutations bar */
-  'vision.mutate.generate.placeholder': undefined, // 'Change the title of the documents in the result to foobar'
+  'vision.mutate.generate.placeholder': 'შედეგში არსებული დოკუმენტების სათაური შეიცვალოს foobar-ით',
   /** Shown while the first attempt at the mutations is written */
-  'vision.mutate.generate.progress': undefined, // 'Writing the mutations…'
+  'vision.mutate.generate.progress': 'მუტაციები იწერება…',
   /** Shown while an attempt the dry run turned down is retried */
-  'vision.mutate.generate.progress-retry': undefined, // 'Fixing the mutations (attempt {{attempt}} of {{max}})…'
+  'vision.mutate.generate.progress-retry': 'მუტაციები სწორდება (მცდელობა {{attempt}} / {{max}})…',
   /** Under the dry run: the fields the diffs leave out */
-  'vision.mutate.hiding': undefined, // 'The changes leave out {{fields}}, as History does.'
+  'vision.mutate.hiding': 'ცვლილებებში გამოტოვებულია {{fields}}, ისევე როგორც ისტორიაში.',
   /** Shown when the mutations are not valid JSON */
-  'vision.mutate.invalid-json': undefined, // 'The mutations are not valid JSON: {{message}}'
+  'vision.mutate.invalid-json': 'მუტაციები არ არის სწორი JSON: {{message}}',
   /** Shown when a mutation does not name exactly one thing to do */
-  'vision.mutate.invalid-mutation': undefined, // 'Mutation {{index}} needs exactly one of create, createOrReplace, createIfNotExists, delete or patch.'
+  'vision.mutate.invalid-mutation':
+    'მუტაცია {{index}} უნდა შეიცავდეს ზუსტად ერთ-ერთს: create, createOrReplace, createIfNotExists, delete ან patch.',
   /** Label of the mutations editor */
-  'vision.mutate.mutations': undefined, // 'Mutations'
+  'vision.mutate.mutations': 'მუტაციები',
   /** The dry run touched no documents */
-  'vision.mutate.no-documents': undefined, // 'The mutations touch no documents.'
+  'vision.mutate.no-documents': 'მუტაციები არც ერთ დოკუმენტს არ ეხება.',
   /** Shown when the JSON is not a list of mutations */
-  'vision.mutate.not-a-list': undefined, // 'Write a list of mutations, a single mutation, or a request body with a list of mutations.'
+  'vision.mutate.not-a-list':
+    'დაწერეთ მუტაციების სია, ერთი მუტაცია ან მოთხოვნის ტანი მუტაციების სიით.',
   /** A document the mutations create */
-  'vision.mutate.operation.create': undefined, // 'Create'
+  'vision.mutate.operation.create': 'შექმნა',
   /** A document the mutations delete */
-  'vision.mutate.operation.delete': undefined, // 'Delete'
+  'vision.mutate.operation.delete': 'წაშლა',
   /** A document the mutations touch without changing its content */
-  'vision.mutate.operation.none': undefined, // 'No change'
+  'vision.mutate.operation.none': 'ცვლილების გარეშე',
   /** A document the mutations change */
-  'vision.mutate.operation.update': undefined, // 'Update'
+  'vision.mutate.operation.update': 'განახლება',
   /** Button running the mutations as a dry run */
-  'vision.mutate.preview': undefined, // 'Dry run'
+  'vision.mutate.preview': 'საცდელი გაშვება',
   /** Heading of the error shown when the dry run failed */
-  'vision.mutate.preview-failed': undefined, // 'The dry run failed'
+  'vision.mutate.preview-failed': 'საცდელი გაშვება ჩავარდა',
   /** Heading of the dry run's outcome */
-  'vision.mutate.preview-heading': undefined, // 'Dry run'
+  'vision.mutate.preview-heading': 'საცდელი გაშვება',
   /** Shown over a dry run made for other mutations, another dataset or other options */
-  'vision.mutate.stale': undefined, // 'The mutations, the dataset or the options changed after this dry run. Run it again to apply them.'
+  'vision.mutate.stale':
+    'ამ საცდელი გაშვების შემდეგ შეიცვალა მუტაციები, dataset ან პარამეტრები. გაუშვით ხელახლა მათ გამოსაყენებლად.',
   /** How many documents the dry run changes and leaves as they are */
-  'vision.mutate.summary': undefined, // 'Changed: {{changed}} · Unchanged: {{unchanged}}'
+  'vision.mutate.summary': 'შეცვლილი: {{changed}} · უცვლელი: {{unchanged}}',
   /** In the Response panel: whether a cache answered the query */
-  'vision.network.cache': undefined, // 'Cache'
+  'vision.network.cache': 'ქეში',
   /** The API CDN answered from its cache */
-  'vision.network.cache.hit': undefined, // 'Hit'
+  'vision.network.cache.hit': 'დაფიქსირება',
   /** Under the details of a CDN cache hit */
-  'vision.network.cache.hit-explained': undefined, // 'The CDN answered with a response it had cached, from a location near you; the query did not reach the API.'
+  'vision.network.cache.hit-explained':
+    'CDN-მა უპასუხა ქეშირებული პასუხით, თქვენთან ახლოს მდებარე ლოკაციიდან; მოთხოვნა API-მდე არ მისულა.',
   /** The API CDN answered with a response this session had not seen */
-  'vision.network.cache.miss': undefined, // 'Miss, as far as this session can tell'
+  'vision.network.cache.miss': 'ვერ დაფიქსირდა, რამდენადაც ეს სესია ხედავს',
   /** The API answered, which caches nothing */
-  'vision.network.cache.none': undefined, // 'None, the API answers every request with fresh content'
+  'vision.network.cache.none': 'არცერთი, API ყოველ მოთხოვნას ახალი შიგთავსით პასუხობს',
   /** In the Response panel: the round trip, from sending the query to the end of the response */
-  'vision.network.end-to-end-time': undefined, // 'End-to-end time'
+  'vision.network.end-to-end-time': 'სრული დრო ბოლომდე',
   /** In the Response panel: the endpoint that answered */
-  'vision.network.endpoint': undefined, // 'Answered by'
+  'vision.network.endpoint': 'უპასუხა',
   /** The live API answered */
-  'vision.network.endpoint.api': undefined, // 'API'
+  'vision.network.endpoint.api': 'API',
   /** The API CDN answered */
-  'vision.network.endpoint.cdn': undefined, // 'API CDN'
+  'vision.network.endpoint.cdn': 'API CDN',
   /** In the Response panel: the time the query took on the server */
-  'vision.network.execution-time': undefined, // 'Execution time'
+  'vision.network.execution-time': 'შესრულების დრო',
   /** In the Response panel: the HTTP method the query was sent with */
-  'vision.network.method': undefined, // 'Method'
+  'vision.network.method': 'მეთოდი',
   /** The query and its params went in the URL */
-  'vision.network.method.get': undefined, // 'GET, with the query and params in the URL'
+  'vision.network.method.get': 'GET, მოთხოვნითა და პარამეტრებით URL-ში',
   /** The query and its params went in the request body */
-  'vision.network.method.post': undefined, // 'POST, with the query and params as a JSON body'
+  'vision.network.method.post': 'POST, მოთხოვნითა და პარამეტრებით JSON ტანში',
   /** Under the method of a POST request: why the query was not sent in the URL */
-  'vision.network.method.post-explained': undefined, // 'The query and params come to {{size}} characters as search params; from {{limit}} on, @sanity/client sends them as a JSON body, since the API limits the length of a URL. The options stay in the URL.'
+  'vision.network.method.post-explained':
+    'მოთხოვნა და პარამეტრები საძიებო პარამეტრების სახით შეადგენს {{size}} სიმბოლოს; {{limit}}-დან დაწყებული @sanity/client მათ JSON ტანად აგზავნის, რადგან API ზღუდავს URL-ის სიგრძეს. პარამეტრები URL-ში რჩება.',
   /** In the Response panel: the region the query ran in */
-  'vision.network.region': undefined, // 'Query ran in'
+  'vision.network.region': 'მოთხოვნა შესრულდა რეგიონში',
   /** The response did not say where the query ran */
-  'vision.network.region.unknown': undefined, // 'Not reported'
+  'vision.network.region.unknown': 'არ არის მითითებული',
   /**
    * In the Response panel: the round trip and the time on the server
    * @deprecated no longer in use
    */
-  'vision.network.timing': undefined, // 'Time'
+  'vision.network.timing': 'დრო',
   /** In the Response panel: the trace of the request, for Sanity support */
-  'vision.network.trace': undefined, // 'Trace ID'
+  'vision.network.trace': 'კვალის ID',
   /** Tooltip next to the endpoint in the Response panel while queries go to the API */
-  'vision.network.use-cdn-hint': undefined, // 'Turn on Use the API CDN in Options to send queries through the CDN.'
+  'vision.network.use-cdn-hint':
+    'ჩართეთ „Use the API CDN“ პარამეტრებში, რომ მოთხოვნები CDN-ის გავლით გაიგზავნოს.',
   /** Names the info button that shows how to send queries through the API CDN */
-  'vision.network.use-cdn-hint.label': undefined, // 'About the API CDN'
+  'vision.network.use-cdn-hint.label': 'API CDN-ის შესახებ',
   /** Label of the browser's marker on the Response panel's globe, placed from its time zone */
-  'vision.network.you': undefined, // 'You'
+  'vision.network.you': 'თქვენ',
   /** Heading of the API version list's dated versions, below its Today option */
-  'vision.options.api-version.dated': undefined, // 'Dated versions'
+  'vision.options.api-version.dated': 'დათარიღებული ვერსიები',
   /** Under vX in the API version list */
-  'vision.options.api-version.experimental': undefined, // 'Experimental'
+  'vision.options.api-version.experimental': 'ექსპერიმენტული',
   /** Under v1 in the API version list */
-  'vision.options.api-version.legacy': undefined, // 'Legacy, not recommended'
+  'vision.options.api-version.legacy': 'მოძველებული, არ არის რეკომენდებული',
   /** Under the first option of the API version list, which is today's date */
-  'vision.options.api-version.today': undefined, // 'Today'
+  'vision.options.api-version.today': 'დღეს',
   /** Under the API version content variants need, in the API version list */
-  'vision.options.api-version.variants': undefined, // 'Required for variants'
+  'vision.options.api-version.variants': 'საჭიროა ვარიანტებისთვის',
   /** The first and default option of the dataset, perspective and variant menus, which follows the workspace and navbar */
-  'vision.options.auto': undefined, // 'Auto'
+  'vision.options.auto': 'ავტო',
   /** What a picker's button shows while Auto is selected; the name is what Auto resolves to */
-  'vision.options.auto.button': undefined, // 'Auto ({{name}})'
+  'vision.options.auto.button': 'ავტო ({{name}})',
   /** Label of the Options field that holds the API CDN switch */
-  'vision.options.caching-label': undefined, // 'Caching'
+  'vision.options.caching-label': 'ქეშირება',
   /** Under the dataset menu's Auto option: the workspace's dataset, which it follows */
-  'vision.options.dataset.auto.subtitle': undefined, // 'Workspace dataset: {{dataset}}'
+  'vision.options.dataset.auto.subtitle': 'სამუშაო სივრცის dataset: {{dataset}}',
   /** Shown in the dataset menu when the search matches no dataset */
-  'vision.options.dataset.no-matches': undefined, // 'No datasets match'
+  'vision.options.dataset.no-matches': 'არცერთი dataset არ ემთხვევა',
   /** Heading of the dataset menu's datasets no workspace of this project uses */
-  'vision.options.dataset.other-datasets': undefined, // 'Other datasets'
+  'vision.options.dataset.other-datasets': 'სხვა dataset-ები',
   /** Placeholder of the search field at the top of the dataset menu */
-  'vision.options.dataset.search-placeholder': undefined, // 'Search datasets'
+  'vision.options.dataset.search-placeholder': 'dataset-ების ძიება',
   /** Heading of the dataset menu's datasets the other workspaces of this project use */
-  'vision.options.dataset.workspace-datasets': undefined, // 'Workspace datasets'
+  'vision.options.dataset.workspace-datasets': 'სამუშაო სივრცის dataset-ები',
   /** Label for the "Include content source map" switch */
-  'vision.options.include-source-map': undefined, // 'Include content source map'
+  'vision.options.include-source-map': 'კონტენტის საწყისი რუკის ჩართვა',
   /** Description for the "Include content source map" switch, in its info tooltip */
-  'vision.options.include-source-map.description': undefined, // 'Adds resultSourceMap to the response, shown in the Content Source Map tab.'
+  'vision.options.include-source-map.description':
+    'პასუხს ამატებს resultSourceMap-ს, რომელიც ნაჩვენებია Content Source Map ჩანართში.',
   /** Under the perspective menu's Auto option; the name is the navbar's perspective */
-  'vision.options.perspective.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.perspective.auto.subtitle': 'მიჰყვება studio-ს: {{name}}',
   /** Under the perspective menu's API default option while the API version does not parse */
-  'vision.options.perspective.default.subtitle': undefined, // 'Whatever the API version defaults to'
+  'vision.options.perspective.default.subtitle': 'API ვერსიის ნაგულისხმევი მნიშვნელობა',
   /**
    * Under the perspective menu's API default option: the perspective the API applies to a query
    * without one, for the selected API version
    */
-  'vision.options.perspective.default.subtitle-for-version': undefined, // 'Defaults to {{perspective}} on API version {{apiVersion}}'
+  'vision.options.perspective.default.subtitle-for-version':
+    'ნაგულისხმევია {{perspective}} API ვერსიაზე {{apiVersion}}',
   /** Names the help button beside the perspective menu, which explains perspectives */
-  'vision.options.perspective.help': undefined, // 'About perspectives'
+  'vision.options.perspective.help': 'perspective-ების შესახებ',
   /** Heading of the perspective menu's group of perspectives only Vision offers */
-  'vision.options.perspective.more': undefined, // 'More perspectives'
+  'vision.options.perspective.more': 'მეტი perspective',
   /** Shown in the perspective menu when the search matches no perspective */
-  'vision.options.perspective.no-matches': undefined, // 'No perspectives match'
+  'vision.options.perspective.no-matches': 'არცერთი perspective არ ემთხვევა',
   /**
    * Notice in Options while the API version is too old for any perspective, so queries go out
    * without one. The perspective is named as the perspective select names it; the required
    * version is the first one that takes perspectives.
    */
-  'vision.options.perspective.not-sent': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
+  'vision.options.perspective.not-sent':
+    'perspective „{{perspective}}“ არ იგზავნება: API-ის ვერსია {{apiVersion}} perspective-ებს არ უჭერს მხარს, ამიტომ მოთხოვნები მის გარეშე სრულდება. გამოსაყენებლად გამოიყენეთ {{requiredApiVersion}} ან უფრო ახალი.',
   /**
    * Notice in Options while the API version is too old for release perspectives (a pinned
    * release, scheduled drafts), so queries go out without a perspective. The required version is
    * the first one that takes releases in a perspective.
    */
-  'vision.options.perspective.not-sent-release': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support release perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
+  'vision.options.perspective.not-sent-release':
+    'perspective „{{perspective}}“ არ იგზავნება: API-ის ვერსია {{apiVersion}} release perspective-ებს არ უჭერს მხარს, ამიტომ მოთხოვნები მის გარეშე სრულდება. გამოსაყენებლად გამოიყენეთ {{requiredApiVersion}} ან უფრო ახალი.',
   /** Under the perspective menu's raw option */
-  'vision.options.perspective.raw.subtitle': undefined, // 'Every document as stored, drafts and versions included'
+  'vision.options.perspective.raw.subtitle':
+    'ყველა დოკუმენტი, როგორც არის შენახული, დრაფტებისა და ვერსიების ჩათვლით',
   /** Placeholder of the search field at the top of the perspective menu */
-  'vision.options.perspective.search-placeholder': undefined, // 'Search perspectives'
+  'vision.options.perspective.search-placeholder': 'perspective-ების ძიება',
   /** Label of the switch that sends queries to the API CDN */
-  'vision.options.use-cdn': undefined, // 'Use the API CDN'
+  'vision.options.use-cdn': 'API CDN-ის გამოყენება',
   /** Note in the API CDN switch's info tooltip while the studio signs in with a cookie */
-  'vision.options.use-cdn.anonymous': undefined, // 'This studio signs you in with a cookie, which the API CDN never receives: it answers as it would an anonymous visitor, with what a public dataset shows.'
+  'vision.options.use-cdn.anonymous':
+    'ეს studio შეგყავთ cookie-ით, რომელსაც API CDN არასოდეს იღებს: ის პასუხობს ანონიმური მნახველივით, იმით, რასაც საჯარო dataset აჩვენებს.',
   /**
    * Why the API CDN is asked for but not used: the perspective is the one the perspective
    * select shows, such as "Global (drafts)"
    */
-  'vision.options.use-cdn.blocked': undefined, // 'The API CDN does not serve drafts or releases, so queries with the {{perspective}} perspective go to the API. With published or raw they use the CDN.'
+  'vision.options.use-cdn.blocked':
+    'API CDN არ ემსახურება დრაფტებს ან რელიზებს, ამიტომ მოთხოვნები perspective-ით {{perspective}} API-ში გადადის. published-ით ან raw-ით ისინი CDN-ს იყენებს.',
   /** Heading of the notice shown while the perspective keeps queries off the API CDN */
-  'vision.options.use-cdn.blocked.title': undefined, // 'Queries go to the API, not the CDN'
+  'vision.options.use-cdn.blocked.title': 'მოთხოვნები გადადის API-ში და არა CDN-ში',
   /** Description of the API CDN switch, in its info tooltip */
-  'vision.options.use-cdn.description': undefined, // 'Sends the query to the API CDN, like useCdn: true in @sanity/client, with the published and raw perspectives: drafts and releases always go to the API. Its answers are cached for up to a minute; the Response panel shows when one came from the cache.'
+  'vision.options.use-cdn.description':
+    'აგზავნის მოთხოვნას API CDN-ში, როგორც useCdn: true @sanity/client-ში, published და raw perspective-ებით: დრაფტები და რელიზები ყოველთვის API-ში გადადის. მისი პასუხები ინახება ქეშში დაახლოებით ერთ წუთამდე; Response პანელი აჩვენებს, როდის მოვიდა პასუხი ქეშიდან.',
   /** The short line under the API CDN switch; the rest is in its tooltip */
-  'vision.options.use-cdn.summary': undefined, // 'Cached responses, for published and raw'
+  'vision.options.use-cdn.summary': 'ქეშირებული პასუხები published-სა და raw-სთვის',
   /** Button in the API CDN notice switching the tab to the published perspective */
-  'vision.options.use-cdn.use-published': undefined, // 'Use the published perspective'
+  'vision.options.use-cdn.use-published': 'published perspective-ის გამოყენება',
   /** Label of the variant field */
-  'vision.options.variant-label': undefined, // 'Variant'
+  'vision.options.variant-label': 'ვარიანტი',
   /** Under the variant menu's Auto option; the name is the navbar's variant */
-  'vision.options.variant.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.variant.auto.subtitle': 'მიჰყვება studio-ს: {{name}}',
   /** Under the variant menu's Auto option while the navbar has no variant selected */
-  'vision.options.variant.auto.subtitle-none': undefined, // 'Follows the studio, which has none selected'
+  'vision.options.variant.auto.subtitle-none': 'მიჰყვება studio-ს, რომელსაც არჩეული არაფერი აქვს',
   /** Variant option sending no variant */
-  'vision.options.variant.none': undefined, // 'None'
+  'vision.options.variant.none': 'არცერთი',
   /** Under the variant menu's None option */
-  'vision.options.variant.none.subtitle': undefined, // 'Queries without a variant'
+  'vision.options.variant.none.subtitle': 'მოთხოვნები ვარიანტის გარეშე',
   /**
    * Accessible name of the chip in the request column's action bar while the tab queries another
    * dataset than the workspace; the chip shows a database icon and the dataset name
    */
-  'vision.overrides.dataset.button': undefined, // 'Dataset {{dataset}}'
+  'vision.overrides.dataset.button': 'Dataset {{dataset}}',
   /** Tooltip of the dataset override chip */
-  'vision.overrides.dataset.tooltip': undefined, // 'Dataset {{dataset}} differs from the workspace dataset {{workspaceDataset}}. Select to change it in Options.'
+  'vision.overrides.dataset.tooltip':
+    'Dataset {{dataset}} განსხვავდება workspace-ის dataset-ისგან {{workspaceDataset}}. აირჩიეთ, რომ შეცვალოთ პარამეტრებში.',
   /**
    * Accessible name of the chip in the request column's action bar while the tab's perspective
    * differs from the navbar's; the chip shows the perspective menu's icon and the perspective name
    */
-  'vision.overrides.perspective.button': undefined, // 'Perspective {{perspective}}'
+  'vision.overrides.perspective.button': 'Perspective {{perspective}}',
   /** Tooltip of the perspective override chip; both names as the perspective select shows them */
-  'vision.overrides.perspective.tooltip': undefined, // 'Perspective {{perspective}} differs from the global perspective {{globalPerspective}}. Select to change it in Options.'
+  'vision.overrides.perspective.tooltip':
+    'Perspective {{perspective}} განსხვავდება გლობალური perspective-ისგან {{globalPerspective}}. აირჩიეთ, რომ შეცვალოთ პარამეტრებში.',
   /** Chip in the request column's action bar while the tab sends no variant but the navbar has one */
-  'vision.overrides.variant.button': undefined, // 'No variant'
+  'vision.overrides.variant.button': 'ვარიანტის გარეშე',
   /** Tooltip of the variant override chip */
-  'vision.overrides.variant.tooltip': undefined, // 'Queries send no variant, which differs from the global variant {{variant}}. Select to change it in Options.'
+  'vision.overrides.variant.tooltip':
+    'მოთხოვნები ვარიანტს არ აგზავნის, რაც განსხვავდება გლობალური ვარიანტისგან {{variant}}. აირჩიეთ, რომ შეცვალოთ პარამეტრებში.',
   /** Accessible label for collapsing a bottom panel */
-  'vision.panel.collapse': undefined, // 'Collapse panel'
+  'vision.panel.collapse': 'პანელის ჩაკეცვა',
   /** Label of the Delta tab in the response panel, which tests the query in delta mode */
-  'vision.panel.delta': undefined, // 'Delta'
+  'vision.panel.delta': 'Delta',
   /** Accessible label for expanding a bottom panel */
-  'vision.panel.expand': undefined, // 'Expand panel'
+  'vision.panel.expand': 'პანელის გაშლა',
   /** Label of the "Explain" tab in the response panel: the query plan and an explanation */
-  'vision.panel.explain': undefined, // 'Explain'
+  'vision.panel.explain': 'Explain',
   /** Label of the Functions tab in the request panel */
-  'vision.panel.functions': undefined, // 'Functions'
+  'vision.panel.functions': 'ფუნქციები',
   /** Label of the "History" tab in the response panel */
-  'vision.panel.history': undefined, // 'History'
+  'vision.panel.history': 'ისტორია',
   /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
-  'vision.panel.lint': undefined, // 'Lint'
+  'vision.panel.lint': 'Lint',
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
-  'vision.panel.mutate': undefined, // 'Mutate'
+  'vision.panel.mutate': 'Mutate',
   /** Label of the "Options" panel in the request column */
-  'vision.panel.options': undefined, // 'Options'
+  'vision.panel.options': 'პარამეტრები',
   /** Label of the "Response" tab in the response panel */
-  'vision.panel.response': undefined, // 'Response'
+  'vision.panel.response': 'პასუხი',
   /** Label of the "Content Source Map" tab in the response panel */
-  'vision.panel.source-map': undefined, // 'Content Source Map'
+  'vision.panel.source-map': 'Content Source Map',
   /** Button adding an item to a list param in the params form */
-  'vision.params-form.add-item': undefined, // 'Add item'
+  'vision.params-form.add-item': 'ელემენტის დამატება',
   /** Placeholder of a params form field that takes any JSON value */
-  'vision.params-form.any-placeholder': undefined, // 'Any JSON value; other text is sent as a string'
+  'vision.params-form.any-placeholder':
+    'ნებისმიერი JSON მნიშვნელობა; სხვა ტექსტი იგზავნება სტრიქონად',
   /** Accessible label of the button setting a param the query treats as optional to null */
-  'vision.params-form.clear': undefined, // 'Set ${{name}} to null'
+  'vision.params-form.clear': '${{name}}-ის null-ზე დაყენება',
   /** Accessible label of the info icon showing a params form field's type and usages */
-  'vision.params-form.details': undefined, // 'About ${{name}}'
+  'vision.params-form.details': '${{name}}-ის შესახებ',
   /** Shown in the params form when the query uses no params */
-  'vision.params-form.empty': undefined, // 'The query uses no params. Each $name in it gets a field here.'
+  'vision.params-form.empty':
+    'მოთხოვნა პარამეტრებს არ იყენებს. თითოეული $name-ისთვის აქ გამოჩნდება ველი.',
   /** Shown in the params form while the params JSON cannot be parsed */
-  'vision.params-form.invalid-json': undefined, // 'The params are not valid JSON. Fix them in the JSON view to edit them here.'
+  'vision.params-form.invalid-json':
+    'პარამეტრები არ არის სწორი JSON. რედაქტირებისთვის გაასწორეთ ისინი JSON ხედში.',
   /** A boolean param's value is not true or false; it is sent anyway */
-  'vision.params-form.invalid.boolean': undefined, // 'Not true or false; sent as {{value}}'
+  'vision.params-form.invalid.boolean': 'არ არის true ან false; იგზავნება როგორც {{value}}',
   /** A document type param's value is not a document type of the workspace; it is sent anyway */
-  'vision.params-form.invalid.document-type': undefined, // 'Not a document type in this workspace; sent anyway'
+  'vision.params-form.invalid.document-type':
+    'ამ workspace-ში ასეთი დოკუმენტის ტიპი არ არის; მაინც იგზავნება',
   /** A whole number param (a slice bound, a count, a field of whole numbers) holds a fraction */
-  'vision.params-form.invalid.integer': undefined, // 'Not a whole number; sent anyway'
+  'vision.params-form.invalid.integer': 'არ არის მთელი რიცხვი; მაინც იგზავნება',
   /** A list param's value is not a list; it is sent anyway */
-  'vision.params-form.invalid.list': undefined, // 'Not a list; sent as {{value}}'
+  'vision.params-form.invalid.list': 'არ არის სია; იგზავნება როგორც {{value}}',
   /** A number param's value is above the largest value the query or the schema takes */
-  'vision.params-form.invalid.max': undefined, // 'More than {{max}}; sent anyway'
+  'vision.params-form.invalid.max': 'მეტია ვიდრე {{max}}; მაინც იგზავნება',
   /** A number param's value is below the smallest value the query or the schema takes */
-  'vision.params-form.invalid.min': undefined, // 'Less than {{min}}; sent anyway'
+  'vision.params-form.invalid.min': 'ნაკლებია ვიდრე {{min}}; მაინც იგზავნება',
   /** A number param's value is not a number; it is sent anyway */
-  'vision.params-form.invalid.number': undefined, // 'Not a number; sent as text'
+  'vision.params-form.invalid.number': 'არ არის რიცხვი; იგზავნება ტექსტად',
   /** A param's value is not one of the values the schema allows; it is sent anyway */
-  'vision.params-form.invalid.option': undefined, // 'Not one of the known values; sent anyway'
+  'vision.params-form.invalid.option': 'არ არის ცნობილი მნიშვნელობებიდან; მაინც იგზავნება',
   /** A text param's value is not text; it is sent anyway */
-  'vision.params-form.invalid.string': undefined, // 'Not text; sent as {{value}}'
+  'vision.params-form.invalid.string': 'არ არის ტექსტი; იგზავნება როგორც {{value}}',
   /** Accessible label of an item input of a list param in the params form */
-  'vision.params-form.item-label': undefined, // '${{name}}, item {{index}}'
+  'vision.params-form.item-label': '${{name}}, ელემენტი {{index}}',
   /** Placeholder of an item input of a list param in the params form */
-  'vision.params-form.item-placeholder': undefined, // 'Item'
+  'vision.params-form.item-placeholder': 'ელემენტი',
   /** Shown in the params form when the workspace schema could not be read */
-  'vision.params-form.no-schema': undefined, // 'Types come from the query alone: the workspace schema could not be read.'
+  'vision.params-form.no-schema':
+    'ტიპები მხოლოდ მოთხოვნიდან მოდის: workspace-ის სქემის წაკითხვა ვერ მოხერხდა.',
   /** Shown in the params form while the params JSON is valid but not an object, such as a list; fields would replace it */
-  'vision.params-form.not-an-object': undefined, // 'The params are not a JSON object, so they are sent as {}. Change them to an object in the JSON view to edit them here.'
+  'vision.params-form.not-an-object':
+    'პარამეტრები არ არის JSON ობიექტი, ამიტომ იგზავნება {}. შესაცვლელად JSON ხედში გადააქციეთ ისინი ობიექტად.',
   /** Placeholder of a params form field without a value, and the state of an unset boolean */
-  'vision.params-form.not-set': undefined, // 'Not set'
+  'vision.params-form.not-set': 'არ არის მითითებული',
   /** Placeholder of a params form field whose param is null; typing sends text instead */
-  'vision.params-form.null': undefined, // 'null'
+  'vision.params-form.null': 'null',
   /** Accessible label of the preview of an object param, which opens a dialog to edit its keys */
-  'vision.params-form.object.edit': undefined, // 'Edit {{name}}'
+  'vision.params-form.object.edit': '{{name}}-ის რედაქტირება',
   /** In the dialog of an object param whose keys are neither read by the query nor set */
-  'vision.params-form.object.empty': undefined, // 'The query reads no keys of this param. Use the params JSON to add some.'
+  'vision.params-form.object.empty':
+    'მოთხოვნა ამ პარამეტრის არცერთ გასაღებს არ კითხულობს. დასამატებლად გამოიყენეთ პარამეტრების JSON.',
   /** Button removing a param the query does not use from the params */
-  'vision.params-form.remove': undefined, // 'Remove'
+  'vision.params-form.remove': 'წაშლა',
   /** Button removing every param the query does not use from the params */
-  'vision.params-form.remove-all': undefined, // 'Remove all'
+  'vision.params-form.remove-all': 'ყველას წაშლა',
   /** Accessible label of the button removing an item from a list param */
-  'vision.params-form.remove-item': undefined, // 'Remove item'
+  'vision.params-form.remove-item': 'ელემენტის წაშლა',
   /** Tooltip of the alert icon of a params form field whose param has no value */
-  'vision.params-form.required': undefined, // 'The query fails until this param has a value'
+  'vision.params-form.required':
+    'მოთხოვნა ვერ შესრულდება, სანამ ამ პარამეტრს მნიშვნელობა არ ექნება',
   /** Shown in the params form when the query does not parse */
-  'vision.params-form.syntax-error': undefined, // 'The query does not parse, so its params are listed without types.'
+  'vision.params-form.syntax-error':
+    'მოთხოვნა ვერ დამუშავდა, ამიტომ მისი პარამეტრები ტიპების გარეშეა ჩამოთვლილი.',
   /** In the details tooltip of a params form field: the type of value the query expects */
-  'vision.params-form.type-detail': undefined, // 'type: {{type}}'
+  'vision.params-form.type-detail': 'ტიპი: {{type}}',
   /** Type hint of a params form field: any JSON value */
-  'vision.params-form.type.any': undefined, // 'any JSON value'
+  'vision.params-form.type.any': 'ნებისმიერი JSON მნიშვნელობა',
   /** Type hint of a params form field: true or false */
-  'vision.params-form.type.boolean': undefined, // 'true or false'
+  'vision.params-form.type.boolean': 'true ან false',
   /** Type hint of a params form field: an ISO 8601 date and time */
-  'vision.params-form.type.datetime': undefined, // 'date and time (ISO 8601)'
+  'vision.params-form.type.datetime': 'თარიღი და დრო (ISO 8601)',
   /** Type hint of a params form field: a document ID */
-  'vision.params-form.type.document-id': undefined, // 'document ID'
+  'vision.params-form.type.document-id': 'დოკუმენტის ID',
   /** Type hint of a params form field: one of the workspace's document types */
-  'vision.params-form.type.document-type': undefined, // 'document type'
+  'vision.params-form.type.document-type': 'დოკუმენტის ტიპი',
   /** Type hint of a params form field: a whole number */
-  'vision.params-form.type.integer': undefined, // 'whole number'
+  'vision.params-form.type.integer': 'მთელი რიცხვი',
   /** Type hint of a params form field: a list of values */
-  'vision.params-form.type.list': undefined, // 'list, each {{type}}'
+  'vision.params-form.type.list': 'სია, თითოეული {{type}}',
   /** Type hint of a params form field: a number with a largest value */
-  'vision.params-form.type.max': undefined, // '{{type}}, at most {{max}}'
+  'vision.params-form.type.max': '{{type}}, მაქსიმუმ {{max}}',
   /** Type hint of a params form field: a number with a smallest value */
-  'vision.params-form.type.min': undefined, // '{{type}}, at least {{min}}'
+  'vision.params-form.type.min': '{{type}}, მინიმუმ {{min}}',
   /** Type hint of a params form field: a number */
-  'vision.params-form.type.number': undefined, // 'number'
+  'vision.params-form.type.number': 'რიცხვი',
   /** Type hint of a params form field: an object whose keys the query reads */
-  'vision.params-form.type.object': undefined, // 'object'
+  'vision.params-form.type.object': 'ობიექტი',
   /** Type hint of a params form field: a number between a smallest and a largest value */
-  'vision.params-form.type.range': undefined, // '{{type}}, from {{min}} to {{max}}'
+  'vision.params-form.type.range': '{{type}}, {{min}}-დან {{max}}-მდე',
   /** Type hint of a params form field: text */
-  'vision.params-form.type.string': undefined, // 'text'
+  'vision.params-form.type.string': 'ტექსტი',
   /** Accessible label of the info icon by the unused params heading, about where types come from */
-  'vision.params-form.types-details': undefined, // 'About the param types'
+  'vision.params-form.types-details': 'პარამეტრების ტიპების შესახებ',
   /** Heading of the params the query does not use, listed in the params form */
-  'vision.params-form.unused': undefined, // 'Not used by the query'
+  'vision.params-form.unused': 'მოთხოვნას არ გამოიყენებს',
   /** Before the expressions that use a param, in the params form */
-  'vision.params-form.used-in': undefined, // 'Used in'
+  'vision.params-form.used-in': 'გამოიყენება აქ:',
   /** Accessible label of the `…` menu next to the params view tabs */
-  'vision.params.actions': undefined, // 'Params actions'
+  'vision.params.actions': 'პარამეტრების მოქმედებები',
   /** Accessible label of the button next to the params view tabs that copies the params */
-  'vision.params.copy': undefined, // 'Copy params'
+  'vision.params.copy': 'პარამეტრების კოპირება',
   /** Accessible name of the params JSON editor */
-  'vision.params.editor': undefined, // 'Query params, JSON'
+  'vision.params.editor': 'მოთხოვნის პარამეტრები, JSON',
   /** Menu item in the params `…` menu exporting TypeScript types for the params */
-  'vision.params.export-typescript': undefined, // 'Export TypeScript…'
+  'vision.params.export-typescript': 'TypeScript-ის ექსპორტი…',
   /** Tooltip of the params export menu items when the query uses no params */
-  'vision.params.export-unavailable': undefined, // 'The query uses no params to export types for'
+  'vision.params.export-unavailable':
+    'მოთხოვნა არ იყენებს პარამეტრებს, რომლებისთვისაც ტიპების ექსპორტი შეიძლება',
   /** Menu item in the params `…` menu exporting a Zod schema for the params */
-  'vision.params.export-zod': undefined, // 'Export Zod…'
+  'vision.params.export-zod': 'Zod-ის ექსპორტი…',
   /** Note at the top of the dialog exporting types for the params */
-  'vision.params.export.source': undefined, // 'Inferred from how the query uses each param, against the workspace schema, the same way the params form types them.'
+  'vision.params.export.source':
+    'განსაზღვრულია იმის მიხედვით, როგორ იყენებს მოთხოვნა თითოეულ პარამეტრს, სამუშაო სივრცის სქემასთან მიმართებით, ისევე, როგორც პარამეტრების ფორმა განსაზღვრავს მათ ტიპებს.',
   /** Shown in the params export dialog when the workspace schema could not be read */
-  'vision.params.export.source-no-schema': undefined, // 'Inferred from how the query uses each param. The workspace schema could not be read, so params compared with fields are typed only as far as the query tells.'
+  'vision.params.export.source-no-schema':
+    'განსაზღვრულია იმის მიხედვით, როგორ იყენებს მოთხოვნა თითოეულ პარამეტრს. სამუშაო სივრცის სქემის წაკითხვა ვერ მოხერხდა, ამიტომ ველებთან შედარებული პარამეტრების ტიპები განისაზღვრება მხოლოდ იმდენად, რამდენსაც მოთხოვნა გვაწვდის.',
   /** Caution in the params export dialog when the query does not parse */
-  'vision.params.export.syntax-error': undefined, // 'The query does not parse, so its params are typed as unknown until it does.'
+  'vision.params.export.syntax-error':
+    'მოთხოვნა არ მუშავდება, ამიტომ მისი პარამეტრები unknown ტიპისაა, სანამ ეს არ გამოსწორდება.',
   /** Title of the dialog exporting TypeScript types for the params */
-  'vision.params.export.title-typescript': undefined, // 'Export params as TypeScript'
+  'vision.params.export.title-typescript': 'პარამეტრების ექსპორტი TypeScript-ად',
   /** Title of the dialog exporting a Zod schema for the params */
-  'vision.params.export.title-zod': undefined, // 'Export params as Zod'
+  'vision.params.export.title-zod': 'პარამეტრების ექსპორტი Zod-ად',
   /** Accessible label of the button next to the params view menu that reformats the params JSON */
-  'vision.params.format': undefined, // 'Format params'
+  'vision.params.format': 'პარამეტრების ფორმატირება',
   /** Accessible label of the params view dropdown, with the view it shows such as JSON */
-  'vision.params.view.button': undefined, // 'Edit params as: {{view}}'
+  'vision.params.view.button': 'პარამეტრების რედაქტირება როგორც: {{view}}',
   /** Menu item editing the params as a form inferred from the query */
-  'vision.params.view.form': undefined, // 'Form'
+  'vision.params.view.form': 'ფორმა',
   /** Menu item editing the params as JSON */
-  'vision.params.view.json': undefined, // 'JSON'
+  'vision.params.view.json': 'JSON',
   /** Accessible label of the menu switching how the params are edited */
-  'vision.params.view.label': undefined, // 'Edit params as'
+  'vision.params.view.label': 'პარამეტრების რედაქტირება როგორც',
   /** Toast shown after a query URL was pasted and loaded into the tab */
-  'vision.paste.parsed': undefined, // 'Loaded query from pasted URL'
+  'vision.paste.parsed': 'მოთხოვნა ჩატვირთულია ჩასმული URL-დან',
   /** Toast shown after a curl command for a query was pasted and loaded into the tab */
-  'vision.paste.parsed-curl': undefined, // 'Loaded query from pasted cURL command'
+  'vision.paste.parsed-curl': 'მოთხოვნა ჩატვირთულია ჩასმული cURL ბრძანებიდან',
   /** Toast shown when a pasted URL used a content variant the tab does not send */
-  'vision.paste.unavailable-variant': undefined, // 'The pasted URL used the "{{variant}}" variant; select it in the navbar to run the query with it.'
+  'vision.paste.unavailable-variant':
+    'ჩასმულმა URL-მა გამოიყენა „{{variant}}“ ვარიანტი; მოთხოვნის მასთან გასაშვებად აირჩიეთ ის ნავიგაციის პანელში.',
   /** Toast shown when the dataset of a pasted URL is not available here */
-  'vision.paste.unknown-dataset': undefined, // 'The dataset "{{dataset}}" in the pasted URL is not available here, keeping the current one.'
+  'vision.paste.unknown-dataset':
+    'ჩასმულ URL-ში მითითებული dataset „{{dataset}}“ აქ მიუწვდომელია, რჩება მიმდინარე.',
   /** Toast shown when the perspective of a pasted URL cannot be used */
-  'vision.paste.unsupported-perspective': undefined, // 'The perspective in the pasted URL is not supported here, keeping the current one.'
+  'vision.paste.unsupported-perspective':
+    'ჩასმული URL-ის perspective აქ მხარდაჭერილი არ არის, ამიტომ მიმდინარე რჩება.',
   /** Toast shown when a pasted URL used a content variant, but this workspace has variants switched off */
-  'vision.paste.variants-disabled': undefined, // 'The pasted URL used the "{{variant}}" variant; this workspace has variants switched off, so the query runs without it.'
+  'vision.paste.variants-disabled':
+    'ჩასმული URL იყენებდა "{{variant}}" ვარიანტს; ამ სამუშაო სივრცეში ვარიანტები გამორთულია, ამიტომ მოთხოვნა მის გარეშე სრულდება.',
   /** Accessible label for the query actions menu */
-  'vision.query.actions': undefined, // 'Query actions'
+  'vision.query.actions': 'მოთხოვნის მოქმედებები',
   /** Tooltip when automatic refetching is not available for the API version */
-  'vision.query.auto-refetch.unsupported': undefined, // 'Refetching automatically needs API version v2021-03-25 or later.'
+  'vision.query.auto-refetch.unsupported':
+    'ავტომატური ხელახალი მიღება საჭიროებს API ვერსიას v2021-03-25 ან უფრო ახალს.',
   /** Accessible label of the button in the query editor's corner that copies the query */
-  'vision.query.copy': undefined, // 'Copy query'
+  'vision.query.copy': 'მოთხოვნის კოპირება',
   /** Accessible name of the query editor */
-  'vision.query.editor': undefined, // 'GROQ query'
+  'vision.query.editor': 'GROQ მოთხოვნა',
   /** Menu item opening the export query dialog */
-  'vision.query.export': undefined, // 'Export query…'
+  'vision.query.export': 'მოთხოვნის ექსპორტი…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
-  'vision.query.format': undefined, // 'Format query'
+  'vision.query.format': 'მოთხოვნის დაფორმატება',
   /** Toast shown when the query could not be reformatted */
-  'vision.query.prettify.failed': undefined, // 'Could not format the query'
+  'vision.query.prettify.failed': 'მოთხოვნის დაფორმატება ვერ მოხერხდა',
   /** The Fetch button while a fetch is running, stopping it; paired with Stop live */
-  'vision.query.stop': undefined, // 'Stop'
+  'vision.query.stop': 'შეჩერება',
   /** Tooltip and accessible label of the Stop button, which stops the running fetch only */
-  'vision.query.stop.description': undefined, // 'Stop fetching'
+  'vision.query.stop.description': 'მიღების შეჩერება',
   /**
    * Button next to Fetch in the classic tool that switches to the redesigned one
    * @deprecated no longer in use
    */
-  'vision.redesign.try': undefined, // 'Try the redesign'
+  'vision.redesign.try': 'სცადეთ ახალი დიზაინი',
   /**
    * Tooltip of the button next to Fetch in the classic tool that switches to the redesign
    * @deprecated no longer in use
    */
-  'vision.redesign.try.description': undefined, // 'Switch to the redesigned Vision, in beta. You can switch back at any time from its sidebar.'
+  'vision.redesign.try.description':
+    'გადართვა განახლებულ Vision-ზე (ბეტა). ნებისმიერ დროს შეგიძლიათ უკან დაბრუნება გვერდითი პანელიდან.',
   /** Empty state of the response panel before anything was fetched */
-  'vision.response.empty': undefined, // 'Nothing fetched yet'
+  'vision.response.empty': 'ჯერ არაფერი მიღებულა',
   /** Label for the payload size in the response tab */
-  'vision.response.payload-size': undefined, // 'Payload size'
+  'vision.response.payload-size': 'მონაცემების ზომა',
   /** Label for the sync tags in the response tab */
-  'vision.response.sync-tags': undefined, // 'Sync tags'
+  'vision.response.sync-tags': 'სინქრონიზაციის თეგები',
   /** Shown when the response carried no sync tags */
-  'vision.response.sync-tags.none': undefined, // 'No sync tags in the response'
+  'vision.response.sync-tags.none': 'პასუხში სინქრონიზაციის თეგები არ არის',
   /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
-  'vision.response.sync-tags.other-dataset': undefined, // 'This tag covers the whole of the dataset “{{dataset}}”, read through a cross-dataset reference. With Sanity Live or live fetch, any change in that dataset triggers a refetch.'
+  'vision.response.sync-tags.other-dataset':
+    'ეს თეგი მოიცავს მთელ dataset-ს „{{dataset}}“, რომელიც იკითხება dataset-ებს შორის მიმართვით. Sanity Live-ის ან live fetch-ის გამოყენებისას ამ dataset-ში ნებისმიერი ცვლილება იწვევს ხელახალ მიღებას.',
   /** Under the sync tags when looking up what they stand for failed */
-  'vision.response.sync-tags.resolve-failed': undefined, // 'Could not resolve the sync tags: {{message}}'
+  'vision.response.sync-tags.resolve-failed':
+    'სინქრონიზაციის თეგების გარკვევა ვერ მოხერხდა: {{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */
-  'vision.response.sync-tags.resolving': undefined, // 'Resolving sync tags…'
+  'vision.response.sync-tags.resolving': 'სინქრონიზაციის თეგების გარკვევა…',
   /** Tooltip of the Sync tags label while it shows what the tags stand for */
-  'vision.response.sync-tags.show-raw': undefined, // 'Show the sync tags as they came'
+  'vision.response.sync-tags.show-raw': 'სინქრონიზაციის თეგების ჩვენება ისე, როგორც მოვიდა',
   /** Tooltip of the Sync tags label while it shows the tags as they came */
-  'vision.response.sync-tags.show-resolved': undefined, // 'Show what the sync tags stand for'
+  'vision.response.sync-tags.show-resolved':
+    'იმის ჩვენება, რასაც სინქრონიზაციის თეგები წარმოადგენს',
   /** Tooltip of a sync tag the lookup could not resolve */
-  'vision.response.sync-tags.unresolved': undefined, // 'Not resolved: no type, slug, document or dataset the query compares or reads answered with this tag within the lookup’s {{budget}} probes.'
+  'vision.response.sync-tags.unresolved':
+    'არ არის გარკვეული: არც ერთმა ტიპმა, slug-მა, დოკუმენტმა ან dataset-მა, რომელსაც მოთხოვნა ადარებს ან კითხულობს, ამ თეგით არ უპასუხა ძიების {{budget}} ცდის ფარგლებში.',
   /** Tooltip of the sync tag that stands for the whole dataset, the `*` or `ALL` tag */
-  'vision.response.sync-tags.wildcard': undefined, // 'This tag covers the whole dataset. With Sanity Live or live fetch, any change in the dataset triggers a refetch.'
+  'vision.response.sync-tags.wildcard':
+    'ეს თეგი მოიცავს მთელ dataset-ს. Sanity Live-ის ან live fetch-ის გამოყენებისას dataset-ში ნებისმიერი ცვლილება იწვევს ხელახალ მიღებას.',
   /** Under the query URL when the request went out as a POST body rather than that URL */
-  'vision.response.url.sent-as-post': undefined, // 'Sent as a POST body: the query and params are too long for a URL, so @sanity/client sent them as JSON. Pasting this URL into Vision still loads the query.'
+  'vision.response.url.sent-as-post':
+    'გაიგზავნა POST სხეულად: მოთხოვნა და პარამეტრები URL-ისთვის ზედმეტად გრძელია, ამიტომ @sanity/client-მა ისინი JSON-ად გაგზავნა. ამ URL-ის Vision-ში ჩასმა მაინც ჩატვირთავს მოთხოვნას.',
   /** Toast shown after the whole result was copied from the result tree or graph */
-  'vision.result.copied': undefined, // 'Result copied to clipboard'
+  'vision.result.copied': 'შედეგი დაკოპირდა გაცვლის ბუფერში',
   /** Toast shown after a value in the result was copied, with its path such as [0].author.name */
-  'vision.result.copied-value': undefined, // 'Copied {{path}}'
+  'vision.result.copied-value': 'დაკოპირდა {{path}}',
   /**
    * Button in the result's action bar copying the result as JSON
    * @deprecated no longer in use
    */
-  'vision.result.copy': undefined, // 'Copy result'
+  'vision.result.copy': 'შედეგის კოპირება',
   /** Button next to each property in the result tree, copying its value */
-  'vision.result.copy-value': undefined, // 'Copy value'
+  'vision.result.copy-value': 'მნიშვნელობის კოპირება',
   /** Toast confirming the document list copied a document's ID */
-  'vision.result.documents.copied-id': undefined, // 'Copied {{id}}'
+  'vision.result.documents.copied-id': 'დაკოპირდა {{id}}',
   /** Button on a row of the document list copying the document's ID */
-  'vision.result.documents.copy-id': undefined, // 'Copy ID'
+  'vision.result.documents.copy-id': 'ID-ის კოპირება',
   /** Empty state of a document list whose result lists no documents */
-  'vision.result.documents.empty': undefined, // 'The result lists no documents'
+  'vision.result.documents.empty': 'შედეგში დოკუმენტები არ არის',
   /** Button in the document list that has Agent Actions change the query for the list to show it */
-  'vision.result.documents.fit': undefined, // 'Update query with AI'
+  'vision.result.documents.fit': 'მოთხოვნის განახლება AI-ით',
   /** Shown beside the button over a list whose rows lack attributes the list shows, which it names */
-  'vision.result.documents.fit.description': undefined, // 'These rows have no {{fields}}. Agent Actions can add them to the query, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description':
+    'ამ მწკრივებს არ აქვს {{fields}}. Agent Actions-ს შეუძლია დაამატოს ისინი მოთხოვნაში, ფილტრისა და კომენტარების შენარჩუნებით; ყოველი მცდელობა ხარჯავს ერთ AI კრედიტს.',
   /** Shown under the expected shape when the result is not a document list */
-  'vision.result.documents.fit.description-invalid': undefined, // 'Agent Actions can change the query to list documents, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description-invalid':
+    'Agent Actions-ს შეუძლია შეცვალოს მოთხოვნა დოკუმენტების სიის საჩვენებლად, ფილტრისა და კომენტარების შენარჩუნებით; ყოველი მცდელობა ხარჯავს ერთ AI კრედიტს.',
   /** Shown when the query could not be changed for the document list, above the reason */
-  'vision.result.documents.fit.failed': undefined, // 'The query could not be updated'
+  'vision.result.documents.fit.failed': 'მოთხოვნის განახლება ვერ მოხერხდა',
   /** Shown while the first attempt at the query for the document list is written */
-  'vision.result.documents.fit.progress': undefined, // 'Updating the query for the list…'
+  'vision.result.documents.fit.progress': 'მიმდინარეობს სიის მოთხოვნის განახლება…',
   /** Shown when the result is not an array, so Documents cannot list it */
-  'vision.result.documents.invalid.not-array': undefined, // 'This result is not an array, so Documents cannot list it. _id is required. _type, title, subtitle and media are optional. Expected shape:'
+  'vision.result.documents.invalid.not-array':
+    'ეს შედეგი არ არის მასივი, ამიტომ Documents ვერ აჩვენებს მას. _id სავალდებულოა. _type, title, subtitle და media არასავალდებულოა. მოსალოდნელი სტრუქტურა:',
   /** Button on a row of the document list opening the document in a new browser tab */
-  'vision.result.documents.open-new-tab': undefined, // 'Open in new tab'
+  'vision.result.documents.open-new-tab': 'გახსნა ახალ ჩანართში',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
-  'vision.result.edit-document': undefined, // 'Edit document'
+  'vision.result.edit-document': 'დოკუმენტის რედაქტირება',
   /** Accessible name of the read-only editor showing the result as JSON */
-  'vision.result.editor': undefined, // 'Result, JSON'
+  'vision.result.editor': 'შედეგი, JSON',
   /** Empty state of the result view */
-  'vision.result.empty': undefined, // 'Run the query to see its result here'
+  'vision.result.empty': 'შედეგის სანახავად გაუშვით მოთხოვნა',
   /** Menu item saving the result as a CSV file */
-  'vision.result.export-csv': undefined, // 'Save as CSV…'
+  'vision.result.export-csv': 'შენახვა CSV-ად…',
   /** Menu item saving the result as a JSON file */
-  'vision.result.export-json': undefined, // 'Save as JSON…'
+  'vision.result.export-json': 'შენახვა JSON-ად…',
   /** Menu item opening the TypeScript export dialog */
-  'vision.result.export-typescript': undefined, // 'Export TypeScript…'
+  'vision.result.export-typescript': 'TypeScript-ის ექსპორტი…',
   /** Menu item opening the Zod export dialog */
-  'vision.result.export-zod': undefined, // 'Export Zod…'
+  'vision.result.export-zod': 'Zod-ის ექსპორტი…',
   /** Button on a graph node hiding the objects and arrays it holds */
-  'vision.result.graph.collapse': undefined, // 'Hide what it holds'
+  'vision.result.graph.collapse': 'შიგთავსის დამალვა',
   /** Button fitting the whole graph in view */
-  'vision.result.graph.fit': undefined, // 'Fit to view'
+  'vision.result.graph.fit': 'ხედვაში ჩატევა',
   /** Accessible label of the graph, saying how to move around in it */
-  'vision.result.graph.label': undefined, // 'Result graph: drag to move, scroll to zoom; while focused, the arrow keys move, + and - zoom, 0 fits'
+  'vision.result.graph.label':
+    'შედეგის გრაფი: გადასაადგილებლად გადაწიეთ, გასადიდებლად გადაახვიეთ; ფოკუსის დროს ისრები ამოძრავებს, + და - ცვლის მასშტაბს, 0 ათავსებს ხედვაში',
   /** Ends the note on a graph that leaves part of this result out */
-  'vision.result.graph.left-out-hint': undefined, // 'The tree and JSON views show all of it.'
+  'vision.result.graph.left-out-hint': 'ხის და JSON ხედები ყველაფერს აჩვენებს.',
   /** Note on a graph of a result with more objects and arrays than it draws */
-  'vision.result.graph.node-limit': undefined, // 'Only the first {{nodes}} objects and arrays are drawn.'
+  'vision.result.graph.node-limit': 'ნაჩვენებია მხოლოდ პირველი {{nodes}} ობიექტი და მასივი.',
   /**
    * Note on a graph whose objects or arrays have more entries than it lists; the nodes are the
    * ones in this result, each with its number of entries
    */
-  'vision.result.graph.partial': undefined, // 'Only the first {{rows}} entries are listed for {{nodes}}.'
+  'vision.result.graph.partial': '{{nodes}}-სთვის ჩამოთვლილია მხოლოდ პირველი {{rows}} ჩანაწერი.',
   /** An object or array in the note, with how many entries it has (always more than listed) */
-  'vision.result.graph.partial.node': undefined, // '{{name}} ({{entries}} entries)'
+  'vision.result.graph.partial.node': '{{name}} ({{entries}} ჩანაწერი)',
   /** Title of the graph node of the result itself */
-  'vision.result.graph.root': undefined, // 'result'
+  'vision.result.graph.root': 'შედეგი',
   /** Button zooming into the graph */
-  'vision.result.graph.zoom-in': undefined, // 'Zoom in'
+  'vision.result.graph.zoom-in': 'გადიდება',
   /** Button zooming out of the graph */
-  'vision.result.graph.zoom-out': undefined, // 'Zoom out'
+  'vision.result.graph.zoom-out': 'დაპატარავება',
   /** Tooltip and accessible label of the result header's menu of export and save options */
-  'vision.result.more-actions': undefined, // 'More actions'
+  'vision.result.more-actions': 'მეტი მოქმედება',
   /** Accessible label of the result view dropdown, with the view it shows such as JSON */
-  'vision.result.view.button': undefined, // 'Result view: {{view}}'
+  'vision.result.view.button': 'შედეგის ხედი: {{view}}',
   /** View listing a result shaped `*[]{_id, _type, title?, subtitle?, media?}` as document previews */
-  'vision.result.view.documents': undefined, // 'Documents'
+  'vision.result.view.documents': 'დოკუმენტები',
   /** View showing the result as a graph of its objects and arrays */
-  'vision.result.view.graph': undefined, // 'Graph'
+  'vision.result.view.graph': 'გრაფი',
   /** View showing the result as indented JSON text, to select and copy from */
-  'vision.result.view.json': undefined, // 'JSON'
+  'vision.result.view.json': 'JSON',
   /** Accessible label of the menu that switches how the result shows */
-  'vision.result.view.label': undefined, // 'Result view'
+  'vision.result.view.label': 'შედეგის ხედი',
   /** View showing the result as a tree to browse */
-  'vision.result.view.tree': undefined, // 'Tree'
+  'vision.result.view.tree': 'ხე',
   /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
-  'vision.saved.empty-search': undefined, // 'No tabs match your search'
+  'vision.saved.empty-search': 'თქვენი ძიების შესაბამისი ჩანართები არ მოიძებნა',
   /** Toast shown when a shared link names an API version that does not exist */
-  'vision.saved.link-invalid-api-version': undefined, // 'This shared link could not be opened: "{{apiVersion}}" is not a valid API version.'
+  'vision.saved.link-invalid-api-version':
+    'ამ გაზიარებული ბმულის გახსნა ვერ მოხერხდა: "{{apiVersion}}" არ არის API-ის სწორი ვერსია.',
   /** Toast shown when a shared link has a parameter whose value is not valid JSON */
-  'vision.saved.link-invalid-params': undefined, // 'This shared link could not be opened: the value of the parameter "{{param}}" is not valid JSON.'
+  'vision.saved.link-invalid-params':
+    'ამ გაზიარებული ბმულის გახსნა ვერ მოხერხდა: პარამეტრის "{{param}}" მნიშვნელობა არ არის სწორი JSON.',
   /** Toast shown when a shared link carries no query */
-  'vision.saved.link-missing-query': undefined, // 'This shared link could not be opened: it has no query.'
+  'vision.saved.link-missing-query':
+    'ამ გაზიარებული ბმულის გახსნა ვერ მოხერხდა: მას მოთხოვნა არ აქვს.',
   /** Toast shown when a shared link is not the URL of a Content Lake query */
-  'vision.saved.link-not-a-query-url': undefined, // 'This shared link could not be opened: it is not the URL of a query.'
+  'vision.saved.link-not-a-query-url':
+    'ამ გაზიარებული ბმულის გახსნა ვერ მოხერხდა: ის არ არის მოთხოვნის URL.',
   /** Menu item loading a shared tab into the active tab */
-  'vision.saved.load-in-current-tab': undefined, // 'Load into current tab'
+  'vision.saved.load-in-current-tab': 'მიმდინარე ჩანართში ჩატვირთვა',
   /** Menu item opening a shared tab in a new tab */
-  'vision.saved.open-in-new-tab': undefined, // 'Open in new tab'
+  'vision.saved.open-in-new-tab': 'ახალ ჩანართში გახსნა',
   /** Menu item renaming a shared tab */
-  'vision.saved.rename': undefined, // 'Rename'
+  'vision.saved.rename': 'გადარქმევა',
   /** Toast shown when an opened shared tab used a content variant the tab does not send */
-  'vision.saved.unavailable-variant': undefined, // 'This shared tab used the "{{variant}}" variant; select it in the navbar to run the query with it.'
+  'vision.saved.unavailable-variant':
+    'ეს გაზიარებული ჩანართი იყენებდა "{{variant}}" ვარიანტს; მოთხოვნის მასთან გასაშვებად აირჩიეთ ის ნავიგაციის ზოლში.',
   /** Toast shown when an opened shared tab names a dataset that is not available here */
-  'vision.saved.unknown-dataset': undefined, // 'The dataset "{{dataset}}" of this shared tab is not available here, keeping the current one.'
+  'vision.saved.unknown-dataset':
+    'ამ გაზიარებული ჩანართის dataset "{{dataset}}" აქ ხელმისაწვდომი არ არის, ამიტომ მიმდინარე რჩება.',
   /** Toast shown when an opened shared tab used a content variant, but this workspace has variants switched off */
-  'vision.saved.variants-disabled': undefined, // 'This shared tab used the "{{variant}}" variant; this workspace has variants switched off, so the query runs without it.'
+  'vision.saved.variants-disabled':
+    'ეს გაზიარებული ჩანართი იყენებდა "{{variant}}" ვარიანტს; ამ სამუშაო სივრცეში ვარიანტები გამორთულია, ამიტომ მოთხოვნა მის გარეშე სრულდება.',
   /** Completion detail of a document type name without a title, in `_type == "…"` */
-  'vision.schema.editor.document-type': undefined, // 'Document type'
+  'vision.schema.editor.document-type': 'დოკუმენტის ტიპი',
   /** Under a field's type in its completion info and hover: the schema types that declare it */
-  'vision.schema.editor.field-of': undefined, // 'Field of {{types}}'
+  'vision.schema.editor.field-of': '{{types}}-ის ველი',
   /** Link at the end of an operator's hover documentation in the query editor */
-  'vision.schema.editor.operator-reference': undefined, // 'GROQ operators reference'
+  'vision.schema.editor.operator-reference': 'GROQ ოპერატორების ცნობარი',
   /** Under a param's type in its hover, when the params give it no value yet */
-  'vision.schema.editor.param-not-set': undefined, // 'No value in the params yet; expected from how the query uses it'
+  'vision.schema.editor.param-not-set':
+    'პარამეტრებში მნიშვნელობა ჯერ არ არის; მოსალოდნელია იმის მიხედვით, თუ როგორ იყენებს მას მოთხოვნა',
   /** Under a param's type in its hover: the type is its value in the params */
-  'vision.schema.editor.param-value': undefined, // 'Its value in the params'
+  'vision.schema.editor.param-value': 'მისი მნიშვნელობა პარამეტრებში',
   /** Completion detail of the fields every document or reference has (`_id`, `_ref`) */
-  'vision.schema.editor.system-field': undefined, // 'System field'
+  'vision.schema.editor.system-field': 'სისტემური ველი',
   /** Explains the settings that switch Vision's AI features off */
-  'vision.settings.ai.description': undefined, // 'These features write with Sanity Agent Actions and use your organization\'s AI credits. Switch off the ones you do not want; the choice is saved in this browser.'
+  'vision.settings.ai.description':
+    'ეს ფუნქციები წერენ Sanity Agent Actions-ის გამოყენებით და იყენებენ თქვენი ორგანიზაციის AI კრედიტებს. გამორთეთ ის ფუნქციები, რომლებიც არ გჭირდებათ; არჩევანი ინახება ამ ბრაუზერში.',
   /** Switch in the settings for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query': undefined, // 'Edit queries'
+  'vision.settings.ai.edit-query': 'მოთხოვნების რედაქტირება',
   /** Description of the switch for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query.description': undefined, // 'Edit changes the query as you describe.'
+  'vision.settings.ai.edit-query.description':
+    'რედაქტირება ცვლის მოთხოვნას თქვენი აღწერის მიხედვით.',
   /** Switch in the settings that turns every AI feature on or off */
-  'vision.settings.ai.enabled': undefined, // 'Use AI features'
+  'vision.settings.ai.enabled': 'AI ფუნქციების გამოყენება',
   /** Switch in the settings for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query': undefined, // 'Explain queries'
+  'vision.settings.ai.explain-query': 'მოთხოვნების ახსნა',
   /** Description of the switch for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query.description': undefined, // 'Explain this to me in the Explain panel. The query plan stays available.'
+  'vision.settings.ai.explain-query.description':
+    '„ამიხსენი ეს“ ახსნის პანელში. მოთხოვნის გეგმა კვლავ ხელმისაწვდომია.',
   /** Switch in the settings for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint': undefined, // 'Fix lint problems'
+  'vision.settings.ai.fix-lint': 'Lint პრობლემების გასწორება',
   /** Description of the switch for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint.description': undefined, // 'Fix with AI in the Lint panel fixes the problems the linter found.'
+  'vision.settings.ai.fix-lint.description':
+    '„გასწორება AI-ით“ Lint პანელში ასწორებს ლინტერის მიერ ნაპოვნ პრობლემებს.',
   /** Switch in the settings for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations': undefined, // 'Generate mutations'
+  'vision.settings.ai.generate-mutations': 'მუტაციების გენერირება',
   /** Description of the switch for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations.description': undefined, // 'Generate in the Mutate panel writes mutations from a description.'
+  'vision.settings.ai.generate-mutations.description':
+    '„გენერირება“ Mutate პანელში წერს მუტაციებს აღწერის მიხედვით.',
   /** Switch in the settings for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query': undefined, // 'Generate queries'
+  'vision.settings.ai.generate-query': 'მოთხოვნების გენერირება',
   /** Description of the switch for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query.description': undefined, // 'Generate writes the query from a description.'
+  'vision.settings.ai.generate-query.description': 'გენერირება წერს მოთხოვნას აღწერის მიხედვით.',
   /** Title of the settings that switch Vision's AI features off */
-  'vision.settings.ai.title': undefined, // 'AI features'
+  'vision.settings.ai.title': 'AI ფუნქციები',
   /** Button in the settings dialog that clears the stored state */
-  'vision.settings.clear-storage': undefined, // 'Clear storage'
+  'vision.settings.clear-storage': 'საცავის გასუფთავება',
   /** Confirmation button for clearing the storage */
-  'vision.settings.clear-storage.confirm': undefined, // 'Yes, clear storage'
+  'vision.settings.clear-storage.confirm': 'დიახ, გაასუფთავე საცავი',
   /** Explanation of what clearing the storage does */
-  'vision.settings.clear-storage.description': undefined, // 'Deletes the functions library and the closed tabs, and resets the open tabs and these defaults in this browser. Shared tabs are kept.'
+  'vision.settings.clear-storage.description':
+    'შლის ფუნქციების ბიბლიოთეკას და დახურულ ჩანართებს და ამ ბრაუზერში განულებს ღია ჩანართებს და ამ ნაგულისხმევ მნიშვნელობებს. გაზიარებული ჩანართები შენარჩუნდება.',
   /** Toast shown after the storage was cleared */
-  'vision.settings.clear-storage.success': undefined, // 'Storage cleared'
+  'vision.settings.clear-storage.success': 'საცავი გასუფთავდა',
   /** Explanation at the top of the settings dialog */
-  'vision.settings.description': undefined, // 'Defaults for new tabs. Open tabs keep their own options.'
+  'vision.settings.description':
+    'ნაგულისხმევი მნიშვნელობები ახალი ჩანართებისთვის. ღია ჩანართები საკუთარ პარამეტრებს ინარჩუნებენ.',
   /** Switch in the settings that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize': undefined, // 'Auto-format GROQ on resize'
+  'vision.settings.editor.auto-format-on-resize': 'GROQ-ის ავტოფორმატირება ზომის შეცვლისას',
   /** Description of the switch that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize.description': undefined, // 'When the query editor gets wider or narrower, a query laid out by Prettify is laid out again for the new width. Queries you formatted yourself are left as they are.'
+  'vision.settings.editor.auto-format-on-resize.description':
+    'როცა მოთხოვნის რედაქტორი უფრო განიერი ან ვიწრო ხდება, Prettify-ით გაფორმატებული მოთხოვნა ახალი სიგანის მიხედვით თავიდან ლაგდება. თქვენ მიერ ხელით გაფორმატებული მოთხოვნები უცვლელი რჩება.',
   /** Title of the settings section about the query editor */
-  'vision.settings.editor.title': undefined, // 'Query editor'
+  'vision.settings.editor.title': 'მოთხოვნის რედაქტორი',
   /** Explains the settings that pick the snippets of the Export query dialog and their order */
-  'vision.settings.export-snippets.description': undefined, // 'The snippets the Export query dialog offers, as its tabs in this order. Switch off the ones you do not use; the choice is saved in this browser.'
+  'vision.settings.export-snippets.description':
+    'ფრაგმენტები, რომლებსაც მოთხოვნის ექსპორტის დიალოგი გთავაზობთ ჩანართების სახით, ამ მიმდევრობით. გამორთეთ ის ფრაგმენტები, რომლებსაც არ იყენებთ; არჩევანი ინახება ამ ბრაუზერში.',
   /** Accessible label of the button that moves an export snippet one tab later */
-  'vision.settings.export-snippets.move-down': undefined, // 'Move {{snippet}} down'
+  'vision.settings.export-snippets.move-down': '{{snippet}}-ის ქვემოთ გადატანა',
   /** Accessible label of the button that moves an export snippet one tab earlier */
-  'vision.settings.export-snippets.move-up': undefined, // 'Move {{snippet}} up'
+  'vision.settings.export-snippets.move-up': '{{snippet}}-ის ზემოთ გადატანა',
   /** Button that shows every export snippet again, in the default order */
-  'vision.settings.export-snippets.reset': undefined, // 'Reset to defaults'
+  'vision.settings.export-snippets.reset': 'ნაგულისხმევის აღდგენა',
   /** Title of the settings that pick the snippets of the Export query dialog */
-  'vision.settings.export-snippets.title': undefined, // 'Export snippets'
+  'vision.settings.export-snippets.title': 'ექსპორტის ფრაგმენტები',
   /** Explains the setting listing the fields left out of History diffs */
-  'vision.settings.history-diff.description': undefined, // 'One field path per line. A path matches at any depth of a result, so _rev hides the revision of every document in it. Each diff can still show them.'
+  'vision.settings.history-diff.description':
+    'თითო ველის გზა თითო ხაზზე. გზა ემთხვევა შედეგის ნებისმიერ სიღრმეზე, ამიტომ _rev მალავს მასში არსებული ყველა დოკუმენტის რევიზიას. თითოეულ განსხვავებას მაინც შეუძლია მათი ჩვენება.',
   /** Button restoring the default fields left out of History diffs */
-  'vision.settings.history-diff.reset': undefined, // 'Reset to the defaults'
+  'vision.settings.history-diff.reset': 'ნაგულისხმევის აღდგენა',
   /** Label of the setting listing the fields left out of History diffs */
-  'vision.settings.history-diff.title': undefined, // 'Fields hidden from History diffs'
+  'vision.settings.history-diff.title': 'ისტორიის განსხვავებებიდან დამალული ველები',
   /** Switch in the settings that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags': undefined, // 'Resolve sync tags'
+  'vision.settings.response.resolve-sync-tags': 'სინქრონიზაციის ტეგების გარკვევა',
   /** Description of the switch that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags.description': undefined, // 'Show the documents each sync tag in the Response panel stands for: every document, a type, an id or a slug. Click Sync tags to switch to the tags as they came. Finding the documents sends a few extra queries to the dataset the response came from.'
+  'vision.settings.response.resolve-sync-tags.description':
+    'აჩვენებს დოკუმენტებს, რასაც პასუხის პანელში თითოეული სინქრონიზაციის ტეგი აღნიშნავს: ყველა დოკუმენტს, ტიპს, id-ს ან slug-ს. დააწკაპუნეთ „Sync tags“-ზე, რომ ტეგები თავდაპირველი სახით ნახოთ. დოკუმენტების პოვნა რამდენიმე დამატებით მოთხოვნას აგზავნის dataset-ში, საიდანაც პასუხი მოვიდა.',
   /** Title of the settings section about the Response panel */
-  'vision.settings.response.title': undefined, // 'Response panel'
+  'vision.settings.response.title': 'პასუხის პანელი',
   /** Switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled': undefined, // 'Content Source Map features'
+  'vision.settings.source-map.enabled': 'Content Source Map-ის ფუნქციები',
   /** Description of the switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled.description': undefined, // 'Shows the "Include content source map" option and the Content Source Map tab. While off, queries and Export query snippets never ask for a source map.'
+  'vision.settings.source-map.enabled.description':
+    'აჩვენებს პარამეტრს „Include content source map“ და Content Source Map ჩანართს. გამორთვისას მოთხოვნები და მოთხოვნის ექსპორტის ფრაგმენტები source map-ს არასდროს მოითხოვს.',
   /** Label of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format': undefined, // 'Source map format'
+  'vision.settings.source-map.format': 'Source map-ის ფორმატი',
   /** Option of the content source map format setting: `resultSourceMap: true` */
-  'vision.settings.source-map.format.default': undefined, // 'Standard (true)'
+  'vision.settings.source-map.format.default': 'სტანდარტული (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format.description': undefined, // 'The resultSourceMap value sent whenever a query asks for a source map: with "Include content source map" on, from Fetch source map, and in the Export query snippets.'
+  'vision.settings.source-map.format.description':
+    'resultSourceMap-ის მნიშვნელობა, რომელიც იგზავნება, როცა მოთხოვნა source map-ს ითხოვს: როცა ჩართულია „Include content source map“, Fetch source map-იდან და მოთხოვნის ექსპორტის ფრაგმენტებში.',
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
-  'vision.settings.source-map.format.with-key-array-selector': undefined, // 'Array items by _key (withKeyArraySelector)'
+  'vision.settings.source-map.format.with-key-array-selector':
+    'მასივის ელემენტები _key-ით (withKeyArraySelector)',
   /** Title of the settings section about Content Source Maps */
-  'vision.settings.source-map.title': undefined, // 'Content Source Map'
+  'vision.settings.source-map.title': 'Content Source Map',
   /** Title of the settings dialog */
-  'vision.settings.title': undefined, // 'Settings'
+  'vision.settings.title': 'პარამეტრები',
   /** Empty state of the shared tabs panel */
-  'vision.shared.empty': undefined, // 'No shared tabs yet. To share one with everyone using this dataset, use Share tab in the More actions menu above its query.'
+  'vision.shared.empty':
+    'გაზიარებული ჩანართები ჯერ არ არის. ჩანართის ამ dataset-ის ყველა მომხმარებელთან გასაზიარებლად გამოიყენეთ „Share tab“ მოთხოვნის ზემოთ მდებარე მეტი მოქმედების მენიუში.',
   /** Shortcut description: close dialogs and menus */
-  'vision.shortcuts.close': undefined, // 'Close dialogs and menus'
+  'vision.shortcuts.close': 'დიალოგებისა და მენიუების დახურვა',
   /** Shortcut description: close the query tab that is showing */
-  'vision.shortcuts.close-tab': undefined, // 'Close the current tab'
+  'vision.shortcuts.close-tab': 'მიმდინარე ჩანართის დახურვა',
   /** Shortcut that lists the functions matching the name being typed in the query editor */
-  'vision.shortcuts.complete': undefined, // 'Complete a function name'
+  'vision.shortcuts.complete': 'ფუნქციის სახელის დასრულება',
   /** Shortcut description: copy the query, or the params while they have focus */
-  'vision.shortcuts.copy-query': undefined, // 'Copy the query, or the params while they have focus'
+  'vision.shortcuts.copy-query': 'მოთხოვნის კოპირება, ან პარამეტრების, როცა ისინი ფოკუსშია',
   /** Shortcut that turns the selected projection, or the one around the cursor, into a custom function */
-  'vision.shortcuts.extract-function': undefined, // 'Extract the projection at the cursor to a function'
+  'vision.shortcuts.extract-function': 'კურსორთან არსებული პროექციის ფუნქციად გამოყოფა',
   /** Shortcut description: run the query */
-  'vision.shortcuts.fetch': undefined, // 'Fetch the query'
+  'vision.shortcuts.fetch': 'მოთხოვნის შესრულება',
   /**
    * Note under the editor shortcuts in the keyboard shortcuts dialog. Tab indents inside the code
    * editors, so the keyboard needs another way out of them
    */
-  'vision.shortcuts.leave-editor': undefined, // 'Tab indents inside an editor. To leave one with the keyboard, press Esc, then Tab or Shift+Tab within two seconds.'
+  'vision.shortcuts.leave-editor':
+    'Tab რედაქტორში აკეთებს შეწევას. კლავიატურით რედაქტორიდან გასასვლელად დააჭირეთ Esc-ს, შემდეგ კი ორი წამის განმავლობაში Tab-ს ან Shift+Tab-ს.',
   /** Shortcut description: open a new query tab */
-  'vision.shortcuts.new-tab': undefined, // 'Open a new tab'
+  'vision.shortcuts.new-tab': 'ახალი ჩანართის გახსნა',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
-  'vision.shortcuts.next-finding': undefined, // 'Jump to the next lint finding'
+  'vision.shortcuts.next-finding': 'შემდეგ lint-შედეგზე გადასვლა',
   /** Shortcut description: show the query tab after the current one, the first after the last */
-  'vision.shortcuts.next-tab': undefined, // 'Go to the next tab'
+  'vision.shortcuts.next-tab': 'შემდეგ ჩანართზე გადასვლა',
   /** Shortcut description: reformat the query, or the params JSON while it has focus */
-  'vision.shortcuts.prettify': undefined, // 'Format the query, or the params JSON while it has focus'
+  'vision.shortcuts.prettify': 'მოთხოვნის ან, ფოკუსის შემთხვევაში, params JSON-ის ფორმატირება',
   /** Shortcut description: show the query tab before the current one, the last before the first */
-  'vision.shortcuts.previous-tab': undefined, // 'Go to the previous tab'
+  'vision.shortcuts.previous-tab': 'წინა ჩანართზე გადასვლა',
   /**
    * Note under the tab shortcuts in the keyboard shortcuts dialog. Browsers keep VS Code's keys
    * for their own tabs, except in an app window, which has none; `keys` lists them, eg "⌘+N, ⌘+W"
    */
-  'vision.shortcuts.tabs-app-window': undefined, // 'VS Code’s own keys for tabs work in an installed app window too: {{keys}}'
+  'vision.shortcuts.tabs-app-window':
+    'VS Code-ის საკუთარი ჩანართების კლავიშები დაყენებული აპის ფანჯარაშიც მუშაობს: {{keys}}',
   /** Title of the keyboard shortcuts dialog */
-  'vision.shortcuts.title': undefined, // 'Keyboard shortcuts'
+  'vision.shortcuts.title': 'კლავიატურის მალსახმობები',
   /** Sidebar item and drawer title for the tabs closed in the last 30 days, which can be reopened */
-  'vision.sidebar.closed-tabs': undefined, // 'Restore tabs'
+  'vision.sidebar.closed-tabs': 'ჩანართების აღდგენა',
   /** Sidebar toggle: show icons only */
-  'vision.sidebar.collapse': undefined, // 'Collapse sidebar'
+  'vision.sidebar.collapse': 'გვერდითი პანელის ჩაკეცვა',
   /** Sidebar toggle: show labels next to the icons */
-  'vision.sidebar.expand': undefined, // 'Expand sidebar'
+  'vision.sidebar.expand': 'გვერდითი პანელის გაშლა',
   /** Accessible label for the sidebar navigation */
-  'vision.sidebar.label': undefined, // 'Vision sidebar'
+  'vision.sidebar.label': 'Vision-ის გვერდითი პანელი',
   /** Sidebar item opening the settings dialog */
-  'vision.sidebar.settings': undefined, // 'Settings'
+  'vision.sidebar.settings': 'პარამეტრები',
   /** Sidebar item and drawer title for shared tabs, the tabs stored as shared queries */
-  'vision.sidebar.shared-queries': undefined, // 'Shared tabs'
+  'vision.sidebar.shared-queries': 'გაზიარებული ჩანართები',
   /** Sidebar item opening the keyboard shortcuts dialog */
-  'vision.sidebar.shortcuts': undefined, // 'Keyboard shortcuts'
+  'vision.sidebar.shortcuts': 'კლავიატურის მალსახმობები',
   /** Accessible name of the read-only editor showing the content source map as JSON */
-  'vision.source-map.editor': undefined, // 'Content source map, JSON'
+  'vision.source-map.editor': 'კონტენტის წყაროს რუკა, JSON',
   /** Empty state of the content source map panel */
-  'vision.source-map.empty': undefined, // 'This response has no content source map.'
+  'vision.source-map.empty': 'ამ პასუხს კონტენტის წყაროს რუკა არ აქვს.',
   /** Empty state of the content source map panel after "Fetch source map" came back without one */
-  'vision.source-map.empty-after-fetch': undefined, // 'The query came back without a content source map.'
+  'vision.source-map.empty-after-fetch': 'მოთხოვნამ კონტენტის წყაროს რუკის გარეშე დააბრუნა პასუხი.',
   /** Button in the content source map panel that runs the query once with a source map */
-  'vision.source-map.fetch': undefined, // 'Fetch source map'
+  'vision.source-map.fetch': 'წყაროს რუკის მიღება',
   /** Explains the "Fetch source map" button */
-  'vision.source-map.fetch.description': undefined, // 'Runs the query once with a source map, just for this tab. The result and your options stay as they are.'
+  'vision.source-map.fetch.description':
+    'მოთხოვნას ერთხელ შეასრულებს წყაროს რუკით, მხოლოდ ამ ჩანართისთვის. შედეგი და თქვენი პარამეტრები უცვლელი დარჩება.',
   /** Shown when "Fetch source map" failed; `message` is the error */
-  'vision.source-map.fetch.error': undefined, // 'Could not fetch the source map: {{message}}'
+  'vision.source-map.fetch.error': 'წყაროს რუკის მიღება ვერ მოხერხდა: {{message}}',
   /** Explains the "Include content source map" option, next to the button that shows it */
-  'vision.source-map.include-hint': undefined, // 'To get a source map with every fetch, turn on "Include content source map" in Options. The Export query snippets then ask for one too.'
+  'vision.source-map.include-hint':
+    'წყაროს რუკის ყოველ მოთხოვნასთან მისაღებად ჩართეთ „Include content source map“ პარამეტრებში. მაშინ მოთხოვნის ექსპორტის ფრაგმენტებიც მოითხოვს მას.',
   /** Beside the content source map's view menu, when the map came from "Fetch source map" */
-  'vision.source-map.one-off': undefined, // 'Fetched once, until the next fetch'
+  'vision.source-map.one-off': 'მიღებულია ერთხელ, შემდეგ მოთხოვნამდე',
   /** Button in the content source map panel that opens Options on "Include content source map" */
-  'vision.source-map.show-option': undefined, // 'Show option'
+  'vision.source-map.show-option': 'ვარიანტის ჩვენება',
   /** Accessible label of the divider between the result and the response details panel */
-  'vision.split.bottom-panel': undefined, // 'Resize the response details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.bottom-panel':
+    'პასუხის დეტალების პანელის ზომის შეცვლა: გადაათრიეთ ან გამოიყენეთ ისრების კლავიშები; Home და End გადადის საზღვრებზე, Enter აბრუნებს საწყის მნიშვნელობას',
   /** Accessible label of the divider between the query editor and the params */
-  'vision.split.query-params': undefined, // 'Resize the query and params: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.query-params':
+    'მოთხოვნისა და პარამეტრების ზომის შეცვლა: გადაათრიეთ ან გამოიყენეთ ისრების კლავიშები; Home და End გადადის საზღვრებზე, Enter აბრუნებს საწყის მნიშვნელობას',
   /** Accessible label of the divider between the query editor and the request details panel */
-  'vision.split.request-bottom-panel': undefined, // 'Resize the request details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.request-bottom-panel':
+    'მოთხოვნის დეტალების პანელის ზომის შეცვლა: გადაათრიეთ ან გამოიყენეთ ისრების კლავიშები; Home და End გადადის საზღვრებზე, Enter აბრუნებს საწყის მნიშვნელობას',
   /** Accessible label of the divider between the request and response panes */
-  'vision.split.request-response': undefined, // 'Resize the request and response panes: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.request-response':
+    'მოთხოვნისა და პასუხის პანელების ზომის შეცვლა: გადაათრიეთ ან გამოიყენეთ ისრების კლავიშები; Home და End გადადის საზღვრებზე, Enter აბრუნებს საწყის მნიშვნელობას',
   /** Toast shown when the tab being shared is the same query as one already shared */
-  'vision.tabs.already-shared': undefined, // 'This tab is already shared'
+  'vision.tabs.already-shared': 'ეს ჩანართი უკვე გაზიარებულია',
   /** Accessible label for the button closing a query tab */
-  'vision.tabs.close-tab': undefined, // 'Close tab'
+  'vision.tabs.close-tab': 'ჩანართის დახურვა',
   /** Accessible label for the list of query tabs */
-  'vision.tabs.label': undefined, // 'Query tabs'
+  'vision.tabs.label': 'მოთხოვნის ჩანართები',
   /** Accessible label for the button opening a new query tab */
-  'vision.tabs.new-tab': undefined, // 'New tab'
+  'vision.tabs.new-tab': 'ახალი ჩანართი',
   /**
    * Menu item sharing a tab with everyone using the dataset, or sharing a shared tab again after
    * it changed, and the title of the dialog confirming a first share
    */
-  'vision.tabs.share': undefined, // 'Share tab'
+  'vision.tabs.share': 'ჩანართის გაზიარება',
   /** Toast shown when sharing a tab failed */
-  'vision.tabs.share-failed': undefined, // 'Could not share the tab'
+  'vision.tabs.share-failed': 'ჩანართის გაზიარება ვერ მოხერხდა',
   /** Toast shown when a tab was shared */
-  'vision.tabs.share-success': undefined, // 'Tab shared'
+  'vision.tabs.share-success': 'ჩანართი გაზიარებულია',
   /** Toast shown when a shared tab was shared again, replacing what was shared */
-  'vision.tabs.share-update-success': undefined, // 'Shared tab updated'
+  'vision.tabs.share-update-success': 'გაზიარებული ჩანართი განახლდა',
   /** Accessible label of the icon marking a tab the user shared */
-  'vision.tabs.shared': undefined, // 'Shared tab'
+  'vision.tabs.shared': 'გაზიარებული ჩანართი',
   /** Toast shown when edits to a shared tab could not be saved, so they are undone */
-  'vision.tabs.sync-failed': undefined, // 'Could not save your edits to the shared tab'
+  'vision.tabs.sync-failed': 'გაზიარებულ ჩანართში თქვენი ცვლილებების შენახვა ვერ მოხერხდა',
   /** Placeholder of the input renaming a tab */
-  'vision.tabs.title-placeholder': undefined, // 'Tab title'
+  'vision.tabs.title-placeholder': 'ჩანართის სათაური',
   /** Menu item that stops sharing a tab: the tab stays open, only for the user who shared it */
-  'vision.tabs.unshare': undefined, // 'Unshare tab'
+  'vision.tabs.unshare': 'ჩანართის გაზიარების გაუქმება',
   /** Toast shown when unsharing a tab failed */
-  'vision.tabs.unshare-failed': undefined, // 'Could not unshare the tab'
+  'vision.tabs.unshare-failed': 'ჩანართის გაზიარების გაუქმება ვერ მოხერხდა',
   /** Toast shown when a tab was unshared */
-  'vision.tabs.unshare-success': undefined, // 'Tab unshared'
+  'vision.tabs.unshare-success': 'ჩანართის გაზიარება გაუქმებულია',
   /** Title of a tab whose query is still empty */
-  'vision.tabs.untitled': undefined, // 'Untitled query'
+  'vision.tabs.untitled': 'უსათაურო მოთხოვნა',
   /** Title the browser shows for the WebMCP tool that lints a query */
-  'vision.webmcp.check-query': undefined, // 'Check a GROQ query in Vision'
+  'vision.webmcp.check-query': 'GROQ მოთხოვნის შემოწმება Vision-ში',
   /** Title the browser shows for the WebMCP tool that describes the workspace schema */
-  'vision.webmcp.describe-schema': undefined, // 'Describe the schema in Vision'
+  'vision.webmcp.describe-schema': 'სქემის აღწერა Vision-ში',
   /** Title the browser shows for the WebMCP tool that returns a query plan */
-  'vision.webmcp.explain-query': undefined, // 'Explain a GROQ query in Vision'
+  'vision.webmcp.explain-query': 'GROQ მოთხოვნის ახსნა Vision-ში',
   /** Title the browser shows for the WebMCP tool that reads the active Vision tab */
-  'vision.webmcp.get-state': undefined, // 'Read the open Vision tab'
+  'vision.webmcp.get-state': 'გახსნილი Vision ჩანართის წაკითხვა',
   /** Title the browser shows for the WebMCP tool that opens a query in a new tab */
-  'vision.webmcp.open-query': undefined, // 'Open a GROQ query in Vision'
+  'vision.webmcp.open-query': 'GROQ მოთხოვნის გახსნა Vision-ში',
   /** Title the browser shows for the WebMCP tool that runs mutations as a dry run */
-  'vision.webmcp.preview-mutations': undefined, // 'Preview mutations in Vision'
+  'vision.webmcp.preview-mutations': 'მუტაციების გადახედვა Vision-ში',
   /** Title the browser shows for the WebMCP tool that runs a query */
-  'vision.webmcp.run-query': undefined, // 'Run a GROQ query in Vision'
+  'vision.webmcp.run-query': 'GROQ მოთხოვნის გაშვება Vision-ში',
 })
