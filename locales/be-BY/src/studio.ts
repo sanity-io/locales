@@ -1870,7 +1870,9 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2263,10 +2265,18 @@ export default removeUndefinedLocaleResources({
     'Абраны часавы пояс зменіць спосаб адлюстравання дат у раскладах.',
   'time-zone.local-time': 'мясцовы час',
   'time-zone.time-zone': 'Часавы пояс',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-content-releases':
     'Паказ выпускаў у {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Паказ <em>{{title}}</em> у {{alternativeName}} GMT{{offset}}',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Паказ раскладаў у {{alternativeName}} GMT{{offset}}',
 

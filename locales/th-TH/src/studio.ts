@@ -1829,7 +1829,9 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': 'ชุดข้อมูล',
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': 'รหัสโปรเจ็กต์',
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
   'schema-errors.location.source': 'แหล่งที่มา',
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': 'ตำแหน่งที่เกิดข้อผิดพลาด',
@@ -2189,10 +2191,18 @@ export default removeUndefinedLocaleResources({
   'time-zone.dialog-info.scheduled-publishing': 'เขตเวลาที่เลือกจะเปลี่ยนวิธีการแสดงวันที่ในกำหนดการ',
   'time-zone.local-time': 'เวลาท้องถิ่น',
   'time-zone.time-zone': 'เขตเวลา',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-content-releases':
     'แสดง release ใน {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'แสดง <em>{{title}}</em> ใน {{alternativeName}} GMT{{offset}}',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'แสดงกำหนดการใน {{alternativeName}} GMT{{offset}}',
 

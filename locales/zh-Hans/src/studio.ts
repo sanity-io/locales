@@ -1816,7 +1816,9 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': '数据集',
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': '项目 ID',
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
   'schema-errors.location.source': '来源',
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': '错误位置',
@@ -2175,8 +2177,16 @@ export default removeUndefinedLocaleResources({
   'time-zone.dialog-info.scheduled-publishing': '所选时区将改变计划中日期的表示方式。',
   'time-zone.local-time': '本地时间',
   'time-zone.time-zone': '时区',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-content-releases': '在{{alternativeName}} GMT{{offset}}显示发布内容',
   'time-zone.time-zone-tooltip-input': '在{{alternativeName}} GMT{{offset}}显示<em>{{title}}</em>',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-scheduled-publishing': '在{{alternativeName}} GMT{{offset}}显示计划',
 
   /** Title for the changes tooltip in the history inspector*/

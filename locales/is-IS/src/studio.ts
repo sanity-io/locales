@@ -1943,7 +1943,9 @@ export default removeUndefinedLocaleResources({
   'schema-errors.location.dataset': undefined, // 'Dataset'
   /** Label for the project ID of the workspace whose schema failed to compile */
   'schema-errors.location.project-id': undefined, // 'Project ID'
-  /** Label for the source within the workspace whose schema failed to compile */
+  /** Label for the source within the workspace whose schema failed to compile
+   * @deprecated no longer in use
+   */
   'schema-errors.location.source': undefined, // 'Source'
   /** Title for the section naming the workspace whose schema failed to compile */
   'schema-errors.location.title': undefined, // 'Error location'
@@ -2347,10 +2349,18 @@ export default removeUndefinedLocaleResources({
     'Valið tímabelti mun breyta hvernig dagsetningar eru sýndar í áætlunum.',
   'time-zone.local-time': 'staðartími',
   'time-zone.time-zone': 'Tímabelti',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-content-releases':
     'Sýnir útgáfur í {{alternativeName}} GMT{{offset}}',
   'time-zone.time-zone-tooltip-input':
     'Sýnir <em>{{title}}</em> í {{alternativeName}} GMT{{offset}}',
+  /**
+   * Tooltip content for the time zone dialog
+   * @deprecated no longer in use
+   */
   'time-zone.time-zone-tooltip-scheduled-publishing':
     'Sýnir áætlanir í {{alternativeName}} GMT{{offset}}',
 
