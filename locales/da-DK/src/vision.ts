@@ -254,1166 +254,1292 @@ export default removeUndefinedLocaleResources({
   'settings.perspectives.title': 'Perspektiver',
 
   /** Tooltip and accessible label of the `…` buttons that open a menu of more actions */
-  'vision.actions.more': undefined, // 'More actions'
+  'vision.actions.more': 'Flere handlinger',
   /** Tooltip line of every control that calls Sanity Agent Actions, which bills AI credits */
-  'vision.agent-actions.credits': undefined, // 'Uses one AI credit per request'
+  'vision.agent-actions.credits': 'Bruger én AI-kredit pr. anmodning',
   /** Under an Agent Actions control: the organization's AI credits balance this month */
-  'vision.ai-credits.balance': undefined, // '{{balance}} of {{quota}} AI credits left this month.'
+  'vision.ai-credits.balance': '{{balance}} af {{quota}} AI-kreditter tilbage denne måned.',
   /** Under an Agent Actions control: the credits used beyond the plan's monthly quota */
-  'vision.ai-credits.deficit': undefined, // '{{used}} AI credits used this month, {{deficit}} more than the {{quota}} included.'
+  'vision.ai-credits.deficit':
+    '{{used}} AI-kreditter brugt denne måned, {{deficit}} mere end de {{quota}} inkluderede.',
   /** Body of the out-of-credits card, with the credits used and the plan's monthly quota */
-  'vision.ai-credits.limit.description': undefined, // 'Your organization has used {{used}} of its {{quota}} AI credits this month, so Sanity Agent Actions are paused until next month or until its spending limit is raised.'
+  'vision.ai-credits.limit.description':
+    'Din organisation har brugt {{used}} af sine {{quota}} AI-kreditter denne måned, så Sanity Agent Actions er sat på pause indtil næste måned, eller indtil dens forbrugsgrænse er hævet.',
   /** Body of the out-of-credits card when the usage and the quota are unknown */
-  'vision.ai-credits.limit.description-unknown': undefined, // 'Your organization has reached its AI credits spending limit, so Sanity Agent Actions are paused until next month or until the limit is raised.'
+  'vision.ai-credits.limit.description-unknown':
+    'Din organisation har nået sin forbrugsgrænse for AI-kreditter, så Sanity Agent Actions er sat på pause indtil næste måned, eller indtil grænsen er hævet.',
   /** Body of the out-of-credits card where a bigger plan comes with more credits */
-  'vision.ai-credits.limit.description-upgrade': undefined, // 'Your organization has used {{used}} of the {{quota}} AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade':
+    'Din organisation har brugt {{used}} af de {{quota}} AI-kreditter, som dens abonnement inkluderer denne måned, så Sanity Agent Actions er sat på pause indtil næste måned, eller indtil abonnementet opgraderes.',
   /** Body of the out-of-credits card where a bigger plan comes with more credits, when the usage and the quota are unknown */
-  'vision.ai-credits.limit.description-upgrade-unknown': undefined, // 'Your organization has used all the AI credits its plan includes this month, so Sanity Agent Actions are paused until next month or until the plan is upgraded.'
+  'vision.ai-credits.limit.description-upgrade-unknown':
+    'Din organisation har brugt alle de AI-kreditter, som dens abonnement inkluderer denne måned, så Sanity Agent Actions er sat på pause indtil næste måned, eller indtil abonnementet opgraderes.',
   /** Link in the out-of-credits card to the documentation of AI credits */
-  'vision.ai-credits.limit.learn-more': undefined, // 'How AI credits work'
+  'vision.ai-credits.limit.learn-more': 'Sådan fungerer AI-kreditter',
   /** Button in the out-of-credits card leading to the organization's spending limits in Manage */
-  'vision.ai-credits.limit.manage': undefined, // 'Manage AI credits'
+  'vision.ai-credits.limit.manage': 'Administrer AI-kreditter',
   /** Title of the card shown where the organization is out of AI credits */
-  'vision.ai-credits.limit.title': undefined, // 'Out of AI credits'
+  'vision.ai-credits.limit.title': 'Ikke flere AI-kreditter',
   /** Button in the out-of-credits card opening the upsell dialog for a plan with more AI credits */
-  'vision.ai-credits.limit.upgrade': undefined, // 'Upgrade plan'
+  'vision.ai-credits.limit.upgrade': 'Opgrader abonnement',
   /** Link after the AI credits note, to the organization's AI usage in Manage */
-  'vision.ai-credits.usage': undefined, // 'AI usage'
+  'vision.ai-credits.usage': 'AI-forbrug',
   /** Under an Agent Actions control: the credits used, on a plan without a quota */
-  'vision.ai-credits.used': undefined, // '{{used}} AI credits used this month.'
+  'vision.ai-credits.used': '{{used}} AI-kreditter brugt denne måned.',
   /** Button in the request column's action bar naming the API version requests go out with */
-  'vision.api-version.button': undefined, // 'API {{version}}'
+  'vision.api-version.button': 'API {{version}}',
   /** The API version button while queries go through the API CDN */
-  'vision.api-version.button-cdn': undefined, // 'API CDN {{version}}'
+  'vision.api-version.button-cdn': 'API CDN {{version}}',
   /** The API version button while the "Other" API version input holds an unfinished version */
-  'vision.api-version.button-invalid': undefined, // 'Unfinished API version'
+  'vision.api-version.button-invalid': 'Ufuldstændig API-version',
   /** Tooltip of the API version button */
-  'vision.api-version.tooltip': undefined, // 'Queries run against API version {{version}}. Select to change it in Options.'
+  'vision.api-version.tooltip':
+    'Forespørgsler køres mod API-version {{version}}. Vælg for at ændre den i Indstillinger.',
   /** Tooltip of the API version button while queries go through the API CDN */
-  'vision.api-version.tooltip-cdn': undefined, // 'Queries run against the API CDN with API version {{version}}. Select to change it in Options.'
+  'vision.api-version.tooltip-cdn':
+    'Forespørgsler køres mod API CDN med API-version {{version}}. Vælg for at ændre den i Indstillinger.',
   /**
    * Tooltip of the API version button while the API CDN is asked for but the perspective, as the
    * perspective select names it, keeps queries on the API
    */
-  'vision.api-version.tooltip-cdn-blocked': undefined, // 'Queries run against the API with API version {{version}}, not the API CDN: it does not serve the {{perspective}} perspective. Select to change it in Options.'
+  'vision.api-version.tooltip-cdn-blocked':
+    "Forespørgsler køres mod API'et med API-version {{version}}, ikke API CDN: det understøtter ikke {{perspective}} perspective. Vælg for at ændre det i Indstillinger.",
   /** Tooltip of the API version button while the "Other" input holds an unfinished version */
-  'vision.api-version.tooltip-invalid': undefined, // 'The API version in Options is unfinished, so nothing can be fetched until it is complete.'
+  'vision.api-version.tooltip-invalid':
+    'API-versionen i Indstillinger er ufuldstændig, så intet kan hentes, før den er komplet.',
   /** Tooltip of the API version button while a selected variant forces the variants API version */
-  'vision.api-version.tooltip-locked': undefined, // 'Queries run against API version {{version}}, which the selected variant needs.'
+  'vision.api-version.tooltip-locked':
+    'Forespørgsler køres mod API-version {{version}}, som den valgte variant kræver.',
   /**
    * Tooltip of the API version button while the API version is too old for the tab's perspective,
    * which is left off the queries; the perspective is named as the perspective select names it
    */
-  'vision.api-version.tooltip-perspective-not-sent': undefined, // 'Queries run against API version {{version}} without the {{perspective}} perspective, which this version does not support. Select to see why in Options.'
+  'vision.api-version.tooltip-perspective-not-sent':
+    'Forespørgsler køres mod API-version {{version}} uden {{perspective}} perspective, som denne version ikke understøtter. Vælg for at se hvorfor i Indstillinger.',
   /** When a tab in the Restore tabs drawer was closed; `date` is the date and time */
-  'vision.closed-tabs.closed-at': undefined, // 'Closed {{date}}'
+  'vision.closed-tabs.closed-at': 'Lukket {{date}}',
   /** Menu item deleting a tab from the Restore tabs drawer for good */
-  'vision.closed-tabs.delete': undefined, // 'Delete permanently'
+  'vision.closed-tabs.delete': 'Slet permanent',
   /** Empty state of the Restore tabs drawer */
-  'vision.closed-tabs.empty': undefined, // 'No closed tabs. Tabs you close are kept here for 30 days.'
+  'vision.closed-tabs.empty': 'Ingen lukkede faner. Faner, du lukker, gemmes her i 30 dage.',
   /** Menu item reopening a tab from the Restore tabs drawer */
-  'vision.closed-tabs.restore': undefined, // 'Restore tab'
+  'vision.closed-tabs.restore': 'Gendan fane',
   /** Copy button of a pane header, for a moment after it copied */
-  'vision.copied': undefined, // 'Copied'
+  'vision.copied': 'Kopieret',
   /** Label of the document after the change in the Delta panel */
-  'vision.delta.after': undefined, // 'After'
+  'vision.delta.after': 'Efter',
   /** Label of the document before the change in the Delta panel */
-  'vision.delta.before': undefined, // 'Before'
+  'vision.delta.before': 'Før',
   /** What the Delta panel does */
-  'vision.delta.description': undefined, // 'Runs the query in delta mode, as GROQ-powered webhooks, listeners and Sanity Functions do: before() and after() are a document before and after a change, @ is the document after it, and delta::changedAny() compares them. It runs in the browser with groq-js. An empty side means no document: the change creates or deletes it.'
+  'vision.delta.description':
+    'Kører forespørgslen i delta-tilstand, som GROQ-drevne webhooks, listeners og Sanity Functions gør: before() og after() er et dokument før og efter en ændring, @ er dokumentet efter ændringen, og delta::changedAny() sammenligner dem. Den kører i browseren med groq-js. En tom side betyder intet dokument: ændringen opretter eller sletter det.',
   /** Label of the document ID field in the Delta panel */
-  'vision.delta.document-id': undefined, // 'Document ID'
+  'vision.delta.document-id': 'Dokument-ID',
   /** Shown when there is a query but no documents to compare */
-  'vision.delta.empty': undefined, // 'Load a document’s history, or write the documents into Before and After.'
+  'vision.delta.empty':
+    'Indlæs et dokuments historik, eller skriv dokumenterne ind i Før og Efter.',
   /** Shown when the query fails in delta mode */
-  'vision.delta.failed': undefined, // 'The query could not be run in delta mode: {{message}}'
+  'vision.delta.failed': 'Forespørgslen kunne ikke køres i delta-tilstand: {{message}}',
   /** Shown when the After document is not valid JSON */
-  'vision.delta.invalid-after': undefined, // 'After is not valid JSON: {{message}}'
+  'vision.delta.invalid-after': 'Efter er ikke gyldig JSON: {{message}}',
   /** Shown when the Before document is not valid JSON */
-  'vision.delta.invalid-before': undefined, // 'Before is not valid JSON: {{message}}'
+  'vision.delta.invalid-before': 'Før er ikke gyldig JSON: {{message}}',
   /** Button loading the document's revisions from the History API */
-  'vision.delta.load': undefined, // 'Load history'
+  'vision.delta.load': 'Indlæs historik',
   /** Shown when the history could not be loaded */
-  'vision.delta.load-failed': undefined, // 'The history could not be loaded: {{message}}'
+  'vision.delta.load-failed': 'Historikken kunne ikke indlæses: {{message}}',
   /** A delta filter that is true for the change */
-  'vision.delta.matches': undefined, // 'Matches: a webhook or function with this filter runs for this change.'
+  'vision.delta.matches':
+    'Matcher: en webhook eller funktion med dette filter kører for denne ændring.',
   /** A delta filter that is false for the change */
-  'vision.delta.no-match': undefined, // 'Does not match: a webhook or function with this filter does not run for this change.'
+  'vision.delta.no-match':
+    'Matcher ikke: en webhook eller funktion med dette filter kører ikke for denne ændring.',
   /** Shown while the query or its params cannot be sent */
-  'vision.delta.no-request': undefined, // 'Fix the query and its params to run it in delta mode.'
+  'vision.delta.no-request':
+    'Ret forespørgslen og dens parametre for at køre den i delta-tilstand.',
   /** Heading of the delta result */
-  'vision.delta.result': undefined, // 'Result'
+  'vision.delta.result': 'Resultat',
   /** The After choice for a change that deletes the document */
-  'vision.delta.revision.none-after': undefined, // 'Nothing: the change deletes the document'
+  'vision.delta.revision.none-after': 'Intet: ændringen sletter dokumentet',
   /** The Before choice for a change that creates the document */
-  'vision.delta.revision.none-before': undefined, // 'Nothing: the change creates the document'
+  'vision.delta.revision.none-before': 'Intet: ændringen opretter dokumentet',
   /** A revision in the Before and After lists */
-  'vision.delta.revision.option': undefined, // '{{time}} · {{revision}}'
+  'vision.delta.revision.option': '{{time}} · {{revision}}',
   /** Accessible label for the button that closes the sidebar drawer */
-  'vision.drawer.close': undefined, // 'Close panel'
+  'vision.drawer.close': 'Luk panel',
   /** Button under the query editor that opens the bar changing the query as described */
-  'vision.edit.button': undefined, // 'Edit'
+  'vision.edit.button': 'Rediger',
   /** Explanation under the edit query field */
-  'vision.edit.description': undefined, // 'Sanity Agent Actions change the GROQ as you describe, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.edit.description':
+    'Sanity Agent Actions ændrer GROQ, som du beskriver, med dokumenttyperne, og Content Lake kontrollerer hvert forsøg; hvert forsøg bruger én AI-kredit. Det erstatter denne fanes forespørgsel og kører den; fortryd i editoren bringer den forrige forespørgsel tilbage.',
   /** Shown when the query could not be changed, above the reason */
-  'vision.edit.failed': undefined, // 'The query could not be changed'
+  'vision.edit.failed': 'Forespørgslen kunne ikke ændres',
   /** Accessible label of the description field in the edit query bar */
-  'vision.edit.label': undefined, // 'How should the query change?'
+  'vision.edit.label': 'Hvordan skal forespørgslen ændres?',
   /** Placeholder of the description field in the edit query bar */
-  'vision.edit.placeholder': undefined, // 'Also fetch the author’s name, and only show published posts'
+  'vision.edit.placeholder': 'Hent også forfatterens navn, og vis kun udgivne indlæg',
   /** Shown while the first attempt at the changed query is written */
-  'vision.edit.progress': undefined, // 'Changing the query…'
+  'vision.edit.progress': 'Ændrer forespørgslen…',
   /** Button changing the query */
-  'vision.edit.submit': undefined, // 'Edit'
+  'vision.edit.submit': 'Rediger',
   /** The Copy button in the corner of the query and params editors, for a few seconds after a copy */
-  'vision.editor.copied': undefined, // 'Copied'
+  'vision.editor.copied': 'Kopieret',
   /** Button in the corner of the query and params editors that reformats their text */
-  'vision.editor.format': undefined, // 'Format'
+  'vision.editor.format': 'Formatér',
   /** Explanation at the top of the Explain panel */
-  'vision.explain.description': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps. Explain this to me has Sanity Agent Actions describe the query in plain words, say whether it runs well and suggest how to improve it, which uses one AI credit.'
+  'vision.explain.description':
+    'Forespørgselsplanen er den måde, Content Lake kører forespørgslen på: hvad den læser, filtrerer og sorterer under læsningen, og hvad der er tilbage til senere trin. Forklar dette for mig får Sanity Agent Actions til at beskrive forespørgslen i almindelige ord, sige om den kører godt og foreslå, hvordan den kan forbedres, hvilket bruger én AI-kredit.',
   /** Explanation at the top of the Explain panel when the AI explanation is switched off */
-  'vision.explain.description-plan': undefined, // 'The query plan is how the Content Lake runs the query: what it reads, filters and sorts while reading, and what is left for later steps.'
+  'vision.explain.description-plan':
+    'Forespørgselsplanen er den måde, Content Lake kører forespørgslen på: hvad den læser, filtrerer og sorterer under læsningen, og hvad der er tilbage til senere trin.',
   /** Toggle under the explanation showing how the query plan runs the query, step by step */
-  'vision.explain.details': undefined, // 'How it runs, in detail'
+  'vision.explain.details': 'Sådan kører den, i detaljer',
   /** Shown in the Explain panel while the query is empty */
-  'vision.explain.empty': undefined, // 'Write a query to explain it.'
+  'vision.explain.empty': 'Skriv en forespørgsel for at få den forklaret.',
   /** Button in the Explain panel asking Agent Actions to explain the query and its plan */
-  'vision.explain.explain': undefined, // 'Explain this to me'
+  'vision.explain.explain': 'Forklar dette for mig',
   /** Shown when the explanation could not be written */
-  'vision.explain.failed': undefined, // 'The query could not be explained: {{message}}'
+  'vision.explain.failed': 'Forespørgslen kunne ikke forklares: {{message}}',
   /** Button under the explanation's suggestions that has Agent Actions make them to the query */
-  'vision.explain.improve': undefined, // 'Improve query'
+  'vision.explain.improve': 'Forbedr forespørgsel',
   /** Explanation under the Improve query button */
-  'vision.explain.improve.description': undefined, // 'Sanity Agent Actions make these changes to the GROQ, with the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.explain.improve.description':
+    'Sanity Agent Actions foretager disse ændringer i GROQ med dokumenttyperne, og Content Lake kontrollerer hvert forsøg; hvert forsøg bruger én AI-kredit. Det erstatter denne fanes forespørgsel og kører den; fortryd i editoren bringer den tidligere forespørgsel tilbage.',
   /** Shown when the query could not be improved, above the reason */
-  'vision.explain.improve.failed': undefined, // 'The query could not be improved'
+  'vision.explain.improve.failed': 'Forespørgslen kunne ikke forbedres',
   /** Shown while the first attempt at the improved query is written */
-  'vision.explain.improve.progress': undefined, // 'Improving the query…'
+  'vision.explain.improve.progress': 'Forbedrer forespørgslen…',
   /** A count the index computes without reading the documents */
-  'vision.explain.insight.aggregate': undefined, // 'Counted in the index, without reading the documents.'
+  'vision.explain.insight.aggregate': 'Talt i indekset uden at læse dokumenterne.',
   /** A subquery the plan runs once for all documents */
-  'vision.explain.insight.batched-subquery': undefined, // 'The subquery runs once for all the documents, in a single batched fetch, not once per document.'
+  'vision.explain.insight.batched-subquery':
+    'Underforespørgslen kører én gang for alle dokumenterne i et enkelt samlet opslag, ikke én gang pr. dokument.',
   /** Part of the filter runs in memory; the expression follows */
-  'vision.explain.insight.filter-in-memory': undefined, // 'Part of the filter runs in memory, after reading: every document the index lets through is read first, which gets slow on large datasets. Joins (->) and functions in a filter cannot use the index.'
+  'vision.explain.insight.filter-in-memory':
+    'En del af filteret kører i hukommelsen efter læsning: hvert dokument, som indekset lader passere, læses først, hvilket bliver langsomt på store datasets. Joins (->) og funktioner i et filter kan ikke bruge indekset.',
   /** The in-memory filter when the verdict is that the query cannot be faster */
-  'vision.explain.insight.filter-in-memory.cannot-improve': undefined, // 'Part of the filter runs in memory, after the documents are read. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.filter-in-memory.cannot-improve':
+    'En del af filteret kører i hukommelsen, efter at dokumenterne er læst. Det er det arbejde, disse data kræver, og der findes ikke en hurtigere måde.',
   /** The index sorts and limits while reading */
-  'vision.explain.insight.index-sort-limit': undefined, // 'The index sorts and limits the documents while reading them.'
+  'vision.explain.insight.index-sort-limit':
+    'Indekset sorterer og begrænser dokumenterne, mens de læses.',
   /** The plan slices in memory */
-  'vision.explain.insight.slice-in-memory': undefined, // 'The slice is taken in memory after reading, not as a limit while reading.'
+  'vision.explain.insight.slice-in-memory':
+    'Udsnittet tages i hukommelsen efter læsning, ikke som en begrænsning under læsning.',
   /** The in-memory slice when the verdict is that the query cannot be faster */
-  'vision.explain.insight.slice-in-memory.cannot-improve': undefined, // 'The slice is taken in memory, after reading. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.slice-in-memory.cannot-improve':
+    'Udsnittet tages i hukommelsen efter læsning. Det er det arbejde, disse data kræver, og der findes ikke en hurtigere måde.',
   /** The plan sorts in memory */
-  'vision.explain.insight.sort-in-memory': undefined, // 'Sorting happens in memory, after reading every match. Sort by attributes the index can sort by.'
+  'vision.explain.insight.sort-in-memory':
+    'Sortering sker i hukommelsen efter læsning af alle resultater. Sortér efter attributter, som indekset kan sortere efter.',
   /** The in-memory sort when the verdict is that the query cannot be faster */
-  'vision.explain.insight.sort-in-memory.cannot-improve': undefined, // 'Sorting happens in memory, after reading every match. That is the work this data takes, and there isn’t a faster way.'
+  'vision.explain.insight.sort-in-memory.cannot-improve':
+    'Sortering sker i hukommelsen efter læsning af alle resultater. Det er det arbejde, disse data kræver, og der findes ikke en hurtigere måde.',
   /** Link under the plan insights to the guide on fast queries */
-  'vision.explain.insights.guide': undefined, // 'High performance GROQ'
+  'vision.explain.insights.guide': 'Højtydende GROQ',
   /** Heading of the plan insights in the Explain panel */
-  'vision.explain.insights.title': undefined, // 'What stands out'
+  'vision.explain.insights.title': 'Hvad der skiller sig ud',
   /** Shown in the Explain panel while there is a query but an option, the API version, is unfinished */
-  'vision.explain.invalid-options': undefined, // 'Fix the API version in Options to explain the query.'
+  'vision.explain.invalid-options':
+    'Ret API-versionen under Options for at forklare forespørgslen.',
   /** Shown in the Explain panel while there is a query but the params are not valid */
-  'vision.explain.invalid-params': undefined, // 'Fix the errors in Params to explain the query.'
+  'vision.explain.invalid-params': 'Ret fejlene under Params for at forklare forespørgslen.',
   /** Button in the Explain panel fetching the query plan */
-  'vision.explain.plan': undefined, // 'Show the query plan'
+  'vision.explain.plan': 'Vis forespørgselsplanen',
   /** Shown when the query plan could not be fetched */
-  'vision.explain.plan-failed': undefined, // 'The query plan could not be fetched: {{message}}'
+  'vision.explain.plan-failed': 'Forespørgselsplanen kunne ikke hentes: {{message}}',
   /** Heading of the query plan in the Explain panel */
-  'vision.explain.plan-title': undefined, // 'Query plan'
+  'vision.explain.plan-title': 'Forespørgselsplan',
   /** Heading of the explanation's list of changes that would make the query faster */
-  'vision.explain.suggestions.title': undefined, // 'Here are ways you can improve your query'
+  'vision.explain.suggestions.title': 'Her er måder, du kan forbedre din forespørgsel på',
   /** Verdict of an explanation: the query does slow work, but there is no faster way to get its data */
-  'vision.explain.verdict.cannot-improve': undefined, // 'This query takes some work, but there isn’t really a faster way to get this data'
+  'vision.explain.verdict.cannot-improve':
+    'Denne forespørgsel kræver noget arbejde, men der er ikke rigtig en hurtigere måde at hente disse data på',
   /** Verdict of an explanation: a change to the query would make it faster */
-  'vision.explain.verdict.improvable': undefined, // 'This query can be faster'
+  'vision.explain.verdict.improvable': 'Denne forespørgsel kan blive hurtigere',
   /** Verdict of an explanation: the query runs well as it is */
-  'vision.explain.verdict.performant': undefined, // 'This is a good, fast query'
+  'vision.explain.verdict.performant': 'Dette er en god, hurtig forespørgsel',
   /** Toast shown after a code snippet was copied */
-  'vision.export-query.copied': undefined, // 'Snippet copied to clipboard'
+  'vision.export-query.copied': 'Kodeeksempel kopieret til udklipsholderen',
   /** Label for the button that copies a code snippet */
-  'vision.export-query.copy': undefined, // 'Copy snippet'
+  'vision.export-query.copy': 'Kopiér kodeeksempel',
   /** Label for the button that copies every file of a code snippet, each under a comment with its path */
-  'vision.export-query.copy-all': undefined, // 'Copy all files'
+  'vision.export-query.copy-all': 'Kopiér alle filer',
   /** Accessible label and tooltip of the icon button in a file's header that copies that file */
-  'vision.export-query.copy-file': undefined, // 'Copy file'
+  'vision.export-query.copy-file': 'Kopiér fil',
   /** Explanation at the top of the export query dialog */
-  'vision.export-query.description': undefined, // 'Run this query outside of the studio with one of these snippets.'
+  'vision.export-query.description':
+    'Kør denne forespørgsel uden for studiet med et af disse kodeeksempler.',
   /** Note under the curl snippet when the query is sent as a request body rather than in the URL */
-  'vision.export-query.post-body-note': undefined, // 'The query and params come to {{size}} characters as search params; from {{limit}} on, @sanity/client sends them as a JSON body rather than in the URL, so the snippet does the same.'
+  'vision.export-query.post-body-note':
+    "Forespørgslen og parametrene udgør {{size}} tegn som søgeparametre; fra {{limit}} og opefter sender @sanity/client dem som en JSON-body i stedet for i URL'en, så kodeeksemplet gør det samme.",
   /** Title of the dialog that exports the query as code snippets */
-  'vision.export-query.title': undefined, // 'Export query'
+  'vision.export-query.title': 'Eksportér forespørgsel',
   /** Note under a snippet that reads an API token, because its perspective includes drafts or releases */
-  'vision.export-query.token-env-note': undefined, // 'The {{perspective}} perspective returns drafts or release versions, which only an authenticated request can read. Set SANITY_API_TOKEN to a token with read access, on the server only.'
+  'vision.export-query.token-env-note':
+    'Perspektivet {{perspective}} returnerer kladder eller release-versioner, som kun en autentificeret anmodning kan læse. Sæt SANITY_API_TOKEN til et token med læseadgang, kun på serveren.',
   /** Toast shown after the generated code was copied */
-  'vision.export-types.copied': undefined, // 'Code copied to clipboard'
+  'vision.export-types.copied': 'Kode kopieret til udklipsholderen',
   /** Label for the button that copies the generated code */
-  'vision.export-types.copy': undefined, // 'Copy code'
+  'vision.export-types.copy': 'Kopiér kode',
   /** Shown in the types dialog when there is neither a schema evaluation nor a result */
-  'vision.export-types.empty': undefined, // 'Fetch the query first so there is a result to derive types from.'
+  'vision.export-types.empty':
+    'Hent forespørgslen først, så der er et resultat at udlede typer fra.',
   /** Why the workspace schema could not be used for the types; shown under the result fallback note */
-  'vision.export-types.schema-unavailable': undefined, // 'The workspace schema could not be used for this query: {{message}}'
+  'vision.export-types.schema-unavailable':
+    'Workspace-skemaet kunne ikke bruges til denne forespørgsel: {{message}}',
   /** Note shown when the types were derived from the fetched result instead of the schema */
-  'vision.export-types.source.result': undefined, // 'Inferred from the fetched result, since the query could not be evaluated against the workspace schema.'
+  'vision.export-types.source.result':
+    'Udledt fra det hentede resultat, da forespørgslen ikke kunne evalueres mod workspace-skemaet.',
   /** Note shown when the types were derived from the workspace schema */
-  'vision.export-types.source.schema': undefined, // 'Inferred from the workspace schema, the same way sanity typegen does it.'
+  'vision.export-types.source.schema':
+    'Udledt fra workspace-skemaet, på samme måde som sanity typegen gør det.',
   /** Shown when the schema cannot be evaluated and the shown result belongs to an older query */
-  'vision.export-types.stale-result': undefined, // 'The result shown was fetched for a different query or params. Fetch the current query first so there is a result to derive types from.'
+  'vision.export-types.stale-result':
+    'Det viste resultat blev hentet for en anden forespørgsel eller andre parametre. Hent den aktuelle forespørgsel først, så der er et resultat at udlede typer fra.',
   /** Title of the dialog exporting TypeScript types for the result */
-  'vision.export-types.title-typescript': undefined, // 'Export TypeScript'
+  'vision.export-types.title-typescript': 'Eksportér TypeScript',
   /** Title of the dialog exporting a Zod schema for the result */
-  'vision.export-types.title-zod': undefined, // 'Export Zod'
+  'vision.export-types.title-zod': 'Eksportér Zod',
   /** Button of a library function the query does not declare, which declares it at the top */
-  'vision.functions.add': undefined, // 'Add to query'
+  'vision.functions.add': 'Føj til forespørgsel',
   /** Shown on a library function the query declares the same way */
-  'vision.functions.declared': undefined, // 'In this query'
+  'vision.functions.declared': 'I denne forespørgsel',
   /** Lint action on a call of a library function the query does not declare */
-  'vision.functions.editor.add-from-library': undefined, // 'Declare it'
+  'vision.functions.editor.add-from-library': 'Deklarér den',
   /** Note in a function's hover documentation: the API version it needs */
-  'vision.functions.editor.api-version': undefined, // 'Needs API version {{version}} or later'
+  'vision.functions.editor.api-version': 'Kræver API-version {{version}} eller nyere',
   /** Detail of a completion for a custom function the query declares */
-  'vision.functions.editor.completion-declared': undefined, // 'in this query'
+  'vision.functions.editor.completion-declared': 'i denne forespørgsel',
   /** Detail of a completion for a library function, which declares it too */
-  'vision.functions.editor.completion-library': undefined, // 'from your library'
+  'vision.functions.editor.completion-library': 'fra dit bibliotek',
   /** Note in the hover documentation of a custom function the query declares */
-  'vision.functions.editor.declared-on': undefined, // 'Custom function, declared on line {{line}}'
+  'vision.functions.editor.declared-on': 'Brugerdefineret funktion, deklareret på linje {{line}}',
   /** Note in the hover documentation of the functions that only work in delta mode */
-  'vision.functions.editor.delta-only': undefined, // 'Only works in delta mode, where webhooks and Sanity Functions run their filters'
+  'vision.functions.editor.delta-only':
+    'Virker kun i delta-tilstand, hvor webhooks og Sanity Functions kører deres filtre',
   /** Button over a selected projection in the query editor, turning it into a custom function */
-  'vision.functions.editor.extract': undefined, // 'Extract to function'
+  'vision.functions.editor.extract': 'Udtræk til funktion',
   /** Note in the hover documentation of a library function the query does not declare */
-  'vision.functions.editor.in-library': undefined, // 'In your functions library, not declared in this query'
+  'vision.functions.editor.in-library':
+    'I dit funktionsbibliotek, ikke deklareret i denne forespørgsel',
   /** Link at the end of a built-in function's hover documentation */
-  'vision.functions.editor.reference': undefined, // 'GROQ functions reference'
+  'vision.functions.editor.reference': 'Reference for GROQ-funktioner',
   /** Explanation under the library heading in the Functions panel */
-  'vision.functions.library.description': undefined, // 'Kept in this browser for every dataset of the project. Completions offer these functions, and lint offers to declare one a query calls.'
+  'vision.functions.library.description':
+    'Gemmes i denne browser for alle datasets i projektet. Autofuldførelse foreslår disse funktioner, og lint tilbyder at deklarere en, som en forespørgsel kalder.',
   /** Shown in the Functions panel while the library is empty */
-  'vision.functions.library.empty': undefined, // 'Save a function the query declares to use it in other queries.'
+  'vision.functions.library.empty':
+    'Gem en funktion, som forespørgslen deklarerer, for at bruge den i andre forespørgsler.',
   /** Heading of the functions library in the Functions panel */
-  'vision.functions.library.title': undefined, // 'Library'
+  'vision.functions.library.title': 'Bibliotek',
   /** Shown in the Functions panel while the query declares no custom functions */
-  'vision.functions.query.empty': undefined, // 'Declare custom functions at the top of the query, or put the cursor in a projection, like author->{name}, and press the extract button over the editor ({{shortcut}}).'
+  'vision.functions.query.empty':
+    'Deklarér brugerdefinerede funktioner øverst i forespørgslen, eller placér markøren i en projektion, som author->{name}, og tryk på udtræksknappen over editoren ({{shortcut}}).',
   /** Heading of the functions the query declares in the Functions panel */
-  'vision.functions.query.title': undefined, // 'In this query'
+  'vision.functions.query.title': 'I denne forespørgsel',
   /** Removes a function from the library */
-  'vision.functions.remove': undefined, // 'Remove from the library'
+  'vision.functions.remove': 'Fjern fra biblioteket',
   /** Button of a library function the query declares differently, which puts the library's version in */
-  'vision.functions.replace': undefined, // 'Replace in query'
+  'vision.functions.replace': 'Erstat i forespørgsel',
   /** Accessible name of a declared function in the Functions panel, which selects it in the editor */
-  'vision.functions.reveal': undefined, // 'Show {{name}} in the editor'
+  'vision.functions.reveal': 'Vis {{name}} i editoren',
   /** Button of a function the query declares that is not in the library yet */
-  'vision.functions.save': undefined, // 'Save to library'
+  'vision.functions.save': 'Gem i bibliotek',
   /** Shown on a function the query declares the way the library has it */
-  'vision.functions.saved': undefined, // 'Saved'
+  'vision.functions.saved': 'Gemt',
   /** Button of a function the query declares differently from the library's version */
-  'vision.functions.update': undefined, // 'Update library'
+  'vision.functions.update': 'Opdatér bibliotek',
   /** Button over the query editor that opens the bar writing a query from a description */
-  'vision.generate.button': undefined, // 'Generate'
+  'vision.generate.button': 'Generér',
   /** Closes the generate query bar */
-  'vision.generate.close': undefined, // 'Close'
+  'vision.generate.close': 'Luk',
   /** Explanation under the generate query field */
-  'vision.generate.description': undefined, // 'Sanity Agent Actions write the GROQ from your description and the document types, and the Content Lake checks each attempt; every attempt uses one AI credit. It replaces this tab’s query and runs; undo in the editor brings the previous query back.'
+  'vision.generate.description':
+    'Sanity Agent Actions skriver GROQ ud fra din beskrivelse og dokumenttyperne, og Content Lake kontrollerer hvert forsøg; hvert forsøg bruger én AI-kredit. Den erstatter denne fanes forespørgsel og kører den; fortryd i editoren henter den tidligere forespørgsel tilbage.',
   /** Shown when no query could be generated, above the reason */
-  'vision.generate.failed': undefined, // 'The query could not be generated'
+  'vision.generate.failed': 'Forespørgslen kunne ikke genereres',
   /** Accessible label of the description field in the generate query bar */
-  'vision.generate.label': undefined, // 'What should the query fetch?'
+  'vision.generate.label': 'Hvad skal forespørgslen hente?',
   /** Opens the last rejected attempt, without running it, to fix it by hand */
-  'vision.generate.open-anyway': undefined, // 'Open the last attempt'
+  'vision.generate.open-anyway': 'Åbn det sidste forsøg',
   /** Placeholder of the description field in the generate query bar */
-  'vision.generate.placeholder': undefined, // 'The 10 most recent authors, ordered by last name and then first name'
+  'vision.generate.placeholder':
+    'De 10 nyeste forfattere, sorteret efter efternavn og derefter fornavn',
   /** Shown while the first attempt at a query is written */
-  'vision.generate.progress': undefined, // 'Writing the query…'
+  'vision.generate.progress': 'Skriver forespørgslen…',
   /** Shown while a rejected attempt is retried */
-  'vision.generate.progress-retry': undefined, // 'Fixing the query (attempt {{attempt}} of {{max}})…'
+  'vision.generate.progress-retry': 'Retter forespørgslen (forsøg {{attempt}} af {{max}})…',
   /** Button generating the query */
-  'vision.generate.submit': undefined, // 'Generate'
+  'vision.generate.submit': 'Generér',
   /** Link at the bottom of a help popover, to the docs page about what it explains */
-  'vision.help.read-docs': undefined, // 'Read docs'
+  'vision.help.read-docs': 'Læs dokumentationen',
   /** Heading of the explanation summary an AI improvement of the query followed, in the history */
-  'vision.history.ai.explanation': undefined, // 'Explanation'
+  'vision.history.ai.explanation': 'Forklaring',
   /** In a history entry, what the AI was asked when it fitted the query to the document list */
-  'vision.history.ai.fit-document-list': undefined, // 'Asked to change the query so the Documents view can list its result'
+  'vision.history.ai.fit-document-list':
+    'Bedt om at ændre forespørgslen, så Documents-visningen kan vise resultatet',
   /** Heading of the lint findings Fix with AI was asked to fix, in the history */
-  'vision.history.ai.lint-findings': undefined, // 'Lint findings'
+  'vision.history.ai.lint-findings': 'Lint-fund',
   /** Where a lint finding Fix with AI was asked to fix is, in the history */
-  'vision.history.ai.lint-location': undefined, // 'Line {{line}}, column {{column}}'
+  'vision.history.ai.lint-location': 'Linje {{line}}, kolonne {{column}}',
   /** Heading of the description the user wrote for Generate query or Edit with AI, in the history */
-  'vision.history.ai.prompt': undefined, // 'Prompt'
+  'vision.history.ai.prompt': 'Prompt',
   /** Heading of the explanation's suggestions an AI improvement made, in the history */
-  'vision.history.ai.suggestions': undefined, // 'Suggestions'
+  'vision.history.ai.suggestions': 'Forslag',
   /** Badge on a history entry the API CDN answered */
-  'vision.history.cdn': undefined, // 'API CDN'
+  'vision.history.cdn': 'API CDN',
   /** Badge on a history entry the API CDN answered from its cache */
-  'vision.history.cdn-cache-hit': undefined, // 'CDN cache hit'
+  'vision.history.cdn-cache-hit': 'CDN-cache-hit',
   /** A history entry whose result differs from the previous result, which is no longer kept */
-  'vision.history.changed': undefined, // 'Changed'
+  'vision.history.changed': 'Ændret',
   /**
    * Toggle on a history entry that shows how its request and result differ from the previous
    * successful fetch
    */
-  'vision.history.changes': undefined, // 'Changes'
+  'vision.history.changes': 'Ændringer',
   /** Shown instead of the changes when they could not be loaded or rendered */
-  'vision.history.changes-failed': undefined, // 'The changes could not be shown.'
+  'vision.history.changes-failed': 'Ændringerne kunne ikke vises.',
   /** Button retrying to show the changes of a history entry */
-  'vision.history.changes-retry': undefined, // 'Retry'
+  'vision.history.changes-retry': 'Prøv igen',
   /** Above the changes of a history entry: the fetch they are compared with */
-  'vision.history.compared-with': undefined, // 'Compared with the fetch at {{time}}'
+  'vision.history.compared-with': 'Sammenlignet med hentningen kl. {{time}}',
   /**
    * Label of the diff of the GROQ query in the changes of a history entry an AI action wrote: the
    * query the action started from, and the one it wrote
    */
-  'vision.history.diff.ai-query': undefined, // 'Query before and after AI'
+  'vision.history.diff.ai-query': 'Forespørgsel før og efter AI',
   /** Label of the diff of the GROQ params in a history entry's changes */
-  'vision.history.diff.params': undefined, // 'Params'
+  'vision.history.diff.params': 'Parametre',
   /** Label of the diff of the GROQ query in a history entry's changes */
-  'vision.history.diff.query': undefined, // 'Query'
+  'vision.history.diff.query': 'Forespørgsel',
   /** Instead of the query diff, when the two queries only differ in whitespace and line breaks */
-  'vision.history.diff.query-formatting-only': undefined, // 'Only the formatting changed'
+  'vision.history.diff.query-formatting-only': 'Kun formateringen er ændret',
   /** Label of the diff of the query result in a history entry's changes */
-  'vision.history.diff.result': undefined, // 'Result'
+  'vision.history.diff.result': 'Resultat',
   /**
    * Label of the diff of the request URL in a history entry's changes: the API host, version and
    * dataset, and options such as the perspective
    */
-  'vision.history.diff.url': undefined, // 'Request URL'
+  'vision.history.diff.url': 'Anmodnings-URL',
   /** Empty state of the history panel */
-  'vision.history.empty': undefined, // 'Nothing fetched yet'
+  'vision.history.empty': 'Intet hentet endnu',
   /** Status label for a failed fetch in the history */
-  'vision.history.failed': undefined, // 'Failed'
+  'vision.history.failed': 'Mislykkedes',
   /** Button putting the hidden fields back into the diff out of a history entry's changes */
-  'vision.history.hide-hidden': undefined, // 'Hide them'
+  'vision.history.hide-hidden': 'Skjul dem',
   /** Next to a history entry's changes: the fields the diff leaves out */
-  'vision.history.hiding': undefined, // 'Hiding {{fields}}'
+  'vision.history.hiding': 'Skjuler {{fields}}',
   /** A history entry whose result only differs from the previous one in hidden fields */
-  'vision.history.only-hidden-changed': undefined, // 'Only hidden fields changed'
+  'vision.history.only-hidden-changed': 'Kun skjulte felter er ændret',
   /** History reason: Edit with AI changed the tab's query as the user described, and ran it */
-  'vision.history.reason.ai.edit': undefined, // 'Edited with AI'
+  'vision.history.reason.ai.edit': 'Redigeret med AI',
   /** History reason: AI rewrote the query so its result lists documents, and ran it */
-  'vision.history.reason.ai.fit-document-list': undefined, // 'Updated for the document list with AI'
+  'vision.history.reason.ai.fit-document-list': 'Opdateret til dokumentlisten med AI',
   /** History reason: Fix with AI in the Lint panel fixed the query's lint findings, and ran it */
-  'vision.history.reason.ai.fix-lint': undefined, // 'Lint issues fixed with AI'
+  'vision.history.reason.ai.fix-lint': 'Lint-problemer rettet med AI',
   /** History reason: Generate query wrote a query from the user's description, and ran it */
-  'vision.history.reason.ai.generate': undefined, // 'Generated with AI'
+  'vision.history.reason.ai.generate': 'Genereret med AI',
   /** History reason: Improve query made the explanation's suggestions to the query, and ran it */
-  'vision.history.reason.ai.improve': undefined, // 'Improved with AI from the explanation'
+  'vision.history.reason.ai.improve': 'Forbedret med AI ud fra forklaringen',
   /** History reason: a tab opened with a generated query fetched it */
-  'vision.history.reason.generated': undefined, // 'Generated query'
+  'vision.history.reason.generated': 'Genereret forespørgsel',
   /** History reason: a link to the tool named a query URL, which opened in a tab and ran */
-  'vision.history.reason.link': undefined, // 'Opened link'
+  'vision.history.reason.link': 'Åbnet link',
   /** History reason: a live event matched the query's sync tags */
-  'vision.history.reason.live': undefined, // 'Live update'
+  'vision.history.reason.live': 'Liveopdatering',
   /** History reason: the live connection asked every client to refetch */
-  'vision.history.reason.live-restart': undefined, // 'Live connection restarted'
+  'vision.history.reason.live-restart': 'Liveforbindelsen blev genstartet',
   /** History reason: a saved query was loaded into a tab that refetches automatically */
-  'vision.history.reason.load': undefined, // 'Query loaded'
+  'vision.history.reason.load': 'Forespørgsel indlæst',
   /** History reason: the fetch button was pressed */
-  'vision.history.reason.manual': undefined, // 'Fetch button'
+  'vision.history.reason.manual': 'Hent-knap',
   /** History reason: dataset, API version or perspective changed while refetching automatically */
-  'vision.history.reason.options': undefined, // 'Options changed'
+  'vision.history.reason.options': 'Indstillinger ændret',
   /** History reason: a query URL was pasted into the tab, which runs it */
-  'vision.history.reason.paste': undefined, // 'Pasted URL'
+  'vision.history.reason.paste': 'Indsat URL',
   /** History reason: a tab that refetches automatically was opened again, or the studio reloaded */
-  'vision.history.reason.resume': undefined, // 'Automatic refetching resumed'
+  'vision.history.reason.resume': 'Automatisk genhentning genoptaget',
   /** History reason: the keyboard shortcut was used */
-  'vision.history.reason.shortcut': undefined, // 'Keyboard shortcut'
+  'vision.history.reason.shortcut': 'Tastaturgenvej',
   /** A history entry whose result is the same as the previous result, for a changed request */
-  'vision.history.same-result': undefined, // 'Same result'
+  'vision.history.same-result': 'Samme resultat',
   /** Button showing the hidden fields in a history entry's changes */
-  'vision.history.show-hidden': undefined, // 'Show them'
+  'vision.history.show-hidden': 'Vis dem',
   /** Next to a history entry's changes while the hidden fields are shown */
-  'vision.history.showing-hidden': undefined, // 'Showing {{fields}}, hidden by default'
+  'vision.history.showing-hidden': 'Viser {{fields}}, skjult som standard',
   /** A history entry whose result, or the previous one, is too large to compare */
-  'vision.history.too-large': undefined, // 'Too large to compare'
+  'vision.history.too-large': 'For stor til at sammenligne',
   /** A history entry whose result is the same as the previous result */
-  'vision.history.unchanged': undefined, // 'No changes'
+  'vision.history.unchanged': 'Ingen ændringer',
   /** Shown in the Lint panel while the query has no lint findings */
-  'vision.lint.empty': undefined, // 'No lint findings. Problems the GROQ linter spots in the query are listed here as you type; pick one to select it in the editor.'
+  'vision.lint.empty':
+    'Ingen lint-fund. Problemer, som GROQ-linteren finder i forespørgslen, vises her, mens du skriver. Vælg et for at markere det i editoren.',
   /** Button in the Lint panel that fixes the listed problems with Agent Actions */
-  'vision.lint.fix': undefined, // 'Fix with AI'
+  'vision.lint.fix': 'Ret med AI',
   /** Shown when the lint problems could not be fixed, above the reason */
-  'vision.lint.fix.failed': undefined, // 'The problems could not be fixed'
+  'vision.lint.fix.failed': 'Problemerne kunne ikke rettes',
   /** Opens the last rejected fix, without running it, to finish by hand */
-  'vision.lint.fix.open-anyway': undefined, // 'Open the last attempt'
+  'vision.lint.fix.open-anyway': 'Åbn det seneste forsøg',
   /** Shown while the fixed query is written */
-  'vision.lint.fix.progress': undefined, // 'Fixing the query…'
+  'vision.lint.fix.progress': 'Retter forespørgslen…',
   /** Button in the Lint panel when every listed problem has a suggestion, which it writes in place without Agent Actions */
-  'vision.lint.fix.suggestions': undefined, // 'Apply suggestions'
+  'vision.lint.fix.suggestions': 'Anvend forslag',
   /** Where a lint finding sits in the query, shown under its message */
-  'vision.lint.position': undefined, // 'Line {{line}}, column {{column}}'
+  'vision.lint.position': 'Linje {{line}}, kolonne {{column}}',
   /** Where a lint finding caused by a param's value is: the param, and the item in it (`type`, `types[1]`) */
-  'vision.lint.position-param': undefined, // 'Params · {{param}}'
+  'vision.lint.position-param': 'Params · {{param}}',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.error': undefined, // 'Error'
+  'vision.lint.severity.error': 'Fejl',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.hint': undefined, // 'Hint'
+  'vision.lint.severity.hint': 'Tip',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.info': undefined, // 'Info'
+  'vision.lint.severity.info': 'Info',
   /** Severity badge of a lint finding */
-  'vision.lint.severity.warning': undefined, // 'Warning'
+  'vision.lint.severity.warning': 'Advarsel',
   /** Lint action writing the type, field or operator a schema finding suggests */
-  'vision.lint.use-suggestion': undefined, // 'Use {{suggestion}}'
+  'vision.lint.use-suggestion': 'Brug {{suggestion}}',
   /** Button in the request column's action bar that refetches automatically */
-  'vision.live.button': undefined, // 'Live fetch'
+  'vision.live.button': 'Live-hentning',
   /** Tooltip of the Live button while automatic refetching is off */
-  'vision.live.button.start': undefined, // 'Fetch again whenever the documents in the result change'
+  'vision.live.button.start': 'Hent igen, hver gang dokumenterne i resultatet ændres',
   /** Tooltip of the Stop live button, while the tab refetches automatically */
-  'vision.live.button.stop': undefined, // 'Stop fetching when the documents in the result change. Fetch still fetches on demand, for results no document change touches, like now()'
+  'vision.live.button.stop':
+    'Stop hentning, når dokumenterne i resultatet ændres. Hent henter stadig efter behov til resultater, som ingen dokumentændring påvirker, som now()',
   /** Error shown when the live connection breaks */
-  'vision.live.error': undefined, // 'Live updates disconnected: {{message}}'
+  'vision.live.error': 'Live-opdateringer afbrudt: {{message}}',
   /** The Live fetch button while the tab refetches automatically, stopping it */
-  'vision.live.stop': undefined, // 'Stop live'
+  'vision.live.stop': 'Stop live',
   /** Button in the Mutate panel adding a mutation to the list */
-  'vision.mutate.add': undefined, // 'Add mutation'
+  'vision.mutate.add': 'Tilføj mutation',
   /** Adds a mutation creating a document, with the type of the result's first document */
-  'vision.mutate.add.create': undefined, // 'Create a document'
+  'vision.mutate.add.create': 'Opret et dokument',
   /** Adds a mutation deleting a document, its ID to fill in */
-  'vision.mutate.add.delete': undefined, // 'Delete a document'
+  'vision.mutate.add.delete': 'Slet et dokument',
   /** Adds a mutation deleting the documents of the shown result */
-  'vision.mutate.add.delete-result': undefined, // 'Delete the documents in the result'
+  'vision.mutate.add.delete-result': 'Slet dokumenterne i resultatet',
   /** Adds a mutation patching a document, its ID to fill in */
-  'vision.mutate.add.patch': undefined, // 'Patch a document'
+  'vision.mutate.add.patch': 'Patch et dokument',
   /** Adds a mutation patching the documents of the shown result */
-  'vision.mutate.add.patch-result': undefined, // 'Patch the documents in the result'
+  'vision.mutate.add.patch-result': 'Patch dokumenterne i resultatet',
   /** Button applying the mutations a dry run showed */
-  'vision.mutate.apply': undefined, // 'Apply to {{dataset}}'
+  'vision.mutate.apply': 'Anvend på {{dataset}}',
   /** Heading of the error shown when applying the mutations failed */
-  'vision.mutate.apply-failed': undefined, // 'The mutations were not applied'
+  'vision.mutate.apply-failed': 'Mutationerne blev ikke anvendt',
   /** Next to Apply while the mutations as they are have had no dry run */
-  'vision.mutate.apply-needs-preview': undefined, // 'Apply sends what a dry run showed: run one first.'
+  'vision.mutate.apply-needs-preview': 'Anvend sender det, en testkørsel viste: kør en først.',
   /** Option giving array items without a _key one */
-  'vision.mutate.auto-keys': undefined, // 'Add a _key to array items that have none'
+  'vision.mutate.auto-keys': 'Tilføj en _key til array-elementer, der ikke har en',
   /** Under the option giving array items a _key */
-  'vision.mutate.auto-keys.description': undefined, // 'The studio needs one on every array item to edit it.'
+  'vision.mutate.auto-keys.description':
+    'Studiet har brug for en på hvert array-element for at kunne redigere det.',
   /** Button showing a document's changes in the dry run */
-  'vision.mutate.changes': undefined, // 'Changes'
+  'vision.mutate.changes': 'Ændringer',
   /** Shown instead of a document's changes when they could not be loaded or rendered */
-  'vision.mutate.changes-failed': undefined, // 'The changes could not be shown.'
+  'vision.mutate.changes-failed': 'Ændringerne kunne ikke vises.',
   /** Button retrying to show a document's changes */
-  'vision.mutate.changes-retry': undefined, // 'Retry'
+  'vision.mutate.changes-retry': 'Prøv igen',
   /** What the Mutate panel does */
-  'vision.mutate.description': undefined, // 'Write mutations as the Mutations API takes them, in a list: create, createOrReplace, createIfNotExists, delete and patch, by ID or by a GROQ query. A dry run shows what they would do to each document without changing anything; Apply then writes them to the dataset in one transaction, with your account.'
+  'vision.mutate.description':
+    "Skriv mutationer, som Mutations API'et modtager dem, i en liste: create, createOrReplace, createIfNotExists, delete og patch, via ID eller via en GROQ-forespørgsel. En testkørsel viser, hvad de ville gøre ved hvert dokument, uden at ændre noget; Anvend skriver dem derefter til dataset i én transaktion med din konto.",
   /** What the API says went wrong with one of the mutations */
-  'vision.mutate.failure-item': undefined, // 'Mutation {{index}}: {{message}}'
+  'vision.mutate.failure-item': 'Mutation {{index}}: {{message}}',
   /** Tooltip and accessible label of the button opening the generate mutations field */
-  'vision.mutate.generate.button': undefined, // 'Generate mutations'
+  'vision.mutate.generate.button': 'Generer mutationer',
   /** Explanation under the generate mutations field */
-  'vision.mutate.generate.description': undefined, // 'Sanity Agent Actions write the mutations from your description, the documents in the result and their types, and a dry run checks each attempt; every attempt uses one AI credit. They replace the mutations here, where undo brings these back; nothing is written until you apply them.'
+  'vision.mutate.generate.description':
+    'Sanity Agent Actions skriver mutationerne ud fra din beskrivelse, dokumenterne i resultatet og deres typer, og en testkørsel kontrollerer hvert forsøg; hvert forsøg bruger én AI-kredit. De erstatter mutationerne her, hvor fortryd bringer dem tilbage; intet skrives, før du anvender dem.',
   /** Shown when no mutations could be generated, above the reason */
-  'vision.mutate.generate.failed': undefined, // 'The mutations could not be generated'
+  'vision.mutate.generate.failed': 'Mutationerne kunne ikke genereres',
   /** Accessible label of the description field in the generate mutations bar */
-  'vision.mutate.generate.label': undefined, // 'What should the mutations do?'
+  'vision.mutate.generate.label': 'Hvad skal mutationerne gøre?',
   /** Placeholder of the description field in the generate mutations bar */
-  'vision.mutate.generate.placeholder': undefined, // 'Change the title of the documents in the result to foobar'
+  'vision.mutate.generate.placeholder': 'Ændr titlen på dokumenterne i resultatet til foobar',
   /** Shown while the first attempt at the mutations is written */
-  'vision.mutate.generate.progress': undefined, // 'Writing the mutations…'
+  'vision.mutate.generate.progress': 'Skriver mutationerne…',
   /** Shown while an attempt the dry run turned down is retried */
-  'vision.mutate.generate.progress-retry': undefined, // 'Fixing the mutations (attempt {{attempt}} of {{max}})…'
+  'vision.mutate.generate.progress-retry': 'Retter mutationerne (forsøg {{attempt}} af {{max}})…',
   /** Under the dry run: the fields the diffs leave out */
-  'vision.mutate.hiding': undefined, // 'The changes leave out {{fields}}, as History does.'
+  'vision.mutate.hiding': 'Ændringerne udelader {{fields}}, ligesom Historik gør.',
   /** Shown when the mutations are not valid JSON */
-  'vision.mutate.invalid-json': undefined, // 'The mutations are not valid JSON: {{message}}'
+  'vision.mutate.invalid-json': 'Mutationerne er ikke gyldig JSON: {{message}}',
   /** Shown when a mutation does not name exactly one thing to do */
-  'vision.mutate.invalid-mutation': undefined, // 'Mutation {{index}} needs exactly one of create, createOrReplace, createIfNotExists, delete or patch.'
+  'vision.mutate.invalid-mutation':
+    'Mutation {{index}} skal have præcis én af create, createOrReplace, createIfNotExists, delete eller patch.',
   /** Label of the mutations editor */
-  'vision.mutate.mutations': undefined, // 'Mutations'
+  'vision.mutate.mutations': 'Mutationer',
   /** The dry run touched no documents */
-  'vision.mutate.no-documents': undefined, // 'The mutations touch no documents.'
+  'vision.mutate.no-documents': 'Mutationerne berører ingen dokumenter.',
   /** Shown when the JSON is not a list of mutations */
-  'vision.mutate.not-a-list': undefined, // 'Write a list of mutations, a single mutation, or a request body with a list of mutations.'
+  'vision.mutate.not-a-list':
+    'Skriv en liste over mutationer, en enkelt mutation eller en request body med en liste over mutationer.',
   /** A document the mutations create */
-  'vision.mutate.operation.create': undefined, // 'Create'
+  'vision.mutate.operation.create': 'Opret',
   /** A document the mutations delete */
-  'vision.mutate.operation.delete': undefined, // 'Delete'
+  'vision.mutate.operation.delete': 'Slet',
   /** A document the mutations touch without changing its content */
-  'vision.mutate.operation.none': undefined, // 'No change'
+  'vision.mutate.operation.none': 'Ingen ændring',
   /** A document the mutations change */
-  'vision.mutate.operation.update': undefined, // 'Update'
+  'vision.mutate.operation.update': 'Opdater',
   /** Button running the mutations as a dry run */
-  'vision.mutate.preview': undefined, // 'Dry run'
+  'vision.mutate.preview': 'Testkørsel',
   /** Heading of the error shown when the dry run failed */
-  'vision.mutate.preview-failed': undefined, // 'The dry run failed'
+  'vision.mutate.preview-failed': 'Testkørslen mislykkedes',
   /** Heading of the dry run's outcome */
-  'vision.mutate.preview-heading': undefined, // 'Dry run'
+  'vision.mutate.preview-heading': 'Testkørsel',
   /** Shown over a dry run made for other mutations, another dataset or other options */
-  'vision.mutate.stale': undefined, // 'The mutations, the dataset or the options changed after this dry run. Run it again to apply them.'
+  'vision.mutate.stale':
+    'Mutationerne, dataset eller indstillingerne er ændret efter denne testkørsel. Kør den igen for at anvende dem.',
   /** How many documents the dry run changes and leaves as they are */
-  'vision.mutate.summary': undefined, // 'Changed: {{changed}} · Unchanged: {{unchanged}}'
+  'vision.mutate.summary': 'Ændret: {{changed}} · Uændret: {{unchanged}}',
   /** In the Response panel: whether a cache answered the query */
-  'vision.network.cache': undefined, // 'Cache'
+  'vision.network.cache': 'Cache',
   /** The API CDN answered from its cache */
-  'vision.network.cache.hit': undefined, // 'Hit'
+  'vision.network.cache.hit': 'Hit',
   /** Under the details of a CDN cache hit */
-  'vision.network.cache.hit-explained': undefined, // 'The CDN answered with a response it had cached, from a location near you; the query did not reach the API.'
+  'vision.network.cache.hit-explained':
+    "CDN'et svarede med et svar, det havde i cachen, fra en placering tæt på dig; forespørgslen nåede ikke API'et.",
   /** The API CDN answered with a response this session had not seen */
-  'vision.network.cache.miss': undefined, // 'Miss, as far as this session can tell'
+  'vision.network.cache.miss': 'Miss, så vidt denne session kan se',
   /** The API answered, which caches nothing */
-  'vision.network.cache.none': undefined, // 'None, the API answers every request with fresh content'
+  'vision.network.cache.none': "Ingen, API'et svarer på hver forespørgsel med friskt indhold",
   /** In the Response panel: the round trip, from sending the query to the end of the response */
-  'vision.network.end-to-end-time': undefined, // 'End-to-end time'
+  'vision.network.end-to-end-time': 'Samlet tid',
   /** In the Response panel: the endpoint that answered */
-  'vision.network.endpoint': undefined, // 'Answered by'
+  'vision.network.endpoint': 'Besvaret af',
   /** The live API answered */
-  'vision.network.endpoint.api': undefined, // 'API'
+  'vision.network.endpoint.api': 'API',
   /** The API CDN answered */
-  'vision.network.endpoint.cdn': undefined, // 'API CDN'
+  'vision.network.endpoint.cdn': 'API CDN',
   /** In the Response panel: the time the query took on the server */
-  'vision.network.execution-time': undefined, // 'Execution time'
+  'vision.network.execution-time': 'Udførelsestid',
   /** In the Response panel: the HTTP method the query was sent with */
-  'vision.network.method': undefined, // 'Method'
+  'vision.network.method': 'Metode',
   /** The query and its params went in the URL */
-  'vision.network.method.get': undefined, // 'GET, with the query and params in the URL'
+  'vision.network.method.get': "GET, med forespørgslen og parametre i URL'en",
   /** The query and its params went in the request body */
-  'vision.network.method.post': undefined, // 'POST, with the query and params as a JSON body'
+  'vision.network.method.post': 'POST, med forespørgslen og parametre som en JSON-body',
   /** Under the method of a POST request: why the query was not sent in the URL */
-  'vision.network.method.post-explained': undefined, // 'The query and params come to {{size}} characters as search params; from {{limit}} on, @sanity/client sends them as a JSON body, since the API limits the length of a URL. The options stay in the URL.'
+  'vision.network.method.post-explained':
+    "Forespørgslen og parametrene udgør {{size}} tegn som søgeparametre; fra {{limit}} og opefter sender @sanity/client dem som en JSON-body, da API'et begrænser længden på en URL. Indstillingerne forbliver i URL'en.",
   /** In the Response panel: the region the query ran in */
-  'vision.network.region': undefined, // 'Query ran in'
+  'vision.network.region': 'Forespørgslen kørte i',
   /** The response did not say where the query ran */
-  'vision.network.region.unknown': undefined, // 'Not reported'
+  'vision.network.region.unknown': 'Ikke oplyst',
   /**
    * In the Response panel: the round trip and the time on the server
    * @deprecated no longer in use
    */
-  'vision.network.timing': undefined, // 'Time'
+  'vision.network.timing': 'Tid',
   /** In the Response panel: the trace of the request, for Sanity support */
-  'vision.network.trace': undefined, // 'Trace ID'
+  'vision.network.trace': 'Trace-ID',
   /** Tooltip next to the endpoint in the Response panel while queries go to the API */
-  'vision.network.use-cdn-hint': undefined, // 'Turn on Use the API CDN in Options to send queries through the CDN.'
+  'vision.network.use-cdn-hint':
+    "Slå Brug API-CDN'et til under Indstillinger for at sende forespørgsler via CDN'et.",
   /** Names the info button that shows how to send queries through the API CDN */
-  'vision.network.use-cdn-hint.label': undefined, // 'About the API CDN'
+  'vision.network.use-cdn-hint.label': "Om API-CDN'et",
   /** Label of the browser's marker on the Response panel's globe, placed from its time zone */
-  'vision.network.you': undefined, // 'You'
+  'vision.network.you': 'Dig',
   /** Heading of the API version list's dated versions, below its Today option */
-  'vision.options.api-version.dated': undefined, // 'Dated versions'
+  'vision.options.api-version.dated': 'Daterede versioner',
   /** Under vX in the API version list */
-  'vision.options.api-version.experimental': undefined, // 'Experimental'
+  'vision.options.api-version.experimental': 'Eksperimentel',
   /** Under v1 in the API version list */
-  'vision.options.api-version.legacy': undefined, // 'Legacy, not recommended'
+  'vision.options.api-version.legacy': 'Forældet, anbefales ikke',
   /** Under the first option of the API version list, which is today's date */
-  'vision.options.api-version.today': undefined, // 'Today'
+  'vision.options.api-version.today': 'I dag',
   /** Under the API version content variants need, in the API version list */
-  'vision.options.api-version.variants': undefined, // 'Required for variants'
+  'vision.options.api-version.variants': 'Påkrævet for varianter',
   /** The first and default option of the dataset, perspective and variant menus, which follows the workspace and navbar */
-  'vision.options.auto': undefined, // 'Auto'
+  'vision.options.auto': 'Auto',
   /** What a picker's button shows while Auto is selected; the name is what Auto resolves to */
-  'vision.options.auto.button': undefined, // 'Auto ({{name}})'
+  'vision.options.auto.button': 'Auto ({{name}})',
   /** Label of the Options field that holds the API CDN switch */
-  'vision.options.caching-label': undefined, // 'Caching'
+  'vision.options.caching-label': 'Caching',
   /** Under the dataset menu's Auto option: the workspace's dataset, which it follows */
-  'vision.options.dataset.auto.subtitle': undefined, // 'Workspace dataset: {{dataset}}'
+  'vision.options.dataset.auto.subtitle': 'Workspace-dataset: {{dataset}}',
   /** Shown in the dataset menu when the search matches no dataset */
-  'vision.options.dataset.no-matches': undefined, // 'No datasets match'
+  'vision.options.dataset.no-matches': 'Ingen datasets matcher',
   /** Heading of the dataset menu's datasets no workspace of this project uses */
-  'vision.options.dataset.other-datasets': undefined, // 'Other datasets'
+  'vision.options.dataset.other-datasets': 'Andre datasets',
   /** Placeholder of the search field at the top of the dataset menu */
-  'vision.options.dataset.search-placeholder': undefined, // 'Search datasets'
+  'vision.options.dataset.search-placeholder': 'Søg i datasets',
   /** Heading of the dataset menu's datasets the other workspaces of this project use */
-  'vision.options.dataset.workspace-datasets': undefined, // 'Workspace datasets'
+  'vision.options.dataset.workspace-datasets': 'Workspace-datasets',
   /** Label for the "Include content source map" switch */
-  'vision.options.include-source-map': undefined, // 'Include content source map'
+  'vision.options.include-source-map': 'Inkluder content source map',
   /** Description for the "Include content source map" switch, in its info tooltip */
-  'vision.options.include-source-map.description': undefined, // 'Adds resultSourceMap to the response, shown in the Content Source Map tab.'
+  'vision.options.include-source-map.description':
+    'Tilføjer resultSourceMap til svaret, vist under fanen Content Source Map.',
   /** Under the perspective menu's Auto option; the name is the navbar's perspective */
-  'vision.options.perspective.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.perspective.auto.subtitle': 'Følger studiet: {{name}}',
   /** Under the perspective menu's API default option while the API version does not parse */
-  'vision.options.perspective.default.subtitle': undefined, // 'Whatever the API version defaults to'
+  'vision.options.perspective.default.subtitle': 'Hvad end API-versionen har som standard',
   /**
    * Under the perspective menu's API default option: the perspective the API applies to a query
    * without one, for the selected API version
    */
-  'vision.options.perspective.default.subtitle-for-version': undefined, // 'Defaults to {{perspective}} on API version {{apiVersion}}'
+  'vision.options.perspective.default.subtitle-for-version':
+    'Standard er {{perspective}} på API-version {{apiVersion}}',
   /** Names the help button beside the perspective menu, which explains perspectives */
-  'vision.options.perspective.help': undefined, // 'About perspectives'
+  'vision.options.perspective.help': 'Om perspectives',
   /** Heading of the perspective menu's group of perspectives only Vision offers */
-  'vision.options.perspective.more': undefined, // 'More perspectives'
+  'vision.options.perspective.more': 'Flere perspektiver',
   /** Shown in the perspective menu when the search matches no perspective */
-  'vision.options.perspective.no-matches': undefined, // 'No perspectives match'
+  'vision.options.perspective.no-matches': 'Ingen perspektiver matcher',
   /**
    * Notice in Options while the API version is too old for any perspective, so queries go out
    * without one. The perspective is named as the perspective select names it; the required
    * version is the first one that takes perspectives.
    */
-  'vision.options.perspective.not-sent': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
+  'vision.options.perspective.not-sent':
+    'Perspektivet {{perspective}} sendes ikke: API-version {{apiVersion}} understøtter ikke perspektiver, så forespørgsler køres uden et. Brug {{requiredApiVersion}} eller nyere for at anvende det.',
   /**
    * Notice in Options while the API version is too old for release perspectives (a pinned
    * release, scheduled drafts), so queries go out without a perspective. The required version is
    * the first one that takes releases in a perspective.
    */
-  'vision.options.perspective.not-sent-release': undefined, // 'The {{perspective}} perspective is not sent: API version {{apiVersion}} does not support release perspectives, so queries run without one. Use {{requiredApiVersion}} or later to apply it.'
+  'vision.options.perspective.not-sent-release':
+    'Perspektivet {{perspective}} sendes ikke: API-version {{apiVersion}} understøtter ikke release-perspektiver, så forespørgsler køres uden et. Brug {{requiredApiVersion}} eller nyere for at anvende det.',
   /** Under the perspective menu's raw option */
-  'vision.options.perspective.raw.subtitle': undefined, // 'Every document as stored, drafts and versions included'
+  'vision.options.perspective.raw.subtitle':
+    'Alle dokumenter som gemt, inklusive kladder og versioner',
   /** Placeholder of the search field at the top of the perspective menu */
-  'vision.options.perspective.search-placeholder': undefined, // 'Search perspectives'
+  'vision.options.perspective.search-placeholder': 'Søg efter perspektiver',
   /** Label of the switch that sends queries to the API CDN */
-  'vision.options.use-cdn': undefined, // 'Use the API CDN'
+  'vision.options.use-cdn': "Brug API CDN'et",
   /** Note in the API CDN switch's info tooltip while the studio signs in with a cookie */
-  'vision.options.use-cdn.anonymous': undefined, // 'This studio signs you in with a cookie, which the API CDN never receives: it answers as it would an anonymous visitor, with what a public dataset shows.'
+  'vision.options.use-cdn.anonymous':
+    "Dette studio logger dig ind med en cookie, som API CDN'et aldrig modtager: det svarer, som det ville til en anonym besøgende, med det et offentligt dataset viser.",
   /**
    * Why the API CDN is asked for but not used: the perspective is the one the perspective
    * select shows, such as "Global (drafts)"
    */
-  'vision.options.use-cdn.blocked': undefined, // 'The API CDN does not serve drafts or releases, so queries with the {{perspective}} perspective go to the API. With published or raw they use the CDN.'
+  'vision.options.use-cdn.blocked':
+    "API CDN'et leverer ikke kladder eller releases, så forespørgsler med perspektivet {{perspective}} går til API'et. Med published eller raw bruger de CDN'et.",
   /** Heading of the notice shown while the perspective keeps queries off the API CDN */
-  'vision.options.use-cdn.blocked.title': undefined, // 'Queries go to the API, not the CDN'
+  'vision.options.use-cdn.blocked.title': "Forespørgsler går til API'et, ikke CDN'et",
   /** Description of the API CDN switch, in its info tooltip */
-  'vision.options.use-cdn.description': undefined, // 'Sends the query to the API CDN, like useCdn: true in @sanity/client, with the published and raw perspectives: drafts and releases always go to the API. Its answers are cached for up to a minute; the Response panel shows when one came from the cache.'
+  'vision.options.use-cdn.description':
+    "Sender forespørgslen til API CDN'et, som useCdn: true i @sanity/client, med perspektiverne published og raw: kladder og releases går altid til API'et. Svarene caches i op til et minut; Response-panelet viser, når et svar kom fra cachen.",
   /** The short line under the API CDN switch; the rest is in its tooltip */
-  'vision.options.use-cdn.summary': undefined, // 'Cached responses, for published and raw'
+  'vision.options.use-cdn.summary': 'Cachede svar, for published og raw',
   /** Button in the API CDN notice switching the tab to the published perspective */
-  'vision.options.use-cdn.use-published': undefined, // 'Use the published perspective'
+  'vision.options.use-cdn.use-published': 'Brug perspektivet published',
   /** Label of the variant field */
-  'vision.options.variant-label': undefined, // 'Variant'
+  'vision.options.variant-label': 'Variant',
   /** Under the variant menu's Auto option; the name is the navbar's variant */
-  'vision.options.variant.auto.subtitle': undefined, // 'Follows the studio: {{name}}'
+  'vision.options.variant.auto.subtitle': 'Følger studiet: {{name}}',
   /** Under the variant menu's Auto option while the navbar has no variant selected */
-  'vision.options.variant.auto.subtitle-none': undefined, // 'Follows the studio, which has none selected'
+  'vision.options.variant.auto.subtitle-none': 'Følger studiet, som ikke har valgt nogen',
   /** Variant option sending no variant */
-  'vision.options.variant.none': undefined, // 'None'
+  'vision.options.variant.none': 'Ingen',
   /** Under the variant menu's None option */
-  'vision.options.variant.none.subtitle': undefined, // 'Queries without a variant'
+  'vision.options.variant.none.subtitle': 'Forespørgsler uden en variant',
   /**
    * Accessible name of the chip in the request column's action bar while the tab queries another
    * dataset than the workspace; the chip shows a database icon and the dataset name
    */
-  'vision.overrides.dataset.button': undefined, // 'Dataset {{dataset}}'
+  'vision.overrides.dataset.button': 'Dataset {{dataset}}',
   /** Tooltip of the dataset override chip */
-  'vision.overrides.dataset.tooltip': undefined, // 'Dataset {{dataset}} differs from the workspace dataset {{workspaceDataset}}. Select to change it in Options.'
+  'vision.overrides.dataset.tooltip':
+    'Dataset {{dataset}} afviger fra workspacets dataset {{workspaceDataset}}. Vælg for at ændre det i Indstillinger.',
   /**
    * Accessible name of the chip in the request column's action bar while the tab's perspective
    * differs from the navbar's; the chip shows the perspective menu's icon and the perspective name
    */
-  'vision.overrides.perspective.button': undefined, // 'Perspective {{perspective}}'
+  'vision.overrides.perspective.button': 'Perspektiv {{perspective}}',
   /** Tooltip of the perspective override chip; both names as the perspective select shows them */
-  'vision.overrides.perspective.tooltip': undefined, // 'Perspective {{perspective}} differs from the global perspective {{globalPerspective}}. Select to change it in Options.'
+  'vision.overrides.perspective.tooltip':
+    'Perspektiv {{perspective}} afviger fra det globale perspektiv {{globalPerspective}}. Vælg for at ændre det i Indstillinger.',
   /** Chip in the request column's action bar while the tab sends no variant but the navbar has one */
-  'vision.overrides.variant.button': undefined, // 'No variant'
+  'vision.overrides.variant.button': 'Ingen variant',
   /** Tooltip of the variant override chip */
-  'vision.overrides.variant.tooltip': undefined, // 'Queries send no variant, which differs from the global variant {{variant}}. Select to change it in Options.'
+  'vision.overrides.variant.tooltip':
+    'Forespørgsler sender ingen variant, hvilket afviger fra den globale variant {{variant}}. Vælg for at ændre det i Indstillinger.',
   /** Accessible label for collapsing a bottom panel */
-  'vision.panel.collapse': undefined, // 'Collapse panel'
+  'vision.panel.collapse': 'Skjul panel',
   /** Label of the Delta tab in the response panel, which tests the query in delta mode */
-  'vision.panel.delta': undefined, // 'Delta'
+  'vision.panel.delta': 'Delta',
   /** Accessible label for expanding a bottom panel */
-  'vision.panel.expand': undefined, // 'Expand panel'
+  'vision.panel.expand': 'Udvid panel',
   /** Label of the "Explain" tab in the response panel: the query plan and an explanation */
-  'vision.panel.explain': undefined, // 'Explain'
+  'vision.panel.explain': 'Forklar',
   /** Label of the Functions tab in the request panel */
-  'vision.panel.functions': undefined, // 'Functions'
+  'vision.panel.functions': 'Funktioner',
   /** Label of the "History" tab in the response panel */
-  'vision.panel.history': undefined, // 'History'
+  'vision.panel.history': 'Historik',
   /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
-  'vision.panel.lint': undefined, // 'Lint'
+  'vision.panel.lint': 'Lint',
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
-  'vision.panel.mutate': undefined, // 'Mutate'
+  'vision.panel.mutate': 'Mutate',
   /** Label of the "Options" panel in the request column */
-  'vision.panel.options': undefined, // 'Options'
+  'vision.panel.options': 'Indstillinger',
   /** Label of the "Response" tab in the response panel */
-  'vision.panel.response': undefined, // 'Response'
+  'vision.panel.response': 'Svar',
   /** Label of the "Content Source Map" tab in the response panel */
-  'vision.panel.source-map': undefined, // 'Content Source Map'
+  'vision.panel.source-map': 'Content Source Map',
   /** Button adding an item to a list param in the params form */
-  'vision.params-form.add-item': undefined, // 'Add item'
+  'vision.params-form.add-item': 'Tilføj element',
   /** Placeholder of a params form field that takes any JSON value */
-  'vision.params-form.any-placeholder': undefined, // 'Any JSON value; other text is sent as a string'
+  'vision.params-form.any-placeholder': 'Enhver JSON-værdi; anden tekst sendes som en streng',
   /** Accessible label of the button setting a param the query treats as optional to null */
-  'vision.params-form.clear': undefined, // 'Set ${{name}} to null'
+  'vision.params-form.clear': 'Sæt ${{name}} til null',
   /** Accessible label of the info icon showing a params form field's type and usages */
-  'vision.params-form.details': undefined, // 'About ${{name}}'
+  'vision.params-form.details': 'Om ${{name}}',
   /** Shown in the params form when the query uses no params */
-  'vision.params-form.empty': undefined, // 'The query uses no params. Each $name in it gets a field here.'
+  'vision.params-form.empty':
+    'Forespørgslen bruger ingen parametre. Hvert $name i den får et felt her.',
   /** Shown in the params form while the params JSON cannot be parsed */
-  'vision.params-form.invalid-json': undefined, // 'The params are not valid JSON. Fix them in the JSON view to edit them here.'
+  'vision.params-form.invalid-json':
+    'Parametrene er ikke gyldig JSON. Ret dem i JSON-visningen for at redigere dem her.',
   /** A boolean param's value is not true or false; it is sent anyway */
-  'vision.params-form.invalid.boolean': undefined, // 'Not true or false; sent as {{value}}'
+  'vision.params-form.invalid.boolean': 'Hverken true eller false; sendt som {{value}}',
   /** A document type param's value is not a document type of the workspace; it is sent anyway */
-  'vision.params-form.invalid.document-type': undefined, // 'Not a document type in this workspace; sent anyway'
+  'vision.params-form.invalid.document-type':
+    'Ikke en dokumenttype i dette workspace; sendt alligevel',
   /** A whole number param (a slice bound, a count, a field of whole numbers) holds a fraction */
-  'vision.params-form.invalid.integer': undefined, // 'Not a whole number; sent anyway'
+  'vision.params-form.invalid.integer': 'Ikke et helt tal; sendt alligevel',
   /** A list param's value is not a list; it is sent anyway */
-  'vision.params-form.invalid.list': undefined, // 'Not a list; sent as {{value}}'
+  'vision.params-form.invalid.list': 'Ikke en liste; sendt som {{value}}',
   /** A number param's value is above the largest value the query or the schema takes */
-  'vision.params-form.invalid.max': undefined, // 'More than {{max}}; sent anyway'
+  'vision.params-form.invalid.max': 'Mere end {{max}}; sendt alligevel',
   /** A number param's value is below the smallest value the query or the schema takes */
-  'vision.params-form.invalid.min': undefined, // 'Less than {{min}}; sent anyway'
+  'vision.params-form.invalid.min': 'Mindre end {{min}}; sendt alligevel',
   /** A number param's value is not a number; it is sent anyway */
-  'vision.params-form.invalid.number': undefined, // 'Not a number; sent as text'
+  'vision.params-form.invalid.number': 'Ikke et tal; sendt som tekst',
   /** A param's value is not one of the values the schema allows; it is sent anyway */
-  'vision.params-form.invalid.option': undefined, // 'Not one of the known values; sent anyway'
+  'vision.params-form.invalid.option': 'Ikke en af de kendte værdier; sendt alligevel',
   /** A text param's value is not text; it is sent anyway */
-  'vision.params-form.invalid.string': undefined, // 'Not text; sent as {{value}}'
+  'vision.params-form.invalid.string': 'Ikke tekst; sendt som {{value}}',
   /** Accessible label of an item input of a list param in the params form */
-  'vision.params-form.item-label': undefined, // '${{name}}, item {{index}}'
+  'vision.params-form.item-label': '${{name}}, element {{index}}',
   /** Placeholder of an item input of a list param in the params form */
-  'vision.params-form.item-placeholder': undefined, // 'Item'
+  'vision.params-form.item-placeholder': 'Element',
   /** Shown in the params form when the workspace schema could not be read */
-  'vision.params-form.no-schema': undefined, // 'Types come from the query alone: the workspace schema could not be read.'
+  'vision.params-form.no-schema':
+    'Typer kommer kun fra forespørgslen: workspace-skemaet kunne ikke læses.',
   /** Shown in the params form while the params JSON is valid but not an object, such as a list; fields would replace it */
-  'vision.params-form.not-an-object': undefined, // 'The params are not a JSON object, so they are sent as {}. Change them to an object in the JSON view to edit them here.'
+  'vision.params-form.not-an-object':
+    'Parametrene er ikke et JSON-objekt, så de sendes som {}. Ændr dem til et objekt i JSON-visningen for at redigere dem her.',
   /** Placeholder of a params form field without a value, and the state of an unset boolean */
-  'vision.params-form.not-set': undefined, // 'Not set'
+  'vision.params-form.not-set': 'Ikke angivet',
   /** Placeholder of a params form field whose param is null; typing sends text instead */
-  'vision.params-form.null': undefined, // 'null'
+  'vision.params-form.null': 'null',
   /** Accessible label of the preview of an object param, which opens a dialog to edit its keys */
-  'vision.params-form.object.edit': undefined, // 'Edit {{name}}'
+  'vision.params-form.object.edit': 'Rediger {{name}}',
   /** In the dialog of an object param whose keys are neither read by the query nor set */
-  'vision.params-form.object.empty': undefined, // 'The query reads no keys of this param. Use the params JSON to add some.'
+  'vision.params-form.object.empty':
+    'Forespørgslen læser ingen nøgler i denne parameter. Brug parametrenes JSON til at tilføje nogle.',
   /** Button removing a param the query does not use from the params */
-  'vision.params-form.remove': undefined, // 'Remove'
+  'vision.params-form.remove': 'Fjern',
   /** Button removing every param the query does not use from the params */
-  'vision.params-form.remove-all': undefined, // 'Remove all'
+  'vision.params-form.remove-all': 'Fjern alle',
   /** Accessible label of the button removing an item from a list param */
-  'vision.params-form.remove-item': undefined, // 'Remove item'
+  'vision.params-form.remove-item': 'Fjern element',
   /** Tooltip of the alert icon of a params form field whose param has no value */
-  'vision.params-form.required': undefined, // 'The query fails until this param has a value'
+  'vision.params-form.required': 'Forespørgslen fejler, indtil denne parameter har en værdi',
   /** Shown in the params form when the query does not parse */
-  'vision.params-form.syntax-error': undefined, // 'The query does not parse, so its params are listed without types.'
+  'vision.params-form.syntax-error':
+    'Forespørgslen kan ikke fortolkes, så dens parametre vises uden typer.',
   /** In the details tooltip of a params form field: the type of value the query expects */
-  'vision.params-form.type-detail': undefined, // 'type: {{type}}'
+  'vision.params-form.type-detail': 'type: {{type}}',
   /** Type hint of a params form field: any JSON value */
-  'vision.params-form.type.any': undefined, // 'any JSON value'
+  'vision.params-form.type.any': 'enhver JSON-værdi',
   /** Type hint of a params form field: true or false */
-  'vision.params-form.type.boolean': undefined, // 'true or false'
+  'vision.params-form.type.boolean': 'sand eller falsk',
   /** Type hint of a params form field: an ISO 8601 date and time */
-  'vision.params-form.type.datetime': undefined, // 'date and time (ISO 8601)'
+  'vision.params-form.type.datetime': 'dato og klokkeslæt (ISO 8601)',
   /** Type hint of a params form field: a document ID */
-  'vision.params-form.type.document-id': undefined, // 'document ID'
+  'vision.params-form.type.document-id': 'dokument-ID',
   /** Type hint of a params form field: one of the workspace's document types */
-  'vision.params-form.type.document-type': undefined, // 'document type'
+  'vision.params-form.type.document-type': 'dokumenttype',
   /** Type hint of a params form field: a whole number */
-  'vision.params-form.type.integer': undefined, // 'whole number'
+  'vision.params-form.type.integer': 'heltal',
   /** Type hint of a params form field: a list of values */
-  'vision.params-form.type.list': undefined, // 'list, each {{type}}'
+  'vision.params-form.type.list': 'liste, hver {{type}}',
   /** Type hint of a params form field: a number with a largest value */
-  'vision.params-form.type.max': undefined, // '{{type}}, at most {{max}}'
+  'vision.params-form.type.max': '{{type}}, højst {{max}}',
   /** Type hint of a params form field: a number with a smallest value */
-  'vision.params-form.type.min': undefined, // '{{type}}, at least {{min}}'
+  'vision.params-form.type.min': '{{type}}, mindst {{min}}',
   /** Type hint of a params form field: a number */
-  'vision.params-form.type.number': undefined, // 'number'
+  'vision.params-form.type.number': 'tal',
   /** Type hint of a params form field: an object whose keys the query reads */
-  'vision.params-form.type.object': undefined, // 'object'
+  'vision.params-form.type.object': 'objekt',
   /** Type hint of a params form field: a number between a smallest and a largest value */
-  'vision.params-form.type.range': undefined, // '{{type}}, from {{min}} to {{max}}'
+  'vision.params-form.type.range': '{{type}}, fra {{min}} til {{max}}',
   /** Type hint of a params form field: text */
-  'vision.params-form.type.string': undefined, // 'text'
+  'vision.params-form.type.string': 'tekst',
   /** Accessible label of the info icon by the unused params heading, about where types come from */
-  'vision.params-form.types-details': undefined, // 'About the param types'
+  'vision.params-form.types-details': 'Om parametertyperne',
   /** Heading of the params the query does not use, listed in the params form */
-  'vision.params-form.unused': undefined, // 'Not used by the query'
+  'vision.params-form.unused': 'Bruges ikke af forespørgslen',
   /** Before the expressions that use a param, in the params form */
-  'vision.params-form.used-in': undefined, // 'Used in'
+  'vision.params-form.used-in': 'Bruges i',
   /** Accessible label of the `…` menu next to the params view tabs */
-  'vision.params.actions': undefined, // 'Params actions'
+  'vision.params.actions': 'Parameterhandlinger',
   /** Accessible label of the button next to the params view tabs that copies the params */
-  'vision.params.copy': undefined, // 'Copy params'
+  'vision.params.copy': 'Kopiér parametre',
   /** Accessible name of the params JSON editor */
-  'vision.params.editor': undefined, // 'Query params, JSON'
+  'vision.params.editor': 'Forespørgselsparametre, JSON',
   /** Menu item in the params `…` menu exporting TypeScript types for the params */
-  'vision.params.export-typescript': undefined, // 'Export TypeScript…'
+  'vision.params.export-typescript': 'Eksportér TypeScript…',
   /** Tooltip of the params export menu items when the query uses no params */
-  'vision.params.export-unavailable': undefined, // 'The query uses no params to export types for'
+  'vision.params.export-unavailable':
+    'Forespørgslen bruger ingen parametre at eksportere typer for',
   /** Menu item in the params `…` menu exporting a Zod schema for the params */
-  'vision.params.export-zod': undefined, // 'Export Zod…'
+  'vision.params.export-zod': 'Eksportér Zod…',
   /** Note at the top of the dialog exporting types for the params */
-  'vision.params.export.source': undefined, // 'Inferred from how the query uses each param, against the workspace schema, the same way the params form types them.'
+  'vision.params.export.source':
+    'Udledt af, hvordan forespørgslen bruger hver parameter, i forhold til workspace-skemaet, på samme måde som parameterformularen typer dem.',
   /** Shown in the params export dialog when the workspace schema could not be read */
-  'vision.params.export.source-no-schema': undefined, // 'Inferred from how the query uses each param. The workspace schema could not be read, so params compared with fields are typed only as far as the query tells.'
+  'vision.params.export.source-no-schema':
+    'Udledt af, hvordan forespørgslen bruger hver parameter. Workspace-skemaet kunne ikke læses, så parametre, der sammenlignes med felter, types kun så vidt forespørgslen angiver.',
   /** Caution in the params export dialog when the query does not parse */
-  'vision.params.export.syntax-error': undefined, // 'The query does not parse, so its params are typed as unknown until it does.'
+  'vision.params.export.syntax-error':
+    'Forespørgslen kan ikke parses, så dens parametre types som unknown, indtil den kan.',
   /** Title of the dialog exporting TypeScript types for the params */
-  'vision.params.export.title-typescript': undefined, // 'Export params as TypeScript'
+  'vision.params.export.title-typescript': 'Eksportér parametre som TypeScript',
   /** Title of the dialog exporting a Zod schema for the params */
-  'vision.params.export.title-zod': undefined, // 'Export params as Zod'
+  'vision.params.export.title-zod': 'Eksportér parametre som Zod',
   /** Accessible label of the button next to the params view menu that reformats the params JSON */
-  'vision.params.format': undefined, // 'Format params'
+  'vision.params.format': 'Formatér parametre',
   /** Accessible label of the params view dropdown, with the view it shows such as JSON */
-  'vision.params.view.button': undefined, // 'Edit params as: {{view}}'
+  'vision.params.view.button': 'Rediger parametre som: {{view}}',
   /** Menu item editing the params as a form inferred from the query */
-  'vision.params.view.form': undefined, // 'Form'
+  'vision.params.view.form': 'Formular',
   /** Menu item editing the params as JSON */
-  'vision.params.view.json': undefined, // 'JSON'
+  'vision.params.view.json': 'JSON',
   /** Accessible label of the menu switching how the params are edited */
-  'vision.params.view.label': undefined, // 'Edit params as'
+  'vision.params.view.label': 'Rediger parametre som',
   /** Toast shown after a query URL was pasted and loaded into the tab */
-  'vision.paste.parsed': undefined, // 'Loaded query from pasted URL'
+  'vision.paste.parsed': 'Forespørgsel indlæst fra indsat URL',
   /** Toast shown after a curl command for a query was pasted and loaded into the tab */
-  'vision.paste.parsed-curl': undefined, // 'Loaded query from pasted cURL command'
+  'vision.paste.parsed-curl': 'Forespørgsel indlæst fra indsat cURL-kommando',
   /** Toast shown when a pasted URL used a content variant the tab does not send */
-  'vision.paste.unavailable-variant': undefined, // 'The pasted URL used the "{{variant}}" variant; select it in the navbar to run the query with it.'
+  'vision.paste.unavailable-variant':
+    'Den indsatte URL brugte varianten "{{variant}}"; vælg den i navigationslinjen for at køre forespørgslen med den.',
   /** Toast shown when the dataset of a pasted URL is not available here */
-  'vision.paste.unknown-dataset': undefined, // 'The dataset "{{dataset}}" in the pasted URL is not available here, keeping the current one.'
+  'vision.paste.unknown-dataset':
+    'Datasettet "{{dataset}}" i den indsatte URL er ikke tilgængeligt her, så det nuværende beholdes.',
   /** Toast shown when the perspective of a pasted URL cannot be used */
-  'vision.paste.unsupported-perspective': undefined, // 'The perspective in the pasted URL is not supported here, keeping the current one.'
+  'vision.paste.unsupported-perspective':
+    'Det perspective, der er i den indsatte URL, understøttes ikke her, så det nuværende beholdes.',
   /** Toast shown when a pasted URL used a content variant, but this workspace has variants switched off */
-  'vision.paste.variants-disabled': undefined, // 'The pasted URL used the "{{variant}}" variant; this workspace has variants switched off, so the query runs without it.'
+  'vision.paste.variants-disabled':
+    'Den indsatte URL brugte varianten "{{variant}}", men dette workspace har varianter slået fra, så forespørgslen køres uden den.',
   /** Accessible label for the query actions menu */
-  'vision.query.actions': undefined, // 'Query actions'
+  'vision.query.actions': 'Forespørgselshandlinger',
   /** Tooltip when automatic refetching is not available for the API version */
-  'vision.query.auto-refetch.unsupported': undefined, // 'Refetching automatically needs API version v2021-03-25 or later.'
+  'vision.query.auto-refetch.unsupported':
+    'Automatisk genhentning kræver API-version v2021-03-25 eller nyere.',
   /** Accessible label of the button in the query editor's corner that copies the query */
-  'vision.query.copy': undefined, // 'Copy query'
+  'vision.query.copy': 'Kopiér forespørgsel',
   /** Accessible name of the query editor */
-  'vision.query.editor': undefined, // 'GROQ query'
+  'vision.query.editor': 'GROQ-forespørgsel',
   /** Menu item opening the export query dialog */
-  'vision.query.export': undefined, // 'Export query…'
+  'vision.query.export': 'Eksportér forespørgsel…',
   /** Accessible label of the button in the query editor's corner that reformats the query */
-  'vision.query.format': undefined, // 'Format query'
+  'vision.query.format': 'Formatér forespørgsel',
   /** Toast shown when the query could not be reformatted */
-  'vision.query.prettify.failed': undefined, // 'Could not format the query'
+  'vision.query.prettify.failed': 'Forespørgslen kunne ikke formateres',
   /** The Fetch button while a fetch is running, stopping it; paired with Stop live */
-  'vision.query.stop': undefined, // 'Stop'
+  'vision.query.stop': 'Stop',
   /** Tooltip and accessible label of the Stop button, which stops the running fetch only */
-  'vision.query.stop.description': undefined, // 'Stop fetching'
+  'vision.query.stop.description': 'Stop hentning',
   /**
    * Button next to Fetch in the classic tool that switches to the redesigned one
    * @deprecated no longer in use
    */
-  'vision.redesign.try': undefined, // 'Try the redesign'
+  'vision.redesign.try': 'Prøv det nye design',
   /**
    * Tooltip of the button next to Fetch in the classic tool that switches to the redesign
    * @deprecated no longer in use
    */
-  'vision.redesign.try.description': undefined, // 'Switch to the redesigned Vision, in beta. You can switch back at any time from its sidebar.'
+  'vision.redesign.try.description':
+    'Skift til den redesignede Vision, i beta. Du kan til enhver tid skifte tilbage fra dens sidebjælke.',
   /** Empty state of the response panel before anything was fetched */
-  'vision.response.empty': undefined, // 'Nothing fetched yet'
+  'vision.response.empty': 'Intet hentet endnu',
   /** Label for the payload size in the response tab */
-  'vision.response.payload-size': undefined, // 'Payload size'
+  'vision.response.payload-size': 'Størrelse på payload',
   /** Label for the sync tags in the response tab */
-  'vision.response.sync-tags': undefined, // 'Sync tags'
+  'vision.response.sync-tags': 'Synkroniseringstags',
   /** Shown when the response carried no sync tags */
-  'vision.response.sync-tags.none': undefined, // 'No sync tags in the response'
+  'vision.response.sync-tags.none': 'Ingen synkroniseringstags i svaret',
   /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
-  'vision.response.sync-tags.other-dataset': undefined, // 'This tag covers the whole of the dataset “{{dataset}}”, read through a cross-dataset reference. With Sanity Live or live fetch, any change in that dataset triggers a refetch.'
+  'vision.response.sync-tags.other-dataset':
+    'Dette tag dækker hele dataset “{{dataset}}”, læst via en reference på tværs af dataset. Med Sanity Live eller live fetch udløser enhver ændring i det dataset en ny hentning.',
   /** Under the sync tags when looking up what they stand for failed */
-  'vision.response.sync-tags.resolve-failed': undefined, // 'Could not resolve the sync tags: {{message}}'
+  'vision.response.sync-tags.resolve-failed': 'Synkroniseringstags kunne ikke opløses: {{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */
-  'vision.response.sync-tags.resolving': undefined, // 'Resolving sync tags…'
+  'vision.response.sync-tags.resolving': 'Opløser synkroniseringstags…',
   /** Tooltip of the Sync tags label while it shows what the tags stand for */
-  'vision.response.sync-tags.show-raw': undefined, // 'Show the sync tags as they came'
+  'vision.response.sync-tags.show-raw': 'Vis synkroniseringstags, som de kom',
   /** Tooltip of the Sync tags label while it shows the tags as they came */
-  'vision.response.sync-tags.show-resolved': undefined, // 'Show what the sync tags stand for'
+  'vision.response.sync-tags.show-resolved': 'Vis, hvad synkroniseringstags står for',
   /** Tooltip of a sync tag the lookup could not resolve */
-  'vision.response.sync-tags.unresolved': undefined, // 'Not resolved: no type, slug, document or dataset the query compares or reads answered with this tag within the lookup’s {{budget}} probes.'
+  'vision.response.sync-tags.unresolved':
+    'Ikke opløst: ingen type, slug, dokument eller dataset, som forespørgslen sammenligner eller læser, svarede med dette tag inden for opslagets {{budget}} forsøg.',
   /** Tooltip of the sync tag that stands for the whole dataset, the `*` or `ALL` tag */
-  'vision.response.sync-tags.wildcard': undefined, // 'This tag covers the whole dataset. With Sanity Live or live fetch, any change in the dataset triggers a refetch.'
+  'vision.response.sync-tags.wildcard':
+    'Dette tag dækker hele dataset. Med Sanity Live eller live fetch udløser enhver ændring i dataset en ny hentning.',
   /** Under the query URL when the request went out as a POST body rather than that URL */
-  'vision.response.url.sent-as-post': undefined, // 'Sent as a POST body: the query and params are too long for a URL, so @sanity/client sent them as JSON. Pasting this URL into Vision still loads the query.'
+  'vision.response.url.sent-as-post':
+    'Sendt som en POST-body: forespørgslen og parametrene er for lange til en URL, så @sanity/client sendte dem som JSON. Hvis du indsætter denne URL i Vision, indlæses forespørgslen stadig.',
   /** Toast shown after the whole result was copied from the result tree or graph */
-  'vision.result.copied': undefined, // 'Result copied to clipboard'
+  'vision.result.copied': 'Resultatet er kopieret til udklipsholderen',
   /** Toast shown after a value in the result was copied, with its path such as [0].author.name */
-  'vision.result.copied-value': undefined, // 'Copied {{path}}'
+  'vision.result.copied-value': 'Kopierede {{path}}',
   /**
    * Button in the result's action bar copying the result as JSON
    * @deprecated no longer in use
    */
-  'vision.result.copy': undefined, // 'Copy result'
+  'vision.result.copy': 'Kopiér resultat',
   /** Button next to each property in the result tree, copying its value */
-  'vision.result.copy-value': undefined, // 'Copy value'
+  'vision.result.copy-value': 'Kopiér værdi',
   /** Toast confirming the document list copied a document's ID */
-  'vision.result.documents.copied-id': undefined, // 'Copied {{id}}'
+  'vision.result.documents.copied-id': 'Kopierede {{id}}',
   /** Button on a row of the document list copying the document's ID */
-  'vision.result.documents.copy-id': undefined, // 'Copy ID'
+  'vision.result.documents.copy-id': 'Kopiér ID',
   /** Empty state of a document list whose result lists no documents */
-  'vision.result.documents.empty': undefined, // 'The result lists no documents'
+  'vision.result.documents.empty': 'Resultatet indeholder ingen dokumenter',
   /** Button in the document list that has Agent Actions change the query for the list to show it */
-  'vision.result.documents.fit': undefined, // 'Update query with AI'
+  'vision.result.documents.fit': 'Opdatér forespørgsel med AI',
   /** Shown beside the button over a list whose rows lack attributes the list shows, which it names */
-  'vision.result.documents.fit.description': undefined, // 'These rows have no {{fields}}. Agent Actions can add them to the query, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description':
+    'Disse rækker har ingen {{fields}}. Agent Actions kan tilføje dem til forespørgslen og bevare dens filter og kommentarer; hvert forsøg bruger én AI-kredit.',
   /** Shown under the expected shape when the result is not a document list */
-  'vision.result.documents.fit.description-invalid': undefined, // 'Agent Actions can change the query to list documents, keeping its filter and comments; every attempt uses one AI credit.'
+  'vision.result.documents.fit.description-invalid':
+    'Agent Actions kan ændre forespørgslen, så den viser dokumenter, og bevare dens filter og kommentarer; hvert forsøg bruger én AI-kredit.',
   /** Shown when the query could not be changed for the document list, above the reason */
-  'vision.result.documents.fit.failed': undefined, // 'The query could not be updated'
+  'vision.result.documents.fit.failed': 'Forespørgslen kunne ikke opdateres',
   /** Shown while the first attempt at the query for the document list is written */
-  'vision.result.documents.fit.progress': undefined, // 'Updating the query for the list…'
+  'vision.result.documents.fit.progress': 'Opdaterer forespørgslen til listen…',
   /** Shown when the result is not an array, so Documents cannot list it */
-  'vision.result.documents.invalid.not-array': undefined, // 'This result is not an array, so Documents cannot list it. _id is required. _type, title, subtitle and media are optional. Expected shape:'
+  'vision.result.documents.invalid.not-array':
+    'Dette resultat er ikke et array, så Documents kan ikke vise det som liste. _id er påkrævet. _type, title, subtitle og media er valgfrie. Forventet struktur:',
   /** Button on a row of the document list opening the document in a new browser tab */
-  'vision.result.documents.open-new-tab': undefined, // 'Open in new tab'
+  'vision.result.documents.open-new-tab': 'Åbn i ny fane',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
-  'vision.result.edit-document': undefined, // 'Edit document'
+  'vision.result.edit-document': 'Rediger dokument',
   /** Accessible name of the read-only editor showing the result as JSON */
-  'vision.result.editor': undefined, // 'Result, JSON'
+  'vision.result.editor': 'Resultat, JSON',
   /** Empty state of the result view */
-  'vision.result.empty': undefined, // 'Run the query to see its result here'
+  'vision.result.empty': 'Kør forespørgslen for at se resultatet her',
   /** Menu item saving the result as a CSV file */
-  'vision.result.export-csv': undefined, // 'Save as CSV…'
+  'vision.result.export-csv': 'Gem som CSV…',
   /** Menu item saving the result as a JSON file */
-  'vision.result.export-json': undefined, // 'Save as JSON…'
+  'vision.result.export-json': 'Gem som JSON…',
   /** Menu item opening the TypeScript export dialog */
-  'vision.result.export-typescript': undefined, // 'Export TypeScript…'
+  'vision.result.export-typescript': 'Eksportér TypeScript…',
   /** Menu item opening the Zod export dialog */
-  'vision.result.export-zod': undefined, // 'Export Zod…'
+  'vision.result.export-zod': 'Eksportér Zod…',
   /** Button on a graph node hiding the objects and arrays it holds */
-  'vision.result.graph.collapse': undefined, // 'Hide what it holds'
+  'vision.result.graph.collapse': 'Skjul indholdet',
   /** Button fitting the whole graph in view */
-  'vision.result.graph.fit': undefined, // 'Fit to view'
+  'vision.result.graph.fit': 'Tilpas til visning',
   /** Accessible label of the graph, saying how to move around in it */
-  'vision.result.graph.label': undefined, // 'Result graph: drag to move, scroll to zoom; while focused, the arrow keys move, + and - zoom, 0 fits'
+  'vision.result.graph.label':
+    'Resultatgraf: træk for at flytte, scroll for at zoome; når den har fokus, flytter piletasterne, + og - zoomer, 0 tilpasser',
   /** Ends the note on a graph that leaves part of this result out */
-  'vision.result.graph.left-out-hint': undefined, // 'The tree and JSON views show all of it.'
+  'vision.result.graph.left-out-hint': 'Træ- og JSON-visningerne viser det hele.',
   /** Note on a graph of a result with more objects and arrays than it draws */
-  'vision.result.graph.node-limit': undefined, // 'Only the first {{nodes}} objects and arrays are drawn.'
+  'vision.result.graph.node-limit': 'Kun de første {{nodes}} objekter og arrays tegnes.',
   /**
    * Note on a graph whose objects or arrays have more entries than it lists; the nodes are the
    * ones in this result, each with its number of entries
    */
-  'vision.result.graph.partial': undefined, // 'Only the first {{rows}} entries are listed for {{nodes}}.'
+  'vision.result.graph.partial': 'Kun de første {{rows}} poster vises for {{nodes}}.',
   /** An object or array in the note, with how many entries it has (always more than listed) */
-  'vision.result.graph.partial.node': undefined, // '{{name}} ({{entries}} entries)'
+  'vision.result.graph.partial.node': '{{name}} ({{entries}} poster)',
   /** Title of the graph node of the result itself */
-  'vision.result.graph.root': undefined, // 'result'
+  'vision.result.graph.root': 'resultat',
   /** Button zooming into the graph */
-  'vision.result.graph.zoom-in': undefined, // 'Zoom in'
+  'vision.result.graph.zoom-in': 'Zoom ind',
   /** Button zooming out of the graph */
-  'vision.result.graph.zoom-out': undefined, // 'Zoom out'
+  'vision.result.graph.zoom-out': 'Zoom ud',
   /** Tooltip and accessible label of the result header's menu of export and save options */
-  'vision.result.more-actions': undefined, // 'More actions'
+  'vision.result.more-actions': 'Flere handlinger',
   /** Accessible label of the result view dropdown, with the view it shows such as JSON */
-  'vision.result.view.button': undefined, // 'Result view: {{view}}'
+  'vision.result.view.button': 'Resultatvisning: {{view}}',
   /** View listing a result shaped `*[]{_id, _type, title?, subtitle?, media?}` as document previews */
-  'vision.result.view.documents': undefined, // 'Documents'
+  'vision.result.view.documents': 'Dokumenter',
   /** View showing the result as a graph of its objects and arrays */
-  'vision.result.view.graph': undefined, // 'Graph'
+  'vision.result.view.graph': 'Graf',
   /** View showing the result as indented JSON text, to select and copy from */
-  'vision.result.view.json': undefined, // 'JSON'
+  'vision.result.view.json': 'JSON',
   /** Accessible label of the menu that switches how the result shows */
-  'vision.result.view.label': undefined, // 'Result view'
+  'vision.result.view.label': 'Resultatvisning',
   /** View showing the result as a tree to browse */
-  'vision.result.view.tree': undefined, // 'Tree'
+  'vision.result.view.tree': 'Træ',
   /** Empty state of the Shared tabs and Restore tabs drawers when the search matches nothing */
-  'vision.saved.empty-search': undefined, // 'No tabs match your search'
+  'vision.saved.empty-search': 'Ingen faner matcher din søgning',
   /** Toast shown when a shared link names an API version that does not exist */
-  'vision.saved.link-invalid-api-version': undefined, // 'This shared link could not be opened: "{{apiVersion}}" is not a valid API version.'
+  'vision.saved.link-invalid-api-version':
+    'Dette delte link kunne ikke åbnes: "{{apiVersion}}" er ikke en gyldig API-version.',
   /** Toast shown when a shared link has a parameter whose value is not valid JSON */
-  'vision.saved.link-invalid-params': undefined, // 'This shared link could not be opened: the value of the parameter "{{param}}" is not valid JSON.'
+  'vision.saved.link-invalid-params':
+    'Dette delte link kunne ikke åbnes: værdien af parameteren "{{param}}" er ikke gyldig JSON.',
   /** Toast shown when a shared link carries no query */
-  'vision.saved.link-missing-query': undefined, // 'This shared link could not be opened: it has no query.'
+  'vision.saved.link-missing-query':
+    'Dette delte link kunne ikke åbnes: det indeholder ingen forespørgsel.',
   /** Toast shown when a shared link is not the URL of a Content Lake query */
-  'vision.saved.link-not-a-query-url': undefined, // 'This shared link could not be opened: it is not the URL of a query.'
+  'vision.saved.link-not-a-query-url':
+    "Dette delte link kunne ikke åbnes: det er ikke URL'en til en forespørgsel.",
   /** Menu item loading a shared tab into the active tab */
-  'vision.saved.load-in-current-tab': undefined, // 'Load into current tab'
+  'vision.saved.load-in-current-tab': 'Indlæs i nuværende fane',
   /** Menu item opening a shared tab in a new tab */
-  'vision.saved.open-in-new-tab': undefined, // 'Open in new tab'
+  'vision.saved.open-in-new-tab': 'Åbn i ny fane',
   /** Menu item renaming a shared tab */
-  'vision.saved.rename': undefined, // 'Rename'
+  'vision.saved.rename': 'Omdøb',
   /** Toast shown when an opened shared tab used a content variant the tab does not send */
-  'vision.saved.unavailable-variant': undefined, // 'This shared tab used the "{{variant}}" variant; select it in the navbar to run the query with it.'
+  'vision.saved.unavailable-variant':
+    'Denne delte fane brugte varianten "{{variant}}"; vælg den i navigationslinjen for at køre forespørgslen med den.',
   /** Toast shown when an opened shared tab names a dataset that is not available here */
-  'vision.saved.unknown-dataset': undefined, // 'The dataset "{{dataset}}" of this shared tab is not available here, keeping the current one.'
+  'vision.saved.unknown-dataset':
+    'Datasættet "{{dataset}}" fra denne delte fane er ikke tilgængeligt her, så det nuværende beholdes.',
   /** Toast shown when an opened shared tab used a content variant, but this workspace has variants switched off */
-  'vision.saved.variants-disabled': undefined, // 'This shared tab used the "{{variant}}" variant; this workspace has variants switched off, so the query runs without it.'
+  'vision.saved.variants-disabled':
+    'Denne delte fane brugte varianten "{{variant}}"; varianter er slået fra i dette workspace, så forespørgslen køres uden den.',
   /** Completion detail of a document type name without a title, in `_type == "…"` */
-  'vision.schema.editor.document-type': undefined, // 'Document type'
+  'vision.schema.editor.document-type': 'Dokumenttype',
   /** Under a field's type in its completion info and hover: the schema types that declare it */
-  'vision.schema.editor.field-of': undefined, // 'Field of {{types}}'
+  'vision.schema.editor.field-of': 'Felt i {{types}}',
   /** Link at the end of an operator's hover documentation in the query editor */
-  'vision.schema.editor.operator-reference': undefined, // 'GROQ operators reference'
+  'vision.schema.editor.operator-reference': 'Reference for GROQ-operatorer',
   /** Under a param's type in its hover, when the params give it no value yet */
-  'vision.schema.editor.param-not-set': undefined, // 'No value in the params yet; expected from how the query uses it'
+  'vision.schema.editor.param-not-set':
+    'Endnu ingen værdi i parametrene; forventet ud fra, hvordan forespørgslen bruger den',
   /** Under a param's type in its hover: the type is its value in the params */
-  'vision.schema.editor.param-value': undefined, // 'Its value in the params'
+  'vision.schema.editor.param-value': 'Dens værdi i parametrene',
   /** Completion detail of the fields every document or reference has (`_id`, `_ref`) */
-  'vision.schema.editor.system-field': undefined, // 'System field'
+  'vision.schema.editor.system-field': 'Systemfelt',
   /** Explains the settings that switch Vision's AI features off */
-  'vision.settings.ai.description': undefined, // 'These features write with Sanity Agent Actions and use your organization\'s AI credits. Switch off the ones you do not want; the choice is saved in this browser.'
+  'vision.settings.ai.description':
+    'Disse funktioner skriver med Sanity Agent Actions og bruger din organisations AI-kreditter. Slå dem fra, som du ikke ønsker; valget gemmes i denne browser.',
   /** Switch in the settings for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query': undefined, // 'Edit queries'
+  'vision.settings.ai.edit-query': 'Rediger forespørgsler',
   /** Description of the switch for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query.description': undefined, // 'Edit changes the query as you describe.'
+  'vision.settings.ai.edit-query.description':
+    'Rediger ændrer forespørgslen, som du beskriver det.',
   /** Switch in the settings that turns every AI feature on or off */
-  'vision.settings.ai.enabled': undefined, // 'Use AI features'
+  'vision.settings.ai.enabled': 'Brug AI-funktioner',
   /** Switch in the settings for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query': undefined, // 'Explain queries'
+  'vision.settings.ai.explain-query': 'Forklar forespørgsler',
   /** Description of the switch for explaining queries with Agent Actions */
-  'vision.settings.ai.explain-query.description': undefined, // 'Explain this to me in the Explain panel. The query plan stays available.'
+  'vision.settings.ai.explain-query.description':
+    'Forklar det her for mig i panelet Forklar. Forespørgselsplanen er stadig tilgængelig.',
   /** Switch in the settings for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint': undefined, // 'Fix lint problems'
+  'vision.settings.ai.fix-lint': 'Ret lint-problemer',
   /** Description of the switch for fixing lint problems with Agent Actions */
-  'vision.settings.ai.fix-lint.description': undefined, // 'Fix with AI in the Lint panel fixes the problems the linter found.'
+  'vision.settings.ai.fix-lint.description':
+    'Ret med AI i Lint-panelet retter de problemer, linteren fandt.',
   /** Switch in the settings for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations': undefined, // 'Generate mutations'
+  'vision.settings.ai.generate-mutations': 'Generer mutationer',
   /** Description of the switch for generating mutations with Agent Actions */
-  'vision.settings.ai.generate-mutations.description': undefined, // 'Generate in the Mutate panel writes mutations from a description.'
+  'vision.settings.ai.generate-mutations.description':
+    'Generer i Mutate-panelet skriver mutationer ud fra en beskrivelse.',
   /** Switch in the settings for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query': undefined, // 'Generate queries'
+  'vision.settings.ai.generate-query': 'Generer forespørgsler',
   /** Description of the switch for generating queries with Agent Actions */
-  'vision.settings.ai.generate-query.description': undefined, // 'Generate writes the query from a description.'
+  'vision.settings.ai.generate-query.description':
+    'Generer skriver forespørgslen ud fra en beskrivelse.',
   /** Title of the settings that switch Vision's AI features off */
-  'vision.settings.ai.title': undefined, // 'AI features'
+  'vision.settings.ai.title': 'AI-funktioner',
   /** Button in the settings dialog that clears the stored state */
-  'vision.settings.clear-storage': undefined, // 'Clear storage'
+  'vision.settings.clear-storage': 'Ryd lager',
   /** Confirmation button for clearing the storage */
-  'vision.settings.clear-storage.confirm': undefined, // 'Yes, clear storage'
+  'vision.settings.clear-storage.confirm': 'Ja, ryd lager',
   /** Explanation of what clearing the storage does */
-  'vision.settings.clear-storage.description': undefined, // 'Deletes the functions library and the closed tabs, and resets the open tabs and these defaults in this browser. Shared tabs are kept.'
+  'vision.settings.clear-storage.description':
+    'Sletter funktionsbiblioteket og de lukkede faner og nulstiller de åbne faner og disse standarder i denne browser. Delte faner beholdes.',
   /** Toast shown after the storage was cleared */
-  'vision.settings.clear-storage.success': undefined, // 'Storage cleared'
+  'vision.settings.clear-storage.success': 'Lager ryddet',
   /** Explanation at the top of the settings dialog */
-  'vision.settings.description': undefined, // 'Defaults for new tabs. Open tabs keep their own options.'
+  'vision.settings.description':
+    'Standarder for nye faner. Åbne faner beholder deres egne indstillinger.',
   /** Switch in the settings that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize': undefined, // 'Auto-format GROQ on resize'
+  'vision.settings.editor.auto-format-on-resize': 'Autoformatér GROQ ved ændring af størrelse',
   /** Description of the switch that reformats a prettified query when the query editor is resized */
-  'vision.settings.editor.auto-format-on-resize.description': undefined, // 'When the query editor gets wider or narrower, a query laid out by Prettify is laid out again for the new width. Queries you formatted yourself are left as they are.'
+  'vision.settings.editor.auto-format-on-resize.description':
+    'Når forespørgselseditoren bliver bredere eller smallere, opstilles en forespørgsel, der er opstillet med Prettify, igen til den nye bredde. Forespørgsler, du selv har formateret, bliver, som de er.',
   /** Title of the settings section about the query editor */
-  'vision.settings.editor.title': undefined, // 'Query editor'
+  'vision.settings.editor.title': 'Query-editor',
   /** Explains the settings that pick the snippets of the Export query dialog and their order */
-  'vision.settings.export-snippets.description': undefined, // 'The snippets the Export query dialog offers, as its tabs in this order. Switch off the ones you do not use; the choice is saved in this browser.'
+  'vision.settings.export-snippets.description':
+    'De kodestumper, som dialogen Eksportér query tilbyder, som faner i denne rækkefølge. Slå dem fra, som du ikke bruger; valget gemmes i denne browser.',
   /** Accessible label of the button that moves an export snippet one tab later */
-  'vision.settings.export-snippets.move-down': undefined, // 'Move {{snippet}} down'
+  'vision.settings.export-snippets.move-down': 'Flyt {{snippet}} ned',
   /** Accessible label of the button that moves an export snippet one tab earlier */
-  'vision.settings.export-snippets.move-up': undefined, // 'Move {{snippet}} up'
+  'vision.settings.export-snippets.move-up': 'Flyt {{snippet}} op',
   /** Button that shows every export snippet again, in the default order */
-  'vision.settings.export-snippets.reset': undefined, // 'Reset to defaults'
+  'vision.settings.export-snippets.reset': 'Nulstil til standard',
   /** Title of the settings that pick the snippets of the Export query dialog */
-  'vision.settings.export-snippets.title': undefined, // 'Export snippets'
+  'vision.settings.export-snippets.title': 'Eksportér kodestumper',
   /** Explains the setting listing the fields left out of History diffs */
-  'vision.settings.history-diff.description': undefined, // 'One field path per line. A path matches at any depth of a result, so _rev hides the revision of every document in it. Each diff can still show them.'
+  'vision.settings.history-diff.description':
+    'Én feltsti pr. linje. En sti matcher på alle niveauer i et resultat, så _rev skjuler revisionen af alle dokumenter deri. Hver diff kan stadig vise dem.',
   /** Button restoring the default fields left out of History diffs */
-  'vision.settings.history-diff.reset': undefined, // 'Reset to the defaults'
+  'vision.settings.history-diff.reset': 'Nulstil til standard',
   /** Label of the setting listing the fields left out of History diffs */
-  'vision.settings.history-diff.title': undefined, // 'Fields hidden from History diffs'
+  'vision.settings.history-diff.title': 'Felter skjult fra History-diffs',
   /** Switch in the settings that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags': undefined, // 'Resolve sync tags'
+  'vision.settings.response.resolve-sync-tags': 'Slå sync tags op',
   /** Description of the switch that lets the Sync tags row show what each tag stands for */
-  'vision.settings.response.resolve-sync-tags.description': undefined, // 'Show the documents each sync tag in the Response panel stands for: every document, a type, an id or a slug. Click Sync tags to switch to the tags as they came. Finding the documents sends a few extra queries to the dataset the response came from.'
+  'vision.settings.response.resolve-sync-tags.description':
+    'Vis de dokumenter, som hvert sync tag i Response-panelet står for: alle dokumenter, en type, et id eller en slug. Klik på Sync tags for at skifte til tags, som de kom. Når dokumenterne findes, sendes nogle ekstra queries til det dataset, svaret kom fra.',
   /** Title of the settings section about the Response panel */
-  'vision.settings.response.title': undefined, // 'Response panel'
+  'vision.settings.response.title': 'Response-panel',
   /** Switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled': undefined, // 'Content Source Map features'
+  'vision.settings.source-map.enabled': 'Content Source Map-funktioner',
   /** Description of the switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled.description': undefined, // 'Shows the "Include content source map" option and the Content Source Map tab. While off, queries and Export query snippets never ask for a source map.'
+  'vision.settings.source-map.enabled.description':
+    'Viser indstillingen "Include content source map" og fanen Content Source Map. Når den er slået fra, beder queries og Export query-kodestumper aldrig om et source map.',
   /** Label of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format': undefined, // 'Source map format'
+  'vision.settings.source-map.format': 'Source map-format',
   /** Option of the content source map format setting: `resultSourceMap: true` */
-  'vision.settings.source-map.format.default': undefined, // 'Standard (true)'
+  'vision.settings.source-map.format.default': 'Standard (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format.description': undefined, // 'The resultSourceMap value sent whenever a query asks for a source map: with "Include content source map" on, from Fetch source map, and in the Export query snippets.'
+  'vision.settings.source-map.format.description':
+    'Værdien af resultSourceMap, der sendes, når en query beder om et source map: med "Include content source map" slået til, fra Fetch source map og i Export query-kodestumperne.',
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
-  'vision.settings.source-map.format.with-key-array-selector': undefined, // 'Array items by _key (withKeyArraySelector)'
+  'vision.settings.source-map.format.with-key-array-selector':
+    'Array-elementer efter _key (withKeyArraySelector)',
   /** Title of the settings section about Content Source Maps */
-  'vision.settings.source-map.title': undefined, // 'Content Source Map'
+  'vision.settings.source-map.title': 'Content Source Map',
   /** Title of the settings dialog */
-  'vision.settings.title': undefined, // 'Settings'
+  'vision.settings.title': 'Indstillinger',
   /** Empty state of the shared tabs panel */
-  'vision.shared.empty': undefined, // 'No shared tabs yet. To share one with everyone using this dataset, use Share tab in the More actions menu above its query.'
+  'vision.shared.empty':
+    'Ingen delte faner endnu. For at dele en med alle, der bruger dette dataset, brug Del fane i menuen Flere handlinger over dens query.',
   /** Shortcut description: close dialogs and menus */
-  'vision.shortcuts.close': undefined, // 'Close dialogs and menus'
+  'vision.shortcuts.close': 'Luk dialoger og menuer',
   /** Shortcut description: close the query tab that is showing */
-  'vision.shortcuts.close-tab': undefined, // 'Close the current tab'
+  'vision.shortcuts.close-tab': 'Luk den aktuelle fane',
   /** Shortcut that lists the functions matching the name being typed in the query editor */
-  'vision.shortcuts.complete': undefined, // 'Complete a function name'
+  'vision.shortcuts.complete': 'Fuldfør et funktionsnavn',
   /** Shortcut description: copy the query, or the params while they have focus */
-  'vision.shortcuts.copy-query': undefined, // 'Copy the query, or the params while they have focus'
+  'vision.shortcuts.copy-query': 'Kopiér queryen, eller params mens de har fokus',
   /** Shortcut that turns the selected projection, or the one around the cursor, into a custom function */
-  'vision.shortcuts.extract-function': undefined, // 'Extract the projection at the cursor to a function'
+  'vision.shortcuts.extract-function': 'Udtræk projektionen ved markøren til en funktion',
   /** Shortcut description: run the query */
-  'vision.shortcuts.fetch': undefined, // 'Fetch the query'
+  'vision.shortcuts.fetch': 'Hent forespørgslen',
   /**
    * Note under the editor shortcuts in the keyboard shortcuts dialog. Tab indents inside the code
    * editors, so the keyboard needs another way out of them
    */
-  'vision.shortcuts.leave-editor': undefined, // 'Tab indents inside an editor. To leave one with the keyboard, press Esc, then Tab or Shift+Tab within two seconds.'
+  'vision.shortcuts.leave-editor':
+    'Tab indrykker i en editor. For at forlade en med tastaturet skal du trykke på Esc og derefter på Tab eller Shift+Tab inden for to sekunder.',
   /** Shortcut description: open a new query tab */
-  'vision.shortcuts.new-tab': undefined, // 'Open a new tab'
+  'vision.shortcuts.new-tab': 'Åbn en ny fane',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
-  'vision.shortcuts.next-finding': undefined, // 'Jump to the next lint finding'
+  'vision.shortcuts.next-finding': 'Gå til næste lint-fund',
   /** Shortcut description: show the query tab after the current one, the first after the last */
-  'vision.shortcuts.next-tab': undefined, // 'Go to the next tab'
+  'vision.shortcuts.next-tab': 'Gå til næste fane',
   /** Shortcut description: reformat the query, or the params JSON while it has focus */
-  'vision.shortcuts.prettify': undefined, // 'Format the query, or the params JSON while it has focus'
+  'vision.shortcuts.prettify':
+    'Formatér forespørgslen, eller parametrenes JSON, mens den har fokus',
   /** Shortcut description: show the query tab before the current one, the last before the first */
-  'vision.shortcuts.previous-tab': undefined, // 'Go to the previous tab'
+  'vision.shortcuts.previous-tab': 'Gå til forrige fane',
   /**
    * Note under the tab shortcuts in the keyboard shortcuts dialog. Browsers keep VS Code's keys
    * for their own tabs, except in an app window, which has none; `keys` lists them, eg "⌘+N, ⌘+W"
    */
-  'vision.shortcuts.tabs-app-window': undefined, // 'VS Code’s own keys for tabs work in an installed app window too: {{keys}}'
+  'vision.shortcuts.tabs-app-window':
+    'VS Codes egne taster til faner virker også i et installeret appvindue: {{keys}}',
   /** Title of the keyboard shortcuts dialog */
-  'vision.shortcuts.title': undefined, // 'Keyboard shortcuts'
+  'vision.shortcuts.title': 'Tastaturgenveje',
   /** Sidebar item and drawer title for the tabs closed in the last 30 days, which can be reopened */
-  'vision.sidebar.closed-tabs': undefined, // 'Restore tabs'
+  'vision.sidebar.closed-tabs': 'Gendan faner',
   /** Sidebar toggle: show icons only */
-  'vision.sidebar.collapse': undefined, // 'Collapse sidebar'
+  'vision.sidebar.collapse': 'Skjul sidebjælke',
   /** Sidebar toggle: show labels next to the icons */
-  'vision.sidebar.expand': undefined, // 'Expand sidebar'
+  'vision.sidebar.expand': 'Udvid sidebjælke',
   /** Accessible label for the sidebar navigation */
-  'vision.sidebar.label': undefined, // 'Vision sidebar'
+  'vision.sidebar.label': 'Vision-sidebjælke',
   /** Sidebar item opening the settings dialog */
-  'vision.sidebar.settings': undefined, // 'Settings'
+  'vision.sidebar.settings': 'Indstillinger',
   /** Sidebar item and drawer title for shared tabs, the tabs stored as shared queries */
-  'vision.sidebar.shared-queries': undefined, // 'Shared tabs'
+  'vision.sidebar.shared-queries': 'Delte faner',
   /** Sidebar item opening the keyboard shortcuts dialog */
-  'vision.sidebar.shortcuts': undefined, // 'Keyboard shortcuts'
+  'vision.sidebar.shortcuts': 'Tastaturgenveje',
   /** Accessible name of the read-only editor showing the content source map as JSON */
-  'vision.source-map.editor': undefined, // 'Content source map, JSON'
+  'vision.source-map.editor': 'Content source map, JSON',
   /** Empty state of the content source map panel */
-  'vision.source-map.empty': undefined, // 'This response has no content source map.'
+  'vision.source-map.empty': 'Dette svar har intet content source map.',
   /** Empty state of the content source map panel after "Fetch source map" came back without one */
-  'vision.source-map.empty-after-fetch': undefined, // 'The query came back without a content source map.'
+  'vision.source-map.empty-after-fetch': 'Forespørgslen returnerede uden et content source map.',
   /** Button in the content source map panel that runs the query once with a source map */
-  'vision.source-map.fetch': undefined, // 'Fetch source map'
+  'vision.source-map.fetch': 'Hent source map',
   /** Explains the "Fetch source map" button */
-  'vision.source-map.fetch.description': undefined, // 'Runs the query once with a source map, just for this tab. The result and your options stay as they are.'
+  'vision.source-map.fetch.description':
+    'Kører forespørgslen én gang med et source map, kun for denne fane. Resultatet og dine indstillinger forbliver uændrede.',
   /** Shown when "Fetch source map" failed; `message` is the error */
-  'vision.source-map.fetch.error': undefined, // 'Could not fetch the source map: {{message}}'
+  'vision.source-map.fetch.error': 'Kunne ikke hente source map: {{message}}',
   /** Explains the "Include content source map" option, next to the button that shows it */
-  'vision.source-map.include-hint': undefined, // 'To get a source map with every fetch, turn on "Include content source map" in Options. The Export query snippets then ask for one too.'
+  'vision.source-map.include-hint':
+    'For at få et source map ved hver hentning skal du slå "Include content source map" til under Indstillinger. Eksportér forespørgselssnippets beder så også om et.',
   /** Beside the content source map's view menu, when the map came from "Fetch source map" */
-  'vision.source-map.one-off': undefined, // 'Fetched once, until the next fetch'
+  'vision.source-map.one-off': 'Hentet én gang, indtil næste hentning',
   /** Button in the content source map panel that opens Options on "Include content source map" */
-  'vision.source-map.show-option': undefined, // 'Show option'
+  'vision.source-map.show-option': 'Vis indstilling',
   /** Accessible label of the divider between the result and the response details panel */
-  'vision.split.bottom-panel': undefined, // 'Resize the response details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.bottom-panel':
+    'Tilpas størrelsen på panelet med svardetaljer: træk eller brug piletasterne; Home og End går til grænserne, Enter nulstiller',
   /** Accessible label of the divider between the query editor and the params */
-  'vision.split.query-params': undefined, // 'Resize the query and params: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.query-params':
+    'Tilpas størrelsen på forespørgslen og parametrene: træk eller brug piletasterne; Home og End går til grænserne, Enter nulstiller',
   /** Accessible label of the divider between the query editor and the request details panel */
-  'vision.split.request-bottom-panel': undefined, // 'Resize the request details panel: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.request-bottom-panel':
+    'Tilpas størrelsen på panelet med anmodningsdetaljer: træk eller brug piletasterne; Home og End går til grænserne, Enter nulstiller',
   /** Accessible label of the divider between the request and response panes */
-  'vision.split.request-response': undefined, // 'Resize the request and response panes: drag or use the arrow keys; Home and End go to the bounds, Enter resets'
+  'vision.split.request-response':
+    'Tilpas størrelsen på anmodnings- og svarruderne: træk eller brug piletasterne; Home og End går til grænserne, Enter nulstiller',
   /** Toast shown when the tab being shared is the same query as one already shared */
-  'vision.tabs.already-shared': undefined, // 'This tab is already shared'
+  'vision.tabs.already-shared': 'Denne fane er allerede delt',
   /** Accessible label for the button closing a query tab */
-  'vision.tabs.close-tab': undefined, // 'Close tab'
+  'vision.tabs.close-tab': 'Luk fane',
   /** Accessible label for the list of query tabs */
-  'vision.tabs.label': undefined, // 'Query tabs'
+  'vision.tabs.label': 'Forespørgselsfaner',
   /** Accessible label for the button opening a new query tab */
-  'vision.tabs.new-tab': undefined, // 'New tab'
+  'vision.tabs.new-tab': 'Ny fane',
   /**
    * Menu item sharing a tab with everyone using the dataset, or sharing a shared tab again after
    * it changed, and the title of the dialog confirming a first share
    */
-  'vision.tabs.share': undefined, // 'Share tab'
+  'vision.tabs.share': 'Del fane',
   /** Toast shown when sharing a tab failed */
-  'vision.tabs.share-failed': undefined, // 'Could not share the tab'
+  'vision.tabs.share-failed': 'Fanen kunne ikke deles',
   /** Toast shown when a tab was shared */
-  'vision.tabs.share-success': undefined, // 'Tab shared'
+  'vision.tabs.share-success': 'Fane delt',
   /** Toast shown when a shared tab was shared again, replacing what was shared */
-  'vision.tabs.share-update-success': undefined, // 'Shared tab updated'
+  'vision.tabs.share-update-success': 'Delt fane opdateret',
   /** Accessible label of the icon marking a tab the user shared */
-  'vision.tabs.shared': undefined, // 'Shared tab'
+  'vision.tabs.shared': 'Delt fane',
   /** Toast shown when edits to a shared tab could not be saved, so they are undone */
-  'vision.tabs.sync-failed': undefined, // 'Could not save your edits to the shared tab'
+  'vision.tabs.sync-failed': 'Dine ændringer af den delte fane kunne ikke gemmes',
   /** Placeholder of the input renaming a tab */
-  'vision.tabs.title-placeholder': undefined, // 'Tab title'
+  'vision.tabs.title-placeholder': 'Fanetitel',
   /** Menu item that stops sharing a tab: the tab stays open, only for the user who shared it */
-  'vision.tabs.unshare': undefined, // 'Unshare tab'
+  'vision.tabs.unshare': 'Stop deling af fane',
   /** Toast shown when unsharing a tab failed */
-  'vision.tabs.unshare-failed': undefined, // 'Could not unshare the tab'
+  'vision.tabs.unshare-failed': 'Delingen af fanen kunne ikke stoppes',
   /** Toast shown when a tab was unshared */
-  'vision.tabs.unshare-success': undefined, // 'Tab unshared'
+  'vision.tabs.unshare-success': 'Deling af fane stoppet',
   /** Title of a tab whose query is still empty */
-  'vision.tabs.untitled': undefined, // 'Untitled query'
+  'vision.tabs.untitled': 'Unavngiven forespørgsel',
   /** Title the browser shows for the WebMCP tool that lints a query */
-  'vision.webmcp.check-query': undefined, // 'Check a GROQ query in Vision'
+  'vision.webmcp.check-query': 'Tjek en GROQ-forespørgsel i Vision',
   /** Title the browser shows for the WebMCP tool that describes the workspace schema */
-  'vision.webmcp.describe-schema': undefined, // 'Describe the schema in Vision'
+  'vision.webmcp.describe-schema': 'Beskriv skemaet i Vision',
   /** Title the browser shows for the WebMCP tool that returns a query plan */
-  'vision.webmcp.explain-query': undefined, // 'Explain a GROQ query in Vision'
+  'vision.webmcp.explain-query': 'Forklar en GROQ-forespørgsel i Vision',
   /** Title the browser shows for the WebMCP tool that reads the active Vision tab */
-  'vision.webmcp.get-state': undefined, // 'Read the open Vision tab'
+  'vision.webmcp.get-state': 'Læs den åbne Vision-fane',
   /** Title the browser shows for the WebMCP tool that opens a query in a new tab */
-  'vision.webmcp.open-query': undefined, // 'Open a GROQ query in Vision'
+  'vision.webmcp.open-query': 'Åbn en GROQ-forespørgsel i Vision',
   /** Title the browser shows for the WebMCP tool that runs mutations as a dry run */
-  'vision.webmcp.preview-mutations': undefined, // 'Preview mutations in Vision'
+  'vision.webmcp.preview-mutations': 'Forhåndsvis mutationer i Vision',
   /** Title the browser shows for the WebMCP tool that runs a query */
-  'vision.webmcp.run-query': undefined, // 'Run a GROQ query in Vision'
+  'vision.webmcp.run-query': 'Kør en GROQ-forespørgsel i Vision',
 })
