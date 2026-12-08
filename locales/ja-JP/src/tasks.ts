@@ -79,7 +79,7 @@ export default removeUndefinedLocaleResources({
   'empty-state.status.list.open.subscribed.text': '購読しているタスクがここに表示されます',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': '担当者なし',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': '割り当てられていません',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -107,9 +107,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'ステータスを変更',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': '完了',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': '未対応',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'ターゲットコンテンツを削除',
   /** The text used in the target input when encountering a schema error */
@@ -119,7 +119,7 @@ export default removeUndefinedLocaleResources({
   /** The placeholder text for the title input */
   'form.input.title.placeholder': 'タスクのタイトル',
   /** The status error message presented when creating a task did not complete in time */
-  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
+  'form.status.error.creation-failed': 'タスクを作成できませんでした。もう一度お試しください',
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': 'タイトルが必要です',
   /** The status message upon successful creation of a task */
@@ -156,13 +156,13 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'ドラフト',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': '無題',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'タスクを開く',
   /** Title of the Tasks panel   */
   'panel.title': 'タスク',
   /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
-  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
+  'panel.unavailable.text': '現在タスクは利用できません。後でもう一度お試しください。',
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': '割り当てられた',
