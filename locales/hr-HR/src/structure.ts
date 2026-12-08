@@ -186,9 +186,10 @@ export default removeUndefinedLocaleResources({
   'banners.published-release.description':
     'Pregledavate dokument samo za čitanje koji je objavljen kao dio <VersionBadge> izdanja</VersionBadge>. Ne može se uređivati',
   /** Action that switches from the published perspective to drafts */
-  'banners.published.see-draft.action': undefined, // 'View draft'
+  'banners.published.see-draft.action': 'Prikaži skicu',
   /** Banner shown for non-live-edit documents with a published sibling in the published perspective */
-  'banners.published.see-draft.text': undefined, // 'This is a published document. Switch to drafts to edit it.'
+  'banners.published.see-draft.text':
+    'Ovo je objavljeni dokument. Prebacite se na skice kako biste ga uredili.',
   /** The text for the reload button */
   'banners.reference-changed-banner.reason-changed.reload-button.text': 'Ponovno učitaj referencu',
   /** The text for the reference change banner if the reason is that the reference has been changed */
@@ -211,12 +212,12 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': 'Pogreška pri dodavanju dokumenta u izdanje',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': undefined, // 'bundle'
+  'banners.release.lead.bundle': 'paket',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': undefined, // 'release'
+  'banners.release.lead.release': 'izdanje',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Dokument postoji samo u',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -239,9 +240,11 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document is not in the current global release */
   'banners.release.not-in-release': 'Nije u <Label>{{title}}</Label> izdanju.',
   /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
-  'banners.release.not-in-release-scheduled': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge>.'
+  'banners.release.not-in-release-scheduled':
+    'Ovaj dokument nije u <VersionBadge>{{title}}</VersionBadge>.',
   /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
-  'banners.release.not-in-release-yet': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge> yet.'
+  'banners.release.not-in-release-yet':
+    'Ovaj dokument još nije u <VersionBadge>{{title}}</VersionBadge>.',
   /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
   'banners.release.waiting.description':
     'Molimo pričekajte dok se dokument ne doda u izdanje. Ne bi trebalo trajati duže od nekoliko sekundi.',
@@ -262,11 +265,11 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Stvori varijantu',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': undefined, // 'Back to Default'
+  'banners.variant.action.back-to-default': 'Natrag na zadano',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': undefined, // 'Open release'
+  'banners.variant.action.open-release': 'Otvori izdanje',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
-  'banners.variant.action.switch-to-drafts': undefined, // 'Switch to Drafts'
+  'banners.variant.action.switch-to-drafts': 'Prebaci na skice',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
    * @deprecated no longer in use
@@ -274,7 +277,7 @@ export default removeUndefinedLocaleResources({
   'banners.variant.definition-not-found':
     'Odabrana varijanta <VariantName>{{name}}</VariantName> nije pronađena.',
   /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
-  'banners.variant.definition-not-found-unknown': undefined, // 'The selected variant no longer exists.'
+  'banners.variant.definition-not-found-unknown': 'Odabrana varijanta više ne postoji.',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description':
     'Došlo je do pogreške pri dodavanju dokumenta u varijantu: {{message}}',
@@ -284,9 +287,10 @@ export default removeUndefinedLocaleResources({
    * Added after the variant banner's sentence while the document inventory is open: the banner
    * drops its own Create variant action and points to the inventory's instead
    */
-  'banners.variant.finish-in-document-inventory': undefined, // 'Finish creating it in the document inventory.'
+  'banners.variant.finish-in-document-inventory':
+    'Dovršite njezino stvaranje u inventaru dokumenata.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
-  'banners.variant.lead.variant': undefined, // 'variant'
+  'banners.variant.lead.variant': 'varijanta',
   /**
    * The text for the banner that appears when a document is not in the selected variant
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
@@ -298,28 +302,38 @@ export default removeUndefinedLocaleResources({
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
    */
-  'banners.variant.not-in-variant-drafts': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-drafts':
+    'Ovaj dokument još nema skicu za <VariantBadge>{{variantTitle}}</VariantBadge>. Stvorite je kako biste započeli uređivanje.',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
-  'banners.variant.not-in-variant-locked-release': undefined, // 'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.'
+  'banners.variant.not-in-variant-locked-release':
+    'Zakazano <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> je zaključano. Poništite zakazivanje kako biste dodali verziju za <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
-  'banners.variant.not-in-variant-published': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-published':
+    'Ovaj dokument još nema objavljenu verziju za <VariantBadge>{{variantTitle}}</VariantBadge>. Stvorite je kako biste započeli uređivanje.',
   /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
-  'banners.variant.not-in-variant-published-create-in-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.'
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    'Ovaj dokument još nema objavljenu verziju za <VariantBadge>{{variantTitle}}</VariantBadge>. Stvorite je u <DraftsBadge>{{draftsTitle}}</DraftsBadge> kako biste započeli uređivanje.',
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
-  'banners.variant.not-in-variant-published-switch-to-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.'
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    'Ovaj dokument još nema objavljenu verziju za <VariantBadge>{{variantTitle}}</VariantBadge>. Njegova skica je u <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the pointer to the
    * document inventory while the inventory is open
    */
-  'banners.variant.statement.no-draft': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-draft':
+    'Ovaj dokument još nema skicu za <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner's sentence in Published without its instruction, followed by the pointer to the document inventory while the inventory is open */
-  'banners.variant.statement.no-published-version': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-published-version':
+    'Ovaj dokument još nema objavljenu verziju za <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in an open release (at a time, not yet scheduled): its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version':
+    'Ovaj dokument još nema verziju za <VariantBadge>{{variantTitle}}</VariantBadge> u <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner in an ASAP release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-asap':
+    'Ovaj dokument još nema verziju za <VariantBadge>{{variantTitle}}</VariantBadge> u ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner in an undecided release: its Add to release button is the instruction */
-  'banners.variant.statement.no-release-version-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-undecided':
+    'Ovaj dokument još nema verziju za <VariantBadge>{{variantTitle}}</VariantBadge> u neodlučenom <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'Molimo pričekajte dok se dokument dodaje u varijantu. To ne bi trebalo trajati dulje od nekoliko sekundi.',
@@ -404,23 +418,23 @@ export default removeUndefinedLocaleResources({
   'compare-version.error.loadVersions.title': 'Učitavanje verzija nije uspjelo',
 
   /** The title used when comparing versions of a document, with Content Variants on */
-  'compare-versions.comparison-view.title': undefined, // 'Comparison view'
+  'compare-versions.comparison-view.title': 'Prikaz usporedbe',
   /** The next side of Compare versions before a version is picked to compare with */
-  'compare-versions.empty.description': undefined, // 'Pick a version above to compare with'
+  'compare-versions.empty.description': 'Odaberite verziju iznad za usporedbu',
   /** The text for the tooltip when the "Compare versions" action for a document is disabled */
   'compare-versions.menu-item.disabled-reason': 'Nema drugih verzija ovog dokumenta za usporedbu.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': 'Usporedi verzije',
   /** A side of Compare versions whose version no longer exists */
-  'compare-versions.missing-version': undefined, // 'This version no longer exists. Pick another one above.'
+  'compare-versions.missing-version': 'Ova verzija više ne postoji. Odaberite drugu iznad.',
   /** A side's picker in Compare versions when the URL names a version that does not exist */
-  'compare-versions.picker.missing': undefined, // 'Missing version'
+  'compare-versions.picker.missing': 'Nedostaje verzija',
   /** The next side's picker in Compare versions before a version is picked */
-  'compare-versions.picker.placeholder': undefined, // 'Pick a version'
+  'compare-versions.picker.placeholder': 'Odaberite verziju',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
-  'compare-versions.side.compared': undefined, // 'Comparing with'
+  'compare-versions.side.compared': 'Usporedba s',
   /** The label before the left side's picker in Compare versions: the version the other side is compared against */
-  'compare-versions.side.reference': undefined, // 'Reference'
+  'compare-versions.side.reference': 'Referenca',
   /** The string used to label draft documents */
   'compare-versions.status.draft': 'Nacrt',
   /** The string used to label published documents */
@@ -568,68 +582,70 @@ export default removeUndefinedLocaleResources({
   'document-inspector.view-mode.raw-json': 'Sirovi JSON',
 
   /** Placeholder of the filter input in the variants and releases menus of the document header */
-  'document-panel-navigation.filter-placeholder': undefined, // 'Find'
+  'document-panel-navigation.filter-placeholder': 'Pronađi',
   /** Label of the releases menu trigger in the document header when no release is selected */
-  'document-panel-navigation.releases.button.text': undefined, // 'Releases'
+  'document-panel-navigation.releases.button.text': 'Izdanja',
   /** Placeholder of the search field in the releases menu of the document header */
-  'document-panel-navigation.releases.filter-placeholder': undefined, // 'Search releases…'
+  'document-panel-navigation.releases.filter-placeholder': 'Pretraži izdanja…',
   /** A scheduled release in the releases menu of the document header: its title and publish date */
-  'document-panel-navigation.releases.item.title-with-date': undefined, // '{{title}} · {{date}}'
+  'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
   /** Section header listing the releases the document can be added to, when it is in none yet */
-  'document-panel-navigation.releases.section.add-to': undefined, // 'Add this document to'
+  'document-panel-navigation.releases.section.add-to': 'Dodaj ovaj dokument u',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
-  'document-panel-navigation.releases.section.add-to-more': undefined, // 'Add to more releases'
+  'document-panel-navigation.releases.section.add-to-more': 'Dodaj u više izdanja',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_one': undefined, // 'In {{count}} release'
+  'document-panel-navigation.releases.section.in-releases_one': 'U {{count}} izdanju',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_other': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_other': 'U {{count}} izdanja',
   /**
    * Tooltip on the "In 0 releases" section header of the releases menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.no-releases-tooltip': undefined, // 'This document isn\'t in any release yet. Pick one below to add it.'
+  'document-panel-navigation.releases.section.no-releases-tooltip':
+    'Ovaj dokument još nije ni u jednom izdanju. Odaberite jedno u nastavku da ga dodate.',
   /**
    * Section header listing the releases the document has no version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.other': undefined, // 'Other releases'
+  'document-panel-navigation.releases.section.other': 'Ostala izdanja',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
-  'document-panel-navigation.scheduled-drafts.button.text': undefined, // 'Scheduled drafts'
+  'document-panel-navigation.scheduled-drafts.button.text': 'Zakazane skice',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
-  'document-panel-navigation.scheduled-drafts.filter-placeholder': undefined, // 'Search scheduled drafts…'
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Pretraži zakazane skice…',
   /** Section header listing the dates the scheduled drafts of the document go out */
-  'document-panel-navigation.scheduled-drafts.section.scheduled-for': undefined, // 'Scheduled for'
+  'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Zakazano za',
   /** Label of the variants menu trigger in the document header when no variant is selected */
-  'document-panel-navigation.variants.button.text': undefined, // 'Variants'
+  'document-panel-navigation.variants.button.text': 'Varijante',
   /** Placeholder of the search field in the variants menu of the document header */
-  'document-panel-navigation.variants.filter-placeholder': undefined, // 'Search variant definitions…'
+  'document-panel-navigation.variants.filter-placeholder': 'Pretraži definicije varijanti…',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_one': undefined, // 'Has {{count}} variant'
+  'document-panel-navigation.variants.section.has-variants_one': 'Ima {{count}} varijantu',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_other': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_other': 'Ima {{count}} varijanti',
   /**
    * Tooltip on the "Has no variants" section header of the variants menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.no-variants-tooltip': undefined, // 'This document doesn\'t have any variants yet. Pick one below to create a variant'
+  'document-panel-navigation.variants.section.no-variants-tooltip':
+    'Ovaj dokument još nema nijednu varijantu. Odaberite jednu u nastavku da biste stvorili varijantu',
   /** Section header listing the variants the document has no version in */
-  'document-panel-navigation.variants.section.other': undefined, // 'Other variants'
+  'document-panel-navigation.variants.section.other': 'Ostale varijante',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_one': undefined, // '{{count}} version: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_one': '{{count}} verzija: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_other': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_other': 'Verzija: {{count}}: {{bundles}}',
 
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'Ovaj obrazac je skriven',
@@ -663,9 +679,9 @@ export default removeUndefinedLocaleResources({
   /** The description for the document unfavorite action */
   'document.favorites.remove-from-favorites': 'Ukloni iz favorita',
   /** Details about a singleton document */
-  'document.singleton.details': undefined, // 'This is a singleton document with id "{{documentGroupId}}"'
+  'document.singleton.details': 'Ovo je singleton dokument s ID-jem "{{documentGroupId}}"',
   /** The label describing singleton documents */
-  'document.singleton.label': undefined, // 'Singleton'
+  'document.singleton.label': 'Singleton',
 
   /** The description for the events inspector when we can't load the document so we default to compare with published */
   'events.compare-with-published.description':
@@ -878,7 +894,7 @@ export default removeUndefinedLocaleResources({
   /** Default message shown while resolving the structure definition for an asynchronous node */
   'panes.resolving.default-message': 'Učitavanje…',
   /** Message shown in place of the structure while a document opened from a link is being found in it */
-  'panes.resolving.finding-document-message': undefined, // 'Finding the document in the structure…'
+  'panes.resolving.finding-document-message': 'Traženje dokumenta u strukturi…',
   /** Message shown while resolving the structure definition for an asynchronous node and it is taking a while (more than 5s) */
   'panes.resolving.slow-resolve-message': 'Još se učitava…',
   /** The text to display when type is missing */
