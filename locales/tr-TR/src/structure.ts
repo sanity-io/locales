@@ -409,24 +409,25 @@ export default removeUndefinedLocaleResources({
   'compare-version.error.loadVersions.title': 'Sürümler yüklenemedi',
 
   /** The title used when comparing versions of a document, with Content Variants on */
-  'compare-versions.comparison-view.title': undefined, // 'Comparison view'
+  'compare-versions.comparison-view.title': 'Karşılaştırma görünümü',
   /** The next side of Compare versions before a version is picked to compare with */
-  'compare-versions.empty.description': undefined, // 'Pick a version above to compare with'
+  'compare-versions.empty.description': 'Karşılaştırmak için yukarıdan bir sürüm seçin',
   /** The text for the tooltip when the "Compare versions" action for a document is disabled */
   'compare-versions.menu-item.disabled-reason':
     'Bu belgenin karşılaştırılacak başka sürümleri yok.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': 'Sürümleri karşılaştır',
   /** A side of Compare versions whose version no longer exists */
-  'compare-versions.missing-version': undefined, // 'This version no longer exists. Pick another one above.'
+  'compare-versions.missing-version':
+    'Bu sürüm artık mevcut değil. Yukarıdan başka bir sürüm seçin.',
   /** A side's picker in Compare versions when the URL names a version that does not exist */
-  'compare-versions.picker.missing': undefined, // 'Missing version'
+  'compare-versions.picker.missing': 'Eksik sürüm',
   /** The next side's picker in Compare versions before a version is picked */
-  'compare-versions.picker.placeholder': undefined, // 'Pick a version'
+  'compare-versions.picker.placeholder': 'Bir sürüm seçin',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
-  'compare-versions.side.compared': undefined, // 'Comparing with'
+  'compare-versions.side.compared': 'Şununla karşılaştırılıyor',
   /** The label before the left side's picker in Compare versions: the version the other side is compared against */
-  'compare-versions.side.reference': undefined, // 'Reference'
+  'compare-versions.side.reference': 'Referans',
   /** The string used to label draft documents */
   'compare-versions.status.draft': 'Taslak',
   /** The string used to label published documents */

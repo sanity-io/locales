@@ -375,11 +375,11 @@ export default removeUndefinedLocaleResources({
   /** File diff: Fallback title for the meta info section when there is no original filename to use  */
   'changes.file.meta-info-fallback-title': 'Başlıksız',
   /** The base-variant mark's tooltip, before the chips naming the base variant and the compared version: "Differs from [Default] [Draft]" */
-  'changes.from-base-variant.differs-from': undefined, // 'Differs from'
+  'changes.from-base-variant.differs-from': 'Şundan farklı:',
   /** The label displayed to indicate a document's value is different to its base variant. */
   'changes.from-base-variant.label': 'Temel varyanttan değiştirildi',
   /** In the comparison view, the field mark's tooltip chip naming the version the field is compared with: "Differs from [Reference]" */
-  'changes.from-reference.reference': undefined, // 'Reference'
+  'changes.from-reference.reference': 'Referans',
   /** Image diff: Text shown in tooltip when hovering hotspot that has changed in diff view */
   'changes.image.crop-changed': 'Kırpma değişti',
   /** Image diff: Text shown if the previous image asset was deleted (shouldn't theoretically happen) */
