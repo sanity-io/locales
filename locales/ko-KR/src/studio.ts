@@ -372,8 +372,12 @@ export default removeUndefinedLocaleResources({
     '값 오류: 값의 유형은 "<code>{{actualType}}</code>"이며, 예상 유형은 "<code>{{expectedType}}</code>"입니다',
   /** File diff: Fallback title for the meta info section when there is no original filename to use  */
   'changes.file.meta-info-fallback-title': '제목 없음',
+  /** The base-variant mark's tooltip, before the chips naming the base variant and the compared version: "Differs from [Default] [Draft]" */
+  'changes.from-base-variant.differs-from': undefined, // 'Differs from'
   /** The label displayed to indicate a document's value is different to its base variant. */
   'changes.from-base-variant.label': '기본 변형에서 변경됨',
+  /** In the comparison view, the field mark's tooltip chip naming the version the field is compared with: "Differs from [Reference]" */
+  'changes.from-reference.reference': undefined, // 'Reference'
   /** Image diff: Text shown in tooltip when hovering hotspot that has changed in diff view */
   'changes.image.crop-changed': '크롭 변경됨',
   /** Image diff: Text shown if the previous image asset was deleted (shouldn't theoretically happen) */
