@@ -86,7 +86,7 @@ export default removeUndefinedLocaleResources({
     'Les tâches auxquelles vous êtes abonné apparaîtront ici',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': 'Aucun responsable',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'Non assigné',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -114,9 +114,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'Changer le statut',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': 'Terminé',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': 'À faire',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'Supprimer le contenu cible',
   /** The text used in the target input when encountering a schema error */
@@ -126,7 +126,7 @@ export default removeUndefinedLocaleResources({
   /** The placeholder text for the title input */
   'form.input.title.placeholder': 'Titre de la tâche',
   /** The status error message presented when creating a task did not complete in time */
-  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
+  'form.status.error.creation-failed': 'Échec de la création de la tâche, veuillez réessayer',
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': 'Le titre est requis',
   /** The status message upon successful creation of a task */
@@ -164,13 +164,13 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'Brouillons',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': 'Sans titre',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'Ouvrir les tâches',
   /** Title of the Tasks panel   */
   'panel.title': 'Tâches',
   /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
-  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
+  'panel.unavailable.text': 'Les tâches sont indisponibles pour le moment. Réessayez plus tard.',
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': 'Attribué',
