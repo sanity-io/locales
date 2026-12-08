@@ -401,23 +401,24 @@ export default removeUndefinedLocaleResources({
   'compare-version.error.loadVersions.title': '버전을 불러오지 못했습니다',
 
   /** The title used when comparing versions of a document, with Content Variants on */
-  'compare-versions.comparison-view.title': undefined, // 'Comparison view'
+  'compare-versions.comparison-view.title': '비교 보기',
   /** The next side of Compare versions before a version is picked to compare with */
-  'compare-versions.empty.description': undefined, // 'Pick a version above to compare with'
+  'compare-versions.empty.description': '비교할 버전을 위에서 선택하세요',
   /** The text for the tooltip when the "Compare versions" action for a document is disabled */
   'compare-versions.menu-item.disabled-reason': '비교할 이 문서의 다른 버전이 없습니다.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': '버전 비교',
   /** A side of Compare versions whose version no longer exists */
-  'compare-versions.missing-version': undefined, // 'This version no longer exists. Pick another one above.'
+  'compare-versions.missing-version':
+    '이 버전은 더 이상 존재하지 않습니다. 위에서 다른 버전을 선택하세요.',
   /** A side's picker in Compare versions when the URL names a version that does not exist */
-  'compare-versions.picker.missing': undefined, // 'Missing version'
+  'compare-versions.picker.missing': '누락된 버전',
   /** The next side's picker in Compare versions before a version is picked */
-  'compare-versions.picker.placeholder': undefined, // 'Pick a version'
+  'compare-versions.picker.placeholder': '버전 선택',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
-  'compare-versions.side.compared': undefined, // 'Comparing with'
+  'compare-versions.side.compared': '비교 대상',
   /** The label before the left side's picker in Compare versions: the version the other side is compared against */
-  'compare-versions.side.reference': undefined, // 'Reference'
+  'compare-versions.side.reference': '기준',
   /** The string used to label draft documents */
   'compare-versions.status.draft': '초안',
   /** The string used to label published documents */
