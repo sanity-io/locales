@@ -78,7 +78,7 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'コメントの読み込み中に問題が発生しました',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text': '現在コメントは利用できません。後でもう一度お試しください。',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': '{{field}}フィールドに移動',
