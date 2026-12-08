@@ -424,24 +424,24 @@ export default removeUndefinedLocaleResources({
   'compare-version.error.loadVersions.title': 'Klarte ikkje å laste versjonar',
 
   /** The title used when comparing versions of a document, with Content Variants on */
-  'compare-versions.comparison-view.title': undefined, // 'Comparison view'
+  'compare-versions.comparison-view.title': 'Samanlikningsvising',
   /** The next side of Compare versions before a version is picked to compare with */
-  'compare-versions.empty.description': undefined, // 'Pick a version above to compare with'
+  'compare-versions.empty.description': 'Vel ein versjon ovanfor for å samanlikne med',
   /** The text for the tooltip when the "Compare versions" action for a document is disabled */
   'compare-versions.menu-item.disabled-reason':
     'Det er ingen andre versjonar av dette dokumentet å samanlikne med.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': 'Samanlikn versjonar',
   /** A side of Compare versions whose version no longer exists */
-  'compare-versions.missing-version': undefined, // 'This version no longer exists. Pick another one above.'
+  'compare-versions.missing-version': 'Denne versjonen finst ikkje lenger. Vel ein annan ovanfor.',
   /** A side's picker in Compare versions when the URL names a version that does not exist */
-  'compare-versions.picker.missing': undefined, // 'Missing version'
+  'compare-versions.picker.missing': 'Manglande versjon',
   /** The next side's picker in Compare versions before a version is picked */
-  'compare-versions.picker.placeholder': undefined, // 'Pick a version'
+  'compare-versions.picker.placeholder': 'Vel ein versjon',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
-  'compare-versions.side.compared': undefined, // 'Comparing with'
+  'compare-versions.side.compared': 'Samanliknar med',
   /** The label before the left side's picker in Compare versions: the version the other side is compared against */
-  'compare-versions.side.reference': undefined, // 'Reference'
+  'compare-versions.side.reference': 'Referanse',
   /** The string used to label draft documents */
   'compare-versions.status.draft': 'Utkast',
   /** The string used to label published documents */
