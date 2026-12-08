@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.36
+
+### Patch Changes
+
+- [#2255](https://github.com/sanity-io/locales/pull/2255) [`9d6f42c`](https://github.com/sanity-io/locales/commit/9d6f42c831fee41355d58210faeba2a8e0fab419) Thanks [@stipsan](https://github.com/stipsan)! - Support stable `sanity@^6.0.0` and `sanity@^7.0.0` as a peer, no longer accepting their prereleases
+
 ## 1.2.35
 
 ### Patch Changes
