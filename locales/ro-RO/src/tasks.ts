@@ -81,7 +81,7 @@ export default removeUndefinedLocaleResources({
   'empty-state.status.list.open.subscribed.text': 'Sarcinile la care vă abonați vor apărea aici',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': 'Fără persoană asignată',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'Neatribuit',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -109,9 +109,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'Schimbați statusul',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': 'Finalizat',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': 'De făcut',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'Eliminați conținutul țintă',
   /** The text used in the target input when encountering a schema error */
@@ -121,7 +121,7 @@ export default removeUndefinedLocaleResources({
   /** The placeholder text for the title input */
   'form.input.title.placeholder': 'Titlul sarcinii',
   /** The status error message presented when creating a task did not complete in time */
-  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
+  'form.status.error.creation-failed': 'Crearea sarcinii a eșuat, încearcă din nou',
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': 'Titlul este obligatoriu',
   /** The status message upon successful creation of a task */
@@ -159,13 +159,13 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'Schițe',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': 'Fără titlu',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'Deschide sarcinile',
   /** Title of the Tasks panel   */
   'panel.title': 'Sarcini',
   /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
-  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
+  'panel.unavailable.text': 'Sarcinile nu sunt disponibile momentan. Încearcă din nou mai târziu.',
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': 'Atribuite',
