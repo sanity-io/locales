@@ -27,17 +27,20 @@ export default removeUndefinedLocaleResources({
   /** "Current version" header in version info dialog  */
   'about-dialog.version-info.current-version.header': 'Versione corrente',
   /** Deprecation warning in About-dialog: the running (or pinned) version is deprecated */
-  'about-dialog.version-info.deprecated.current': undefined, // 'v{{version}} has been deprecated and should no longer be used.'
+  'about-dialog.version-info.deprecated.current':
+    'La v{{version}} è stata deprecata e non dovrebbe più essere utilizzata.',
   /** Deprecation warning in About-dialog: header */
-  'about-dialog.version-info.deprecated.header': undefined, // 'Deprecated version'
+  'about-dialog.version-info.deprecated.header': 'Versione deprecata',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
-  'about-dialog.version-info.deprecated.next-step.pinned': undefined, // 'This Studio is pinned to a deprecated version. Choose a different version in Manage.'
+  'about-dialog.version-info.deprecated.next-step.pinned':
+    'Questo Studio è bloccato su una versione deprecata. Scegli una versione diversa in Manage.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
-  'about-dialog.version-info.deprecated.next-step.upgrade': undefined, // 'Update the sanity package to a newer version and redeploy the Studio.'
+  'about-dialog.version-info.deprecated.next-step.upgrade':
+    'Aggiorna il pacchetto sanity a una versione più recente e ridistribuisci lo Studio.',
   /** Deprecation warning in About-dialog: link to the upgrade guide for studios that are not auto-updating */
-  'about-dialog.version-info.deprecated.next-step.upgrade.learn-how': undefined, // 'Learn how to update'
+  'about-dialog.version-info.deprecated.next-step.upgrade.learn-how': 'Scopri come aggiornare',
   /** Deprecation warning in About-dialog: the reason given when the version was deprecated */
-  'about-dialog.version-info.deprecated.reason': undefined, // 'Reason: {{reason}}'
+  'about-dialog.version-info.deprecated.reason': 'Motivo: {{reason}}',
   /** @deprecated "How to upgrade" link text */
   'about-dialog.version-info.how-to-upgrade': 'Aggiorna ora',
   /** "Latest version" header in version info dialog */
@@ -52,7 +55,7 @@ export default removeUndefinedLocaleResources({
   /** "Reload to update"-tooltip when auto updates is enabled and a new version is available */
   'about-dialog.version-info.reload-to-update': 'Ricarica lo Studio per aggiornare',
   /** "Deprecated" tooltip in About-dialog */
-  'about-dialog.version-info.tooltip.deprecated': undefined, // 'Deprecated'
+  'about-dialog.version-info.tooltip.deprecated': 'Deprecata',
   /** "Development" tooltip in About-dialog */
   'about-dialog.version-info.tooltip.development': 'Sviluppo',
   /** "New version available" tooltip in About-dialog */
@@ -222,9 +225,10 @@ export default removeUndefinedLocaleResources({
   'asset-sources.dataset.file.title': "File dell'area di lavoro",
   'asset-sources.dataset.image.title': "Immagini dell'area di lavoro",
   /** Accessible label for the button that closes a federated (workbench-brokered) asset source dialog */
-  'asset-sources.federated.dialog.close-label': undefined, // 'Close dialog'
+  'asset-sources.federated.dialog.close-label': 'Chiudi finestra di dialogo',
   /** Error message shown when a federated (workbench-brokered) asset source view fails to load */
-  'asset-sources.federated.error.unavailable': undefined, // 'This asset source failed to load. Close the dialog and try again.'
+  'asset-sources.federated.error.unavailable':
+    'Impossibile caricare questa origine degli asset. Chiudi la finestra di dialogo e riprova.',
   /** Error messages for the Media Library Asset Source  */
   'asset-sources.media-library.error.library-could-not-be-resolved':
     'Qualcosa è andato storto nel tentativo di risolvere la Media Library per questo progetto.',
@@ -253,7 +257,8 @@ export default removeUndefinedLocaleResources({
   'asset-sources.media-library.upload-dialog.title': 'Carica nella Media Library',
 
   /** Banner shown on a document when the selected release has been archived */
-  'banners.archived-release-banner.text': undefined, // 'The \'<strong>{{title}}</strong>\' release has been archived.'
+  'banners.archived-release-banner.text':
+    "La release '<strong>{{title}}</strong>' è stata archiviata.",
   /** Label when a release has been deleted by a different user */
   'banners.deleted-bundle-banner.text':
     "La release '<strong>{{title}}</strong>' è stata eliminata.",
@@ -377,11 +382,11 @@ export default removeUndefinedLocaleResources({
   /** File diff: Fallback title for the meta info section when there is no original filename to use  */
   'changes.file.meta-info-fallback-title': 'Senza titolo',
   /** The base-variant mark's tooltip, before the chips naming the base variant and the compared version: "Differs from [Default] [Draft]" */
-  'changes.from-base-variant.differs-from': undefined, // 'Differs from'
+  'changes.from-base-variant.differs-from': 'Differisce da',
   /** The label displayed to indicate a document's value is different to its base variant. */
   'changes.from-base-variant.label': 'Modificato rispetto alla variante di base',
   /** In the comparison view, the field mark's tooltip chip naming the version the field is compared with: "Differs from [Reference]" */
-  'changes.from-reference.reference': undefined, // 'Reference'
+  'changes.from-reference.reference': 'Riferimento',
   /** Image diff: Text shown in tooltip when hovering hotspot that has changed in diff view */
   'changes.image.crop-changed': 'Ritaglio modificato',
   /** Image diff: Text shown if the previous image asset was deleted (shouldn't theoretically happen) */
@@ -481,16 +486,20 @@ export default removeUndefinedLocaleResources({
   /** Default text in shared loader text / spinner lockup */
   'common.loading': 'Caricamento',
   /** The description of the reconnecting toast, explaining why documents can't be edited */
-  'common.reconnecting.toast.description': undefined, // 'Documents are read-only until the connection is restored.'
+  'common.reconnecting.toast.description':
+    'I documenti sono in sola lettura finché la connessione non viene ripristinata.',
   /** The title of the reconnecting toast */
   'common.reconnecting.toast.title': 'Tentativo di connessione in corso…',
 
   /** Tooltip when a variant has more than one condition that is not in the configured list. */
-  'conditions.mismatch.multiple': undefined, // 'This variant uses conditions that are no longer configured. Edit the variant to fix it.'
+  'conditions.mismatch.multiple':
+    'Questa variante usa condizioni che non sono più configurate. Modifica la variante per correggerla.',
   /** Tooltip when a stored condition key is not in the configured list. */
-  'conditions.mismatch.unknown-key': undefined, // 'The condition "{{key}}" is not in the configured list. Edit the variant to fix it.'
+  'conditions.mismatch.unknown-key':
+    'La condizione "{{key}}" non è presente nell\'elenco configurato. Modifica la variante per correggerla.',
   /** Tooltip when a stored condition value is not in the configured list for that key. */
-  'conditions.mismatch.unknown-value': undefined, // 'The value "{{value}}" is not valid for "{{key}}". Edit the variant to fix it.'
+  'conditions.mismatch.unknown-value':
+    'Il valore "{{value}}" non è valido per "{{key}}". Modifica la variante per correggerla.',
 
   /** --- Configuration issues --- */
   /** Default label text on configuration issues button */
@@ -563,33 +572,33 @@ export default removeUndefinedLocaleResources({
   /** The text of the action that opens the variant creation form from the document group inventory */
   'document-group.create-variant': 'Crea variante',
   /** Describes the variant creation form's picker for the version the new variant starts from */
-  'document-group.create-variant.base-description': undefined, // 'What it starts from'
+  'document-group.create-variant.base-description': 'Punto di partenza',
   /** The label of the variant creation form's picker for the version the new variant starts from */
-  'document-group.create-variant.base-label': undefined, // 'Document'
+  'document-group.create-variant.base-label': 'Documento',
   /** An option of the variant creation form's picker for the version to start from, while Content Variants is switched on: the version's variant and the draft, release or published bundle it is in */
-  'document-group.create-variant.base-option': undefined, // '{{variantName}} · {{bundleName}}'
+  'document-group.create-variant.base-option': '{{variantName}} · {{bundleName}}',
   /** The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created */
-  'document-group.create-variant.base-option-nearest': undefined, // 'Nearest version'
+  'document-group.create-variant.base-option-nearest': 'Versione più vicina',
   /** The text of the button that closes the variant creation form without creating anything */
-  'document-group.create-variant.cancel-button.text': undefined, // 'Cancel'
+  'document-group.create-variant.cancel-button.text': 'Annulla',
   /**
    * Title of the variant creation form and the text of its confirm button. The form always creates
    * a variant, in Drafts or in a release, so it says "variant"; "Add to release" is for adding the
    * base document to a release
    */
-  'document-group.create-variant.confirm': undefined, // 'Create variant'
+  'document-group.create-variant.confirm': 'Crea variante',
   /** Describes the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
-  'document-group.create-variant.description': undefined, // 'A new variant of <DocumentTitle/>'
+  'document-group.create-variant.description': 'Una nuova variante di <DocumentTitle/>',
   /** Placeholder of the filter input in the variant creation form's pickers */
-  'document-group.create-variant.filter-placeholder': undefined, // 'Search…'
+  'document-group.create-variant.filter-placeholder': 'Cerca…',
   /** Describes the variant creation form's picker for the draft or release to create the variant in */
-  'document-group.create-variant.target-description': undefined, // 'Where it lives'
+  'document-group.create-variant.target-description': 'Dove si trova',
   /** The label of the variant creation form's picker for the draft or release to create the variant in */
-  'document-group.create-variant.target-label': undefined, // 'Target'
+  'document-group.create-variant.target-label': 'Destinazione',
   /** Describes the variant creation form's picker for the variant definition to create */
-  'document-group.create-variant.variant-description': undefined, // 'Who sees this variant'
+  'document-group.create-variant.variant-description': 'Chi vede questa variante',
   /** The label of the variant creation form's picker for the variant definition to create */
-  'document-group.create-variant.variant-label': undefined, // 'Variant'
+  'document-group.create-variant.variant-label': 'Variante',
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action */
   'document-group.delete.cancel-button.text': 'Annulla',
   /** Used in `document-group.delete.cdr-summary.title` */
@@ -620,7 +629,7 @@ export default removeUndefinedLocaleResources({
   /** The header for the project ID column in the list of cross-dataset references found */
   'document-group.delete.cdr-table.project-id.label': 'ID progetto',
   /** The label given to the delete action */
-  'document-group.delete.confirm-button.text': undefined, // 'Delete'
+  'document-group.delete.confirm-button.text': 'Elimina',
   /** The message shown after deletion fails */
   'document-group.delete.error.message':
     'Si è verificato un errore durante il tentativo di eliminare questo documento. Di solito ciò significa che ci sono altri documenti che vi fanno riferimento.',
@@ -650,55 +659,59 @@ export default removeUndefinedLocaleResources({
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
   'document-group.delete.title_other': 'Elimina {{count}} {{subject}}',
   /** The label for the action that clears every selected variant in the document group inventory */
-  'document-group.deselect-all': undefined, // 'Deselect all'
+  'document-group.deselect-all': 'Deseleziona tutto',
   /** An audience row in the versions flyout, detail: when the audience was last edited, for one that was never published ("edited 2 hr ago") */
-  'document-group.flyout.audience.detail.edited': undefined, // 'edited {{date}}'
+  'document-group.flyout.audience.detail.edited': 'modificato {{date}}',
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
-  'document-group.flyout.audience.detail.in-release': undefined, // 'in {{releaseTitle}}'
+  'document-group.flyout.audience.detail.in-release': 'in {{releaseTitle}}',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
-  'document-group.flyout.audience.detail.more-releases_one': undefined, // '+{{count}} release'
+  'document-group.flyout.audience.detail.more-releases_one': '+{{count}} release',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  'document-group.flyout.audience.detail.more-releases_other': undefined, // '+{{count}} releases'
+  'document-group.flyout.audience.detail.more-releases_other': '+{{count}} release',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
-  'document-group.flyout.audience.detail.no-date-set': undefined, // 'no date set'
+  'document-group.flyout.audience.detail.no-date-set': 'nessuna data impostata',
   /** An audience row in the versions flyout, detail: the audience also has a draft, which does not go out with the scheduled release */
-  'document-group.flyout.audience.detail.unpublished-edits': undefined, // 'unpublished edits'
+  'document-group.flyout.audience.detail.unpublished-edits': 'modifiche non pubblicate',
   /** An audience row in the versions flyout, lead: the audience was never published and goes live for the first time when a scheduled release publishes. `date` is the release's publish time */
-  'document-group.flyout.audience.lead.first-publish-scheduled': undefined, // 'First publish scheduled {{date}}'
+  'document-group.flyout.audience.lead.first-publish-scheduled':
+    'Prima pubblicazione programmata {{date}}',
   /** An audience row in the versions flyout, lead: nothing is live for this audience yet */
-  'document-group.flyout.audience.lead.not-published-yet': undefined, // 'Not published yet'
+  'document-group.flyout.audience.lead.not-published-yet': 'Non ancora pubblicato',
   /** An audience row in the versions flyout, lead: published, nothing pending. `date` is a relative time ("3 wk ago") */
-  'document-group.flyout.audience.lead.published': undefined, // 'Published {{date}}'
+  'document-group.flyout.audience.lead.published': 'Pubblicato {{date}}',
   /** An audience row in the versions flyout, lead: a draft that is not published yet */
-  'document-group.flyout.audience.lead.unpublished-edits': undefined, // 'Unpublished edits'
+  'document-group.flyout.audience.lead.unpublished-edits': 'Modifiche non pubblicate',
   /** An audience row in the versions flyout, lead: what is published changes when a scheduled release publishes. `date` is the release's publish time */
-  'document-group.flyout.audience.lead.update-scheduled': undefined, // 'Update scheduled {{date}}'
+  'document-group.flyout.audience.lead.update-scheduled': 'Aggiornamento programmato {{date}}',
   /** An audience row in the versions flyout, lead: a published audience has an update in a release with no publish time */
-  'document-group.flyout.audience.lead.update-waiting': undefined, // 'Update waiting in {{releaseTitle}}'
+  'document-group.flyout.audience.lead.update-waiting':
+    'Aggiornamento in attesa in {{releaseTitle}}',
   /** An audience row in the versions flyout, lead: a scheduled release with this audience in it has gone out. `date` is a relative time ("2 hr ago") */
-  'document-group.flyout.audience.lead.updated': undefined, // 'Updated {{date}}'
+  'document-group.flyout.audience.lead.updated': 'Aggiornato {{date}}',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
-  'document-group.flyout.avatars.one': undefined, // '{{displayName}} is editing'
+  'document-group.flyout.avatars.one': '{{displayName}} sta modificando',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
-  'document-group.flyout.avatars.other_one': undefined, // '{{displayName}} and {{count}} other are editing'
+  'document-group.flyout.avatars.other_one':
+    '{{displayName}} e {{count}} altra persona stanno modificando',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  'document-group.flyout.avatars.other_other': undefined, // '{{displayName}} and {{count}} others are editing'
+  'document-group.flyout.avatars.other_other':
+    '{{displayName}} e altre {{count}} persone stanno modificando',
   /** The accessible name of that count (singular) */
-  'document-group.flyout.footer.hidden-count.aria-label_one': undefined, // '{{count}} more'
+  'document-group.flyout.footer.hidden-count.aria-label_one': '{{count}} in più',
   /** The accessible name of that count (plural) */
-  'document-group.flyout.footer.hidden-count.aria-label_other': undefined, // '{{count}} more'
+  'document-group.flyout.footer.hidden-count.aria-label_other': '{{count}} in più',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
-  'document-group.flyout.manage-all-versions': undefined, // 'Manage all versions'
+  'document-group.flyout.manage-all-versions': 'Gestisci tutte le versioni',
   /** Accessible name of the versions flyout on a document list row */
-  'document-group.flyout.title': undefined, // 'Versions'
+  'document-group.flyout.title': 'Versioni',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
-  'document-group.marks.label_one': undefined, // '{{count}} version'
+  'document-group.marks.label_one': '{{count}} versione',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  'document-group.marks.label_other': undefined, // '{{count}} versions'
+  'document-group.marks.label_other': '{{count}} versioni',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
-  'document-group.status.more_one': undefined, // 'and {{count}} more version'
+  'document-group.status.more_one': 'e altra {{count}} versione',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
-  'document-group.status.more_other': undefined, // 'and {{count}} more versions'
+  'document-group.status.more_other': 'e altre {{count}} versioni',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_one': 'variante',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
@@ -708,11 +721,12 @@ export default removeUndefinedLocaleResources({
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.version_other': 'versioni',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
-  'document-group.version.served': undefined, // 'Served'
+  'document-group.version.served': 'Servita',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
-  'document-group.version.served-instead': undefined, // 'Served instead'
+  'document-group.version.served-instead': 'Servita al suo posto',
   /** The tooltip for the badges that indicate which version in the document group is served for the selected perspective and variant */
-  'document-group.version.served.tooltip': undefined, // 'A visitor matching the selected perspective will see this version.'
+  'document-group.version.served.tooltip':
+    'Un visitatore corrispondente alla perspective selezionata vedrà questa versione.',
 
   /** Label to show in the document footer indicating the creation date of the document */
   'document-status.created': 'Creato il {{date}}',
@@ -733,9 +747,10 @@ export default removeUndefinedLocaleResources({
   /** Label to show in the document footer indicating that the revision was not found */
   'document-status.revision-not-found': 'Revisione non trovata',
   /** Accessible label of the outline diamond on a document list row: the document has no version for the selected variant, so its status marks describe the Default version. `variant` is the variant's title */
-  'document-status.variant-mark.no-version': undefined, // 'No {{variant}} version, showing Default'
+  'document-status.variant-mark.no-version':
+    'Nessuna versione {{variant}}, viene mostrata quella Predefinita',
   /** Accessible label of the filled diamond on a document list row: the status marks describe the document's version for the selected variant. `variant` is the variant's title */
-  'document-status.variant-mark.version': undefined, // '{{variant}} version'
+  'document-status.variant-mark.version': 'Versione {{variant}}',
 
   /** Toast description shown when saving changes is taking longer than expected */
   'document-store.slow-commit.description': 'Le modifiche sono ancora in fase di salvataggio.',
@@ -868,7 +883,7 @@ export default removeUndefinedLocaleResources({
   /** Information for what studio version the current studio is running */
   'help-resources.studio-version': 'Versione di Sanity Studio {{studioVersion}}',
   /** Subtitle for the studio version menu item when the running or pinned version is deprecated */
-  'help-resources.studio-version-deprecated': undefined, // 'v{{version}} is deprecated'
+  'help-resources.studio-version-deprecated': 'La v{{version}} è obsoleta',
   /** Title for help and resources menus */
   'help-resources.title': 'Aiuto e risorse',
   /** Label for studio's which are up to date */
@@ -1584,35 +1599,36 @@ export default removeUndefinedLocaleResources({
   /** Title of the banner shown above the login form after the studio logs the user out */
   'login.logged-out.title': 'Sei stato disconnesso',
   /** Shown above the authorization server's reason when it refused the sign-in */
-  'login.oauth.authorization-failed': undefined, // 'Couldn\'t sign in'
+  'login.oauth.authorization-failed': 'Impossibile accedere',
   /** Reference below the reason the sign-in was refused, with the OAuth error code the authorization server returned (eg `invalid_target`) */
-  'login.oauth.error-code': undefined, // 'Error code: {{code}}'
+  'login.oauth.error-code': 'Codice di errore: {{code}}',
   /** Shown in place of the authorization server's reason when it refused to sign in to the workspace's project (`invalid_target`) */
-  'login.oauth.invalid-target-hint': undefined, // 'This account doesn\'t have access to this project, or the project doesn\'t allow signing in through this Studio. Sign in with another account, or contact your project admin.'
+  'login.oauth.invalid-target-hint':
+    "Questo account non ha accesso a questo progetto, oppure il progetto non consente l'accesso tramite questo Studio. Accedi con un altro account o contatta l'amministratore del progetto.",
   /** Button on the login screen of a Studio that signs in with OAuth */
-  'login.oauth.sign-in': undefined, // 'Sign in with Sanity'
+  'login.oauth.sign-in': 'Accedi con Sanity',
   /** Shown above the reason when the Studio could not start signing in with OAuth */
-  'login.oauth.sign-in-failed': undefined, // 'Couldn\'t start signing in'
+  'login.oauth.sign-in-failed': "Impossibile avviare l'accesso",
   /** Heading on the login screen of a Studio that signs in with OAuth */
-  'login.oauth.title': undefined, // 'Sign in to continue'
+  'login.oauth.title': 'Accedi per continuare',
 
   /** Unexpected error: `{{error}}` */
   'member-field-error.unexpected-error': 'Errore imprevisto: {{error}}',
 
   /** Message shown in the releases and variants menus when the filter matches nothing. `{{filter}}` is the query. */
-  'navbar.filter.no-matches': undefined, // 'Nothing matches "{{filter}}"'
+  'navbar.filter.no-matches': 'Nessun risultato per "{{filter}}"',
   /** Default option label when no variant is selected. */
-  'navbar.variant.default': undefined, // 'Default'
+  'navbar.variant.default': 'Predefinita',
   /** Placeholder for the variant filter input in the dropdown. */
-  'navbar.variant.filter-placeholder': undefined, // 'Find audience'
+  'navbar.variant.filter-placeholder': 'Trova pubblico',
   /** New audience option label for the menu item dropdown in the variants selection menu. */
-  'navbar.variant.menu.new-audience': undefined, // 'New audience'
+  'navbar.variant.menu.new-audience': 'Nuovo pubblico',
   /** View all option label for the menu item dropdown in the variants selection menu. */
-  'navbar.variant.menu.view-all': undefined, // 'View all'
+  'navbar.variant.menu.view-all': 'Visualizza tutto',
   /** Tooltip for the link that opens an audience's page from the variants selection menu. */
-  'navbar.variant.menu.view-variant': undefined, // 'View audience'
+  'navbar.variant.menu.view-variant': 'Visualizza pubblico',
   /** Accessible label for the link that opens an audience's page from the variants selection menu. */
-  'navbar.variant.menu.view-variant-aria-label': undefined, // 'View audience {{title}}'
+  'navbar.variant.menu.view-variant-aria-label': 'Visualizza pubblico {{title}}',
 
   /** Text shown in warning when browser is using HTTP1 to communicate with the Sanity API */
   'network-check.slow-protocol-warning.description':
@@ -1620,7 +1636,8 @@ export default removeUndefinedLocaleResources({
   /** Text for link that takes the user to the Sanity documentation to learn more about the HTTP1 issue */
   'network-check.slow-protocol-warning.learn-more-button.text': 'Scopri di più',
   /** Tooltip for the link that takes the user to the Sanity documentation about the HTTP1 issue */
-  'network-check.slow-protocol-warning.learn-more-button.tooltip': undefined, // 'Opens the Sanity documentation in a new tab'
+  'network-check.slow-protocol-warning.learn-more-button.tooltip':
+    'Apre la documentazione di Sanity in una nuova scheda',
   /** Text for link that takes the user to the Sanity documentation to learn more about the HTTP1 issue */
   'network-check.slow-protocol-warning.snooze-button.text':
     'Non mostrare di nuovo per questa sessione',
@@ -1660,7 +1677,7 @@ export default removeUndefinedLocaleResources({
   'package-version.new-package-available.title': "Sanity Studio è pronto per l'aggiornamento!",
 
   /** Accessible name and tooltip for the button that clears the selected global perspective */
-  'perspective.action.clear': undefined, // 'Clear selection'
+  'perspective.action.clear': 'Cancella selezione',
 
   /** Label for action to invite members to the current studio project */
   'presence.action.manage-members': 'Gestisci membri',
@@ -1690,9 +1707,9 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': "L'immagine attualmente in caricamento",
 
   /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
-  'relative-time.compact.days-ago_one': undefined, // '{{count}} day ago'
+  'relative-time.compact.days-ago_one': '{{count}} giorno fa',
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
-  'relative-time.compact.days-ago_other': undefined, // '{{count}} days ago'
+  'relative-time.compact.days-ago_other': '{{count}} giorni fa',
   'relative-time.just-now': 'proprio ora',
 
   /** Action message to add document to new release */
@@ -1724,7 +1741,7 @@ export default removeUndefinedLocaleResources({
   'release.action.new-release.limit-reached_other':
     'Questo spazio di lavoro è limitato a {{count}} release',
   /** Action message for pausing a scheduled draft so it can be edited */
-  'release.action.pause-to-edit': undefined, // 'Pause to edit'
+  'release.action.pause-to-edit': 'Metti in pausa per modificare',
   /** Tooltip message for not having permissions for creating new releases */
   'release.action.permission.error': 'Non hai il permesso di eseguire questa azione',
   /** Action message for running a scheduled draft immediately */
@@ -1822,9 +1839,11 @@ export default removeUndefinedLocaleResources({
   /** Header for the dialog confirming deletion of a scheduled draft */
   'release.dialog.delete-schedule-draft.header': 'Elimina bozza pianificata',
   /** Explanation text shown when the current draft could not be read */
-  'release.dialog.delete-schedule-draft.unresolved-draft-explanation': undefined, // 'Your current draft could not be loaded. Copying your scheduled changes will overwrite it.'
+  'release.dialog.delete-schedule-draft.unresolved-draft-explanation':
+    'Non è stato possibile caricare la tua bozza attuale. Copiando le modifiche programmate la sovrascriverai.',
   /** Explanation text shown when the scheduled draft could not be read */
-  'release.dialog.delete-schedule-draft.unresolved-scheduled-draft-explanation': undefined, // 'Your scheduled draft could not be loaded. Copying it could overwrite your draft with the wrong content.'
+  'release.dialog.delete-schedule-draft.unresolved-scheduled-draft-explanation':
+    'Non è stato possibile caricare la tua bozza programmata. Copiarla potrebbe sovrascrivere la tua bozza con il contenuto sbagliato.',
   /** Body text for change schedule dialog */
   'release.dialog.edit-schedule.body':
     'Seleziona una nuova data e ora per la pubblicazione pianificata.',
@@ -1869,15 +1888,15 @@ export default removeUndefinedLocaleResources({
   /** Label for draft perspective in navbar */
   'release.navbar.drafts': 'Bozze',
   /** Placeholder for the releases perspective filter. */
-  'release.navbar.filter-placeholder': undefined, // 'Find a version or release'
+  'release.navbar.filter-placeholder': 'Trova una versione o una release',
   /** Accessible name for the chevron that opens the releases menu */
-  'release.navbar.open-releases': undefined, // 'Open releases'
+  'release.navbar.open-releases': 'Apri le release',
   /** Label for published releases in navbar */
   'release.navbar.published': 'Pubblicato',
   /** Tooltip for releases navigation in navbar */
   'release.navbar.tooltip': 'Visualizza pianificazione',
   /** Accessible label for the link that opens a release's page from the global perspective menu */
-  'release.navbar.view-release-aria-label': undefined, // 'View release {{title}}'
+  'release.navbar.view-release-aria-label': 'Visualizza la release {{title}}',
   /** The placeholder text when the release doesn't have a title */
   'release.placeholder-untitled-release': 'Release senza titolo',
   /** Description for warning that the published schedule time is in the past */
@@ -1917,7 +1936,8 @@ export default removeUndefinedLocaleResources({
   /** The toast title that will be shown when the user has a release perspective which is now published */
   'release.toast.published-release.title': "La release '{{title}}' è stata pubblicata",
   /** The toast title shown when a link selects a release in a studio with content releases off. `{{name}}` is the release id from the link */
-  'release.toast.releases-off-perspective.title': undefined, // 'Releases are off in this studio, so this link opens without its release'
+  'release.toast.releases-off-perspective.title':
+    'Le release sono disattivate in questo studio, quindi questo link si apre senza la sua release',
   /** Error toast for rescheduling a draft */
   'release.toast.reschedule-scheduled-draft.error':
     'Impossibile ripianificare il documento di bozza pianificato <strong>{{title}}</strong>: {{error}}',
@@ -1965,19 +1985,19 @@ export default removeUndefinedLocaleResources({
   'scheduled-drafts.release.title': 'Pubblicazione pianificata',
 
   /** Label for the dataset of the workspace whose schema failed to compile */
-  'schema-errors.location.dataset': undefined, // 'Dataset'
+  'schema-errors.location.dataset': 'Dataset',
   /** Label for the project ID of the workspace whose schema failed to compile */
-  'schema-errors.location.project-id': undefined, // 'Project ID'
+  'schema-errors.location.project-id': 'ID progetto',
   /** Label for the source within the workspace whose schema failed to compile
    * @deprecated no longer in use
    */
-  'schema-errors.location.source': undefined, // 'Source'
+  'schema-errors.location.source': 'Origine',
   /** Title for the section naming the workspace whose schema failed to compile */
-  'schema-errors.location.title': undefined, // 'Error location'
+  'schema-errors.location.title': "Posizione dell'errore",
   /** Label for the workspace whose schema failed to compile */
-  'schema-errors.location.workspace': undefined, // 'Workspace'
+  'schema-errors.location.workspace': 'Workspace',
   /** Title for the schema errors screen */
-  'schema-errors.title': undefined, // 'Schema errors'
+  'schema-errors.title': 'Errori dello schema',
 
   /** Accessibility label to open search action when the search would go fullscreen (eg on narrower screens) */
   'search.action-open-aria-label': 'Apri ricerca',
