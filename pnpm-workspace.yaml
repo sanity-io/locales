@@ -4,8 +4,8 @@ packages:
   - 'locales/*'
 
 catalog:
-  '@sanity/vision': ^7.0.0
-  sanity: ^7.0.0
+  '@sanity/vision': ^7.1.0
+  sanity: ^7.1.0
 
 catalogs:
   # SIX SEVEN ¯\_(ツ)_/¯
