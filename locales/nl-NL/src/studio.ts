@@ -495,6 +495,14 @@ export default removeUndefinedLocaleResources({
   /** The name of Content Agent, the product. */
   'content-agent': 'Content Agent',
 
+  /** --- Content Variants open beta feedback --- */
+  /** The label and tooltip for the icons that open the Content Variants feedback dialog */
+  'content-variants.feedback.action': undefined, // 'Send feedback to Sanity'
+  /** The question in the Content Variants feedback dialog that asks how easy the feature is to use */
+  'content-variants.feedback.sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions and variants?'
+  /** The title of the Content Variants feedback dialog */
+  'content-variants.feedback.title': undefined, // 'Share feedback with Sanity on versions and variants'
+
   /** The fallback title for an ordering menu item if no localized titles are provided. */
   'default-menu-item.fallback-title': 'Sorteer op {{title}}',
 
@@ -512,6 +520,15 @@ export default removeUndefinedLocaleResources({
   'default-orderings.name': 'Sorteren op naam',
   /** Title for the default ordering/SortOrder if no orderings are provided and the title field is found */
   'default-orderings.title': 'Sorteren op titel',
+
+  /** Toast shown when the command that registers a self-hosted studio is copied */
+  'deploy-studio-command.copied': undefined, // 'Command copied'
+  /** Button that copies the command that registers a self-hosted studio */
+  'deploy-studio-command.copy': undefined, // 'Copy command'
+  /** Toast shown when the command that registers a self-hosted studio fails to copy */
+  'deploy-studio-command.copy-failed': undefined, // 'Couldn\'t copy the command'
+  /** Description of the toast shown when the command that registers a self-hosted studio fails to copy */
+  'deploy-studio-command.copy-failed.description': undefined, // 'Select the command and copy it yourself.'
 
   /** Menu item that opens Studio diagnostics */
   'diagnostics.menu-item': 'Diagnostiek',
@@ -539,11 +556,20 @@ export default removeUndefinedLocaleResources({
   /** --- Document inventory --- */
   /** The label for the button that opens the document group inventory */
   'document-group-inventory.action.manage-versions': 'Versies beheren',
-  /** The label used in the feedback dialog asking how easy the document group inventory is to use */
+  /**
+   * The label used in the feedback dialog asking how easy the document group inventory is to use
+   * @deprecated no longer in use
+   */
   'document-group-inventory.feedback.sentiment-label':
     'Hoe gemakkelijk of moeilijk is de nieuwe versie-inventaris in gebruik?',
+  /** The question in the version inventory's feedback dialog in a studio without Content Variants */
+  'document-group-inventory.feedback.versions-sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions?'
+  /** The title of the version inventory's feedback dialog in a studio without Content Variants */
+  'document-group-inventory.feedback.versions-title': undefined, // 'Share feedback with Sanity on versions'
   /** The label for the input that filters the variants in the document group inventory */
   'document-group-inventory.filter-string.label': 'Filter {{subject}}',
+  /** The title of the document group inventory panel, in its header */
+  'document-group-inventory.panel-title': undefined, // 'Document inventory'
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -554,33 +580,82 @@ export default removeUndefinedLocaleResources({
   /** --- Document group --- */
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Alle gebruikers (Standaard)',
-  /** The text of the action that opens the variant creation form from the document group inventory */
+  /** The button in the inventory's action bar that clears the selection */
+  'document-group.clear-selection': undefined, // 'Clear'
+  /** The text of the actions that open the variant creation form and confirm the creation */
   'document-group.create-variant': 'Variant aanmaken',
-  /** Describes the variant creation form's picker for the version the new variant starts from */
+  /**
+   * Describes the variant creation form's picker for the version the new variant starts from
+   * @deprecated no longer in use
+   */
   'document-group.create-variant.base-description': undefined, // 'What it starts from'
-  /** The label of the variant creation form's picker for the version the new variant starts from */
+  /**
+   * The label of the variant creation form's picker for the version the new variant starts from
+   * @deprecated no longer in use
+   */
   'document-group.create-variant.base-label': undefined, // 'Document'
   /** An option of the variant creation form's picker for the version to start from, while Content Variants is switched on: the version's variant and the draft, release or published bundle it is in */
   'document-group.create-variant.base-option': undefined, // '{{variantName}} · {{bundleName}}'
-  /** The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created */
+  /**
+   * The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created
+   * @deprecated no longer in use
+   */
   'document-group.create-variant.base-option-nearest': undefined, // 'Nearest version'
   /** The text of the button that closes the variant creation form without creating anything */
   'document-group.create-variant.cancel-button.text': undefined, // 'Cancel'
   /**
-   * Title of the variant creation form and the text of its confirm button. The form always creates
-   * a variant, in Drafts or in a release, so it says "variant"; "Add to release" is for adding the
-   * base document to a release
+   * The text of the button that creates the variant picked in the variant creation form
+   * @deprecated no longer in use: the form's confirm button reads `document-group.create-variant`
    */
   'document-group.create-variant.confirm': undefined, // 'Create variant'
-  /** Describes the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
-  'document-group.create-variant.description': undefined, // 'A new variant of <DocumentTitle/>'
+  /** The header of the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
+  'document-group.create-variant.description': undefined, // 'New variant of <DocumentTitle/>'
   /** Placeholder of the filter input in the variant creation form's pickers */
   'document-group.create-variant.filter-placeholder': undefined, // 'Search…'
-  /** Describes the variant creation form's picker for the draft or release to create the variant in */
+  /** The tooltip of the info button after the "Start from" title in the variant creation form: what the new version copies */
+  'document-group.create-variant.form.base-info': undefined, // 'Pick a version to copy, then change only what should differ'
+  /** The accessible name of the info button after the "Start from" title in the variant creation form */
+  'document-group.create-variant.form.base-info-label': undefined, // 'About Start from'
+  /** The title of the variant creation form's picker for the version the new variant starts from */
+  'document-group.create-variant.form.base-label': undefined, // 'Start from'
+  /** The second line of the Drafts row in the variant creation form's "Add to" picker when the picked variant already has a draft, so Drafts cannot be picked */
+  'document-group.create-variant.form.drafts-taken': undefined, // 'Already has a draft'
+  /** The second line of the Published row in the variant creation form's "Add to" picker (a workspace with drafts off) when the picked variant is already published, so Published cannot be picked */
+  'document-group.create-variant.form.published-taken': undefined, // 'Already published'
+  /** The hint of the variant creation form's picker for the draft or release, shown while nothing is picked */
+  'document-group.create-variant.form.target-hint': undefined, // 'Choose where it goes'
+  /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */
+  'document-group.create-variant.form.target-info': undefined, // 'The draft or release this version joins'
+  /** The accessible name of the info button after the "Add to" title in the variant creation form */
+  'document-group.create-variant.form.target-info-label': undefined, // 'About Add to'
+  /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
+  'document-group.create-variant.form.target-info-no-releases': undefined, // 'The draft this version joins'
+  /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
+  'document-group.create-variant.form.target-info-published': undefined, // 'Published, or the release this version joins'
+  /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
+  'document-group.create-variant.form.target-info-published-no-releases': undefined, // 'This version is published'
+  /** The title of the variant creation form's picker for the draft or release to create the variant in */
+  'document-group.create-variant.form.target-label': undefined, // 'Add to'
+  /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
+  'document-group.create-variant.form.variant-hint': undefined, // 'Choose who sees it'
+  /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
+  'document-group.create-variant.form.variant-info': undefined, // 'The audience this version is for'
+  /** The accessible name of the info button after the "Variant" title in the variant creation form */
+  'document-group.create-variant.form.variant-info-label': undefined, // 'About Variant'
+  /**
+   * Describes the variant creation form's picker for the draft or release to create the variant in
+   * @deprecated no longer in use
+   */
   'document-group.create-variant.target-description': undefined, // 'Where it lives'
-  /** The label of the variant creation form's picker for the draft or release to create the variant in */
+  /**
+   * The label of the variant creation form's picker for the draft or release to create the variant in
+   * @deprecated no longer in use
+   */
   'document-group.create-variant.target-label': undefined, // 'Target'
-  /** Describes the variant creation form's picker for the variant definition to create */
+  /**
+   * Describes the variant creation form's picker for the variant definition to create
+   * @deprecated no longer in use
+   */
   'document-group.create-variant.variant-description': undefined, // 'Who sees this variant'
   /** The label of the variant creation form's picker for the variant definition to create */
   'document-group.create-variant.variant-label': undefined, // 'Variant'
@@ -689,6 +764,56 @@ export default removeUndefinedLocaleResources({
   'document-group.marks.label_one': undefined, // '{{count}} version'
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
   'document-group.marks.label_other': undefined, // '{{count}} versions'
+  /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
+  'document-group.release.unschedule.action': undefined, // 'Unschedule'
+  /** The confirm button of that dialog */
+  'document-group.release.unschedule.confirm': undefined, // 'Unschedule release'
+  /** The text of that dialog: unscheduling acts on every document in the release */
+  'document-group.release.unschedule.description': undefined, // 'Every document in this release stops being scheduled, not only this one. You can schedule the release again from Releases.'
+  /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
+  'document-group.release.unschedule.error': undefined, // 'Could not unschedule {{title}}'
+  /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
+  'document-group.release.unschedule.title': undefined, // 'Unschedule {{title}}?'
+  /** The tooltip of that action */
+  'document-group.release.unschedule.tooltip': undefined, // 'Unschedule the release so its versions can be changed'
+  /** The action in the header of a scheduled draft's set in the inventory: opens a dialog that pauses its schedule, as Studio calls unscheduling a scheduled draft */
+  'document-group.scheduled-draft.pause.action': undefined, // 'Pause'
+  /** The confirm button of that dialog */
+  'document-group.scheduled-draft.pause.confirm': undefined, // 'Pause schedule'
+  /** The text of that dialog: only this document is affected, and the publish date is kept */
+  'document-group.scheduled-draft.pause.description': undefined, // 'This document stops being scheduled. Its publish date is kept, so you can schedule it again from Scheduled drafts.'
+  /** The toast when pausing a scheduled draft from the inventory fails */
+  'document-group.scheduled-draft.pause.error': undefined, // 'Could not pause the scheduled publish'
+  /** The title of the dialog that pauses a scheduled draft from the inventory */
+  'document-group.scheduled-draft.pause.title': undefined, // 'Pause the scheduled publish?'
+  /** The tooltip of that action */
+  'document-group.scheduled-draft.pause.tooltip': undefined, // 'Pause the schedule so this document can be changed'
+  /** The action in the header of a paused scheduled draft's set in the inventory: opens the schedule dialog to schedule it again */
+  'document-group.scheduled-draft.schedule.action': undefined, // 'Schedule'
+  /** The toast when scheduling a paused scheduled draft from the inventory fails */
+  'document-group.scheduled-draft.schedule.error': undefined, // 'Could not schedule the publish'
+  /** The tooltip of that action */
+  'document-group.scheduled-draft.schedule.tooltip': undefined, // 'Schedule this document to publish again'
+  /** The tooltip of that action while the version has validation errors, which keep it from being scheduled */
+  'document-group.scheduled-draft.schedule.validation-errors': undefined, // 'Fix the validation errors in this version before you schedule it'
+  /** The number of variants currently selected in the document group inventory */
+  /** Accessible name of a group checkbox in the document group inventory, which selects every version in the group */
+  'document-group.select-group': undefined, // 'Select all in {{name}}'
+  /** Accessible name of a version's checkbox in the document group inventory */
+  'document-group.select-version': undefined, // 'Select {{name}}'
+  /** Why a version in a scheduled draft (a release of one document) cannot be selected for deletion in the document group inventory */
+  'document-group.select.blocked.scheduled-draft': undefined, // 'Scheduled to publish · pause the schedule to change this version'
+  /** The tooltip on the lock of a set header whose scheduled draft is scheduled, so none of its versions can be selected */
+  'document-group.select.blocked.scheduled-draft-group': undefined, // 'Scheduled to publish · pause the schedule to change these versions'
+  /** Why a version in a scheduled release cannot be selected for deletion in the document group inventory */
+  'document-group.select.blocked.scheduled-release': undefined, // 'Scheduled · unschedule the release to change this version'
+  /** The tooltip on the lock of a set header whose release is scheduled, so none of its versions can be selected */
+  'document-group.select.blocked.scheduled-release-group': undefined, // 'Scheduled · unschedule the release to change these versions'
+  /**
+   * The second line of a set header in the document group inventory when none of its versions can be selected because its release is scheduled. Short, so it fits the narrow panel; the checkbox's tooltip has the full reason
+   * @deprecated no longer in use
+   */
+  'document-group.select.blocked.scheduled-release-note': undefined, // 'Scheduled, so it can\'t be changed'
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': undefined, // 'and {{count}} more version'
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
@@ -701,6 +826,19 @@ export default removeUndefinedLocaleResources({
   'document-group.subject.version_one': 'versie',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.version_other': 'versies',
+  /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
+  'document-group.version.not-published-yet': undefined, // '{{status}} · not published yet'
+  /**
+   * The second line of the inventory's ghost row: in Drafts, the open audience has no draft yet, and
+   * the first edit in the form creates it
+   */
+  'document-group.version.pending-draft': undefined, // 'Not created yet'
+  /** The tooltip on the inventory's ghost row, which says how its draft gets created */
+  'document-group.version.pending-draft.tooltip': undefined, // 'Edit the form to create this draft'
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
+  'document-group.version.presence_one': undefined, // '{{names}} has this version open'
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  'document-group.version.presence_other': undefined, // '{{names}} have this version open'
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': undefined, // 'Served'
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
@@ -853,6 +991,12 @@ export default removeUndefinedLocaleResources({
   'help-resources.latest-sanity-version': 'De nieuwste versie is {{latestVersion}}',
   /** Text for link to register a studio */
   'help-resources.register-studio': 'Registreer studio',
+  /** Explains the command in the dialog that "Register studio" opens */
+  'help-resources.register-studio-dialog.description': undefined, // 'Run this command from the studio\'s project folder. It registers the studio with your project, adds it to Dashboard, and deploys its schema.'
+  /** Link to the docs from the dialog that "Register studio" opens */
+  'help-resources.register-studio-dialog.learn-more': undefined, // 'Learn about registering studios'
+  /** Title of the dialog that "Register studio" opens */
+  'help-resources.register-studio-dialog.title': undefined, // 'Register this studio'
   /** Name of the sanity studio */
   'help-resources.studio': 'Sanity Studio',
   /** Menu item for registered studios (i.e. copies app id) */
@@ -1599,11 +1743,11 @@ export default removeUndefinedLocaleResources({
   /** Default option label when no variant is selected. */
   'navbar.variant.default': undefined, // 'Default'
   /** Placeholder for the variant filter input in the dropdown. */
-  'navbar.variant.filter-placeholder': undefined, // 'Find audience'
+  'navbar.variant.filter-placeholder': undefined, // 'Search variant definitions…'
   /** New audience option label for the menu item dropdown in the variants selection menu. */
   'navbar.variant.menu.new-audience': undefined, // 'New audience'
   /** View all option label for the menu item dropdown in the variants selection menu. */
-  'navbar.variant.menu.view-all': undefined, // 'View all'
+  'navbar.variant.menu.view-all': undefined, // 'View all variant definitions'
   /** Tooltip for the link that opens an audience's page from the variants selection menu. */
   'navbar.variant.menu.view-variant': undefined, // 'View audience'
   /** Accessible label for the link that opens an audience's page from the variants selection menu. */
@@ -1854,14 +1998,26 @@ export default removeUndefinedLocaleResources({
   'release.menu.label': 'Release menu',
   /** Menu item label for scheduled drafts */
   'release.menu.scheduled-drafts': 'Geplande concepten bekijken',
+  /** Menu item label for scheduled drafts, in the releases menu of a studio with the variants beta */
+  'release.menu.scheduled-drafts-variants': undefined, // 'View scheduled drafts'
   /** Tooltip for the release menu */
   'release.menu.tooltip': 'Acties',
   /** Menu item label for viewing content releases */
   'release.menu.view-releases': 'Content releases bekijken',
+  /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
+  'release.menu.view-releases-variants': undefined, // 'View content releases'
+  /** Label above a release's title in the navbar perspective chip's tooltip */
+  'release.navbar.chip-label.release': undefined, // 'Release'
+  /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
+  'release.navbar.chip-label.version': undefined, // 'Version'
   /** Label for draft perspective in navbar */
   'release.navbar.drafts': 'Concepten',
   /** Placeholder for the releases perspective filter. */
   'release.navbar.filter-placeholder': undefined, // 'Find a version or release'
+  /** Placeholder for the perspective filter in a studio with content releases off, where the menu lists no releases. */
+  'release.navbar.filter-placeholder-no-releases': undefined, // 'Search versions…'
+  /** Placeholder for the releases perspective filter in a studio with the variants beta. */
+  'release.navbar.filter-placeholder-variants': undefined, // 'Search versions and releases…'
   /** Accessible name for the chevron that opens the releases menu */
   'release.navbar.open-releases': undefined, // 'Open releases'
   /** Label for published releases in navbar */
@@ -2536,6 +2692,11 @@ export default removeUndefinedLocaleResources({
   'user-menu.login-provider': 'Ingelogd met {{providerTitle}}',
   /** Label for open menu button for user menu */
   'user-menu.open-menu': 'Menu openen',
+
+  /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
+  'variants.definitions.search.placeholder': undefined, // 'Search variant definitions…'
+  /** In a list of variant definitions, the heading above the ones the document has no version in yet */
+  'variants.definitions.section.other': undefined, // 'Other variants'
 
   /** Label for other users' agent bundle versions */
   'version.agent-bundle.agent-changes': 'Agentwijzigingen',
