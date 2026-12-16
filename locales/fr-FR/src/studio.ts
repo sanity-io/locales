@@ -666,7 +666,7 @@ export default removeUndefinedLocaleResources({
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
   'document-group.create-variant.form.target-label': 'Ajouter à',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
-  'document-group.create-variant.form.variant-hint': 'Choisissez qui le voit',
+  'document-group.create-variant.form.variant-hint': 'Choisissez qui la voit',
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
   'document-group.create-variant.form.variant-info':
     "L'audience à laquelle cette version est destinée",
