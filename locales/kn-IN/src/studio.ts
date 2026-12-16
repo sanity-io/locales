@@ -366,11 +366,11 @@ export default removeUndefinedLocaleResources({
   /** File diff: Fallback title for the meta info section when there is no original filename to use  */
   'changes.file.meta-info-fallback-title': 'ಶೀರ್ಷಿಕೆ ಇಲ್ಲದ',
   /** The base-variant mark's tooltip, before the chips naming the base variant and the compared version: "Differs from [Default] [Draft]" */
-  'changes.from-base-variant.differs-from': undefined, // 'Differs from'
+  'changes.from-base-variant.differs-from': 'ಇದರಿಂದ ಭಿನ್ನವಾಗಿದೆ',
   /** The label displayed to indicate a document's value is different to its base variant. */
   'changes.from-base-variant.label': 'ಮೂಲ ವೇರಿಯಂಟ್‌ನಿಂದ ಬದಲಾಗಿದೆ',
   /** In the comparison view, the field mark's tooltip chip naming the version the field is compared with: "Differs from [Reference]" */
-  'changes.from-reference.reference': undefined, // 'Reference'
+  'changes.from-reference.reference': 'ಉಲ್ಲೇಖ',
   /** Image diff: Text shown in tooltip when hovering hotspot that has changed in diff view */
   'changes.image.crop-changed': 'ಕ್ರಾಪ್ ಬದಲಾಗಿದೆ',
   /** Image diff: Text shown if the previous image asset was deleted (shouldn't theoretically happen) */
@@ -495,11 +495,12 @@ export default removeUndefinedLocaleResources({
 
   /** --- Content Variants open beta feedback --- */
   /** The label and tooltip for the icons that open the Content Variants feedback dialog */
-  'content-variants.feedback.action': undefined, // 'Send feedback to Sanity'
+  'content-variants.feedback.action': 'Sanity ಗೆ ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ',
   /** The question in the Content Variants feedback dialog that asks how easy the feature is to use */
-  'content-variants.feedback.sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions and variants?'
+  'content-variants.feedback.sentiment-label':
+    'ಡಾಕ್ಯುಮೆಂಟ್ ಆವೃತ್ತಿಗಳು ಮತ್ತು ವೇರಿಯಂಟ್‌ಗಳನ್ನು ರಚಿಸಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು ಎಷ್ಟು ಸುಲಭ ಅಥವಾ ಕಷ್ಟ?',
   /** The title of the Content Variants feedback dialog */
-  'content-variants.feedback.title': undefined, // 'Share feedback with Sanity on versions and variants'
+  'content-variants.feedback.title': 'ಆವೃತ್ತಿಗಳು ಮತ್ತು ವೇರಿಯಂಟ್‌ಗಳ ಬಗ್ಗೆ Sanity ಜೊತೆಗೆ ಪ್ರತಿಕ್ರಿಯೆ ಹಂಚಿಕೊಳ್ಳಿ',
 
   /** The fallback title for an ordering menu item if no localized titles are provided. */
   'default-menu-item.fallback-title': '{{title}} ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ',
@@ -520,13 +521,13 @@ export default removeUndefinedLocaleResources({
   'default-orderings.title': 'ಶೀರ್ಷಿಕೆ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ',
 
   /** Toast shown when the command that registers a self-hosted studio is copied */
-  'deploy-studio-command.copied': undefined, // 'Command copied'
+  'deploy-studio-command.copied': 'ಆಜ್ಞೆಯನ್ನು ನಕಲಿಸಲಾಗಿದೆ',
   /** Button that copies the command that registers a self-hosted studio */
-  'deploy-studio-command.copy': undefined, // 'Copy command'
+  'deploy-studio-command.copy': 'ಆಜ್ಞೆಯನ್ನು ನಕಲಿಸಿ',
   /** Toast shown when the command that registers a self-hosted studio fails to copy */
-  'deploy-studio-command.copy-failed': undefined, // 'Couldn\'t copy the command'
+  'deploy-studio-command.copy-failed': 'ಆಜ್ಞೆಯನ್ನು ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** Description of the toast shown when the command that registers a self-hosted studio fails to copy */
-  'deploy-studio-command.copy-failed.description': undefined, // 'Select the command and copy it yourself.'
+  'deploy-studio-command.copy-failed.description': 'ಆಜ್ಞೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ನೀವೇ ನಕಲಿಸಿ.',
 
   /** Menu item that opens Studio diagnostics */
   'diagnostics.menu-item': 'ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್',
@@ -560,13 +561,14 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.feedback.sentiment-label':
     'ಹೊಸ ಆವೃತ್ತಿ inventory ಬಳಸಲು ಎಷ್ಟು ಸುಲಭ ಅಥವಾ ಕಷ್ಟ?',
   /** The question in the version inventory's feedback dialog in a studio without Content Variants */
-  'document-group-inventory.feedback.versions-sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions?'
+  'document-group-inventory.feedback.versions-sentiment-label':
+    'ಡಾಕ್ಯುಮೆಂಟ್ ಆವೃತ್ತಿಗಳನ್ನು ರಚಿಸಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು ಎಷ್ಟು ಸುಲಭ ಅಥವಾ ಕಷ್ಟ?',
   /** The title of the version inventory's feedback dialog in a studio without Content Variants */
-  'document-group-inventory.feedback.versions-title': undefined, // 'Share feedback with Sanity on versions'
+  'document-group-inventory.feedback.versions-title': 'ಆವೃತ್ತಿಗಳ ಬಗ್ಗೆ Sanity ಜೊತೆಗೆ ಪ್ರತಿಕ್ರಿಯೆ ಹಂಚಿಕೊಳ್ಳಿ',
   /** The label for the input that filters the variants in the document group inventory */
   'document-group-inventory.filter-string.label': '{{subject}} ಫಿಲ್ಟರ್ ಮಾಡಿ',
   /** The title of the document group inventory panel, in its header */
-  'document-group-inventory.panel-title': undefined, // 'Document inventory'
+  'document-group-inventory.panel-title': 'ಡಾಕ್ಯುಮೆಂಟ್ ಪಟ್ಟಿ',
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -578,7 +580,7 @@ export default removeUndefinedLocaleResources({
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'ಎಲ್ಲಾ ಬಳಕೆದಾರರು (ಡೀಫಾಲ್ಟ್)',
   /** The button in the inventory's action bar that clears the selection */
-  'document-group.clear-selection': undefined, // 'Clear'
+  'document-group.clear-selection': 'ತೆರವುಗೊಳಿಸಿ',
   /** The text of the actions that open the variant creation form and confirm the creation */
   'document-group.create-variant': 'ರೂಪಾಂತರ ರಚಿಸಿ',
   /**
@@ -610,35 +612,36 @@ export default removeUndefinedLocaleResources({
   /** Placeholder of the filter input in the variant creation form's pickers */
   'document-group.create-variant.filter-placeholder': 'ಹುಡುಕಿ…',
   /** The tooltip of the info button after the "Start from" title in the variant creation form: what the new version copies */
-  'document-group.create-variant.form.base-info': undefined, // 'Pick a version to copy, then change only what should differ'
+  'document-group.create-variant.form.base-info':
+    'ನಕಲಿಸಲು ಒಂದು ಆವೃತ್ತಿಯನ್ನು ಆರಿಸಿ, ನಂತರ ಬದಲಾಗಬೇಕಾದುದನ್ನು ಮಾತ್ರ ಬದಲಿಸಿ',
   /** The accessible name of the info button after the "Start from" title in the variant creation form */
-  'document-group.create-variant.form.base-info-label': undefined, // 'About Start from'
+  'document-group.create-variant.form.base-info-label': '"ಇದರಿಂದ ಪ್ರಾರಂಭಿಸಿ" ಬಗ್ಗೆ',
   /** The title of the variant creation form's picker for the version the new variant starts from */
-  'document-group.create-variant.form.base-label': undefined, // 'Start from'
+  'document-group.create-variant.form.base-label': 'ಇದರಿಂದ ಪ್ರಾರಂಭಿಸಿ',
   /** The second line of the Drafts row in the variant creation form's "Add to" picker when the picked variant already has a draft, so Drafts cannot be picked */
-  'document-group.create-variant.form.drafts-taken': undefined, // 'Already has a draft'
+  'document-group.create-variant.form.drafts-taken': 'ಈಗಾಗಲೇ ಡ್ರಾಫ್ಟ್ ಇದೆ',
   /** The second line of the Published row in the variant creation form's "Add to" picker (a workspace with drafts off) when the picked variant is already published, so Published cannot be picked */
-  'document-group.create-variant.form.published-taken': undefined, // 'Already published'
+  'document-group.create-variant.form.published-taken': 'ಈಗಾಗಲೇ ಪ್ರಕಟಿಸಲಾಗಿದೆ',
   /** The hint of the variant creation form's picker for the draft or release, shown while nothing is picked */
-  'document-group.create-variant.form.target-hint': undefined, // 'Choose where it goes'
+  'document-group.create-variant.form.target-hint': 'ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು ಎಂದು ಆರಿಸಿ',
   /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */
-  'document-group.create-variant.form.target-info': undefined, // 'The draft or release this version joins'
+  'document-group.create-variant.form.target-info': 'ಈ ಆವೃತ್ತಿ ಸೇರುವ ಡ್ರಾಫ್ಟ್ ಅಥವಾ ರಿಲೀಸ್',
   /** The accessible name of the info button after the "Add to" title in the variant creation form */
-  'document-group.create-variant.form.target-info-label': undefined, // 'About Add to'
+  'document-group.create-variant.form.target-info-label': '"ಇದಕ್ಕೆ ಸೇರಿಸಿ" ಬಗ್ಗೆ',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
-  'document-group.create-variant.form.target-info-no-releases': undefined, // 'The draft this version joins'
+  'document-group.create-variant.form.target-info-no-releases': 'ಈ ಆವೃತ್ತಿ ಸೇರುವ ಡ್ರಾಫ್ಟ್',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
-  'document-group.create-variant.form.target-info-published': undefined, // 'Published, or the release this version joins'
+  'document-group.create-variant.form.target-info-published': 'ಪ್ರಕಟಿತ, ಅಥವಾ ಈ ಆವೃತ್ತಿ ಸೇರುವ ರಿಲೀಸ್',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
-  'document-group.create-variant.form.target-info-published-no-releases': undefined, // 'This version is published'
+  'document-group.create-variant.form.target-info-published-no-releases': 'ಈ ಆವೃತ್ತಿಯನ್ನು ಪ್ರಕಟಿಸಲಾಗಿದೆ',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
-  'document-group.create-variant.form.target-label': undefined, // 'Add to'
+  'document-group.create-variant.form.target-label': 'ಇದಕ್ಕೆ ಸೇರಿಸಿ',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
-  'document-group.create-variant.form.variant-hint': undefined, // 'Choose who sees it'
+  'document-group.create-variant.form.variant-hint': 'ಯಾರು ನೋಡಬೇಕು ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ',
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
-  'document-group.create-variant.form.variant-info': undefined, // 'The audience this version is for'
+  'document-group.create-variant.form.variant-info': 'ಈ ಆವೃತ್ತಿ ಯಾವ ಪ್ರೇಕ್ಷಕರಿಗಾಗಿ ಇದೆ',
   /** The accessible name of the info button after the "Variant" title in the variant creation form */
-  'document-group.create-variant.form.variant-info-label': undefined, // 'About Variant'
+  'document-group.create-variant.form.variant-info-label': 'Variant ಬಗ್ಗೆ',
   /**
    * Describes the variant creation form's picker for the draft or release to create the variant in
    * @deprecated no longer in use
@@ -761,55 +764,62 @@ export default removeUndefinedLocaleResources({
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
   'document-group.marks.label_other': '{{count}} ಆವೃತ್ತಿಗಳು',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
-  'document-group.release.unschedule.action': undefined, // 'Unschedule'
+  'document-group.release.unschedule.action': 'ಶೆಡ್ಯೂಲ್ ರದ್ದುಮಾಡಿ',
   /** The confirm button of that dialog */
-  'document-group.release.unschedule.confirm': undefined, // 'Unschedule release'
+  'document-group.release.unschedule.confirm': 'ರಿಲೀಸ್ ಶೆಡ್ಯೂಲ್ ರದ್ದುಮಾಡಿ',
   /** The text of that dialog: unscheduling acts on every document in the release */
-  'document-group.release.unschedule.description': undefined, // 'Every document in this release stops being scheduled, not only this one. You can schedule the release again from Releases.'
+  'document-group.release.unschedule.description':
+    'ಈ ರಿಲೀಸ್‌ನಲ್ಲಿರುವ ಪ್ರತಿ ಡಾಕ್ಯುಮೆಂಟ್‌ನ ಶೆಡ್ಯೂಲ್ ನಿಲ್ಲುತ್ತದೆ, ಇದೊಂದೇ ಅಲ್ಲ. ನೀವು ಮತ್ತೆ Releases ನಿಂದ ರಿಲೀಸ್ ಅನ್ನು ಶೆಡ್ಯೂಲ್ ಮಾಡಬಹುದು.',
   /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
-  'document-group.release.unschedule.error': undefined, // 'Could not unschedule {{title}}'
+  'document-group.release.unschedule.error': '{{title}} ಶೆಡ್ಯೂಲ್ ರದ್ದುಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
-  'document-group.release.unschedule.title': undefined, // 'Unschedule {{title}}?'
+  'document-group.release.unschedule.title': '{{title}} ಶೆಡ್ಯೂಲ್ ರದ್ದುಮಾಡಬೇಕೇ?',
   /** The tooltip of that action */
-  'document-group.release.unschedule.tooltip': undefined, // 'Unschedule the release so its versions can be changed'
+  'document-group.release.unschedule.tooltip': 'ರಿಲೀಸ್‌ನ ಆವೃತ್ತಿಗಳನ್ನು ಬದಲಾಯಿಸಲು ಅದರ ಶೆಡ್ಯೂಲ್ ರದ್ದುಮಾಡಿ',
   /** The action in the header of a scheduled draft's set in the inventory: opens a dialog that pauses its schedule, as Studio calls unscheduling a scheduled draft */
-  'document-group.scheduled-draft.pause.action': undefined, // 'Pause'
+  'document-group.scheduled-draft.pause.action': 'ವಿರಾಮಗೊಳಿಸಿ',
   /** The confirm button of that dialog */
-  'document-group.scheduled-draft.pause.confirm': undefined, // 'Pause schedule'
+  'document-group.scheduled-draft.pause.confirm': 'ಶೆಡ್ಯೂಲ್ ವಿರಾಮಗೊಳಿಸಿ',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
-  'document-group.scheduled-draft.pause.description': undefined, // 'This document stops being scheduled. Its publish date is kept, so you can schedule it again from Scheduled drafts.'
+  'document-group.scheduled-draft.pause.description':
+    'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ನ ಶೆಡ್ಯೂಲ್ ನಿಲ್ಲುತ್ತದೆ. ಇದರ ಪ್ರಕಟಣೆ ದಿನಾಂಕವನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ನೀವು ಅದನ್ನು Scheduled drafts ನಿಂದ ಮತ್ತೆ ಶೆಡ್ಯೂಲ್ ಮಾಡಬಹುದು.',
   /** The toast when pausing a scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.pause.error': undefined, // 'Could not pause the scheduled publish'
+  'document-group.scheduled-draft.pause.error': 'ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಪ್ರಕಟಣೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
-  'document-group.scheduled-draft.pause.title': undefined, // 'Pause the scheduled publish?'
+  'document-group.scheduled-draft.pause.title': 'ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಪ್ರಕಟಣೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಬೇಕೇ?',
   /** The tooltip of that action */
-  'document-group.scheduled-draft.pause.tooltip': undefined, // 'Pause the schedule so this document can be changed'
+  'document-group.scheduled-draft.pause.tooltip': 'ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಬದಲಾಯಿಸಲು ಶೆಡ್ಯೂಲ್ ಅನ್ನು ವಿರಾಮಗೊಳಿಸಿ',
   /** The action in the header of a paused scheduled draft's set in the inventory: opens the schedule dialog to schedule it again */
-  'document-group.scheduled-draft.schedule.action': undefined, // 'Schedule'
+  'document-group.scheduled-draft.schedule.action': 'ಶೆಡ್ಯೂಲ್ ಮಾಡಿ',
   /** The toast when scheduling a paused scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.schedule.error': undefined, // 'Could not schedule the publish'
+  'document-group.scheduled-draft.schedule.error': 'ಪ್ರಕಟಣೆಯನ್ನು ಶೆಡ್ಯೂಲ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   /** The tooltip of that action */
-  'document-group.scheduled-draft.schedule.tooltip': undefined, // 'Schedule this document to publish again'
+  'document-group.scheduled-draft.schedule.tooltip': 'ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಮತ್ತೆ ಪ್ರಕಟವಾಗುವಂತೆ ಶೆಡ್ಯೂಲ್ ಮಾಡಿ',
   /** The tooltip of that action while the version has validation errors, which keep it from being scheduled */
-  'document-group.scheduled-draft.schedule.validation-errors': undefined, // 'Fix the validation errors in this version before you schedule it'
+  'document-group.scheduled-draft.schedule.validation-errors':
+    'ಶೆಡ್ಯೂಲ್ ಮಾಡುವ ಮೊದಲು ಈ ಆವೃತ್ತಿಯಲ್ಲಿನ ಮಾನ್ಯತೆ ದೋಷಗಳನ್ನು ಸರಿಪಡಿಸಿ',
   /** The number of variants currently selected in the document group inventory */
   /** Accessible name of a group checkbox in the document group inventory, which selects every version in the group */
-  'document-group.select-group': undefined, // 'Select all in {{name}}'
+  'document-group.select-group': '{{name}} ನಲ್ಲಿ ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ',
   /** Accessible name of a version's checkbox in the document group inventory */
-  'document-group.select-version': undefined, // 'Select {{name}}'
+  'document-group.select-version': '{{name}} ಆಯ್ಕೆಮಾಡಿ',
   /** Why a version in a scheduled draft (a release of one document) cannot be selected for deletion in the document group inventory */
-  'document-group.select.blocked.scheduled-draft': undefined, // 'Scheduled to publish · pause the schedule to change this version'
+  'document-group.select.blocked.scheduled-draft':
+    'ಪ್ರಕಟಣೆಗೆ ಶೆಡ್ಯೂಲ್ ಆಗಿದೆ · ಈ ಆವೃತ್ತಿಯನ್ನು ಬದಲಾಯಿಸಲು ಶೆಡ್ಯೂಲ್ ವಿರಾಮಗೊಳಿಸಿ',
   /** The tooltip on the lock of a set header whose scheduled draft is scheduled, so none of its versions can be selected */
-  'document-group.select.blocked.scheduled-draft-group': undefined, // 'Scheduled to publish · pause the schedule to change these versions'
+  'document-group.select.blocked.scheduled-draft-group':
+    'ಪ್ರಕಟಣೆಗೆ ಶೆಡ್ಯೂಲ್ ಆಗಿದೆ · ಈ ಆವೃತ್ತಿಗಳನ್ನು ಬದಲಾಯಿಸಲು ಶೆಡ್ಯೂಲ್ ವಿರಾಮಗೊಳಿಸಿ',
   /** Why a version in a scheduled release cannot be selected for deletion in the document group inventory */
-  'document-group.select.blocked.scheduled-release': undefined, // 'Scheduled · unschedule the release to change this version'
+  'document-group.select.blocked.scheduled-release':
+    'ಶೆಡ್ಯೂಲ್ ಆಗಿದೆ · ಈ ಆವೃತ್ತಿಯನ್ನು ಬದಲಾಯಿಸಲು ರಿಲೀಸ್ ಶೆಡ್ಯೂಲ್ ರದ್ದುಮಾಡಿ',
   /** The tooltip on the lock of a set header whose release is scheduled, so none of its versions can be selected */
-  'document-group.select.blocked.scheduled-release-group': undefined, // 'Scheduled · unschedule the release to change these versions'
+  'document-group.select.blocked.scheduled-release-group':
+    'ಶೆಡ್ಯೂಲ್ ಆಗಿದೆ · ಈ ಆವೃತ್ತಿಗಳನ್ನು ಬದಲಾಯಿಸಲು ರಿಲೀಸ್ ಶೆಡ್ಯೂಲ್ ರದ್ದುಮಾಡಿ',
   /**
    * The second line of a set header in the document group inventory when none of its versions can be selected because its release is scheduled. Short, so it fits the narrow panel; the checkbox's tooltip has the full reason
    * @deprecated no longer in use
    */
-  'document-group.select.blocked.scheduled-release-note': undefined, // 'Scheduled, so it can\'t be changed'
+  'document-group.select.blocked.scheduled-release-note': 'ವೇಳಾಪಟ್ಟಿಯಲ್ಲಿದೆ, ಆದ್ದರಿಂದ ಬದಲಾಯಿಸಲಾಗುವುದಿಲ್ಲ',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'ಮತ್ತು ಇನ್ನೂ {{count}} ಆವೃತ್ತಿ',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
@@ -823,18 +833,18 @@ export default removeUndefinedLocaleResources({
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.version_other': 'ಆವೃತ್ತಿಗಳು',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
-  'document-group.version.not-published-yet': undefined, // '{{status}} · not published yet'
+  'document-group.version.not-published-yet': '{{status}} · ಇನ್ನೂ ಪ್ರಕಟಿಸಲಾಗಿಲ್ಲ',
   /**
    * The second line of the inventory's ghost row: in Drafts, the open audience has no draft yet, and
    * the first edit in the form creates it
    */
-  'document-group.version.pending-draft': undefined, // 'Not created yet'
+  'document-group.version.pending-draft': 'ಇನ್ನೂ ರಚಿಸಲಾಗಿಲ್ಲ',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
-  'document-group.version.pending-draft.tooltip': undefined, // 'Edit the form to create this draft'
+  'document-group.version.pending-draft.tooltip': 'ಈ ಡ್ರಾಫ್ಟ್ ರಚಿಸಲು ಫಾರ್ಮ್ ಅನ್ನು ಸಂಪಾದಿಸಿ',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
-  'document-group.version.presence_one': undefined, // '{{names}} has this version open'
+  'document-group.version.presence_one': '{{names}} ಈ ಆವೃತ್ತಿಯನ್ನು ತೆರೆದಿದ್ದಾರೆ',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  'document-group.version.presence_other': undefined, // '{{names}} have this version open'
+  'document-group.version.presence_other': '{{names}} ಈ ಆವೃತ್ತಿಯನ್ನು ತೆರೆದಿದ್ದಾರೆ',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'ಒದಗಿಸಲಾಗಿದೆ',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
@@ -988,11 +998,12 @@ export default removeUndefinedLocaleResources({
   /** Text for link to register a studio */
   'help-resources.register-studio': 'ಸ್ಟುಡಿಯೋ ನೋಂದಾಯಿಸಿ',
   /** Explains the command in the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.description': undefined, // 'Run this command from the studio\'s project folder. It registers the studio with your project, adds it to Dashboard, and deploys its schema.'
+  'help-resources.register-studio-dialog.description':
+    'ಈ ಆದೇಶವನ್ನು studio ಯ ಪ್ರಾಜೆಕ್ಟ್ ಫೋಲ್ಡರ್‌ನಿಂದ ಚಲಾಯಿಸಿ. ಇದು studio ಅನ್ನು ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿ ನೋಂದಾಯಿಸುತ್ತದೆ, Dashboard ಗೆ ಸೇರಿಸುತ್ತದೆ ಮತ್ತು ಅದರ ಸ್ಕೀಮಾವನ್ನು ನಿಯೋಜಿಸುತ್ತದೆ.',
   /** Link to the docs from the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.learn-more': undefined, // 'Learn about registering studios'
+  'help-resources.register-studio-dialog.learn-more': 'studio ಗಳನ್ನು ನೋಂದಾಯಿಸುವ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ',
   /** Title of the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.title': undefined, // 'Register this studio'
+  'help-resources.register-studio-dialog.title': 'ಈ studio ಅನ್ನು ನೋಂದಾಯಿಸಿ',
   /** Name of the sanity studio */
   'help-resources.studio': 'Sanity Studio',
   /** Menu item for registered studios (i.e. copies app id) */
@@ -1979,25 +1990,25 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for scheduled drafts */
   'release.menu.scheduled-drafts': 'ನಿಗದಿತ ಡ್ರಾಫ್ಟ್‌ಗಳನ್ನು ನೋಡಿ',
   /** Menu item label for scheduled drafts, in the releases menu of a studio with the variants beta */
-  'release.menu.scheduled-drafts-variants': undefined, // 'View scheduled drafts'
+  'release.menu.scheduled-drafts-variants': 'ವೇಳಾಪಟ್ಟಿಯ ಡ್ರಾಫ್ಟ್‌ಗಳನ್ನು ವೀಕ್ಷಿಸಿ',
   /** Tooltip for the release menu */
   'release.menu.tooltip': 'ಕ್ರಿಯೆಗಳು',
   /** Menu item label for viewing content releases */
   'release.menu.view-releases': 'ವಿಷಯ ಬಿಡುಗಡೆಗಳನ್ನು ನೋಡಿ',
   /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
-  'release.menu.view-releases-variants': undefined, // 'View content releases'
+  'release.menu.view-releases-variants': 'ಕಂಟೆಂಟ್ ರಿಲೀಸ್‌ಗಳನ್ನು ವೀಕ್ಷಿಸಿ',
   /** Label above a release's title in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.release': undefined, // 'Release'
+  'release.navbar.chip-label.release': 'ರಿಲೀಸ್',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.version': undefined, // 'Version'
+  'release.navbar.chip-label.version': 'ಆವೃತ್ತಿ',
   /** Label for draft perspective in navbar */
   'release.navbar.drafts': 'ಡ್ರಾಫ್ಟ್‌ಗಳು',
   /** Placeholder for the releases perspective filter. */
   'release.navbar.filter-placeholder': 'ಆವೃತ್ತಿ ಅಥವಾ ರಿಲೀಸ್ ಹುಡುಕಿ',
   /** Placeholder for the perspective filter in a studio with content releases off, where the menu lists no releases. */
-  'release.navbar.filter-placeholder-no-releases': undefined, // 'Search versions…'
+  'release.navbar.filter-placeholder-no-releases': 'ಆವೃತ್ತಿಗಳನ್ನು ಹುಡುಕಿ…',
   /** Placeholder for the releases perspective filter in a studio with the variants beta. */
-  'release.navbar.filter-placeholder-variants': undefined, // 'Search versions and releases…'
+  'release.navbar.filter-placeholder-variants': 'ಆವೃತ್ತಿಗಳು ಮತ್ತು ರಿಲೀಸ್‌ಗಳನ್ನು ಹುಡುಕಿ…',
   /** Accessible name for the chevron that opens the releases menu */
   'release.navbar.open-releases': 'ರಿಲೀಸ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
   /** Label for published releases in navbar */
@@ -2668,9 +2679,9 @@ export default removeUndefinedLocaleResources({
   'user-menu.open-menu': 'ಮೆನು ತೆರೆ',
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
-  'variants.definitions.search.placeholder': undefined, // 'Search variant definitions…'
+  'variants.definitions.search.placeholder': 'ವೇರಿಯಂಟ್ ವ್ಯಾಖ್ಯಾನಗಳನ್ನು ಹುಡುಕಿ…',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
-  'variants.definitions.section.other': undefined, // 'Other variants'
+  'variants.definitions.section.other': 'ಇತರ ವೇರಿಯಂಟ್‌ಗಳು',
 
   /** Label for other users' agent bundle versions */
   'version.agent-bundle.agent-changes': 'Agent ಬದಲಾವಣೆಗಳು',

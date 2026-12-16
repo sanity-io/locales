@@ -253,7 +253,7 @@ export default removeUndefinedLocaleResources({
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
    */
-  'banners.variant.action.create-in-document-inventory': undefined, // 'Create it in the document inventory.'
+  'banners.variant.action.create-in-document-inventory': 'ಡಾಕ್ಯುಮೆಂಟ್ ಇನ್ವೆಂಟರಿಯಲ್ಲಿ ಇದನ್ನು ರಚಿಸಿ.',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
   'banners.variant.action.open-release': 'ರಿಲೀಸ್ ತೆರೆಯಿರಿ',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
@@ -304,11 +304,14 @@ export default removeUndefinedLocaleResources({
   'banners.variant.not-in-variant-published-switch-to-drafts':
     'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ <VariantBadge>{{variantTitle}}</VariantBadge> ಗಾಗಿ ಇನ್ನೂ ಪ್ರಕಟಿತ ವರ್ಷನ್ ಇಲ್ಲ. ಇದರ ಡ್ರಾಫ್ಟ್ <DraftsBadge>{{draftsTitle}}</DraftsBadge> ನಲ್ಲಿದೆ.',
   /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
-  'banners.variant.not-in-variant-release': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release':
+    'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ನಲ್ಲಿ <VariantBadge>{{variantTitle}}</VariantBadge> ಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಆವೃತ್ತಿ ಇಲ್ಲ. ಎಡಿಟ್ ಮಾಡಲು ಪ್ರಾರಂಭಿಸಲು ಒಂದನ್ನು ರಚಿಸಿ.',
   /** The variant banner in an ASAP release */
-  'banners.variant.not-in-variant-release-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-asap':
+    'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ನಲ್ಲಿ <VariantBadge>{{variantTitle}}</VariantBadge> ಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಆವೃತ್ತಿ ಇಲ್ಲ. ಎಡಿಟ್ ಮಾಡಲು ಪ್ರಾರಂಭಿಸಲು ಒಂದನ್ನು ರಚಿಸಿ.',
   /** The variant banner in an undecided release */
-  'banners.variant.not-in-variant-release-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-undecided':
+    'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ ಅನಿರ್ಧರಿತ <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ನಲ್ಲಿ <VariantBadge>{{variantTitle}}</VariantBadge> ಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಆವೃತ್ತಿ ಇಲ್ಲ. ಎಡಿಟ್ ಮಾಡಲು ಪ್ರಾರಂಭಿಸಲು ಒಂದನ್ನು ರಚಿಸಿ.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
@@ -409,23 +412,23 @@ export default removeUndefinedLocaleResources({
   'compare-version.error.loadVersions.title': 'ವರ್ಷನ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ',
 
   /** The title used when comparing versions of a document, with Content Variants on */
-  'compare-versions.comparison-view.title': undefined, // 'Comparison view'
+  'compare-versions.comparison-view.title': 'ಹೋಲಿಕೆ ವೀಕ್ಷಣೆ',
   /** The next side of Compare versions before a version is picked to compare with */
-  'compare-versions.empty.description': undefined, // 'Pick a version above to compare with'
+  'compare-versions.empty.description': 'ಹೋಲಿಸಲು ಮೇಲೆ ಒಂದು ಆವೃತ್ತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
   /** The text for the tooltip when the "Compare versions" action for a document is disabled */
   'compare-versions.menu-item.disabled-reason': 'ಈ ದಾಖಲೆಯ ಇತರ ಆವೃತ್ತಿಗಳನ್ನು ಹೋಲಿಸಲು ಯಾವುದೂ ಇಲ್ಲ.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': 'ಆವೃತ್ತಿಗಳನ್ನು ಹೋಲಿಸಿ',
   /** A side of Compare versions whose version no longer exists */
-  'compare-versions.missing-version': undefined, // 'This version no longer exists. Pick another one above.'
+  'compare-versions.missing-version': 'ಈ ಆವೃತ್ತಿ ಇನ್ನು ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ. ಮೇಲೆ ಇನ್ನೊಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
   /** A side's picker in Compare versions when the URL names a version that does not exist */
-  'compare-versions.picker.missing': undefined, // 'Missing version'
+  'compare-versions.picker.missing': 'ಆವೃತ್ತಿ ಕಾಣೆಯಾಗಿದೆ',
   /** The next side's picker in Compare versions before a version is picked */
-  'compare-versions.picker.placeholder': undefined, // 'Pick a version'
+  'compare-versions.picker.placeholder': 'ಒಂದು ಆವೃತ್ತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
-  'compare-versions.side.compared': undefined, // 'Comparing with'
+  'compare-versions.side.compared': 'ಇದರೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತಿದೆ',
   /** The label before the left side's picker in Compare versions: the version the other side is compared against */
-  'compare-versions.side.reference': undefined, // 'Reference'
+  'compare-versions.side.reference': 'ಉಲ್ಲೇಖ',
   /** The string used to label draft documents */
   'compare-versions.status.draft': 'ಕರಡು',
   /** The string used to label published documents */
@@ -544,17 +547,17 @@ export default removeUndefinedLocaleResources({
   'doc-title.unknown-schema-type.text': 'ಅಜ್ಞಾತ ಸ್ಕೀಮಾ ಪ್ರಕಾರ: {{schemaType}}',
 
   /** Accessibility label for the close button of the "Inspect" inspector */
-  'document-inspector.close-button.aria-label': undefined, // 'Close inspector'
+  'document-inspector.close-button.aria-label': 'ಇನ್‌ಸ್ಪೆಕ್ಟರ್ ಮುಚ್ಚಿ',
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': 'ಮುಚ್ಚಿ',
   /** Accessibility label and tooltip of the button on the top line of the "Inspect" inspector, which copies the whole document */
-  'document-inspector.copy-document-button.label': undefined, // 'Copy document'
+  'document-inspector.copy-document-button.label': 'ಡಾಕ್ಯುಮೆಂಟ್ ನಕಲಿಸಿ',
   /** Accessibility label and tooltip of the button of a line in the "Inspect" inspector, right after it copied the line's value */
-  'document-inspector.copy-value-button.copied': undefined, // 'Copied'
+  'document-inspector.copy-value-button.copied': 'ನಕಲಿಸಲಾಗಿದೆ',
   /** Accessibility label and tooltip of the button that copies the value of a line in the "Inspect" inspector */
-  'document-inspector.copy-value-button.label': undefined, // 'Copy value'
+  'document-inspector.copy-value-button.label': 'ಮೌಲ್ಯವನ್ನು ನಕಲಿಸಿ',
   /** Title of the toast shown when the "Inspect" inspector could not copy a line's value */
-  'document-inspector.copy-value-toast.title-failed': undefined, // 'Failed to copy value'
+  'document-inspector.copy-value-toast.title-failed': 'ಮೌಲ್ಯವನ್ನು ನಕಲಿಸಲು ವಿಫಲವಾಗಿದೆ',
   /**
    * The title shown in the dialog header, when inspecting a valid document
    * @deprecated no longer in use
