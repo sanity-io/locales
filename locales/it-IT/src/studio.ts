@@ -33,7 +33,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Versione deprecata',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Questo Studio è bloccato su una versione deprecata. Scegli una versione diversa in Manage.',
+    'Questo Studio è fissato su una versione deprecata. Scegli una versione diversa in Manage.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Aggiorna il pacchetto sanity a una versione più recente ed esegui nuovamente il deploy dello Studio.',
