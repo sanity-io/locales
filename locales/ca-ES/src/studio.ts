@@ -596,7 +596,7 @@ export default removeUndefinedLocaleResources({
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Tots els usuaris (Per defecte)',
   /** The button in the inventory's action bar that clears the selection */
-  'document-group.clear-selection': 'Esborra',
+  'document-group.clear-selection': 'Neteja la selecció',
   /** The text of the actions that open the variant creation form and confirm the creation */
   'document-group.create-variant': 'Crea una variant',
   /**
@@ -789,7 +789,7 @@ export default removeUndefinedLocaleResources({
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
   'document-group.marks.label_other': '{{count}} versions',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
-  'document-group.release.unschedule.action': 'Desprogrames',
+  'document-group.release.unschedule.action': 'Desprograma',
   /** The confirm button of that dialog */
   'document-group.release.unschedule.confirm': 'Desprograma la release',
   /** The text of that dialog: unscheduling acts on every document in the release */
@@ -901,7 +901,7 @@ export default removeUndefinedLocaleResources({
   'document-status.revision-not-found': 'Revisió no trobada',
   /** Accessible label of the outline diamond on a document list row: the document has no version for the selected variant, so its status marks describe the Default version. `variant` is the variant's title */
   'document-status.variant-mark.no-version':
-    'Sense versió {{variant}}, es mostra la predeterminada',
+    'Sense versió {{variant}}, es mostra la versió per defecte',
   /** Accessible label of the filled diamond on a document list row: the status marks describe the document's version for the selected variant. `variant` is the variant's title */
   'document-status.variant-mark.version': 'Versió {{variant}}',
 
@@ -2046,7 +2046,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for viewing content releases */
   'release.menu.view-releases': 'Veure Publicacions de Contingut',
   /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
-  'release.menu.view-releases-variants': 'Mostra les publicacions de contingut',
+  'release.menu.view-releases-variants': 'Mostra les releases de contingut',
   /** Label above a release's title in the navbar perspective chip's tooltip */
   'release.navbar.chip-label.release': 'Release',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */

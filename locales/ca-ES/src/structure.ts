@@ -273,7 +273,7 @@ export default removeUndefinedLocaleResources({
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
    */
-  'banners.variant.action.create-in-document-inventory': "Crea'l a l'inventari de documents.",
+  'banners.variant.action.create-in-document-inventory': "Crea'n un a l'inventari de documents.",
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
   'banners.variant.action.open-release': 'Obre el llançament',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
@@ -296,7 +296,8 @@ export default removeUndefinedLocaleResources({
    * inventory is open for the variant: the banner drops its own Create action and points to the
    * form instead
    */
-  'banners.variant.finish-in-document-inventory': "Acaba de crear-la a l'inventari de documents.",
+  'banners.variant.finish-in-document-inventory':
+    "Finalitza'n la creació a l'inventari de documents.",
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
   'banners.variant.lead.variant': 'variant',
   /**
