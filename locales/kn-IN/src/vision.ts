@@ -913,7 +913,7 @@ export default removeUndefinedLocaleResources({
   /** Button in the API CDN notice switching the tab to the published perspective */
   'vision.options.use-cdn.use-published': 'published perspective ಬಳಸಿ',
   /** Label of the variant field */
-  'vision.options.variant-label': 'ಪ್ರಕಾರ',
+  'vision.options.variant-label': 'ವೇರಿಯಂಟ್',
   /** Under the variant menu's Auto option; the name is the navbar's variant */
   'vision.options.variant.auto.subtitle': 'studio ಅನ್ನು ಅನುಸರಿಸುತ್ತದೆ: {{name}}',
   /** Under the variant menu's Auto option while the navbar has no variant selected */
@@ -921,7 +921,7 @@ export default removeUndefinedLocaleResources({
   /** Variant option sending no variant */
   'vision.options.variant.none': 'ಯಾವುದೂ ಇಲ್ಲ',
   /** Under the variant menu's None option */
-  'vision.options.variant.none.subtitle': 'ಪ್ರಕಾರವಿಲ್ಲದ ಪ್ರಶ್ನೆಗಳು',
+  'vision.options.variant.none.subtitle': 'ವೇರಿಯಂಟ್ ಇಲ್ಲದ ಪ್ರಶ್ನೆಗಳು',
   /**
    * Accessible name of the chip in the request column's action bar while the tab queries another
    * dataset than the workspace; the chip shows a database icon and the dataset name
@@ -939,10 +939,10 @@ export default removeUndefinedLocaleResources({
   'vision.overrides.perspective.tooltip':
     'Perspective {{perspective}} ಜಾಗತಿಕ perspective {{globalPerspective}} ಗಿಂತ ಭಿನ್ನವಾಗಿದೆ. Options ನಲ್ಲಿ ಬದಲಾಯಿಸಲು ಆಯ್ಕೆಮಾಡಿ.',
   /** Chip in the request column's action bar while the tab sends no variant but the navbar has one */
-  'vision.overrides.variant.button': 'ಪ್ರಕಾರವಿಲ್ಲ',
+  'vision.overrides.variant.button': 'ವೇರಿಯಂಟ್ ಇಲ್ಲ',
   /** Tooltip of the variant override chip */
   'vision.overrides.variant.tooltip':
-    'ಪ್ರಶ್ನೆಗಳು ಯಾವುದೇ ಪ್ರಕಾರವನ್ನು ಕಳುಹಿಸುವುದಿಲ್ಲ, ಇದು ಜಾಗತಿಕ ಪ್ರಕಾರ {{variant}} ಗಿಂತ ಭಿನ್ನವಾಗಿದೆ. Options ನಲ್ಲಿ ಬದಲಾಯಿಸಲು ಆಯ್ಕೆಮಾಡಿ.',
+    'ಪ್ರಶ್ನೆಗಳು ಯಾವುದೇ ವೇರಿಯಂಟ್ ಅನ್ನು ಕಳುಹಿಸುವುದಿಲ್ಲ, ಇದು ಜಾಗತಿಕ ವೇರಿಯಂಟ್ {{variant}} ಗಿಂತ ಭಿನ್ನವಾಗಿದೆ. Options ನಲ್ಲಿ ಬದಲಾಯಿಸಲು ಆಯ್ಕೆಮಾಡಿ.',
   /** Accessible label for collapsing a bottom panel */
   'vision.panel.collapse': 'ಪ್ಯಾನೆಲ್ ಕುಗ್ಗಿಸಿ',
   /** Label of the Delta tab in the response panel, which tests the query in delta mode */
@@ -1201,7 +1201,7 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.fit.progress': 'ಪಟ್ಟಿಗಾಗಿ ಕ್ವೆರಿಯನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ…',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
-    'ಈ ಫಲಿತಾಂಶ ಅರೆ ಅಲ್ಲ, ಆದ್ದರಿಂದ Documents ಇದನ್ನು ಪಟ್ಟಿ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. _id ಅಗತ್ಯವಿದೆ. _type, title, subtitle ಮತ್ತು media ಐಚ್ಛಿಕ. ನಿರೀಕ್ಷಿತ ರೂಪ:',
+    'ಈ ಫಲಿತಾಂಶ ಅರೇ ಅಲ್ಲ, ಆದ್ದರಿಂದ Documents ಇದನ್ನು ಪಟ್ಟಿ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. _id ಅಗತ್ಯವಿದೆ. _type, title, subtitle ಮತ್ತು media ಐಚ್ಛಿಕ. ನಿರೀಕ್ಷಿತ ರೂಪ:',
   /** Button on a row of the document list opening the document in a new browser tab */
   'vision.result.documents.open-new-tab': 'ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
@@ -1400,7 +1400,7 @@ export default removeUndefinedLocaleResources({
   /** Shortcut description: copy the query, or the params while they have focus */
   'vision.shortcuts.copy-query': 'ಪ್ರಶ್ನೆಯನ್ನು ನಕಲಿಸಿ, ಅಥವಾ ಫೋಕಸ್ ಇದ್ದಾಗ ಪ್ಯಾರಾಮ್‌ಗಳನ್ನು ನಕಲಿಸಿ',
   /** Shortcut that turns the selected projection, or the one around the cursor, into a custom function */
-  'vision.shortcuts.extract-function': 'କರ್ಸರ್‌ನಲ್ಲಿರುವ ಪ್ರೊಜೆಕ್ಷನ್ ಅನ್ನು ಫಂಕ್ಷನ್‌ಗೆ ಹೊರತೆಗೆಯಿರಿ',
+  'vision.shortcuts.extract-function': 'ಕರ್ಸರ್‌ನಲ್ಲಿರುವ ಪ್ರೊಜೆಕ್ಷನ್ ಅನ್ನು ಫಂಕ್ಷನ್‌ಗೆ ಹೊರತೆಗೆಯಿರಿ',
   /** Shortcut description: run the query */
   'vision.shortcuts.fetch': 'ಕ್ವೆರಿಯನ್ನು ಪಡೆಯಿರಿ',
   /**
