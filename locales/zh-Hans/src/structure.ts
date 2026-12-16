@@ -288,7 +288,7 @@ export default removeUndefinedLocaleResources({
     '此文档在 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> 中尚无 <VariantBadge>{{variantTitle}}</VariantBadge> 的版本。请创建一个以开始编辑。',
   /** The variant banner in an ASAP release */
   'banners.variant.not-in-variant-release-asap':
-    '此文档在 ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> 中尚无 <VariantBadge>{{variantTitle}}</VariantBadge> 的版本。请创建一个以开始编辑。',
+    '此文档在尽快 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> 中尚无 <VariantBadge>{{variantTitle}}</VariantBadge> 的版本。请创建一个以开始编辑。',
   /** The variant banner in an undecided release */
   'banners.variant.not-in-variant-release-undecided':
     '此文档在未确定的 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> 中尚无 <VariantBadge>{{variantTitle}}</VariantBadge> 的版本。请创建一个以开始编辑。',
@@ -504,7 +504,7 @@ export default removeUndefinedLocaleResources({
   'doc-title.unknown-schema-type.text': '未知的模式类型：{{schemaType}}',
 
   /** Accessibility label for the close button of the "Inspect" inspector */
-  'document-inspector.close-button.aria-label': '关闭检查器',
+  'document-inspector.close-button.aria-label': '关闭检查',
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': '关闭',
   /** Accessibility label and tooltip of the button on the top line of the "Inspect" inspector, which copies the whole document */
