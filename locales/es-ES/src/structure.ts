@@ -185,9 +185,10 @@ export default removeUndefinedLocaleResources({
   'banners.published-release.description':
     'Estás viendo un documento de solo lectura que fue publicado como parte de <VersionBadge>{{title}}</VersionBadge>. No se puede editar',
   /** Action that switches from the published perspective to drafts */
-  'banners.published.see-draft.action': undefined, // 'View draft'
+  'banners.published.see-draft.action': 'Ver borrador',
   /** Banner shown for non-live-edit documents with a published sibling in the published perspective */
-  'banners.published.see-draft.text': undefined, // 'This is a published document. Switch to drafts to edit it.'
+  'banners.published.see-draft.text':
+    'Este es un documento publicado. Cambia a borradores para editarlo.',
   /** The text for the reload button */
   'banners.reference-changed-banner.reason-changed.reload-button.text': 'Refrescar referencia',
   /** The text for the reference change banner if the reason is that the reference has been changed */
@@ -210,12 +211,12 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': 'Error al agregar documento al lanzamiento',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': undefined, // 'bundle'
+  'banners.release.lead.bundle': 'paquete',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': undefined, // 'release'
+  'banners.release.lead.release': 'versión',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'El documento solo existe en el',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -240,9 +241,11 @@ export default removeUndefinedLocaleResources({
   'banners.release.not-in-release':
     'No está en el lanzamiento <VersionBadge>{{title}}</VersionBadge>.',
   /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
-  'banners.release.not-in-release-scheduled': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge>.'
+  'banners.release.not-in-release-scheduled':
+    'Este documento no está en <VersionBadge>{{title}}</VersionBadge>.',
   /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
-  'banners.release.not-in-release-yet': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge> yet.'
+  'banners.release.not-in-release-yet':
+    'Este documento aún no está en <VersionBadge>{{title}}</VersionBadge>.',
   /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
   'banners.release.waiting.description':
     'Por favor, espere mientras el documento se agrega al lanzamiento. No debería tardar más de unos segundos.',
@@ -263,16 +266,16 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Crear variante',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': undefined, // 'Back to Default'
+  'banners.variant.action.back-to-default': 'Volver al contenido predeterminado',
   /**
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
    */
-  'banners.variant.action.create-in-document-inventory': undefined, // 'Create it in the document inventory.'
+  'banners.variant.action.create-in-document-inventory': 'Créala en el inventario de documentos.',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': undefined, // 'Open release'
+  'banners.variant.action.open-release': 'Abrir versión',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
-  'banners.variant.action.switch-to-drafts': undefined, // 'Switch to Drafts'
+  'banners.variant.action.switch-to-drafts': 'Cambiar a borradores',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
    * @deprecated no longer in use
@@ -280,7 +283,7 @@ export default removeUndefinedLocaleResources({
   'banners.variant.definition-not-found':
     'La variante seleccionada <VariantName>{{name}}</VariantName> no se pudo encontrar.',
   /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
-  'banners.variant.definition-not-found-unknown': undefined, // 'The selected variant no longer exists.'
+  'banners.variant.definition-not-found-unknown': 'La variante seleccionada ya no existe.',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description':
     'Ocurrió un error al añadir el documento a la variante: {{message}}',
@@ -291,9 +294,10 @@ export default removeUndefinedLocaleResources({
    * inventory is open for the variant: the banner drops its own Create action and points to the
    * form instead
    */
-  'banners.variant.finish-in-document-inventory': undefined, // 'Finish creating it in the document inventory.'
+  'banners.variant.finish-in-document-inventory':
+    'Termina de crearla en el inventario de documentos.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
-  'banners.variant.lead.variant': undefined, // 'variant'
+  'banners.variant.lead.variant': 'variante',
   /**
    * The text for the banner that appears when a document is not in the selected variant
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
@@ -305,34 +309,47 @@ export default removeUndefinedLocaleResources({
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
    */
-  'banners.variant.not-in-variant-drafts': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-drafts':
+    'Este documento aún no tiene un borrador para <VariantBadge>{{variantTitle}}</VariantBadge>. Crea uno para empezar a editar.',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
-  'banners.variant.not-in-variant-locked-release': undefined, // 'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.'
+  'banners.variant.not-in-variant-locked-release':
+    '<ReleaseBadge>{{releaseTitle}}</ReleaseBadge> programada está bloqueada. Cancela su programación para añadir una versión para <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
-  'banners.variant.not-in-variant-published': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-published':
+    'Este documento aún no tiene una versión publicada para <VariantBadge>{{variantTitle}}</VariantBadge>. Crea una para empezar a editar.',
   /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
-  'banners.variant.not-in-variant-published-create-in-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.'
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    'Este documento aún no tiene una versión publicada para <VariantBadge>{{variantTitle}}</VariantBadge>. Crea una en <DraftsBadge>{{draftsTitle}}</DraftsBadge> para empezar a editar.',
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
-  'banners.variant.not-in-variant-published-switch-to-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.'
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    'Este documento aún no tiene una versión publicada para <VariantBadge>{{variantTitle}}</VariantBadge>. Su borrador está en <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
   /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
-  'banners.variant.not-in-variant-release': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release':
+    'Este documento aún no tiene una versión para <VariantBadge>{{variantTitle}}</VariantBadge> en <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Crea una para empezar a editar.',
   /** The variant banner in an ASAP release */
-  'banners.variant.not-in-variant-release-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-asap':
+    'Este documento aún no tiene una versión para <VariantBadge>{{variantTitle}}</VariantBadge> en <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ASAP. Crea una para empezar a editar.',
   /** The variant banner in an undecided release */
-  'banners.variant.not-in-variant-release-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-undecided':
+    'Este documento aún no tiene una versión para <VariantBadge>{{variantTitle}}</VariantBadge> en <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> sin decidir. Crea una para empezar a editar.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
    */
-  'banners.variant.statement.no-draft': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-draft':
+    'Este documento aún no tiene un borrador para <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner's sentence in Published without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-published-version': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-published-version':
+    'Este documento aún no tiene una versión publicada para <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner's sentence in an open release without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-release-version': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version':
+    'Este documento aún no tiene una versión para <VariantBadge>{{variantTitle}}</VariantBadge> en <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner's sentence in an ASAP release without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-release-version-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-asap':
+    'Este documento aún no tiene una versión para <VariantBadge>{{variantTitle}}</VariantBadge> en <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ASAP.',
   /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-release-version-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-undecided':
+    'Este documento aún no tiene una versión para <VariantBadge>{{variantTitle}}</VariantBadge> en el <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> sin decidir.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'Por favor, espere mientras el documento se añade a la variante. No debería tardar más de unos pocos segundos.',
@@ -418,24 +435,24 @@ export default removeUndefinedLocaleResources({
   'compare-version.error.loadVersions.title': 'Error al cargar las versiones',
 
   /** The title used when comparing versions of a document, with Content Variants on */
-  'compare-versions.comparison-view.title': undefined, // 'Comparison view'
+  'compare-versions.comparison-view.title': 'Vista de comparación',
   /** The next side of Compare versions before a version is picked to compare with */
-  'compare-versions.empty.description': undefined, // 'Pick a version above to compare with'
+  'compare-versions.empty.description': 'Elige una versión arriba para comparar',
   /** The text for the tooltip when the "Compare versions" action for a document is disabled */
   'compare-versions.menu-item.disabled-reason':
     'No hay otras versiones de este documento para comparar.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': 'Comparar versiones',
   /** A side of Compare versions whose version no longer exists */
-  'compare-versions.missing-version': undefined, // 'This version no longer exists. Pick another one above.'
+  'compare-versions.missing-version': 'Esta versión ya no existe. Elige otra arriba.',
   /** A side's picker in Compare versions when the URL names a version that does not exist */
-  'compare-versions.picker.missing': undefined, // 'Missing version'
+  'compare-versions.picker.missing': 'Versión no encontrada',
   /** The next side's picker in Compare versions before a version is picked */
-  'compare-versions.picker.placeholder': undefined, // 'Pick a version'
+  'compare-versions.picker.placeholder': 'Elige una versión',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
-  'compare-versions.side.compared': undefined, // 'Comparing with'
+  'compare-versions.side.compared': 'Comparando con',
   /** The label before the left side's picker in Compare versions: the version the other side is compared against */
-  'compare-versions.side.reference': undefined, // 'Reference'
+  'compare-versions.side.reference': 'Referencia',
   /** The string used to label draft documents */
   'compare-versions.status.draft': 'Borrador',
   /** The string used to label published documents */
@@ -561,17 +578,17 @@ export default removeUndefinedLocaleResources({
   'doc-title.unknown-schema-type.text': 'Tipo de esquema desconocido: {{schemaType}}',
 
   /** Accessibility label for the close button of the "Inspect" inspector */
-  'document-inspector.close-button.aria-label': undefined, // 'Close inspector'
+  'document-inspector.close-button.aria-label': 'Cerrar inspector',
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': 'Cerrar',
   /** Accessibility label and tooltip of the button on the top line of the "Inspect" inspector, which copies the whole document */
-  'document-inspector.copy-document-button.label': undefined, // 'Copy document'
+  'document-inspector.copy-document-button.label': 'Copiar documento',
   /** Accessibility label and tooltip of the button of a line in the "Inspect" inspector, right after it copied the line's value */
-  'document-inspector.copy-value-button.copied': undefined, // 'Copied'
+  'document-inspector.copy-value-button.copied': 'Copiado',
   /** Accessibility label and tooltip of the button that copies the value of a line in the "Inspect" inspector */
-  'document-inspector.copy-value-button.label': undefined, // 'Copy value'
+  'document-inspector.copy-value-button.label': 'Copiar valor',
   /** Title of the toast shown when the "Inspect" inspector could not copy a line's value */
-  'document-inspector.copy-value-toast.title-failed': undefined, // 'Failed to copy value'
+  'document-inspector.copy-value-toast.title-failed': 'No se pudo copiar el valor',
   /**
    * The title shown in the dialog header, when inspecting a valid document
    * @deprecated no longer in use
@@ -600,68 +617,70 @@ export default removeUndefinedLocaleResources({
   'document-inspector.view-mode.raw-json': 'JSON sin formato',
 
   /** Placeholder of the filter input in the variants and releases menus of the document header */
-  'document-panel-navigation.filter-placeholder': undefined, // 'Find'
+  'document-panel-navigation.filter-placeholder': 'Buscar',
   /** Label of the releases menu trigger in the document header when no release is selected */
-  'document-panel-navigation.releases.button.text': undefined, // 'Releases'
+  'document-panel-navigation.releases.button.text': 'Releases',
   /** Placeholder of the search field in the releases menu of the document header */
-  'document-panel-navigation.releases.filter-placeholder': undefined, // 'Search releases…'
+  'document-panel-navigation.releases.filter-placeholder': 'Buscar releases…',
   /** A scheduled release in the releases menu of the document header: its title and publish date */
-  'document-panel-navigation.releases.item.title-with-date': undefined, // '{{title}} · {{date}}'
+  'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
   /** Section header listing the releases the document can be added to, when it is in none yet */
-  'document-panel-navigation.releases.section.add-to': undefined, // 'Add this document to'
+  'document-panel-navigation.releases.section.add-to': 'Añadir este documento a',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
-  'document-panel-navigation.releases.section.add-to-more': undefined, // 'Add to more releases'
+  'document-panel-navigation.releases.section.add-to-more': 'Añadir a más releases',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_one': undefined, // 'In {{count}} release'
+  'document-panel-navigation.releases.section.in-releases_one': 'En {{count}} release',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_other': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_other': 'En {{count}} releases',
   /**
    * Tooltip on the "In 0 releases" section header of the releases menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.no-releases-tooltip': undefined, // 'This document isn\'t in any release yet. Pick one below to add it.'
+  'document-panel-navigation.releases.section.no-releases-tooltip':
+    'Este documento aún no está en ningún release. Elige uno abajo para añadirlo.',
   /**
    * Section header listing the releases the document has no version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.other': undefined, // 'Other releases'
+  'document-panel-navigation.releases.section.other': 'Otros releases',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
-  'document-panel-navigation.scheduled-drafts.button.text': undefined, // 'Scheduled drafts'
+  'document-panel-navigation.scheduled-drafts.button.text': 'Borradores programados',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
-  'document-panel-navigation.scheduled-drafts.filter-placeholder': undefined, // 'Search scheduled drafts…'
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Buscar borradores programados…',
   /** Section header listing the dates the scheduled drafts of the document go out */
-  'document-panel-navigation.scheduled-drafts.section.scheduled-for': undefined, // 'Scheduled for'
+  'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Programado para',
   /** Label of the variants menu trigger in the document header when no variant is selected */
-  'document-panel-navigation.variants.button.text': undefined, // 'Variants'
+  'document-panel-navigation.variants.button.text': 'Variantes',
   /** Placeholder of the search field in the variants menu of the document header */
-  'document-panel-navigation.variants.filter-placeholder': undefined, // 'Search variant definitions…'
+  'document-panel-navigation.variants.filter-placeholder': 'Buscar definiciones de variantes…',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_one': undefined, // 'Has {{count}} variant'
+  'document-panel-navigation.variants.section.has-variants_one': 'Tiene {{count}} variante',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_other': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_other': 'Tiene {{count}} variantes',
   /**
    * Tooltip on the "Has no variants" section header of the variants menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.no-variants-tooltip': undefined, // 'This document doesn\'t have any variants yet. Pick one below to create a variant'
+  'document-panel-navigation.variants.section.no-variants-tooltip':
+    'Este documento aún no tiene variantes. Elige una a continuación para crear una variante',
   /** Section header listing the variants the document has no version in */
-  'document-panel-navigation.variants.section.other': undefined, // 'Other variants'
+  'document-panel-navigation.variants.section.other': 'Otras variantes',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_one': undefined, // '{{count}} version: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_one': '{{count}} versión: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_other': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_other': '{{count}} versiones: {{bundles}}',
 
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'Este formulario está oculto',
@@ -695,9 +714,9 @@ export default removeUndefinedLocaleResources({
   /** The description for the document unfavorite action */
   'document.favorites.remove-from-favorites': 'Eliminar de favoritos',
   /** Details about a singleton document */
-  'document.singleton.details': undefined, // 'This is a singleton document with id "{{documentGroupId}}"'
+  'document.singleton.details': 'Este es un documento singleton con id "{{documentGroupId}}"',
   /** The label describing singleton documents */
-  'document.singleton.label': undefined, // 'Singleton'
+  'document.singleton.label': 'Singleton',
 
   /** The description for the events inspector when we can't load the document so we default to compare with published */
   'events.compare-with-published.description':
@@ -914,7 +933,7 @@ export default removeUndefinedLocaleResources({
   /** Default message shown while resolving the structure definition for an asynchronous node */
   'panes.resolving.default-message': 'Cargando…',
   /** Message shown in place of the structure while a document opened from a link is being found in it */
-  'panes.resolving.finding-document-message': undefined, // 'Finding the document in the structure…'
+  'panes.resolving.finding-document-message': 'Buscando el documento en la estructura…',
   /** Message shown while resolving the structure definition for an asynchronous node and it is taking a while (more than 5s) */
   'panes.resolving.slow-resolve-message': 'Todavía cargando…',
   /** The text to display when type is missing */
