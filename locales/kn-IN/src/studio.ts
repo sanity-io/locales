@@ -568,7 +568,7 @@ export default removeUndefinedLocaleResources({
   /** The label for the input that filters the variants in the document group inventory */
   'document-group-inventory.filter-string.label': '{{subject}} ಫಿಲ್ಟರ್ ಮಾಡಿ',
   /** The title of the document group inventory panel, in its header */
-  'document-group-inventory.panel-title': 'ಡಾಕ್ಯುಮೆಂಟ್ ಪಟ್ಟಿ',
+  'document-group-inventory.panel-title': 'ಡಾಕ್ಯುಮೆಂಟ್ ಇನ್ವೆಂಟರಿ',
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -633,7 +633,8 @@ export default removeUndefinedLocaleResources({
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
   'document-group.create-variant.form.target-info-published': 'ಪ್ರಕಟಿತ, ಅಥವಾ ಈ ಆವೃತ್ತಿ ಸೇರುವ ರಿಲೀಸ್',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
-  'document-group.create-variant.form.target-info-published-no-releases': 'ಈ ಆವೃತ್ತಿಯನ್ನು ಪ್ರಕಟಿಸಲಾಗಿದೆ',
+  'document-group.create-variant.form.target-info-published-no-releases':
+    'ಈ ಆವೃತ್ತಿಯನ್ನು ಪ್ರಕಟಿಸಲಾಗುತ್ತದೆ',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
   'document-group.create-variant.form.target-label': 'ಇದಕ್ಕೆ ಸೇರಿಸಿ',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
