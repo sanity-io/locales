@@ -46,11 +46,11 @@ export default removeUndefinedLocaleResources({
   'number.non-integer': 'Måste vara ett heltal',
 
   /** Asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted': 'Filtypen "{{mimeType}}" accepteras inte',
+  'object.asset-not-accepted': 'Filtypen "{{mimeType}}" stöds ej',
   /** File asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_file': 'Filtypen "{{mimeType}}" accepteras inte',
+  'object.asset-not-accepted_file': 'Filtypen "{{mimeType}}" stöds ej',
   /** Image asset's file type does not match the `accept` option of its field */
-  'object.asset-not-accepted_image': 'Bildtypen "{{mimeType}}" accepteras inte',
+  'object.asset-not-accepted_image': 'Bildtypen "{{mimeType}}" stöds ej',
   /** Object is missing a reference to an asset document in its `asset` field */
   'object.asset-required': 'Tillgång krävs',
   /** Object is missing a reference to a file asset document in its `asset` field */

@@ -66,9 +66,9 @@ export default removeUndefinedLocaleResources({
   /** The text shown on the button for dismissing the error overlay after a timeout */
   'preview-frame.continue-button.text': 'Fortsätt ändå',
   /** The `aria-label` for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.aria-label': 'Visa/dölj dokumentpanelen',
+  'preview-frame.document-panel.toggle-button.aria-label': 'Växla dokumentpanel',
   /** The tooltip text for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.tooltip': 'Visa/dölj dokumentpanelen',
+  'preview-frame.document-panel.toggle-button.tooltip': 'Växla dokumentpanel',
   /** The label for the loader's connection status */
   'preview-frame.loader.connection-status.label': 'Loader-anslutningsstatus',
   /** The text shown on the button that dismisses the missing permissions card and shows the preview without draft content */

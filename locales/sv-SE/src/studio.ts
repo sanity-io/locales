@@ -530,7 +530,7 @@ export default removeUndefinedLocaleResources({
   /** Button that copies the command that registers a self-hosted studio */
   'deploy-studio-command.copy': 'Kopiera kommando',
   /** Toast shown when the command that registers a self-hosted studio fails to copy */
-  'deploy-studio-command.copy-failed': 'Kunde inte kopiera kommandot',
+  'deploy-studio-command.copy-failed': 'Kommandot kunde inte kopieras',
   /** Description of the toast shown when the command that registers a self-hosted studio fails to copy */
   'deploy-studio-command.copy-failed.description': 'Markera kommandot och kopiera det själv.',
 
@@ -629,7 +629,7 @@ export default removeUndefinedLocaleResources({
   /** The second line of the Published row in the variant creation form's "Add to" picker (a workspace with drafts off) when the picked variant is already published, so Published cannot be picked */
   'document-group.create-variant.form.published-taken': 'Redan publicerad',
   /** The hint of the variant creation form's picker for the draft or release, shown while nothing is picked */
-  'document-group.create-variant.form.target-hint': 'Välj vart den ska ta vägen',
+  'document-group.create-variant.form.target-hint': 'Välj vart den ska',
   /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */
   'document-group.create-variant.form.target-info':
     'Utkastet eller releasen som den här versionen ansluter sig till',
@@ -637,10 +637,10 @@ export default removeUndefinedLocaleResources({
   'document-group.create-variant.form.target-info-label': 'Om Lägg till i',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
   'document-group.create-variant.form.target-info-no-releases':
-    'Utkastet som den här versionen ansluter till',
+    'Utkastet som den här versionen går med i',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
   'document-group.create-variant.form.target-info-published':
-    'Publicerad, eller releasen som den här versionen ansluter till',
+    'Publicerad, eller releasen som den här versionen går med i',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
   'document-group.create-variant.form.target-info-published-no-releases':
     'Den här versionen är publicerad',
@@ -745,7 +745,7 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.audience.detail.unpublished-edits': 'opublicerade ändringar',
   /** An audience row in the versions flyout, lead: the audience was never published and goes live for the first time when a scheduled release publishes. `date` is the release's publish time */
   'document-group.flyout.audience.lead.first-publish-scheduled':
-    'Första publiceringen schemalagd {{date}}',
+    'Första publicering schemalagd {{date}}',
   /** An audience row in the versions flyout, lead: nothing is live for this audience yet */
   'document-group.flyout.audience.lead.not-published-yet': 'Inte publicerad än',
   /** An audience row in the versions flyout, lead: published, nothing pending. `date` is a relative time ("3 wk ago") */
@@ -782,9 +782,9 @@ export default removeUndefinedLocaleResources({
   'document-group.release.unschedule.confirm': 'Avschemalägg release',
   /** The text of that dialog: unscheduling acts on every document in the release */
   'document-group.release.unschedule.description':
-    'Alla dokument i den här releasen avschemaläggs, inte bara det här. Du kan schemalägga releasen igen från Releases.',
+    'Alla dokument i den här releasen slutar vara schemalagda, inte bara det här. Du kan schemalägga releasen igen från Releases.',
   /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
-  'document-group.release.unschedule.error': 'Kunde inte avschemalägga {{title}}',
+  'document-group.release.unschedule.error': 'Det gick inte att avschemalägga {{title}}',
   /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
   'document-group.release.unschedule.title': 'Avschemalägga {{title}}?',
   /** The tooltip of that action */
@@ -796,9 +796,10 @@ export default removeUndefinedLocaleResources({
   'document-group.scheduled-draft.pause.confirm': 'Pausa schemaläggning',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
   'document-group.scheduled-draft.pause.description':
-    'Det här dokumentet avschemaläggs. Dess publiceringsdatum behålls, så du kan schemalägga det igen från Schemalagda utkast.',
+    'Det här dokumentet slutar vara schemalagt. Publiceringsdatumet behålls, så du kan schemalägga det igen från Schemalagda utkast.',
   /** The toast when pausing a scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.pause.error': 'Kunde inte pausa den schemalagda publiceringen',
+  'document-group.scheduled-draft.pause.error':
+    'Det gick inte att pausa den schemalagda publiceringen',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
   'document-group.scheduled-draft.pause.title': 'Pausa den schemalagda publiceringen?',
   /** The tooltip of that action */
@@ -807,7 +808,7 @@ export default removeUndefinedLocaleResources({
   /** The action in the header of a paused scheduled draft's set in the inventory: opens the schedule dialog to schedule it again */
   'document-group.scheduled-draft.schedule.action': 'Schemalägg',
   /** The toast when scheduling a paused scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.schedule.error': 'Kunde inte schemalägga publiceringen',
+  'document-group.scheduled-draft.schedule.error': 'Det gick inte att schemalägga publiceringen',
   /** The tooltip of that action */
   'document-group.scheduled-draft.schedule.tooltip':
     'Schemalägg det här dokumentet för publicering igen',
@@ -865,7 +866,7 @@ export default removeUndefinedLocaleResources({
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'Levereras',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
-  'document-group.version.served-instead': 'Levereras istället',
+  'document-group.version.served-instead': 'Levereras i stället',
   /** The tooltip for the badges that indicate which version in the document group is served for the selected perspective and variant */
   'document-group.version.served.tooltip':
     'En besökare som matchar den valda perspective ser den här versionen.',
@@ -889,7 +890,7 @@ export default removeUndefinedLocaleResources({
   /** Label to show in the document footer indicating that the revision was not found */
   'document-status.revision-not-found': 'Revisionen hittades inte',
   /** Accessible label of the outline diamond on a document list row: the document has no version for the selected variant, so its status marks describe the Default version. `variant` is the variant's title */
-  'document-status.variant-mark.no-version': 'Ingen {{variant}}-version, visar Default',
+  'document-status.variant-mark.no-version': 'Ingen {{variant}}-version, visar Standard',
   /** Accessible label of the filled diamond on a document list row: the status marks describe the document's version for the selected variant. `variant` is the variant's title */
   'document-status.variant-mark.version': '{{variant}}-version',
 
@@ -1019,7 +1020,7 @@ export default removeUndefinedLocaleResources({
   'help-resources.register-studio-dialog.description':
     'Kör det här kommandot från studions projektmapp. Det registrerar studion i ditt projekt, lägger till den i Dashboard och distribuerar dess schema.',
   /** Link to the docs from the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.learn-more': 'Läs mer om att registrera studior',
+  'help-resources.register-studio-dialog.learn-more': 'Läs om hur man registrerar studior',
   /** Title of the dialog that "Register studio" opens */
   'help-resources.register-studio-dialog.title': 'Registrera den här studion',
   /** Name of the sanity studio */
@@ -1840,11 +1841,11 @@ export default removeUndefinedLocaleResources({
   'presence.tooltip-content': 'Vem är här',
   /** Tooltip text for document previews when one user is editing the document in a release */
   'presence.tooltip.one':
-    '{{displayName}} redigerar just nu det här dokumentet i releasen "{{releaseTitle}}"',
+    '{{displayName}} redigerar det här dokumentet i releasen "{{releaseTitle}}" just nu',
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release': '{{displayName}} redigerar det här dokumentet just nu',
   /** Release title used in the document preview presence tooltip when the release has no title */
-  'presence.tooltip.untitled-release': 'Utan titel',
+  'presence.tooltip.untitled-release': 'Namnlös',
 
   /** Fallback title shown when a preview does not provide a title */
   'preview.default.title-fallback': 'Namnlös',

@@ -218,7 +218,7 @@ export default removeUndefinedLocaleResources({
   'discard-version-dialog.title-release': 'Ta bort från release',
 
   /** Preview title for a scheduled draft whose document could not be loaded */
-  'document-preview.error': 'Dokumentet kunde inte läsas in',
+  'document-preview.error': 'Dokumentet kunde inte laddas',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
   'document-preview.history-unavailable':
     'Historiken för det här dokumentet är inte längre tillgänglig på grund av lagringspolicyn. Det publicerade dokumentet påverkas inte',
@@ -390,20 +390,20 @@ export default removeUndefinedLocaleResources({
     'Detta kommer att återställa {{releaseDocumentsLength}} dokumentversioner.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_one':
-    'Det tidigare tillståndet för {{count}} dokument finns inte längre kvar i dokumenthistoriken, så releasen kan inte återställas.',
+    'Det tidigare tillståndet för {{count}} dokument finns inte längre i dokumenthistoriken, så releasen kan inte återställas.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_other':
-    'Det tidigare tillståndet för {{count}} dokument finns inte längre kvar i dokumenthistoriken, så releasen kan inte återställas.',
+    'Det tidigare tillståndet för {{count}} dokument finns inte längre i dokumenthistoriken, så releasen kan inte återställas.',
   /** Shown in the revert dialog while the previous state of each document is being looked up */
   'revert-dialog.confirm-revert.resolving': 'Kontrollerar dokumenthistorik…',
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'Återställ releasen omedelbart',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
   'revert-dialog.confirm-revert.summary-restore_one':
-    '{{count}} dokument kommer att återställas till sin senaste publicerade revision från före den här releasen.',
+    '{{count}} dokument kommer att återställas till sin senast publicerade revision från före den här releasen.',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
   'revert-dialog.confirm-revert.summary-restore_other':
-    '{{count}} dokument kommer att återställas till sina senaste publicerade revisioner från före den här releasen.',
+    '{{count}} dokument kommer att återställas till sina senast publicerade revisioner från före den här releasen.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
   'revert-dialog.confirm-revert.summary-unpublish_one':
     '{{count}} dokument kommer att avpubliceras eftersom det inte var publicerat före den här releasen.',
