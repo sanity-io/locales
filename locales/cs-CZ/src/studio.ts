@@ -753,7 +753,7 @@ export default removeUndefinedLocaleResources({
   /** An audience row in the versions flyout, lead: what is published changes when a scheduled release publishes. `date` is the release's publish time */
   'document-group.flyout.audience.lead.update-scheduled': 'Aktualizace naplánována {{date}}',
   /** An audience row in the versions flyout, lead: a published audience has an update in a release with no publish time */
-  'document-group.flyout.audience.lead.update-waiting': 'Aktualizace čeká ve {{releaseTitle}}',
+  'document-group.flyout.audience.lead.update-waiting': 'Aktualizace čeká v {{releaseTitle}}',
   /** An audience row in the versions flyout, lead: a scheduled release with this audience in it has gone out. `date` is a relative time ("2 hr ago") */
   'document-group.flyout.audience.lead.updated': 'Aktualizováno {{date}}',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */

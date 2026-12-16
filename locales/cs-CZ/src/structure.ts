@@ -211,7 +211,7 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': 'Chyba při přidávání dokumentu do release',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': 'balíček',
+  'banners.release.lead.bundle': 'balíčku',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
@@ -295,7 +295,7 @@ export default removeUndefinedLocaleResources({
    */
   'banners.variant.finish-in-document-inventory': 'Dokončete její vytvoření v přehledu dokumentů.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
-  'banners.variant.lead.variant': 'varianta',
+  'banners.variant.lead.variant': 'variantu',
   /**
    * The text for the banner that appears when a document is not in the selected variant
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
