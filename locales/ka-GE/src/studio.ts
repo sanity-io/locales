@@ -639,7 +639,7 @@ export default removeUndefinedLocaleResources({
   'document-group.create-variant.form.target-info-label': '„დამატება“-ს შესახებ',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
   'document-group.create-variant.form.target-info-no-releases':
-    'ჩანაწერი, რომელსაც ეს ვერსია უერთდება',
+    'დრაფტი, რომელსაც ეს ვერსია უერთდება',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
   'document-group.create-variant.form.target-info-published':
     'გამოქვეყნებული ან რელიზი, რომელსაც ეს ვერსია უერთდება',
