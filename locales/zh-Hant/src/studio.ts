@@ -595,7 +595,8 @@ export default removeUndefinedLocaleResources({
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
   'document-group.create-variant.form.target-info-published': '已發布,或此版本所加入的發布版本',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
-  'document-group.create-variant.form.target-info-published-no-releases': '此版本已發布',
+  'document-group.create-variant.form.target-info-published-no-releases':
+    '此版本將發布至「已發布」',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
   'document-group.create-variant.form.target-label': '加入至',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
@@ -1929,7 +1930,7 @@ export default removeUndefinedLocaleResources({
   'release.toast.published-release.title': '「{{title}}」發布已發布',
   /** The toast title shown when a link selects a release in a studio with content releases off. `{{name}}` is the release id from the link */
   'release.toast.releases-off-perspective.title':
-    '此 Studio 已關閉發佈功能,因此此連結將在不含其發佈的情況下開啟',
+    '此 Studio 已關閉內容 release 功能,因此此連結將在不含其 release 的情況下開啟',
   /** Error toast for rescheduling a draft */
   'release.toast.reschedule-scheduled-draft.error':
     '無法重新排程草稿文件 <strong>{{title}}</strong>：{{error}}',
