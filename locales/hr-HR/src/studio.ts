@@ -32,7 +32,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Zastarjela verzija',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Ovaj Studio je prikvačen na zastarjelu verziju. Odaberite drugu verziju u Manage.',
+    'Ovaj Studio je prikvačen na zastarjelu verziju. Odaberite drugu verziju u opciji Upravljanje verzijom.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Ažurirajte paket sanity na noviju verziju i ponovno implementirajte Studio.',
