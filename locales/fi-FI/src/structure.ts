@@ -329,7 +329,7 @@ export default removeUndefinedLocaleResources({
     'Tällä dokumentilla ei ole vielä versiota kohteelle <VariantBadge>{{variantTitle}}</VariantBadge> ASAP-julkaisussa <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Luo versio aloittaaksesi muokkaamisen.',
   /** The variant banner in an undecided release */
   'banners.variant.not-in-variant-release-undecided':
-    'Tällä dokumentilla ei ole vielä versiota kohteelle <VariantBadge>{{variantTitle}}</VariantBadge> avoimessa julkaisussa <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Luo versio aloittaaksesi muokkaamisen.',
+    'Tällä dokumentilla ei ole vielä versiota kohteelle <VariantBadge>{{variantTitle}}</VariantBadge> päättämättömässä julkaisussa <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Luo versio aloittaaksesi muokkaamisen.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open

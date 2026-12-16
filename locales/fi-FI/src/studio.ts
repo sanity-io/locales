@@ -656,7 +656,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
   'document-group.create-variant.form.variant-info': 'Yleisö, jolle tämä versio on tarkoitettu',
   /** The accessible name of the info button after the "Variant" title in the variant creation form */
-  'document-group.create-variant.form.variant-info-label': 'Tietoja Variantista',
+  'document-group.create-variant.form.variant-info-label': 'Tietoja kohdasta Variantti',
   /**
    * Describes the variant creation form's picker for the draft or release to create the variant in
    * @deprecated no longer in use
@@ -865,9 +865,9 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': 'Muokkaa lomaketta luodaksesi tämän luonnoksen',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
-  'document-group.version.presence_one': '{{names}} on avannut tämän version',
+  'document-group.version.presence_one': '{{names}}: tämä versio on auki',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  'document-group.version.presence_other': '{{names}} ovat avanneet tämän version',
+  'document-group.version.presence_other': '{{names}} on tämä versio auki',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'Näytetään',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
