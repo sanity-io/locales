@@ -32,7 +32,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Verouderde versie',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Deze Studio is vastgezet op een verouderde versie. Kies een andere versie in Manage.',
+    'Deze Studio is vastgezet op een verouderde versie. Kies een andere versie via Beheer versie.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Werk het sanity-package bij naar een nieuwere versie en deploy de Studio opnieuw.',
@@ -645,7 +645,7 @@ export default removeUndefinedLocaleResources({
   'document-group.create-variant.form.target-info-label': 'Over Toevoegen aan',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
   'document-group.create-variant.form.target-info-no-releases':
-    'De draft waaraan deze versie wordt toegevoegd',
+    'Het concept waaraan deze versie wordt toegevoegd',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
   'document-group.create-variant.form.target-info-published':
     'Gepubliceerd, of de release waaraan deze versie wordt toegevoegd',
@@ -864,7 +864,8 @@ export default removeUndefinedLocaleResources({
    */
   'document-group.version.pending-draft': 'Nog niet aangemaakt',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
-  'document-group.version.pending-draft.tooltip': 'Bewerk het formulier om deze draft aan te maken',
+  'document-group.version.pending-draft.tooltip':
+    'Bewerk het formulier om dit concept aan te maken',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_one': '{{names}} heeft deze versie geopend',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
