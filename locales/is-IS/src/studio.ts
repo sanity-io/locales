@@ -796,7 +796,7 @@ export default removeUndefinedLocaleResources({
   'document-group.scheduled-draft.pause.confirm': 'Setja áætlun í bið',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
   'document-group.scheduled-draft.pause.description':
-    'Þetta skjal er ekki lengur á áætlun. Útgáfudagsetningin helst, svo þú getur áætlað það aftur undir Scheduled drafts.',
+    'Þetta skjal er ekki lengur á áætlun. Útgáfudagsetningin helst, svo þú getur áætlað það aftur undir Tímasett drög.',
   /** The toast when pausing a scheduled draft from the inventory fails */
   'document-group.scheduled-draft.pause.error': 'Tókst ekki að setja áætlaða útgáfu í bið',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
@@ -1080,7 +1080,7 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Fjarlægja',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_one': 'Sýna 1 atriði',
+  'inputs.array.action.show-all-items_one': 'Sýna {{count}} atriði',
   /** Label for expanding a collapsed array to show every item */
   'inputs.array.action.show-all-items_other': 'Sýna öll {{count}} atriðin',
   /** Label for collapsing an expanded array back to a limited number of items */
