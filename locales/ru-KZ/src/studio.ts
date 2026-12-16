@@ -584,7 +584,7 @@ export default removeUndefinedLocaleResources({
   /** The label for the input that filters the variants in the document group inventory */
   'document-group-inventory.filter-string.label': 'Фильтр {{subject}}',
   /** The title of the document group inventory panel, in its header */
-  'document-group-inventory.panel-title': 'Перечень документов',
+  'document-group-inventory.panel-title': 'Инвентарь документов',
   /** The document inventory title (singular) */
   'document-group-inventory.title': '{{count}} {{subject}}',
   /** The document inventory title (plural) */

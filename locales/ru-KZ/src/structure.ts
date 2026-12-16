@@ -268,16 +268,16 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Создать вариант',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': 'Вернуться к Default',
+  'banners.variant.action.back-to-default': 'Вернуться к варианту «По умолчанию»',
   /**
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
    */
-  'banners.variant.action.create-in-document-inventory': 'Создайте его в инвентаре документов.',
+  'banners.variant.action.create-in-document-inventory': 'Создайте в инвентаре документов.',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
   'banners.variant.action.open-release': 'Открыть релиз',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
-  'banners.variant.action.switch-to-drafts': 'Переключиться на Drafts',
+  'banners.variant.action.switch-to-drafts': 'Переключиться на черновики',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
    * @deprecated no longer in use

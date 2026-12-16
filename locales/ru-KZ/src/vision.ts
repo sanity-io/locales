@@ -1188,62 +1188,62 @@ export default removeUndefinedLocaleResources({
   'vision.response.url.sent-as-post':
     'Отправлено в теле POST-запроса: запрос и параметры слишком длинные для URL, поэтому @sanity/client отправил их в формате JSON. Если вставить этот URL в Vision, запрос всё равно загрузится.',
   /** Toast shown after the whole result was copied from the result tree or graph */
-  'vision.result.copied': 'Нәтиже буферге көшірілді',
+  'vision.result.copied': 'Результат скопирован в буфер обмена',
   /** Toast shown after a value in the result was copied, with its path such as [0].author.name */
-  'vision.result.copied-value': '{{path}} көшірілді',
+  'vision.result.copied-value': 'Скопировано: {{path}}',
   /**
    * Button in the result's action bar copying the result as JSON
    * @deprecated no longer in use
    */
-  'vision.result.copy': 'Нәтижені көшіру',
+  'vision.result.copy': 'Копировать результат',
   /** Button next to each property in the result tree, copying its value */
-  'vision.result.copy-value': 'Мәнді көшіру',
+  'vision.result.copy-value': 'Копировать значение',
   /** Toast confirming the document list copied a document's ID */
-  'vision.result.documents.copied-id': '{{id}} көшірілді',
+  'vision.result.documents.copied-id': 'Скопировано: {{id}}',
   /** Button on a row of the document list copying the document's ID */
-  'vision.result.documents.copy-id': 'ID көшіру',
+  'vision.result.documents.copy-id': 'Копировать ID',
   /** Empty state of a document list whose result lists no documents */
-  'vision.result.documents.empty': 'Нәтижеде құжаттар жоқ',
+  'vision.result.documents.empty': 'В результате нет документов',
   /** Button in the document list that has Agent Actions change the query for the list to show it */
-  'vision.result.documents.fit': 'Сұранысты AI көмегімен жаңарту',
+  'vision.result.documents.fit': 'Обновить запрос с помощью ИИ',
   /** Shown beside the button over a list whose rows lack attributes the list shows, which it names */
   'vision.result.documents.fit.description':
-    'Бұл жолдарда {{fields}} жоқ. Agent Actions оларды сұранысқа қосып, оның сүзгісі мен пікірлерін сақтай алады; әр әрекет бір AI кредитін жұмсайды.',
+    'В этих строках нет полей: {{fields}}. Agent Actions могут добавить их в запрос, сохранив его фильтр и комментарии; каждая попытка расходует один ИИ-кредит.',
   /** Shown under the expected shape when the result is not a document list */
   'vision.result.documents.fit.description-invalid':
-    'Agent Actions сұранысты құжаттар тізімін шығаратындай өзгерте алады, оның сүзгісі мен пікірлерін сақтайды; әр әрекет бір AI кредитін жұмсайды.',
+    'Agent Actions могут изменить запрос так, чтобы он выводил список документов, сохранив его фильтр и комментарии; каждая попытка расходует один ИИ-кредит.',
   /** Shown when the query could not be changed for the document list, above the reason */
-  'vision.result.documents.fit.failed': 'Сұранысты жаңарту мүмкін болмады',
+  'vision.result.documents.fit.failed': 'Не удалось обновить запрос',
   /** Shown while the first attempt at the query for the document list is written */
-  'vision.result.documents.fit.progress': 'Тізімге арналған сұраныс жаңартылуда…',
+  'vision.result.documents.fit.progress': 'Обновление запроса для списка…',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
-    'Бұл нәтиже массив емес, сондықтан Documents оны тізімдей алмайды. _id міндетті. _type, title, subtitle және media міндетті емес. Күтілетін пішін:',
+    'Этот результат не является массивом, поэтому Documents не может показать его списком. Поле _id обязательно. Поля _type, title, subtitle и media необязательны. Ожидаемая структура:',
   /** Button on a row of the document list opening the document in a new browser tab */
-  'vision.result.documents.open-new-tab': 'Жаңа қойындыда ашу',
+  'vision.result.documents.open-new-tab': 'Открыть в новой вкладке',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
-  'vision.result.edit-document': 'Құжатты өңдеу',
+  'vision.result.edit-document': 'Редактировать документ',
   /** Accessible name of the read-only editor showing the result as JSON */
-  'vision.result.editor': 'Нәтиже, JSON',
+  'vision.result.editor': 'Результат, JSON',
   /** Empty state of the result view */
-  'vision.result.empty': 'Нәтижесін осы жерде көру үшін сұранысты орындаңыз',
+  'vision.result.empty': 'Выполните запрос, чтобы увидеть здесь его результат',
   /** Menu item saving the result as a CSV file */
-  'vision.result.export-csv': 'CSV ретінде сақтау…',
+  'vision.result.export-csv': 'Сохранить как CSV…',
   /** Menu item saving the result as a JSON file */
-  'vision.result.export-json': 'JSON ретінде сақтау…',
+  'vision.result.export-json': 'Сохранить как JSON…',
   /** Menu item opening the TypeScript export dialog */
-  'vision.result.export-typescript': 'TypeScript экспорттау…',
+  'vision.result.export-typescript': 'Экспорт в TypeScript…',
   /** Menu item opening the Zod export dialog */
-  'vision.result.export-zod': 'Zod экспорттау…',
+  'vision.result.export-zod': 'Экспорт в Zod…',
   /** Button on a graph node hiding the objects and arrays it holds */
-  'vision.result.graph.collapse': 'Ішіндегісін жасыру',
+  'vision.result.graph.collapse': 'Скрыть содержимое',
   /** Button fitting the whole graph in view */
-  'vision.result.graph.fit': 'Көрініске сыйдыру',
+  'vision.result.graph.fit': 'Уместить в область просмотра',
   /** Accessible label of the graph, saying how to move around in it */
   'vision.result.graph.label':
-    'Нәтиже графигі: жылжыту үшін сүйреңіз, масштабтау үшін айналдырыңыз; фокуста тұрғанда көрсеткі пернелері жылжытады, + және - масштабтайды, 0 көрініске сыйдырады',
+    'Граф результата: перетаскивайте для перемещения, прокручивайте для масштабирования; в фокусе стрелки перемещают, + и - масштабируют, 0 умещает в область просмотра',
   /** Ends the note on a graph that leaves part of this result out */
-  'vision.result.graph.left-out-hint': 'Ағаш және JSON көріністерінде бәрі көрсетіледі.',
+  'vision.result.graph.left-out-hint': 'Представления «Дерево» и JSON показывают всё.',
   /** Note on a graph of a result with more objects and arrays than it draws */
   'vision.result.graph.node-limit': 'Отображаются только первые {{nodes}} объектов и массивов.',
   /**
