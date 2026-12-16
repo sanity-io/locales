@@ -211,7 +211,7 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': 'Error al agregar documento al lanzamiento',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': 'paquete',
+  'banners.release.lead.bundle': 'bundle',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
@@ -313,7 +313,7 @@ export default removeUndefinedLocaleResources({
     'Este documento aún no tiene un borrador para <VariantBadge>{{variantTitle}}</VariantBadge>. Crea uno para empezar a editar.',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
   'banners.variant.not-in-variant-locked-release':
-    '<ReleaseBadge>{{releaseTitle}}</ReleaseBadge> programada está bloqueada. Cancela su programación para añadir una versión para <VariantBadge>{{variantTitle}}</VariantBadge>.',
+    'La <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> programada está bloqueada. Cancela su programación para añadir una versión para <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
   'banners.variant.not-in-variant-published':
     'Este documento aún no tiene una versión publicada para <VariantBadge>{{variantTitle}}</VariantBadge>. Crea una para empezar a editar.',
