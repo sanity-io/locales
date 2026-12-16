@@ -871,7 +871,7 @@ export default removeUndefinedLocaleResources({
   'vision.options.include-source-map': 'İçerik kaynak haritasını dahil et',
   /** Description for the "Include content source map" switch, in its info tooltip */
   'vision.options.include-source-map.description':
-    'Yanıta, İçerik Kaynak Haritası sekmesinde gösterilen resultSourceMap öğesini ekler.',
+    'Yanıta, Content Source Map sekmesinde gösterilen resultSourceMap öğesini ekler.',
   /** Under the perspective menu's Auto option; the name is the navbar's perspective */
   'vision.options.perspective.auto.subtitle': "Studio'yu izler: {{name}}",
   /** Under the perspective menu's API default option while the API version does not parse */
@@ -922,7 +922,7 @@ export default removeUndefinedLocaleResources({
   'vision.options.use-cdn.blocked.title': "Sorgular CDN'e değil API'ye gidiyor",
   /** Description of the API CDN switch, in its info tooltip */
   'vision.options.use-cdn.description':
-    "Sorguyu, @sanity/client'taki useCdn: true gibi, published ve raw perspective'leriyle API CDN'e gönderir: taslaklar ve release'ler her zaman API'ye gider. Yanıtlar en fazla bir dakika önbelleğe alınır; Response paneli yanıtın önbellekten ne zaman geldiğini gösterir.",
+    "Sorguyu, @sanity/client'taki useCdn: true gibi, published ve raw perspective'leriyle API CDN'e gönderir: taslaklar ve release'ler her zaman API'ye gider. Yanıtlar en fazla bir dakika önbelleğe alınır; Yanıt paneli yanıtın önbellekten ne zaman geldiğini gösterir.",
   /** The short line under the API CDN switch; the rest is in its tooltip */
   'vision.options.use-cdn.summary': 'Önbelleğe alınmış yanıtlar, published ve raw için',
   /** Button in the API CDN notice switching the tab to the published perspective */
@@ -1411,7 +1411,7 @@ export default removeUndefinedLocaleResources({
   'vision.settings.title': 'Ayarlar',
   /** Empty state of the shared tabs panel */
   'vision.shared.empty':
-    "Henüz paylaşılan sekme yok. Birini bu dataset'i kullanan herkesle paylaşmak için sorgusunun üstündeki Diğer eylemler menüsünde Sekmeyi paylaş'ı kullanın.",
+    "Henüz paylaşılan sekme yok. Birini bu dataset'i kullanan herkesle paylaşmak için sorgusunun üstündeki Daha fazla işlem menüsünde Sekmeyi paylaş'ı kullanın.",
   /** Shortcut description: close dialogs and menus */
   'vision.shortcuts.close': 'İletişim kutularını ve menüleri kapat',
   /** Shortcut description: close the query tab that is showing */
@@ -1477,7 +1477,7 @@ export default removeUndefinedLocaleResources({
   'vision.source-map.fetch.error': 'Kaynak haritası getirilemedi: {{message}}',
   /** Explains the "Include content source map" option, next to the button that shows it */
   'vision.source-map.include-hint':
-    'Her getirmede kaynak haritası almak için Seçenekler\'de "Include content source map" seçeneğini açın. Sorgu parçacıklarını dışa aktarma da bu durumda bir harita ister.',
+    'Her getirmede kaynak haritası almak için Seçenekler\'de "İçerik kaynak haritasını dahil et" seçeneğini açın. Sorgu parçacıklarını dışa aktarma da bu durumda bir harita ister.',
   /** Beside the content source map's view menu, when the map came from "Fetch source map" */
   'vision.source-map.one-off': 'Bir kez getirildi, sonraki getirmeye kadar',
   /** Button in the content source map panel that opens Options on "Include content source map" */

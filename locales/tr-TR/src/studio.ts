@@ -2032,7 +2032,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for viewing content releases */
   'release.menu.view-releases': 'İçerik Yayınlarını Görüntüle',
   /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
-  'release.menu.view-releases-variants': 'İçerik sürümlerini görüntüle',
+  'release.menu.view-releases-variants': "İçerik release'lerini görüntüle",
   /** Label above a release's title in the navbar perspective chip's tooltip */
   'release.navbar.chip-label.release': 'Sürüm paketi',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
