@@ -277,7 +277,7 @@ export default removeUndefinedLocaleResources({
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
    */
-  'banners.variant.action.create-in-document-inventory': 'Opprett han i dokumentoversikta.',
+  'banners.variant.action.create-in-document-inventory': 'Opprett det i dokumentoversikta.',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
   'banners.variant.action.open-release': 'Opne utgjeving',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
@@ -333,10 +333,10 @@ export default removeUndefinedLocaleResources({
     'Dette dokumentet har ingen versjon for <VariantBadge>{{variantTitle}}</VariantBadge> i <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> enno. Opprett éin for å starte redigeringa.',
   /** The variant banner in an ASAP release */
   'banners.variant.not-in-variant-release-asap':
-    'Dette dokumentet har ingen versjon for <VariantBadge>{{variantTitle}}</VariantBadge> i ASAP-utgjevinga <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> enno. Opprett éin for å starte redigeringa.',
+    'Dette dokumentet har ingen versjon for <VariantBadge>{{variantTitle}}</VariantBadge> i ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> enno. Opprett éin for å starte redigeringa.',
   /** The variant banner in an undecided release */
   'banners.variant.not-in-variant-release-undecided':
-    'Dette dokumentet har ingen versjon for <VariantBadge>{{variantTitle}}</VariantBadge> i den ubestemte utgjevinga <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> enno. Opprett éin for å starte redigeringa.',
+    'Dette dokumentet har ingen versjon for <VariantBadge>{{variantTitle}}</VariantBadge> i den ubestemte <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> enno. Opprett éin for å starte redigeringa.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open

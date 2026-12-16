@@ -857,7 +857,7 @@ export default removeUndefinedLocaleResources({
    */
   'document-group.version.pending-draft': 'Ikkje oppretta enno',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
-  'document-group.version.pending-draft.tooltip': 'Rediger skjemaet for å opprette denne kladden',
+  'document-group.version.pending-draft.tooltip': 'Rediger skjemaet for å opprette dette utkastet',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_one': '{{names}} har denne versjonen open',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
@@ -2026,7 +2026,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for scheduled drafts */
   'release.menu.scheduled-drafts': 'Vis planlagde utkast',
   /** Menu item label for scheduled drafts, in the releases menu of a studio with the variants beta */
-  'release.menu.scheduled-drafts-variants': 'Vis planlagde kladdar',
+  'release.menu.scheduled-drafts-variants': 'Vis planlagde utkast',
   /** Tooltip for the release menu */
   'release.menu.tooltip': 'Handlingar',
   /** Menu item label for viewing content releases */
