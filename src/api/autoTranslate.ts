@@ -1,5 +1,5 @@
 import {execFile as execFileCb} from 'node:child_process'
-import {writeFile} from 'node:fs/promises'
+import {readFile} from 'node:fs/promises'
 import {join as joinPath} from 'node:path'
 import {promisify} from 'node:util'
 
@@ -420,6 +420,195 @@ export async function getLocalesWithReviewedPRs(options?: {
   return skipped
 }
 
+const GITHUB_REPO = 'sanity-io/locales'
+
+const gitCompareSchema = z.object({
+  merge_base_commit: z.object({
+    sha: z.string(),
+    commit: z.object({
+      tree: z.object({sha: z.string()}),
+    }),
+  }),
+})
+
+const gitTreeSchema = z.object({
+  sha: z.string(),
+})
+
+const gitCommitSchema = z.object({
+  sha: z.string(),
+  tree: z.object({sha: z.string()}),
+})
+
+/**
+ * @internal
+ */
+export interface PorcelainFileChange {
+  path: string
+  deleted: boolean
+}
+
+type GitTreeEntry =
+  | {path: string; mode: '100644'; type: 'blob'; content: string}
+  | {path: string; mode: '100644'; type: 'blob'; sha: null}
+
+/**
+ * @internal
+ */
+export interface GitHubGitClient {
+  getMergeBase(base: string, head: string): Promise<{commitSha: string; treeSha: string}>
+  createCommit(params: {
+    parentCommitSha: string
+    baseTreeSha: string
+    message: string
+    entries: GitTreeEntry[]
+  }): Promise<{commitSha: string; treeSha: string}>
+  upsertBranchRef(branch: string, commitSha: string): Promise<void>
+}
+
+/**
+ * Parse NUL-separated output from `git status --porcelain -z -uall`.
+ *
+ * @internal
+ */
+export function parsePorcelainStatus(stdout: string): PorcelainFileChange[] {
+  const tokens = stdout.split('\0')
+  const changes: PorcelainFileChange[] = []
+
+  for (let i = 0; i < tokens.length; i++) {
+    const entry = tokens[i]
+    if (!entry) {
+      continue
+    }
+
+    const indexStatus = entry[0]
+    const worktreeStatus = entry[1]
+    const filePath = entry.slice(3)
+
+    if (indexStatus === 'R' || indexStatus === 'C') {
+      const origPath = tokens[++i]
+      if (indexStatus === 'R' && origPath) {
+        changes.push({path: origPath, deleted: true})
+      }
+    }
+
+    changes.push({
+      path: filePath,
+      deleted: indexStatus === 'D' || worktreeStatus === 'D',
+    })
+  }
+
+  return changes
+}
+
+/**
+ * Create a minimal GitHub Git Data API client. Commits created without explicit
+ * `author` or `committer` fields are automatically signed by GitHub (`web-flow`,
+ * `verified: true`) under the authenticated token's identity.
+ *
+ * @internal
+ */
+export function createGitHubGitClient(options: {
+  repository: string
+  token: string
+  fetchImpl?: typeof fetch
+}): GitHubGitClient {
+  const {repository, token, fetchImpl = fetch} = options
+  const baseHeaders = {
+    'Accept': 'application/vnd.github+json',
+    'Authorization': `Bearer ${token}`,
+    'X-GitHub-Api-Version': '2022-11-28',
+  }
+
+  async function request(method: string, path: string, body?: unknown): Promise<Response> {
+    const url = `https://api.github.com/repos/${repository}${path}`
+    return fetchImpl(url, {
+      method,
+      headers:
+        body === undefined ? baseHeaders : {...baseHeaders, 'Content-Type': 'application/json'},
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  }
+
+  async function requestJson<T>(
+    method: string,
+    path: string,
+    schema: z.ZodType<T>,
+    body?: unknown,
+  ): Promise<T> {
+    const res = await request(method, path, body)
+    if (!res.ok) {
+      throw new Error(
+        `GitHub API ${method} /repos/${repository}${path} failed with ${res.status}: ${await res.text()}`,
+      )
+    }
+    return schema.parse(await res.json())
+  }
+
+  return {
+    async getMergeBase(base, head) {
+      const comparison = await requestJson('GET', `/compare/${base}...${head}`, gitCompareSchema)
+      return {
+        commitSha: comparison.merge_base_commit.sha,
+        treeSha: comparison.merge_base_commit.commit.tree.sha,
+      }
+    },
+
+    async createCommit({parentCommitSha, baseTreeSha, message, entries}) {
+      const tree = await requestJson('POST', '/git/trees', gitTreeSchema, {
+        base_tree: baseTreeSha,
+        tree: entries,
+      })
+      const commit = await requestJson('POST', '/git/commits', gitCommitSchema, {
+        message,
+        tree: tree.sha,
+        parents: [parentCommitSha],
+      })
+      return {commitSha: commit.sha, treeSha: commit.tree.sha}
+    },
+
+    async upsertBranchRef(branch, commitSha) {
+      const updateRes = await request('PATCH', `/git/refs/heads/${branch}`, {
+        sha: commitSha,
+        force: true,
+      })
+      if (updateRes.ok) {
+        return
+      }
+
+      if (updateRes.status === 404 || updateRes.status === 422) {
+        const createRes = await request('POST', '/git/refs', {
+          ref: `refs/heads/${branch}`,
+          sha: commitSha,
+        })
+        if (createRes.ok) {
+          return
+        }
+        throw new Error(
+          `GitHub API POST /repos/${repository}/git/refs failed with ${createRes.status}: ${await createRes.text()}`,
+        )
+      }
+
+      throw new Error(
+        `GitHub API PATCH /repos/${repository}/git/refs/heads/${branch} failed with ${updateRes.status}: ${await updateRes.text()}`,
+      )
+    },
+  }
+}
+
+async function getGitHubToken(cwd: string): Promise<string> {
+  const envToken = process.env['GITHUB_TOKEN'] || process.env['GH_TOKEN']
+  if (envToken) {
+    return envToken
+  }
+  const {stdout} = await execFile('gh', ['auth', 'token'], {cwd})
+  const token = stdout.trim()
+  if (!token) {
+    throw new Error('Missing GitHub token: set GITHUB_TOKEN or authenticate with gh')
+  }
+  return token
+}
+
 /**
  * Push the automated changes back to origin repository
  *
@@ -434,52 +623,79 @@ export async function pushChanges(options: {
   const locales = await getLocaleRegistry()
   const execGitCommand = (args: string[]) => execFile('git', args, {cwd: rootPath})
 
-  // Start from main branch
-  await execGitCommand(['fetch', 'origin', 'main'])
-  await execGitCommand(['checkout', 'main'])
+  const changedLocales: Array<{locale: Locale; changes: PorcelainFileChange[]}> = []
+  for (const locale of locales) {
+    const {stdout} = await execGitCommand([
+      'status',
+      '--porcelain',
+      '-z',
+      '-uall',
+      '--',
+      locale.path,
+    ])
+    const changes = parsePorcelainStatus(stdout)
+    if (changes.length > 0) {
+      changedLocales.push({locale, changes})
+    }
+  }
 
-  // Check if there are _any_ changes (eg across locales)
-  const {stdout: allChanges} = await execGitCommand(['status', '--porcelain'])
-  if (allChanges.trim() === '') {
+  if (changedLocales.length === 0) {
     return
   }
 
-  // Store the current git sha so we can revert to it later
-  const {stdout: sha} = await execGitCommand(['rev-parse', '--short', 'HEAD'])
-  const headSha = sha.trim()
+  const token = await getGitHubToken(rootPath)
+  const gitClient = createGitHubGitClient({repository: GITHUB_REPO, token})
+  const {stdout: headSha} = await execGitCommand(['rev-parse', 'HEAD'])
+  const baseHead = await gitClient.getMergeBase('main', headSha.trim())
+
+  async function buildTreeEntries(
+    locale: Locale,
+    changes: PorcelainFileChange[],
+  ): Promise<GitTreeEntry[]> {
+    const entries: GitTreeEntry[] = []
+    for (const change of changes) {
+      if (change.deleted) {
+        entries.push({path: change.path, mode: '100644', type: 'blob', sha: null})
+      } else {
+        const content = await readFile(joinPath(rootPath, change.path), 'utf8')
+        entries.push({path: change.path, mode: '100644', type: 'blob', content})
+      }
+    }
+
+    // Include a changeset so the translation update is released once the PR is merged.
+    // Releases are managed by changesets, which only publishes packages that have a pending
+    // changeset - a conventional commit message alone does not trigger a release.
+    const changesetFileName = `auto-translate-${locale.id.toLowerCase()}.md`
+    entries.push({
+      path: `.changeset/${changesetFileName}`,
+      mode: '100644',
+      type: 'blob',
+      content: `---\n'${locale.packageName}': patch\n---\n\nAutomated translation updates\n`,
+    })
+
+    return entries
+  }
 
   // Create a branch with _all_ changes and push it, but do not create a PR for it.
   // This allows us to mass-merge all changes in one go should we _want_ to,
   // while the _default_ approach would be to wait for approvals on individual PRs.
-  for (const locale of locales) {
-    // Check if the locale has changes
-    const {stdout: changes} = await execGitCommand(['status', '--porcelain', locale.path])
-    if (changes.trim() !== '') {
-      await addAndCommit(locale)
-    }
-  }
-
   if (options.allLocales) {
-    // Push the "all changes" branch
-    await execGitCommand([
-      'push',
-      'origin',
-      `main:${AUTO_TRANSLATE_BRANCH_PREFIX}/translate`,
-      '--force',
-    ])
+    let head = baseHead
+    for (const {locale, changes} of changedLocales) {
+      const entries = await buildTreeEntries(locale, changes)
+      const commitMessage = `fix(${locale.id}): automated translation updates`
+      head = await gitClient.createCommit({
+        parentCommitSha: head.commitSha,
+        baseTreeSha: head.treeSha,
+        message: commitMessage,
+        entries,
+      })
+    }
+    await gitClient.upsertBranchRef(`${AUTO_TRANSLATE_BRANCH_PREFIX}/translate`, head.commitSha)
   }
-
-  // Now revert to the original HEAD
-  await execGitCommand(['reset', '--mixed', headSha])
 
   // Now do individual branches and send PRs
-  for (const locale of locales) {
-    // Check if the locale has changes
-    const {stdout: changes} = await execGitCommand(['status', '--porcelain', locale.path])
-    if (changes.trim() === '') {
-      continue
-    }
-
+  for (const {locale, changes} of changedLocales) {
     const hasMaintainers = locale.maintainers.length > 0
     const branchName = `${AUTO_TRANSLATE_BRANCH_PREFIX}/${locale.id}`
 
@@ -493,14 +709,16 @@ export async function pushChanges(options: {
       continue
     }
 
-    // Switch to a branch for the given locale
-    await execGitCommand(['checkout', '-B', branchName])
+    const entries = await buildTreeEntries(locale, changes)
+    const commitMessage = `fix(${locale.id}): automated translation updates`
+    const {commitSha} = await gitClient.createCommit({
+      parentCommitSha: baseHead.commitSha,
+      baseTreeSha: baseHead.treeSha,
+      message: commitMessage,
+      entries,
+    })
 
-    // The locale has changes, add the changes to index and commit them
-    const commitMessage = await addAndCommit(locale)
-
-    // Push the branch
-    await execGitCommand(['push', 'origin', branchName, '--force'])
+    await gitClient.upsertBranchRef(branchName, commitSha)
 
     if (prLabels === null) {
       let body = `This PR includes AI-generated, automated translation updates for the ${locale.englishName} locale.`
@@ -528,12 +746,7 @@ export async function pushChanges(options: {
           '--base',
           'main',
           '--repo',
-          'sanity-io/locales',
-          '--fill',
-
-          // @todo (external?) reviewers have started failing with: `could not request reviewer: '<username>' not found`
-          // '--reviewer',
-          // locale.maintainers.join(','),
+          GITHUB_REPO,
           ...labelFlags,
         ],
         {cwd: rootPath},
@@ -541,44 +754,22 @@ export async function pushChanges(options: {
 
       if (!hasMaintainers) {
         // Automatically merge PRs that are missing maintainers - there's no one to review
-        await execFile('gh', ['pr', 'merge', branchName, '--squash', '--delete-branch', '--auto'], {
-          cwd: rootPath,
-        })
+        await execFile(
+          'gh',
+          [
+            'pr',
+            'merge',
+            branchName,
+            '--repo',
+            GITHUB_REPO,
+            '--squash',
+            '--delete-branch',
+            '--auto',
+          ],
+          {cwd: rootPath},
+        )
       }
     }
-
-    // Switch back to main branch for next locale
-    await execGitCommand(['checkout', 'main'])
-  }
-
-  async function addAndCommit(locale: Locale) {
-    // The locale has changes, add the changes to index
-    await execGitCommand(['add', locale.path])
-
-    // Include a changeset so the translation update is released once the PR is merged.
-    // Releases are managed by changesets, which only publishes packages that have a pending
-    // changeset - a conventional commit message alone does not trigger a release.
-    const changesetPath = await writeChangeset(locale)
-    await execGitCommand(['add', changesetPath])
-
-    // Commit the changes
-    const commitMessage = `fix(${locale.id}): automated translation updates`
-    await execGitCommand(['commit', '-m', commitMessage])
-
-    return commitMessage
-  }
-
-  /**
-   * Write a changeset declaring a patch release for the given locale package.
-   * Uses a deterministic filename so repeated runs for the same locale overwrite
-   * the previous changeset instead of accumulating new ones.
-   */
-  async function writeChangeset(locale: Locale) {
-    const fileName = `auto-translate-${locale.id.toLowerCase()}.md`
-    const changesetPath = joinPath(rootPath, '.changeset', fileName)
-    const content = `---\n'${locale.packageName}': patch\n---\n\nAutomated translation updates\n`
-    await writeFile(changesetPath, content)
-    return changesetPath
   }
 }
 
