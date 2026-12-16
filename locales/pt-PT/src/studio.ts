@@ -32,7 +32,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Versão descontinuada',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Este Studio está fixado em uma versão descontinuada. Escolha uma versão diferente em Manage.',
+    'Este Studio está fixado em uma versão descontinuada. Escolha uma versão diferente em Gerenciar versão.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Atualize o pacote sanity para uma versão mais recente e faça o redeploy do Studio.',
@@ -1779,7 +1779,7 @@ export default removeUndefinedLocaleResources({
   /** Message shown in the releases and variants menus when the filter matches nothing. `{{filter}}` is the query. */
   'navbar.filter.no-matches': 'Nada corresponde a "{{filter}}"',
   /** Default option label when no variant is selected. */
-  'navbar.variant.default': 'Predefinição',
+  'navbar.variant.default': 'Padrão',
   /** Placeholder for the variant filter input in the dropdown. */
   'navbar.variant.filter-placeholder': 'Pesquisar definições de variantes…',
   /** New audience option label for the menu item dropdown in the variants selection menu. */

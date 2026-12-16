@@ -76,10 +76,10 @@ export default removeUndefinedLocaleResources({
   'preview-frame.missing-permissions.continue-button.text': 'Continuar sem rascunhos',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
   'preview-frame.missing-permissions.description':
-    'Você não tem permissão para abrir a pré-visualização com conteúdo de rascunho. Peça a um administrador do projeto uma função que possa editar documentos ou que compartilhe esta pré-visualização.',
+    'Não tem permissão para abrir a pré-visualização com conteúdo de rascunho. Peça a um administrador do projeto uma função que possa editar documentos ou que partilhe esta pré-visualização.',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off. `roles` is a list of the user's role titles */
   'preview-frame.missing-permissions.description_roles':
-    'Sua função ({{roles}}) não pode abrir a pré-visualização com conteúdo de rascunho. Peça a um administrador do projeto uma função que possa editar documentos ou que compartilhe esta pré-visualização.',
+    'A sua função ({{roles}}) não pode abrir a pré-visualização com conteúdo de rascunho. Peça a um administrador do projeto uma função que possa editar documentos ou que partilhe esta pré-visualização.',
   /** The title of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
   'preview-frame.missing-permissions.title': 'Você não tem acesso à pré-visualização',
   /** The `aria-label` for the navigator toggle button */
