@@ -249,6 +249,11 @@ export default removeUndefinedLocaleResources({
   'banners.variant.action.add-to-variant': 'Variant ರಚಿಸಿ',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
   'banners.variant.action.back-to-default': 'ಡೀಫಾಲ್ಟ್‌ಗೆ ಹಿಂತಿರುಗಿ',
+  /**
+   * The variant banner's action while the document inventory is open: a link at the end of the
+   * banner's sentence that opens the inventory's Create variant form, filled in for the variant
+   */
+  'banners.variant.action.create-in-document-inventory': undefined, // 'Create it in the document inventory.'
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
   'banners.variant.action.open-release': 'ರಿಲೀಸ್ ತೆರೆಯಿರಿ',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
@@ -266,8 +271,9 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a variant */
   'banners.variant.error.title': 'Variant ಗೆ ದಾಖಲೆ ಸೇರಿಸುವಲ್ಲಿ ದೋಷ',
   /**
-   * Added after the variant banner's sentence while the document inventory is open: the banner
-   * drops its own Create variant action and points to the inventory's instead
+   * Added after the variant banner's sentence while the Create variant form in the document
+   * inventory is open for the variant: the banner drops its own Create action and points to the
+   * form instead
    */
   'banners.variant.finish-in-document-inventory': 'ಅದನ್ನು ಡಾಕ್ಯುಮೆಂಟ್ ಇನ್ವೆಂಟರಿಯಲ್ಲಿ ರಚಿಸುವುದನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
@@ -297,22 +303,28 @@ export default removeUndefinedLocaleResources({
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
   'banners.variant.not-in-variant-published-switch-to-drafts':
     'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ <VariantBadge>{{variantTitle}}</VariantBadge> ಗಾಗಿ ಇನ್ನೂ ಪ್ರಕಟಿತ ವರ್ಷನ್ ಇಲ್ಲ. ಇದರ ಡ್ರಾಫ್ಟ್ <DraftsBadge>{{draftsTitle}}</DraftsBadge> ನಲ್ಲಿದೆ.',
+  /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
+  'banners.variant.not-in-variant-release': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  /** The variant banner in an ASAP release */
+  'banners.variant.not-in-variant-release-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  /** The variant banner in an undecided release */
+  'banners.variant.not-in-variant-release-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
   /**
-   * The variant banner's sentence in Drafts without its instruction, followed by the pointer to the
+   * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
    */
   'banners.variant.statement.no-draft':
     'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ <VariantBadge>{{variantTitle}}</VariantBadge> ಗಾಗಿ ಇನ್ನೂ ಡ್ರಾಫ್ಟ್ ಇಲ್ಲ.',
-  /** The variant banner's sentence in Published without its instruction, followed by the pointer to the document inventory while the inventory is open */
+  /** The variant banner's sentence in Published without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-published-version':
     'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ <VariantBadge>{{variantTitle}}</VariantBadge> ಗಾಗಿ ಇನ್ನೂ ಪ್ರಕಟಿತ ವರ್ಷನ್ ಇಲ್ಲ.',
-  /** The variant banner in an open release (at a time, not yet scheduled): its Add to release button is the instruction */
+  /** The variant banner's sentence in an open release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version':
     'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ನಲ್ಲಿ <VariantBadge>{{variantTitle}}</VariantBadge> ಗಾಗಿ ಇನ್ನೂ ವರ್ಷನ್ ಇಲ್ಲ.',
-  /** The variant banner in an ASAP release: its Add to release button is the instruction */
+  /** The variant banner's sentence in an ASAP release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version-asap':
     'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ನಲ್ಲಿ <VariantBadge>{{variantTitle}}</VariantBadge> ಗಾಗಿ ಇನ್ನೂ ವರ್ಷನ್ ಇಲ್ಲ.',
-  /** The variant banner in an undecided release: its Add to release button is the instruction */
+  /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version-undecided':
     'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ ನಿರ್ಧರಿಸದ <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ನಲ್ಲಿ <VariantBadge>{{variantTitle}}</VariantBadge> ಗಾಗಿ ಇನ್ನೂ ವರ್ಷನ್ ಇಲ್ಲ.',
   /** Description of toast that will appear while the document is added to the variant */
@@ -531,11 +543,27 @@ export default removeUndefinedLocaleResources({
   /** The text shown if a document's title via a preview value cannot be determined due to an unknown schema type */
   'doc-title.unknown-schema-type.text': 'ಅಜ್ಞಾತ ಸ್ಕೀಮಾ ಪ್ರಕಾರ: {{schemaType}}',
 
+  /** Accessibility label for the close button of the "Inspect" inspector */
+  'document-inspector.close-button.aria-label': undefined, // 'Close inspector'
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': 'ಮುಚ್ಚಿ',
-  /** The title shown in the dialog header, when inspecting a valid document */
+  /** Accessibility label and tooltip of the button on the top line of the "Inspect" inspector, which copies the whole document */
+  'document-inspector.copy-document-button.label': undefined, // 'Copy document'
+  /** Accessibility label and tooltip of the button of a line in the "Inspect" inspector, right after it copied the line's value */
+  'document-inspector.copy-value-button.copied': undefined, // 'Copied'
+  /** Accessibility label and tooltip of the button that copies the value of a line in the "Inspect" inspector */
+  'document-inspector.copy-value-button.label': undefined, // 'Copy value'
+  /** Title of the toast shown when the "Inspect" inspector could not copy a line's value */
+  'document-inspector.copy-value-toast.title-failed': undefined, // 'Failed to copy value'
+  /**
+   * The title shown in the dialog header, when inspecting a valid document
+   * @deprecated no longer in use
+   */
   'document-inspector.dialog.title': '<DocumentTitle/> ಪರಿಶೀಲನೆ',
-  /** The title shown in the dialog header, when the document being inspected is not created yet/has no value */
+  /**
+   * The title shown in the dialog header, when the document being inspected is not created yet/has no value
+   * @deprecated no longer in use
+   */
   'document-inspector.dialog.title-no-value': 'ಮೌಲ್ಯವಿಲ್ಲ',
   /** Accessibility label for the close button shown when an inspector panel failed to render */
   'document-inspector.error.close-button.aria-label': 'ಪ್ಯಾನೆಲ್ ಮುಚ್ಚಿ',
@@ -545,9 +573,9 @@ export default removeUndefinedLocaleResources({
   'document-inspector.error.retry-button.text': 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
   /** The title shown in the inspector panel header when the panel failed to render */
   'document-inspector.error.title': 'ಏನೋ ತಪ್ಪಾಗಿದೆ',
-  /** Title shown for menu item that opens the "Inspect" dialog */
+  /** Title of the "Inspect" inspector, shown in its header and in the menu item that opens it */
   'document-inspector.menu-item.title': 'ಪರಿಶೀಲನೆ',
-  /** the placeholder text for the search input on the inspect dialog */
+  /** the placeholder text for the search input of the "Inspect" inspector */
   'document-inspector.search.placeholder': 'ಹುಡುಕಾಟ',
   /** The "parsed" view mode, meaning the JSON is searchable, collapsible etc */
   'document-inspector.view-mode.parsed': 'ಪಾರ್ಸ್ ಮಾಡಲಾಗಿದೆ',
