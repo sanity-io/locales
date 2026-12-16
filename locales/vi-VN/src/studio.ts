@@ -32,7 +32,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Phiên bản đã ngừng hỗ trợ',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Studio này được ghim vào một phiên bản đã ngừng hỗ trợ. Hãy chọn phiên bản khác trong Manage.',
+    'Studio này được ghim vào một phiên bản đã ngừng hỗ trợ. Hãy chọn phiên bản khác trong Quản lý phiên bản.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Cập nhật gói sanity lên phiên bản mới hơn và triển khai lại Studio.',
@@ -624,11 +624,11 @@ export default removeUndefinedLocaleResources({
     'Đã xuất bản, hoặc bản phát hành mà phiên bản này tham gia',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
   'document-group.create-variant.form.target-info-published-no-releases':
-    'Phiên bản này đã được xuất bản',
+    'Phiên bản này sẽ được xuất bản',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
   'document-group.create-variant.form.target-label': 'Thêm vào',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
-  'document-group.create-variant.form.variant-hint': 'Chọn người được xem',
+  'document-group.create-variant.form.variant-hint': 'Chọn người sẽ thấy phiên bản này',
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
   'document-group.create-variant.form.variant-info': 'Đối tượng mà phiên bản này dành cho',
   /** The accessible name of the info button after the "Variant" title in the variant creation form */
@@ -754,7 +754,7 @@ export default removeUndefinedLocaleResources({
   'document-group.scheduled-draft.pause.confirm': 'Tạm dừng lịch',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
   'document-group.scheduled-draft.pause.description':
-    'Tài liệu này sẽ không còn được lên lịch. Ngày xuất bản vẫn được giữ nguyên, nên bạn có thể lên lịch lại từ Scheduled drafts.',
+    'Tài liệu này sẽ không còn được lên lịch. Ngày xuất bản vẫn được giữ nguyên, nên bạn có thể lên lịch lại từ Bản nháp đã lên lịch.',
   /** The toast when pausing a scheduled draft from the inventory fails */
   'document-group.scheduled-draft.pause.error': 'Không thể tạm dừng việc xuất bản theo lịch',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
