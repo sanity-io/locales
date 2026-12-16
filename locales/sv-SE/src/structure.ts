@@ -188,9 +188,10 @@ export default removeUndefinedLocaleResources({
   'banners.published-release.description':
     'Du tittar på ett skrivskyddat dokument som publicerades som en del av <VersionBadge> en release</VersionBadge>. Det kan inte redigeras',
   /** Action that switches from the published perspective to drafts */
-  'banners.published.see-draft.action': undefined, // 'View draft'
+  'banners.published.see-draft.action': 'Visa utkast',
   /** Banner shown for non-live-edit documents with a published sibling in the published perspective */
-  'banners.published.see-draft.text': undefined, // 'This is a published document. Switch to drafts to edit it.'
+  'banners.published.see-draft.text':
+    'Det här är ett publicerat dokument. Växla till utkast för att redigera det.',
   /** The text for the reload button */
   'banners.reference-changed-banner.reason-changed.reload-button.text': 'Ladda om referens',
   /** The text for the reference change banner if the reason is that the reference has been changed */
@@ -213,12 +214,12 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': 'Fel vid tillägg av dokument till release',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': undefined, // 'bundle'
+  'banners.release.lead.bundle': 'paket',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': undefined, // 'release'
+  'banners.release.lead.release': 'release',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Dokumentet finns endast i',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -242,9 +243,11 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document is not in the current global release */
   'banners.release.not-in-release': 'Inte i <Label>{{title}}</Label> release.',
   /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
-  'banners.release.not-in-release-scheduled': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge>.'
+  'banners.release.not-in-release-scheduled':
+    'Det här dokumentet finns inte i <VersionBadge>{{title}}</VersionBadge>.',
   /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
-  'banners.release.not-in-release-yet': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge> yet.'
+  'banners.release.not-in-release-yet':
+    'Det här dokumentet finns inte i <VersionBadge>{{title}}</VersionBadge> ännu.',
   /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
   'banners.release.waiting.description':
     'Vänligen vänta medan dokumentet läggs till i releasen. Det bör inte ta längre än några sekunder.',
@@ -265,16 +268,16 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Skapa variant',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': undefined, // 'Back to Default'
+  'banners.variant.action.back-to-default': 'Tillbaka till Standard',
   /**
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
    */
-  'banners.variant.action.create-in-document-inventory': undefined, // 'Create it in the document inventory.'
+  'banners.variant.action.create-in-document-inventory': 'Skapa den i dokumentinventeringen.',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': undefined, // 'Open release'
+  'banners.variant.action.open-release': 'Öppna release',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
-  'banners.variant.action.switch-to-drafts': undefined, // 'Switch to Drafts'
+  'banners.variant.action.switch-to-drafts': 'Växla till Utkast',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
    * @deprecated no longer in use
@@ -282,7 +285,7 @@ export default removeUndefinedLocaleResources({
   'banners.variant.definition-not-found':
     'Den valda varianten <VariantName>{{name}}</VariantName> kunde inte hittas.',
   /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
-  'banners.variant.definition-not-found-unknown': undefined, // 'The selected variant no longer exists.'
+  'banners.variant.definition-not-found-unknown': 'Den valda varianten finns inte längre.',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description':
     'Ett fel uppstod när dokumentet lades till i varianten: {{message}}',
@@ -293,9 +296,9 @@ export default removeUndefinedLocaleResources({
    * inventory is open for the variant: the banner drops its own Create action and points to the
    * form instead
    */
-  'banners.variant.finish-in-document-inventory': undefined, // 'Finish creating it in the document inventory.'
+  'banners.variant.finish-in-document-inventory': 'Slutför skapandet i dokumentinventeringen.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
-  'banners.variant.lead.variant': undefined, // 'variant'
+  'banners.variant.lead.variant': 'variant',
   /**
    * The text for the banner that appears when a document is not in the selected variant
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
@@ -307,34 +310,47 @@ export default removeUndefinedLocaleResources({
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
    */
-  'banners.variant.not-in-variant-drafts': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-drafts':
+    'Det här dokumentet har inget utkast för <VariantBadge>{{variantTitle}}</VariantBadge> ännu. Skapa ett för att börja redigera.',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
-  'banners.variant.not-in-variant-locked-release': undefined, // 'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.'
+  'banners.variant.not-in-variant-locked-release':
+    'Den schemalagda <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> är låst. Avschemalägg den för att lägga till en version för <VariantBadge>{{variantTitle}}</VariantBadge>.',
   /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
-  'banners.variant.not-in-variant-published': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-published':
+    'Det här dokumentet har ingen publicerad version för <VariantBadge>{{variantTitle}}</VariantBadge> ännu. Skapa en för att börja redigera.',
   /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
-  'banners.variant.not-in-variant-published-create-in-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.'
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    'Det här dokumentet har ingen publicerad version för <VariantBadge>{{variantTitle}}</VariantBadge> ännu. Skapa en i <DraftsBadge>{{draftsTitle}}</DraftsBadge> för att börja redigera.',
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
-  'banners.variant.not-in-variant-published-switch-to-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.'
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    'Det här dokumentet har ingen publicerad version för <VariantBadge>{{variantTitle}}</VariantBadge> ännu. Dess utkast finns i <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
   /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
-  'banners.variant.not-in-variant-release': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release':
+    'Det här dokumentet har ingen version för <VariantBadge>{{variantTitle}}</VariantBadge> i <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ännu. Skapa en för att börja redigera.',
   /** The variant banner in an ASAP release */
-  'banners.variant.not-in-variant-release-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-asap':
+    'Det här dokumentet har ingen version för <VariantBadge>{{variantTitle}}</VariantBadge> i den snarast möjliga (ASAP) <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ännu. Skapa en för att börja redigera.',
   /** The variant banner in an undecided release */
-  'banners.variant.not-in-variant-release-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-undecided':
+    'Det här dokumentet har ingen version för <VariantBadge>{{variantTitle}}</VariantBadge> i den obestämda <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ännu. Skapa en för att börja redigera.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
    */
-  'banners.variant.statement.no-draft': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-draft':
+    'Det här dokumentet har inget utkast för <VariantBadge>{{variantTitle}}</VariantBadge> ännu.',
   /** The variant banner's sentence in Published without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-published-version': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-published-version':
+    'Det här dokumentet har ingen publicerad version för <VariantBadge>{{variantTitle}}</VariantBadge> ännu.',
   /** The variant banner's sentence in an open release without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-release-version': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version':
+    'Det här dokumentet har ingen version för <VariantBadge>{{variantTitle}}</VariantBadge> i <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ännu.',
   /** The variant banner's sentence in an ASAP release without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-release-version-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-asap':
+    'Det här dokumentet har ingen version för <VariantBadge>{{variantTitle}}</VariantBadge> i den snarast möjliga (ASAP) <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> ännu.',
   /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-release-version-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-undecided':
+    'Det här dokumentet har ännu ingen version för <VariantBadge>{{variantTitle}}</VariantBadge> i den obeslutade <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'Vänta medan dokumentet läggs till i varianten. Det bör inte ta mer än några sekunder.',
@@ -417,24 +433,24 @@ export default removeUndefinedLocaleResources({
   'compare-version.error.loadVersions.title': 'Det gick inte att läsa in versioner',
 
   /** The title used when comparing versions of a document, with Content Variants on */
-  'compare-versions.comparison-view.title': undefined, // 'Comparison view'
+  'compare-versions.comparison-view.title': 'Jämförelsevy',
   /** The next side of Compare versions before a version is picked to compare with */
-  'compare-versions.empty.description': undefined, // 'Pick a version above to compare with'
+  'compare-versions.empty.description': 'Välj en version ovan att jämföra med',
   /** The text for the tooltip when the "Compare versions" action for a document is disabled */
   'compare-versions.menu-item.disabled-reason':
     'Det finns inga andra versioner av detta dokument att jämföra med.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': 'Jämför versioner',
   /** A side of Compare versions whose version no longer exists */
-  'compare-versions.missing-version': undefined, // 'This version no longer exists. Pick another one above.'
+  'compare-versions.missing-version': 'Den här versionen finns inte längre. Välj en annan ovan.',
   /** A side's picker in Compare versions when the URL names a version that does not exist */
-  'compare-versions.picker.missing': undefined, // 'Missing version'
+  'compare-versions.picker.missing': 'Version saknas',
   /** The next side's picker in Compare versions before a version is picked */
-  'compare-versions.picker.placeholder': undefined, // 'Pick a version'
+  'compare-versions.picker.placeholder': 'Välj en version',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
-  'compare-versions.side.compared': undefined, // 'Comparing with'
+  'compare-versions.side.compared': 'Jämför med',
   /** The label before the left side's picker in Compare versions: the version the other side is compared against */
-  'compare-versions.side.reference': undefined, // 'Reference'
+  'compare-versions.side.reference': 'Referens',
   /** The string used to label draft documents */
   'compare-versions.status.draft': 'Utkast',
   /** The string used to label published documents */
@@ -560,17 +576,17 @@ export default removeUndefinedLocaleResources({
   'doc-title.unknown-schema-type.text': 'Okänd schematyp: {{schemaType}}',
 
   /** Accessibility label for the close button of the "Inspect" inspector */
-  'document-inspector.close-button.aria-label': undefined, // 'Close inspector'
+  'document-inspector.close-button.aria-label': 'Stäng inspektören',
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': 'Stäng',
   /** Accessibility label and tooltip of the button on the top line of the "Inspect" inspector, which copies the whole document */
-  'document-inspector.copy-document-button.label': undefined, // 'Copy document'
+  'document-inspector.copy-document-button.label': 'Kopiera dokument',
   /** Accessibility label and tooltip of the button of a line in the "Inspect" inspector, right after it copied the line's value */
-  'document-inspector.copy-value-button.copied': undefined, // 'Copied'
+  'document-inspector.copy-value-button.copied': 'Kopierat',
   /** Accessibility label and tooltip of the button that copies the value of a line in the "Inspect" inspector */
-  'document-inspector.copy-value-button.label': undefined, // 'Copy value'
+  'document-inspector.copy-value-button.label': 'Kopiera värde',
   /** Title of the toast shown when the "Inspect" inspector could not copy a line's value */
-  'document-inspector.copy-value-toast.title-failed': undefined, // 'Failed to copy value'
+  'document-inspector.copy-value-toast.title-failed': 'Det gick inte att kopiera värdet',
   /**
    * The title shown in the dialog header, when inspecting a valid document
    * @deprecated no longer in use
@@ -599,68 +615,70 @@ export default removeUndefinedLocaleResources({
   'document-inspector.view-mode.raw-json': 'Rå JSON',
 
   /** Placeholder of the filter input in the variants and releases menus of the document header */
-  'document-panel-navigation.filter-placeholder': undefined, // 'Find'
+  'document-panel-navigation.filter-placeholder': 'Sök',
   /** Label of the releases menu trigger in the document header when no release is selected */
-  'document-panel-navigation.releases.button.text': undefined, // 'Releases'
+  'document-panel-navigation.releases.button.text': 'Releaser',
   /** Placeholder of the search field in the releases menu of the document header */
-  'document-panel-navigation.releases.filter-placeholder': undefined, // 'Search releases…'
+  'document-panel-navigation.releases.filter-placeholder': 'Sök releaser…',
   /** A scheduled release in the releases menu of the document header: its title and publish date */
-  'document-panel-navigation.releases.item.title-with-date': undefined, // '{{title}} · {{date}}'
+  'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
   /** Section header listing the releases the document can be added to, when it is in none yet */
-  'document-panel-navigation.releases.section.add-to': undefined, // 'Add this document to'
+  'document-panel-navigation.releases.section.add-to': 'Lägg till det här dokumentet i',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
-  'document-panel-navigation.releases.section.add-to-more': undefined, // 'Add to more releases'
+  'document-panel-navigation.releases.section.add-to-more': 'Lägg till i fler releaser',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_one': undefined, // 'In {{count}} release'
+  'document-panel-navigation.releases.section.in-releases_one': 'I {{count}} release',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_other': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_other': 'I {{count}} releaser',
   /**
    * Tooltip on the "In 0 releases" section header of the releases menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.no-releases-tooltip': undefined, // 'This document isn\'t in any release yet. Pick one below to add it.'
+  'document-panel-navigation.releases.section.no-releases-tooltip':
+    'Det här dokumentet finns ännu inte i någon release. Välj en nedan för att lägga till det.',
   /**
    * Section header listing the releases the document has no version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.other': undefined, // 'Other releases'
+  'document-panel-navigation.releases.section.other': 'Andra releaser',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
-  'document-panel-navigation.scheduled-drafts.button.text': undefined, // 'Scheduled drafts'
+  'document-panel-navigation.scheduled-drafts.button.text': 'Schemalagda utkast',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
-  'document-panel-navigation.scheduled-drafts.filter-placeholder': undefined, // 'Search scheduled drafts…'
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Sök schemalagda utkast…',
   /** Section header listing the dates the scheduled drafts of the document go out */
-  'document-panel-navigation.scheduled-drafts.section.scheduled-for': undefined, // 'Scheduled for'
+  'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Schemalagd för',
   /** Label of the variants menu trigger in the document header when no variant is selected */
-  'document-panel-navigation.variants.button.text': undefined, // 'Variants'
+  'document-panel-navigation.variants.button.text': 'Varianter',
   /** Placeholder of the search field in the variants menu of the document header */
-  'document-panel-navigation.variants.filter-placeholder': undefined, // 'Search variant definitions…'
+  'document-panel-navigation.variants.filter-placeholder': 'Sök variantdefinitioner…',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_one': undefined, // 'Has {{count}} variant'
+  'document-panel-navigation.variants.section.has-variants_one': 'Har {{count}} variant',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_other': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_other': 'Har {{count}} varianter',
   /**
    * Tooltip on the "Has no variants" section header of the variants menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.no-variants-tooltip': undefined, // 'This document doesn\'t have any variants yet. Pick one below to create a variant'
+  'document-panel-navigation.variants.section.no-variants-tooltip':
+    'Det här dokumentet har inga varianter än. Välj en nedan för att skapa en variant',
   /** Section header listing the variants the document has no version in */
-  'document-panel-navigation.variants.section.other': undefined, // 'Other variants'
+  'document-panel-navigation.variants.section.other': 'Andra varianter',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_one': undefined, // '{{count}} version: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_one': '{{count}} version: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_other': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_other': '{{count}} versioner: {{bundles}}',
 
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'Detta formulär är dolt',
@@ -694,9 +712,9 @@ export default removeUndefinedLocaleResources({
   /** The description for the document unfavorite action */
   'document.favorites.remove-from-favorites': 'Ta bort från favoriter',
   /** Details about a singleton document */
-  'document.singleton.details': undefined, // 'This is a singleton document with id "{{documentGroupId}}"'
+  'document.singleton.details': 'Det här är ett singleton-dokument med id "{{documentGroupId}}"',
   /** The label describing singleton documents */
-  'document.singleton.label': undefined, // 'Singleton'
+  'document.singleton.label': 'Singleton',
 
   /** The description for the events inspector when we can't load the document so we default to compare with published */
   'events.compare-with-published.description':
@@ -906,7 +924,7 @@ export default removeUndefinedLocaleResources({
   /** Default message shown while resolving the structure definition for an asynchronous node */
   'panes.resolving.default-message': 'Laddar…',
   /** Message shown in place of the structure while a document opened from a link is being found in it */
-  'panes.resolving.finding-document-message': undefined, // 'Finding the document in the structure…'
+  'panes.resolving.finding-document-message': 'Letar efter dokumentet i strukturen…',
   /** Message shown while resolving the structure definition for an asynchronous node and it is taking a while (more than 5s) */
   'panes.resolving.slow-resolve-message': 'Laddar fortfarande…',
   /** The text to display when type is missing */

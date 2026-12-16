@@ -1951,9 +1951,9 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for viewing content releases */
   'release.menu.view-releases': 'Переглянути релізи контенту',
   /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
-  'release.menu.view-releases-variants': 'Переглянути випуски контенту',
+  'release.menu.view-releases-variants': 'Переглянути релізи контенту',
   /** Label above a release's title in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.release': 'Випуск',
+  'release.navbar.chip-label.release': 'Реліз',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
   'release.navbar.chip-label.version': 'Версія',
   /** Label for draft perspective in navbar */
@@ -1965,7 +1965,7 @@ export default removeUndefinedLocaleResources({
   /** Placeholder for the releases perspective filter in a studio with the variants beta. */
   'release.navbar.filter-placeholder-variants': 'Пошук версій і випусків…',
   /** Accessible name for the chevron that opens the releases menu */
-  'release.navbar.open-releases': 'Відкрити випуски',
+  'release.navbar.open-releases': 'Відкрити релізи',
   /** Label for published releases in navbar */
   'release.navbar.published': 'Опубліковані',
   /** Tooltip for releases navigation in navbar */
