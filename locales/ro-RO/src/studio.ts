@@ -27,12 +27,12 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.current-version.header': 'Versiunea curentă',
   /** Deprecation warning in About-dialog: the running (or pinned) version is deprecated */
   'about-dialog.version-info.deprecated.current':
-    'v{{version}} a fost depreciată și nu ar mai trebui utilizată.',
+    'v{{version}} este învechită și nu ar mai trebui utilizată.',
   /** Deprecation warning in About-dialog: header */
-  'about-dialog.version-info.deprecated.header': 'Versiune depreciată',
+  'about-dialog.version-info.deprecated.header': 'Versiune învechită',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Acest Studio este fixat la o versiune depreciată. Alege o altă versiune în Manage.',
+    'Acest Studio este fixat la o versiune învechită. Alege o altă versiune în Manage.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Actualizează pachetul sanity la o versiune mai nouă și redistribuie Studio.',
@@ -54,7 +54,7 @@ export default removeUndefinedLocaleResources({
   /** "Reload to update"-tooltip when auto updates is enabled and a new version is available */
   'about-dialog.version-info.reload-to-update': 'Reîncarcă Studio pentru a actualiza',
   /** "Deprecated" tooltip in About-dialog */
-  'about-dialog.version-info.tooltip.deprecated': 'Depreciată',
+  'about-dialog.version-info.tooltip.deprecated': 'Învechită',
   /** "Development" tooltip in About-dialog */
   'about-dialog.version-info.tooltip.development': 'Dezvoltare',
   /** "New version available" tooltip in About-dialog */
@@ -578,7 +578,7 @@ export default removeUndefinedLocaleResources({
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Toți utilizatorii (Implicit)',
   /** The button in the inventory's action bar that clears the selection */
-  'document-group.clear-selection': 'Șterge',
+  'document-group.clear-selection': 'Anulează selecția',
   /** The text of the actions that open the variant creation form and confirm the creation */
   'document-group.create-variant': 'Creare variantă',
   /**
