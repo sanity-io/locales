@@ -882,11 +882,12 @@ export interface GitHubGitClient {
   hasWriteAccess(username: string): Promise<boolean>
   createCommit(params: {
     parentCommitSha: string
+    parentTreeSha?: string
     additionalParentShas?: string[]
     baseTreeSha: string
     message: string
     entries: GitTreeEntry[]
-  }): Promise<{commitSha: string; treeSha: string}>
+  }): Promise<{commitSha: string; treeSha: string} | null>
   fastForwardBranchRef(branch: string, commitSha: string): Promise<'updated' | 'conflict'>
   recreateBranchRef(branch: string, commitSha: string): Promise<void>
 }
@@ -937,8 +938,9 @@ export function createGitHubGitClient(options: {
   repository: string
   token: string
   fetchImpl?: typeof fetch
+  mergeableRetryDelayMs?: number
 }): GitHubGitClient {
-  const {repository, token, fetchImpl = fetch} = options
+  const {repository, token, fetchImpl = fetch, mergeableRetryDelayMs = 1000} = options
   const [owner = '', repoName = ''] = repository.split('/')
   const baseHeaders = {
     'Accept': 'application/vnd.github+json',
@@ -1024,7 +1026,13 @@ export function createGitHubGitClient(options: {
       if (!pr) {
         return null
       }
-      const details = await requestJson('GET', `/pulls/${pr.number}`, pullDetailsSchema)
+      let details = await requestJson('GET', `/pulls/${pr.number}`, pullDetailsSchema)
+      for (let attempt = 0; attempt < 2 && details.mergeable === null; attempt++) {
+        if (mergeableRetryDelayMs > 0) {
+          await new Promise((resolve) => setTimeout(resolve, mergeableRetryDelayMs))
+        }
+        details = await requestJson('GET', `/pulls/${pr.number}`, pullDetailsSchema)
+      }
       return {
         number: pr.number,
         headSha: pr.head.sha,
@@ -1235,7 +1243,15 @@ export function createGitHubGitClient(options: {
       return allowed
     },
 
-    async createCommit({parentCommitSha, additionalParentShas, baseTreeSha, message, entries}) {
+    async createCommit({
+      parentCommitSha,
+      parentTreeSha,
+      additionalParentShas,
+      baseTreeSha,
+      message,
+      entries,
+    }) {
+      const effectiveParentTreeSha = parentTreeSha ?? baseTreeSha
       const treeSha =
         entries.length === 0
           ? baseTreeSha
@@ -1245,6 +1261,9 @@ export function createGitHubGitClient(options: {
                 tree: entries,
               })
             ).sha
+      if (treeSha === effectiveParentTreeSha) {
+        return null
+      }
       const parents = [parentCommitSha, ...(additionalParentShas ?? [])]
       const commit = await requestJson('POST', '/git/commits', gitCommitSchema, {
         message,
@@ -1353,9 +1372,10 @@ export async function loadOpenPRContexts(options?: {
     const comparison = await gitClient.compareCommits(baseHead.commitSha, openPR.headSha)
     const localeSrcPrefix = `locales/${locale.id}/src/`
     const changesetPath = `.changeset/auto-translate-${locale.id.toLowerCase()}.md`
-    const hasChangesetFile = comparison.files.some(
-      (file) => file.filename === changesetPath && file.status !== 'removed',
-    )
+    const hasChangesetFile =
+      comparison.files.some(
+        (file) => file.filename === changesetPath && file.status !== 'removed',
+      ) || (await gitClient.getFileContent(changesetPath, openPR.headSha)) !== null
 
     const prTranslationsByNamespace = new Map<string, Record<string, string>>()
     const baseTranslationsByNamespace = new Map<string, Record<string, string>>()
@@ -1538,14 +1558,20 @@ export async function pushChanges(options: {
     for (const {locale, changes} of changedLocales) {
       const entries = await buildTreeEntries(locale, changes)
       const commitMessage = `fix(${locale.id}): automated translation updates`
-      head = await gitClient.createCommit({
+      const commit = await gitClient.createCommit({
         parentCommitSha: head.commitSha,
+        parentTreeSha: head.treeSha,
         baseTreeSha: head.treeSha,
         message: commitMessage,
         entries,
       })
+      if (commit) {
+        head = commit
+      }
     }
-    await gitClient.recreateBranchRef(`${AUTO_TRANSLATE_BRANCH_PREFIX}/translate`, head.commitSha)
+    if (head.commitSha !== baseHead.commitSha) {
+      await gitClient.recreateBranchRef(`${AUTO_TRANSLATE_BRANCH_PREFIX}/translate`, head.commitSha)
+    }
   }
 
   for (const locale of localesToProcess.values()) {
@@ -1561,28 +1587,6 @@ export async function pushChanges(options: {
         continue
       }
 
-      if (openPR.behindBy > 0) {
-        const entries = changes.length > 0 ? await buildTreeEntries(locale, changes) : []
-        const {commitSha} = await gitClient.createCommit({
-          parentCommitSha: openPR.headSha,
-          additionalParentShas: [baseHead.commitSha],
-          baseTreeSha: baseHead.treeSha,
-          message: commitMessage,
-          entries,
-        })
-        const outcome = await gitClient.fastForwardBranchRef(branchName, commitSha)
-        if (outcome === 'conflict') {
-          logger(
-            `[${locale.id}] Fast-forward rejected for PR #${openPR.prNumber} due to concurrent update, skipping`,
-          )
-        } else {
-          logger(
-            `[${locale.id}] Updated PR #${openPR.prNumber} with merge from main (${commitSha})`,
-          )
-        }
-        continue
-      }
-
       const candidatePaths = new Set<string>(openPR.prRawFiles.keys())
       for (const change of changes) {
         candidatePaths.add(change.path)
@@ -1591,9 +1595,11 @@ export async function pushChanges(options: {
       const entriesRelativeToPR: GitTreeEntry[] = []
       for (const relPath of candidatePaths) {
         const diskContent = await readFileOrNull(relPath)
-        const prContent = openPR.prRawFiles.get(relPath)
+        const prContent = openPR.prRawFiles.has(relPath)
+          ? (openPR.prRawFiles.get(relPath) ?? null)
+          : await gitClient.getFileContent(relPath, openPR.headSha)
         if (diskContent === null) {
-          if (prContent !== undefined) {
+          if (prContent !== null) {
             entriesRelativeToPR.push({path: relPath, mode: '100644', type: 'blob', sha: null})
           }
         } else if (diskContent !== prContent) {
@@ -1606,10 +1612,45 @@ export async function pushChanges(options: {
         }
       }
 
-      if (entriesRelativeToPR.length === 0) {
+      const hasChangesRelativeToPR =
+        entriesRelativeToPR.length > 0 || (!openPR.hasChangesetFile && changes.length > 0)
+      const needsConflictResolutionMerge = openPR.behindBy > 0 && openPR.mergeable === false
+
+      if (!hasChangesRelativeToPR && !needsConflictResolutionMerge) {
         logger(
           `[${locale.id}] Existing PR #${openPR.prNumber} is already up to date, skipping push`,
         )
+        continue
+      }
+
+      const prHead = await gitClient.getCommitTree(openPR.headSha)
+
+      if (openPR.behindBy > 0) {
+        const entries = changes.length > 0 ? await buildTreeEntries(locale, changes) : []
+        const commit = await gitClient.createCommit({
+          parentCommitSha: openPR.headSha,
+          parentTreeSha: prHead.treeSha,
+          additionalParentShas: [baseHead.commitSha],
+          baseTreeSha: baseHead.treeSha,
+          message: commitMessage,
+          entries,
+        })
+        if (!commit) {
+          logger(
+            `[${locale.id}] Existing PR #${openPR.prNumber} tree unchanged after merge, skipping push`,
+          )
+          continue
+        }
+        const outcome = await gitClient.fastForwardBranchRef(branchName, commit.commitSha)
+        if (outcome === 'conflict') {
+          logger(
+            `[${locale.id}] Fast-forward rejected for PR #${openPR.prNumber} due to concurrent update, skipping`,
+          )
+        } else {
+          logger(
+            `[${locale.id}] Updated PR #${openPR.prNumber} with merge from main (${commit.commitSha})`,
+          )
+        }
         continue
       }
 
@@ -1617,20 +1658,26 @@ export async function pushChanges(options: {
         entriesRelativeToPR.push(changesetEntryFor(locale))
       }
 
-      const prHead = await gitClient.getCommitTree(openPR.headSha)
-      const {commitSha} = await gitClient.createCommit({
+      const commit = await gitClient.createCommit({
         parentCommitSha: openPR.headSha,
+        parentTreeSha: prHead.treeSha,
         baseTreeSha: prHead.treeSha,
         message: commitMessage,
         entries: entriesRelativeToPR,
       })
-      const outcome = await gitClient.fastForwardBranchRef(branchName, commitSha)
+      if (!commit) {
+        logger(`[${locale.id}] Existing PR #${openPR.prNumber} tree unchanged, skipping push`)
+        continue
+      }
+      const outcome = await gitClient.fastForwardBranchRef(branchName, commit.commitSha)
       if (outcome === 'conflict') {
         logger(
           `[${locale.id}] Fast-forward rejected for PR #${openPR.prNumber} due to concurrent update, skipping`,
         )
       } else {
-        logger(`[${locale.id}] Pushed follow-up commit to PR #${openPR.prNumber} (${commitSha})`)
+        logger(
+          `[${locale.id}] Pushed follow-up commit to PR #${openPR.prNumber} (${commit.commitSha})`,
+        )
       }
       continue
     }
@@ -1640,12 +1687,17 @@ export async function pushChanges(options: {
     }
 
     const entries = await buildTreeEntries(locale, changes)
-    const {commitSha} = await gitClient.createCommit({
+    const commit = await gitClient.createCommit({
       parentCommitSha: baseHead.commitSha,
+      parentTreeSha: baseHead.treeSha,
       baseTreeSha: baseHead.treeSha,
       message: commitMessage,
       entries,
     })
+    if (!commit) {
+      logger(`[${locale.id}] No tree changes relative to main, skipping PR creation`)
+      continue
+    }
 
     const existingPR = await gitClient.getOpenPR(branchName)
     if (existingPR) {
@@ -1655,7 +1707,7 @@ export async function pushChanges(options: {
       continue
     }
 
-    await gitClient.recreateBranchRef(branchName, commitSha)
+    await gitClient.recreateBranchRef(branchName, commit.commitSha)
 
     let body = `This PR includes AI-generated, automated translation updates for the ${locale.englishName} locale.`
 

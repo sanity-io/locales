@@ -1,8 +1,16 @@
+import {readFile} from 'node:fs/promises'
+import {join as joinPath} from 'node:path'
 import {describe, test} from 'node:test'
 
 import {expect} from 'expect'
 
-import {createGitHubGitClient, parsePorcelainStatus} from '../src/api/autoTranslate'
+import {
+  createGitHubGitClient,
+  type GitHubGitClient,
+  type OpenLocalePRContext,
+  parsePorcelainStatus,
+  pushChanges,
+} from '../src/api/autoTranslate'
 
 void describe('parsePorcelainStatus', () => {
   void test('parses modified, untracked, deleted, and renamed entries', () => {
@@ -204,6 +212,7 @@ void describe('createGitHubGitClient', () => {
 
     const commit = await client.createCommit({
       parentCommitSha: 'pr-head-sha',
+      parentTreeSha: 'pr-tree-sha',
       additionalParentShas: ['main-head-sha'],
       baseTreeSha: 'main-tree-sha',
       message: 'fix(sv-SE): automated translation updates',
@@ -216,7 +225,8 @@ void describe('createGitHubGitClient', () => {
         },
       ],
     })
-    const outcome = await client.fastForwardBranchRef('fix/auto/sv-SE', commit.commitSha)
+    expect(commit).not.toBeNull()
+    const outcome = await client.fastForwardBranchRef('fix/auto/sv-SE', commit!.commitSha)
     expect(outcome).toBe('updated')
 
     const commitCall = calls.find((c) => c.method === 'POST' && c.url.endsWith('/git/commits'))
@@ -230,6 +240,70 @@ void describe('createGitHubGitClient', () => {
 
     const refCall = calls.find((c) => c.method === 'PATCH')
     expect(refCall?.body).toEqual({sha: 'merge-commit-sha', force: false})
+  })
+
+  void test('skips creating a commit when the resulting tree matches the parent tree', async () => {
+    const calls: Array<{method: string; url: string}> = []
+
+    const fetchMock: typeof fetch = async (input, init) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      const method = init?.method ?? 'GET'
+      calls.push({method, url})
+
+      if (method === 'POST' && url.endsWith('/git/trees')) {
+        return new Response(JSON.stringify({sha: 'parent-tree-sha'}), {status: 201})
+      }
+      return new Response('unexpected commit creation', {status: 500})
+    }
+
+    const client = createGitHubGitClient({
+      repository: 'sanity-io/locales',
+      token: 'test-token',
+      fetchImpl: fetchMock,
+    })
+
+    const singleParent = await client.createCommit({
+      parentCommitSha: 'parent-sha',
+      baseTreeSha: 'parent-tree-sha',
+      message: 'fix(be-BY): automated translation updates',
+      entries: [
+        {
+          path: 'locales/be-BY/src/studio.ts',
+          mode: '100644',
+          type: 'blob',
+          content: 'export default {}',
+        },
+      ],
+    })
+    expect(singleParent).toBeNull()
+
+    const emptyEntries = await client.createCommit({
+      parentCommitSha: 'parent-sha',
+      parentTreeSha: 'parent-tree-sha',
+      baseTreeSha: 'parent-tree-sha',
+      message: 'fix(be-BY): automated translation updates',
+      entries: [],
+    })
+    expect(emptyEntries).toBeNull()
+
+    const mergeUnchanged = await client.createCommit({
+      parentCommitSha: 'pr-head-sha',
+      parentTreeSha: 'parent-tree-sha',
+      additionalParentShas: ['main-head-sha'],
+      baseTreeSha: 'main-tree-sha',
+      message: 'fix(be-BY): automated translation updates',
+      entries: [
+        {
+          path: 'locales/be-BY/src/studio.ts',
+          mode: '100644',
+          type: 'blob',
+          content: 'export default {}',
+        },
+      ],
+    })
+    expect(mergeUnchanged).toBeNull()
+
+    expect(calls.some((c) => c.url.endsWith('/git/commits'))).toBe(false)
   })
 
   void test('checks collaborator write access via permission API and caches results', async () => {
@@ -297,6 +371,7 @@ void describe('createGitHubGitClient', () => {
 
     const commit = await client.createCommit({
       parentCommitSha: 'pr-head-sha',
+      parentTreeSha: 'pr-tree-sha',
       additionalParentShas: ['main-head-sha'],
       baseTreeSha: 'main-tree-sha',
       message: 'fix(sv-SE): automated translation updates',
@@ -325,6 +400,181 @@ void describe('createGitHubGitClient', () => {
       'Issue comment page 1',
       'Issue comment page 2',
     ])
+  })
+
+  void test('retries getOpenPR details when mergeable is null', async () => {
+    let detailCalls = 0
+    const fetchMock: typeof fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if (url.includes('/pulls?state=open')) {
+        return new Response(
+          JSON.stringify([
+            {
+              number: 2224,
+              head: {sha: 'pr-head-sha', ref: 'fix/auto/be-BY'},
+              base: {ref: 'main'},
+              labels: [{name: 'autotranslate'}],
+            },
+          ]),
+          {status: 200},
+        )
+      }
+      if (url.endsWith('/pulls/2224')) {
+        detailCalls++
+        return new Response(JSON.stringify({mergeable: detailCalls < 2 ? null : false}), {
+          status: 200,
+        })
+      }
+      return new Response('unexpected', {status: 500})
+    }
+
+    const client = createGitHubGitClient({
+      repository: 'sanity-io/locales',
+      token: 'test-token',
+      fetchImpl: fetchMock,
+      mergeableRetryDelayMs: 0,
+    })
+
+    const pr = await client.getOpenPR('fix/auto/be-BY')
+    expect(pr?.mergeable).toBe(false)
+    expect(detailCalls).toBe(2)
+  })
+})
+
+function createMockGitClient(overrides: Partial<GitHubGitClient> = {}): GitHubGitClient {
+  return {
+    getMergeBase: async () => ({commitSha: 'main-sha', treeSha: 'main-tree-sha'}),
+    compareCommits: async () => ({
+      behindBy: 0,
+      mergeBaseSha: 'main-sha',
+      mergeBaseTreeSha: 'main-tree-sha',
+      files: [],
+    }),
+    getCommitTree: async (commitSha) => ({commitSha, treeSha: `${commitSha}-tree`}),
+    getFileContent: async () => null,
+    getOpenPR: async () => null,
+    getPRReviewData: async () => ({
+      headCommittedAt: null,
+      threads: [],
+      reviews: [],
+      issueComments: [],
+    }),
+    hasWriteAccess: async () => false,
+    createCommit: async () => ({commitSha: 'new-commit-sha', treeSha: 'new-tree-sha'}),
+    fastForwardBranchRef: async () => 'updated',
+    recreateBranchRef: async () => undefined,
+    ...overrides,
+  }
+}
+
+void describe('pushChanges', () => {
+  void test('leaves an open PR branch alone when behind main with no new locale changes or conflicts', async () => {
+    const studioPath = 'locales/be-BY/src/studio.ts'
+    const diskContent = await readFile(joinPath(process.cwd(), studioPath), 'utf8')
+
+    let createCommitCalls = 0
+    let fastForwardCalls = 0
+    let recreateCalls = 0
+
+    const gitClient = createMockGitClient({
+      createCommit: async () => {
+        createCommitCalls++
+        return {commitSha: 'unexpected', treeSha: 'unexpected'}
+      },
+      fastForwardBranchRef: async () => {
+        fastForwardCalls++
+        return 'updated'
+      },
+      recreateBranchRef: async () => {
+        recreateCalls++
+      },
+    })
+
+    const openPRContexts = new Map<string, OpenLocalePRContext>([
+      [
+        'be-BY',
+        {
+          localeId: 'be-BY',
+          prNumber: 2224,
+          headSha: 'pr-head-sha',
+          labels: ['autotranslate', 'awaiting-review'],
+          behindBy: 2,
+          mergeable: true,
+          prTranslationsByNamespace: new Map(),
+          baseTranslationsByNamespace: new Map(),
+          prRawFiles: new Map([[studioPath, diskContent]]),
+          prChangedKeysByNamespace: new Map(),
+          hasChangesetFile: true,
+          rawReviewData: {headCommittedAt: null, threads: [], reviews: [], issueComments: []},
+          maintainers: [],
+          hasWriteAccess: async () => false,
+        },
+      ],
+    ])
+
+    await pushChanges({
+      allLocales: false,
+      targetLocales: ['be-BY'],
+      openPRContexts,
+      baseHead: {commitSha: 'main-sha', treeSha: 'main-tree-sha'},
+      gitClient,
+    })
+
+    expect(createCommitCalls).toBe(0)
+    expect(fastForwardCalls).toBe(0)
+    expect(recreateCalls).toBe(0)
+  })
+
+  void test('creates a merge commit when an open PR has conflicts with main, and skips push if tree is unchanged', async () => {
+    const studioPath = 'locales/be-BY/src/studio.ts'
+    const diskContent = await readFile(joinPath(process.cwd(), studioPath), 'utf8')
+
+    const createCommitCalls: Array<Parameters<GitHubGitClient['createCommit']>[0]> = []
+    let fastForwardCalls = 0
+
+    const openPRContext: OpenLocalePRContext = {
+      localeId: 'be-BY',
+      prNumber: 2224,
+      headSha: 'pr-head-sha',
+      labels: ['autotranslate'],
+      behindBy: 2,
+      mergeable: false,
+      prTranslationsByNamespace: new Map(),
+      baseTranslationsByNamespace: new Map(),
+      prRawFiles: new Map([[studioPath, diskContent]]),
+      prChangedKeysByNamespace: new Map(),
+      hasChangesetFile: true,
+      rawReviewData: {headCommittedAt: null, threads: [], reviews: [], issueComments: []},
+      maintainers: [],
+      hasWriteAccess: async () => false,
+    }
+
+    await pushChanges({
+      allLocales: false,
+      targetLocales: ['be-BY'],
+      openPRContexts: new Map([['be-BY', openPRContext]]),
+      baseHead: {commitSha: 'main-sha', treeSha: 'main-tree-sha'},
+      gitClient: createMockGitClient({
+        getCommitTree: async () => ({commitSha: 'pr-head-sha', treeSha: 'pr-tree-sha'}),
+        createCommit: async (params) => {
+          createCommitCalls.push(params)
+          return null
+        },
+        fastForwardBranchRef: async () => {
+          fastForwardCalls++
+          return 'updated'
+        },
+      }),
+    })
+
+    expect(createCommitCalls).toHaveLength(1)
+    expect(createCommitCalls[0]).toMatchObject({
+      parentCommitSha: 'pr-head-sha',
+      parentTreeSha: 'pr-tree-sha',
+      additionalParentShas: ['main-sha'],
+      baseTreeSha: 'main-tree-sha',
+    })
+    expect(fastForwardCalls).toBe(0)
   })
 })
 
