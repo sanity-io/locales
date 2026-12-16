@@ -143,7 +143,7 @@ export default removeUndefinedLocaleResources({
   /** Fallback title of the select asset dialog for files, when the input provides none */
   'asset-source.dialog.default-title_file': 'Выбраць файл',
   /** Fallback title of the select asset dialog for images, when the input provides none */
-  'asset-source.dialog.default-title_image': 'Выбраць відарys',
+  'asset-source.dialog.default-title_image': 'Выбраць відарыс',
   /** Fallback title of the select asset dialog for videos, when the input provides none */
   'asset-source.dialog.default-title_video': 'Выбраць відэа',
   /** Keys shared between both image asset source and file asset source */
@@ -783,10 +783,10 @@ export default removeUndefinedLocaleResources({
   'document-group.select-version': 'Выбраць {{name}}',
   /** Why a version in a scheduled draft (a release of one document) cannot be selected for deletion in the document group inventory */
   'document-group.select.blocked.scheduled-draft':
-    'Запланавана да publish · прыпыніце расклад, каб змяніць гэтую версію',
+    'Запланавана да публікацыі · прыпыніце расклад, каб змяніць гэтую версію',
   /** The tooltip on the lock of a set header whose scheduled draft is scheduled, so none of its versions can be selected */
   'document-group.select.blocked.scheduled-draft-group':
-    'Запланавана да publish · прыпыніце расклад, каб змяніць гэтыя версіі',
+    'Запланавана да публікацыі · прыпыніце расклад, каб змяніць гэтыя версіі',
   /** Why a version in a scheduled release cannot be selected for deletion in the document group inventory */
   'document-group.select.blocked.scheduled-release':
     'Запланавана · скасуйце планаванне рэлізу, каб змяніць гэтую версію',
@@ -812,7 +812,7 @@ export default removeUndefinedLocaleResources({
    */
   'document-group.version.pending-draft': 'Яшчэ не створана',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
-  'document-group.version.pending-draft.tooltip': 'Адредагуйце форму, каб стварыць гэты чарнавік',
+  'document-group.version.pending-draft.tooltip': 'Адрэдагуйце форму, каб стварыць гэты чарнавік',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_one': '{{names}} адкрыў(-ла) гэту версію',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
@@ -1032,7 +1032,7 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Выдаліць',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_one': 'Паказаць 1 элемент',
+  'inputs.array.action.show-all-items_one': 'Паказаць {{count}} элемент',
   /** Label for collapsing an expanded array back to a limited number of items */
   'inputs.array.action.show-fewer-items': 'Паказаць менш элементаў',
   /** Label for viewing the item of a specific type, eg "View Person" */

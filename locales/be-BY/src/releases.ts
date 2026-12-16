@@ -211,10 +211,10 @@ export default removeUndefinedLocaleResources({
   'document-preview.error': 'Не ўдалося загрузіць дакумент',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy */
   'document-preview.history-unavailable':
-    'Гісторыя гэтага дакумента больш недаступная з-за палітыкі захавання. Апублікаваны дакумент не закрануты',
+    'Гісторыя гэтага дакумента больш не даступная з-за палітыкі захавання. Апублікаваны дакумент не закрануты',
   /** Tooltip for the info icon on a published or archived scheduled draft whose document history has been removed by the history retention policy, when there is no published document */
   'document-preview.history-unavailable.no-published-document':
-    'Гісторыя гэтага дакумента больш недаступная з-за палітыкі захавання',
+    'Гісторыя гэтага дакумента больш не даступная з-за палітыкі захавання',
   /** Preview title for a scheduled draft that has no document */
   'document-preview.no-document': 'У гэтым рэлізе няма дакумента',
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
@@ -363,7 +363,7 @@ export default removeUndefinedLocaleResources({
     'Гэта адкоціць {{releaseDocumentsLength}} версію дакумента.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_one':
-    'Папярэдні стан {{count}} дакумента больш недаступны ў гісторыі дакумента, таму рэліз нельга вярнуць.',
+    'Папярэдні стан {{count}} дакумента больш не даступны ў гісторыі дакумента, таму рэліз нельга вярнуць.',
   /** Shown in the revert dialog while the previous state of each document is being looked up */
   'revert-dialog.confirm-revert.resolving': 'Правяраем гісторыю дакумента…',
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */

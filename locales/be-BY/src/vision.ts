@@ -290,7 +290,7 @@ export default removeUndefinedLocaleResources({
   /** The API version button while queries go through the API CDN */
   'vision.api-version.button-cdn': 'API CDN {{version}}',
   /** The API version button while the "Other" API version input holds an unfinished version */
-  'vision.api-version.button-invalid': 'Няskonчаная версія API',
+  'vision.api-version.button-invalid': 'Незавершаная версія API',
   /** Tooltip of the API version button */
   'vision.api-version.tooltip':
     'Запыты выконваюцца з версіяй API {{version}}. Націсніце, каб змяніць яе ў Параметрах.',
@@ -384,7 +384,7 @@ export default removeUndefinedLocaleResources({
   /** The Copy button in the corner of the query and params editors, for a few seconds after a copy */
   'vision.editor.copied': 'Скапіравана',
   /** Button in the corner of the query and params editors that reformats their text */
-  'vision.editor.format': 'Фармcatаваць',
+  'vision.editor.format': 'Фарматаваць',
   /** Explanation at the top of the Explain panel */
   'vision.explain.description':
     'План запыту — гэта тое, як Content Lake выконвае запыт: што ён чытае, фільтруе і сартуе падчас чытання, а што застаецца для наступных крокаў. Кнопка «Растлумач мне гэта» прымушае Sanity Agent Actions апісаць запыт простымі словамі, сказаць, ці добра ён працуе, і прапанаваць, як яго палепшыць; гэта выкарыстоўвае адзін AI-крэдыт.',
@@ -1165,7 +1165,7 @@ export default removeUndefinedLocaleResources({
   'vision.response.sync-tags.none': 'У адказе няма sync tags',
   /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
   'vision.response.sync-tags.other-dataset':
-    'Гэты тэг ахоплівае ўвесь dataset «{{dataset}}», прачытаны праз міжdataset-спасылку. З Sanity Live або live fetch любая змена ў гэтым dataset выклікае паўторнае атрыманне.',
+    'Гэты тэг ахоплівае ўвесь dataset «{{dataset}}», прачытаны праз спасылку паміж dataset. З Sanity Live або live fetch любая змена ў гэтым dataset выклікае паўторнае атрыманне.',
   /** Under the sync tags when looking up what they stand for failed */
   'vision.response.sync-tags.resolve-failed': 'Не ўдалося вызначыць sync tags: {{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */
@@ -1241,7 +1241,7 @@ export default removeUndefinedLocaleResources({
   /** Ends the note on a graph that leaves part of this result out */
   'vision.result.graph.left-out-hint': 'Дрэва і JSON паказваюць увесь вынік.',
   /** Note on a graph of a result with more objects and arrays than it draws */
-  'vision.result.graph.node-limit': "Намalяваны толькі першыя {{nodes}} аб'ектаў і масіваў.",
+  'vision.result.graph.node-limit': "Намалявана толькі першыя {{nodes}} аб'ектаў і масіваў.",
   /**
    * Note on a graph whose objects or arrays have more entries than it lists; the nodes are the
    * ones in this result, each with its number of entries
@@ -1373,7 +1373,7 @@ export default removeUndefinedLocaleResources({
   'vision.settings.export-snippets.title': 'Фрагменты экспарту',
   /** Explains the setting listing the fields left out of History diffs */
   'vision.settings.history-diff.description':
-    'Адзін шлях да поля ў радку. Шлях супадае на любой глыбіні вyniku, таму _rev хавае рэвізію кожнага дакумента ў ім. Кожнае адрозненне ўсё роўна можа іх паказаць.',
+    'Адзін шлях да поля ў радку. Шлях супадае на любой глыбіні выніку, таму _rev хавае рэвізію кожнага дакумента ў ім. Кожнае адрозненне ўсё роўна можа іх паказаць.',
   /** Button restoring the default fields left out of History diffs */
   'vision.settings.history-diff.reset': 'Скінуць да змаўчанняў',
   /** Label of the setting listing the fields left out of History diffs */
