@@ -216,7 +216,7 @@ export default removeUndefinedLocaleResources({
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': 'versión',
+  'banners.release.lead.release': 'release',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'El documento solo existe en el',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -273,7 +273,7 @@ export default removeUndefinedLocaleResources({
    */
   'banners.variant.action.create-in-document-inventory': 'Créala en el inventario de documentos.',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': 'Abrir versión',
+  'banners.variant.action.open-release': 'Abrir release',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
   'banners.variant.action.switch-to-drafts': 'Cambiar a borradores',
   /**
