@@ -39,7 +39,7 @@
     "list:maintainers": "tsx src/cli/printMaintainers",
     "reconcile": "tsx src/cli/reconcile",
     "release": "changeset publish",
-    "test": "tsx test/testLocales && tsx test/autoTranslateTemplate && tsx test/maintainerApproval",
+    "test": "tsx test/testLocales && tsx test/autoTranslateTemplate && tsx test/autoTranslateGit && tsx test/maintainerApproval",
     "verify:maintainers": "tsx src/cli/verifyMaintainers"
   },
   "dependencies": {
