@@ -34,11 +34,11 @@ jobs:
       - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         id: pr
         with:
-          author: github-actions <41898282+github-actions[bot]@users.noreply.github.com>
           body: I ran `pnpm reconcile + pnpm format` 🧑‍💻
           branch: actions/reconcile
           commit-message: 'fix: reconcile + format'
           labels: 🤖 bot
+          sign-commits: true
           title: 'fix: reconcile + format'
           token: ${{ steps.generate-token.outputs.token }}
       - name: Enable automerge on Pull Request
