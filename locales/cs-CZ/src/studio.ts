@@ -32,7 +32,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Zastaralá verze',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Toto Studio je připnuto na zastaralou verzi. Vyberte jinou verzi v části Manage.',
+    'Toto Studio je připnuto na zastaralou verzi. Vyberte jinou verzi v části Spravovat verzi.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Aktualizujte balíček sanity na novější verzi a znovu nasaďte Studio.',
@@ -773,7 +773,7 @@ export default removeUndefinedLocaleResources({
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_one': '{{count}} verze',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  'document-group.marks.label_other': '{{count}} verzí',
+  'document-group.marks.label_other': '{{count}} verze',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': 'Zrušit naplánování',
   /** The confirm button of that dialog */
