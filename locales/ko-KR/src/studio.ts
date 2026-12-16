@@ -646,7 +646,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
   'document-group.create-variant.form.variant-info': '이 버전의 대상 독자',
   /** The accessible name of the info button after the "Variant" title in the variant creation form */
-  'document-group.create-variant.form.variant-info-label': 'Variant 정보',
+  'document-group.create-variant.form.variant-info-label': '변형 정보',
   /**
    * Describes the variant creation form's picker for the draft or release to create the variant in
    * @deprecated no longer in use
@@ -752,7 +752,7 @@ export default removeUndefinedLocaleResources({
   'document-group.release.unschedule.confirm': '릴리스 예약 취소',
   /** The text of that dialog: unscheduling acts on every document in the release */
   'document-group.release.unschedule.description':
-    '이 문서뿐만 아니라 이 릴리스의 모든 문서의 예약이 취소됩니다. Releases에서 릴리스를 다시 예약할 수 있습니다.',
+    '이 문서뿐만 아니라 이 릴리스의 모든 문서의 예약이 취소됩니다. 릴리스에서 릴리스를 다시 예약할 수 있습니다.',
   /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
   'document-group.release.unschedule.error': '{{title}}의 예약을 취소할 수 없습니다',
   /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
@@ -766,7 +766,7 @@ export default removeUndefinedLocaleResources({
   'document-group.scheduled-draft.pause.confirm': '예약 일시중지',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
   'document-group.scheduled-draft.pause.description':
-    '이 문서의 예약이 중지됩니다. 게시 날짜는 유지되므로 Scheduled drafts에서 다시 예약할 수 있습니다.',
+    '이 문서의 예약이 중지됩니다. 게시 날짜는 유지되므로 예약된 초안에서 다시 예약할 수 있습니다.',
   /** The toast when pausing a scheduled draft from the inventory fails */
   'document-group.scheduled-draft.pause.error': '예약된 게시를 일시중지할 수 없습니다',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
@@ -821,7 +821,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': '양식을 편집하여 이 초안을 생성하세요',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  'document-group.version.presence_other': '{{names}}님이 이 버전을 열어 두었습니다',
+  'document-group.version.presence_other': '{{names}}이(가) 이 버전을 열어 두었습니다',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': '제공됨',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
