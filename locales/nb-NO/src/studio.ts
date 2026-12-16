@@ -31,10 +31,10 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Utdatert versjon',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Denne Studioen er låst til en utdatert versjon. Velg en annen versjon i Manage.',
+    'Dette studioet er låst til en utdatert versjon. Velg en annen versjon i Manage.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
-    'Oppdater sanity-pakken til en nyere versjon og distribuer Studioen på nytt.',
+    'Oppdater sanity-pakken til en nyere versjon og distribuer studioet på nytt.',
   /** Deprecation warning in About-dialog: link to the upgrade guide for studios that are not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade.learn-how': 'Lær hvordan du oppdaterer',
   /** Deprecation warning in About-dialog: the reason given when the version was deprecated */
@@ -732,7 +732,7 @@ export default removeUndefinedLocaleResources({
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
   'document-group.delete.title_other': 'Slett {{count}} {{subject}}',
   /** The label for the action that clears every selected variant in the document group inventory */
-  'document-group.deselect-all': 'Fjern all valgt',
+  'document-group.deselect-all': 'Fjern valgene',
   /** An audience row in the versions flyout, detail: when the audience was last edited, for one that was never published ("edited 2 hr ago") */
   'document-group.flyout.audience.detail.edited': 'redigert {{date}}',
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
@@ -1749,7 +1749,7 @@ export default removeUndefinedLocaleResources({
   'login.oauth.error-code': 'Feilkode: {{code}}',
   /** Shown in place of the authorization server's reason when it refused to sign in to the workspace's project (`invalid_target`) */
   'login.oauth.invalid-target-hint':
-    'Denne kontoen har ikke tilgang til dette prosjektet, eller prosjektet tillater ikke innlogging via denne Studioen. Logg inn med en annen konto, eller kontakt prosjektadministratoren din.',
+    'Denne kontoen har ikke tilgang til dette prosjektet, eller prosjektet tillater ikke innlogging via dette studioet. Logg inn med en annen konto, eller kontakt prosjektadministratoren din.',
   /** Button on the login screen of a Studio that signs in with OAuth */
   'login.oauth.sign-in': 'Logg inn med Sanity',
   /** Shown above the reason when the Studio could not start signing in with OAuth */

@@ -31,7 +31,7 @@ export const PR_LABEL_AWAITING_REVIEW = 'awaiting-review'
  *
  * @internal
  */
-export const PR_LABEL_CHANGES_REQUESTED = 'changes-requested'
+const PR_LABEL_CHANGES_REQUESTED = 'changes-requested'
 /**
  * Label applied when the PR has been nudged for inactivity (maintainers notified by comment)
  *
@@ -77,7 +77,7 @@ export async function adjustLabels(options: AdjustLabelsOptions): Promise<void> 
   ])
 
   const maintainers = await getMaintainersFromChangedFiles(files, logger)
-  const isMaintainer = (login: string) => maintainers.includes(login)
+  const isMaintainer = (login: string) => isLocaleMaintainer(login, maintainers)
 
   const labelNames = labels.map((label) => label.name)
   logger(`Found ${labels.length} current labels for the PR: ${labelNames.join(', ')}`)
@@ -203,6 +203,27 @@ async function getCommentsForPR(prNumber: number) {
 }
 
 /**
+ * Returns the configured maintainer logins for a locale from `locales/registry.ts`.
+ *
+ * @internal
+ */
+export async function getLocaleMaintainers(localeId: string): Promise<string[]> {
+  const locales = await getLocaleRegistry()
+  const locale = locales.find((candidate) => candidate.id === localeId)
+  return locale?.maintainers ?? []
+}
+
+/**
+ * Checks whether a GitHub login is in the given locale maintainer allow list.
+ *
+ * @internal
+ */
+export function isLocaleMaintainer(login: string, maintainers: string[]): boolean {
+  const normalized = login.toLowerCase()
+  return maintainers.some((maintainer) => maintainer.toLowerCase() === normalized)
+}
+
+/**
  * Uses the passed files to determine the maintainers for the changes in the PR
  *
  * @param files - List of files to use for determining reviewers
@@ -218,7 +239,6 @@ async function getMaintainersFromChangedFiles(
   logger(`PR has ${files.length} changed files:`)
   logger(files.map((file) => `  - ${file.path}`).join('\n'))
 
-  const locales = await getLocaleRegistry()
   const localeDiffs = new Set(
     files.filter((file) => file.path.startsWith('locales/')).map((file) => file.path.split('/')[1]),
   )
@@ -233,12 +253,12 @@ async function getMaintainersFromChangedFiles(
   }
 
   const localeId = Array.from(localeDiffs)[0]
-  const locale = locales.find((candidate) => candidate.id === localeId)
-  if (!locale) {
+  if (!localeId) {
     return [SANITY_REVIEWER]
   }
 
-  return locale.maintainers.length > 0 ? locale.maintainers : [SANITY_REVIEWER]
+  const maintainers = await getLocaleMaintainers(localeId)
+  return maintainers.length > 0 ? maintainers : [SANITY_REVIEWER]
 }
 
 function noop() {
