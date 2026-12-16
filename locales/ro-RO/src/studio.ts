@@ -32,7 +32,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Versiune învechită',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Acest Studio este fixat la o versiune învechită. Alege o altă versiune în Manage.',
+    'Acest Studio este fixat la o versiune învechită. Alege o altă versiune în Gestionează versiunea.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Actualizează pachetul sanity la o versiune mai nouă și redistribuie Studio.',

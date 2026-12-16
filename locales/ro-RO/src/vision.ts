@@ -825,7 +825,7 @@ export default removeUndefinedLocaleResources({
   'vision.network.method.post': 'POST, cu interogarea și parametrii ca corp JSON',
   /** Under the method of a POST request: why the query was not sent in the URL */
   'vision.network.method.post-explained':
-    'Interogarea și parametrii însumează {{size}} de caractere ca parametri de căutare; de la {{limit}} în sus, @sanity/client le trimite caFcorp JSON, deoarece API-ul limitează lungimea unui URL. Opțiunile rămân în URL.',
+    'Interogarea și parametrii însumează {{size}} de caractere ca parametri de căutare; de la {{limit}} în sus, @sanity/client le trimite ca corp JSON, deoarece API-ul limitează lungimea unui URL. Opțiunile rămân în URL.',
   /** In the Response panel: the region the query ran in */
   'vision.network.region': 'Interogare rulată în',
   /** The response did not say where the query ran */
