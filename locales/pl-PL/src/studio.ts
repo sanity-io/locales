@@ -365,7 +365,7 @@ export default removeUndefinedLocaleResources({
   /** The label displayed to indicate a document's value is different to its base variant. */
   'changes.from-base-variant.label': 'Zmieniono w stosunku do wariantu bazowego',
   /** In the comparison view, the field mark's tooltip chip naming the version the field is compared with: "Differs from [Reference]" */
-  'changes.from-reference.reference': 'Odniesienie',
+  'changes.from-reference.reference': 'Wersja bazowa',
   /** Image diff: Text shown in tooltip when hovering hotspot that has changed in diff view */
   'changes.image.crop-changed': 'Zmieniono kadrowanie',
   /** Image diff: Text shown if the previous image asset was deleted (shouldn't theoretically happen) */
