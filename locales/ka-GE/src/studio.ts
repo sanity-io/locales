@@ -35,7 +35,7 @@ export default removeUndefinedLocaleResources({
     'ეს Studio მიბმულია მოძველებულ ვერსიაზე. აირჩიეთ სხვა ვერსია განყოფილებაში Manage.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
-    'განაახლეთ sanity პაკეტი უფრო新ი ვერსიამდე და ხელახლა განათავსეთ Studio.',
+    'განაახლეთ sanity პაკეტი უფრო ახალ ვერსიამდე და ხელახლა განათავსეთ Studio.',
   /** Deprecation warning in About-dialog: link to the upgrade guide for studios that are not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade.learn-how': 'გაიგეთ, როგორ განაახლოთ',
   /** Deprecation warning in About-dialog: the reason given when the version was deprecated */
