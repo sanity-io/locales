@@ -32,7 +32,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Застаріла версія',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Ця Studio закріплена на застарілій версії. Виберіть іншу версію в Manage.',
+    'Ця Studio закріплена на застарілій версії. Виберіть іншу версію в розділі «Керувати версією».',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Оновіть пакет sanity до новішої версії та повторно розгорніть Studio.',
