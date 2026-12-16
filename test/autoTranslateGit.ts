@@ -102,35 +102,7 @@ void describe('createGitHubGitClient', () => {
     expect(commitCall?.body).not.toHaveProperty('committer')
   })
 
-  void test('force-updates an existing branch ref with PATCH', async () => {
-    const calls: Array<{method: string; url: string; body: unknown}> = []
-
-    const fetchMock: typeof fetch = async (input, init) => {
-      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
-      const method = init?.method ?? 'GET'
-      const body = typeof init?.body === 'string' ? JSON.parse(init.body) : undefined
-      calls.push({method, url, body})
-      return new Response(JSON.stringify({ref: 'refs/heads/fix/auto/fi-FI'}), {status: 200})
-    }
-
-    const client = createGitHubGitClient({
-      repository: 'sanity-io/locales',
-      token: 'test-token',
-      fetchImpl: fetchMock,
-    })
-
-    await client.upsertBranchRef('fix/auto/fi-FI', 'new-commit-sha')
-
-    expect(calls).toEqual([
-      {
-        method: 'PATCH',
-        url: 'https://api.github.com/repos/sanity-io/locales/git/refs/heads/fix/auto/fi-FI',
-        body: {sha: 'new-commit-sha', force: true},
-      },
-    ])
-  })
-
-  void test('creates a new branch ref with POST when PATCH returns 422', async () => {
+  void test('recreates a branch ref by deleting any leftover ref and creating fresh with POST, never sending force: true', async () => {
     const calls: Array<{method: string; url: string; body: unknown}> = []
 
     const fetchMock: typeof fetch = async (input, init) => {
@@ -139,8 +111,8 @@ void describe('createGitHubGitClient', () => {
       const body = typeof init?.body === 'string' ? JSON.parse(init.body) : undefined
       calls.push({method, url, body})
 
-      if (method === 'PATCH') {
-        return new Response(JSON.stringify({message: 'Reference does not exist'}), {status: 422})
+      if (method === 'DELETE') {
+        return new Response(null, {status: 404})
       }
       return new Response(JSON.stringify({ref: 'refs/heads/fix/auto/fi-FI'}), {status: 201})
     }
@@ -151,18 +123,51 @@ void describe('createGitHubGitClient', () => {
       fetchImpl: fetchMock,
     })
 
-    await client.upsertBranchRef('fix/auto/fi-FI', 'new-commit-sha')
+    await client.recreateBranchRef('fix/auto/fi-FI', 'new-commit-sha')
 
     expect(calls).toEqual([
       {
-        method: 'PATCH',
+        method: 'DELETE',
         url: 'https://api.github.com/repos/sanity-io/locales/git/refs/heads/fix/auto/fi-FI',
-        body: {sha: 'new-commit-sha', force: true},
+        body: undefined,
       },
       {
         method: 'POST',
         url: 'https://api.github.com/repos/sanity-io/locales/git/refs',
         body: {ref: 'refs/heads/fix/auto/fi-FI', sha: 'new-commit-sha'},
+      },
+    ])
+    for (const call of calls) {
+      if (call.body && typeof call.body === 'object') {
+        expect(call.body).not.toMatchObject({force: true})
+      }
+    }
+  })
+
+  void test('fastForwardBranchRef returns conflict on 422 and never falls back to force: true', async () => {
+    const calls: Array<{method: string; url: string; body: unknown}> = []
+
+    const fetchMock: typeof fetch = async (input, init) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      const method = init?.method ?? 'GET'
+      const body = typeof init?.body === 'string' ? JSON.parse(init.body) : undefined
+      calls.push({method, url, body})
+      return new Response(JSON.stringify({message: 'Update is not a fast forward'}), {status: 422})
+    }
+
+    const client = createGitHubGitClient({
+      repository: 'sanity-io/locales',
+      token: 'test-token',
+      fetchImpl: fetchMock,
+    })
+
+    const outcome = await client.fastForwardBranchRef('fix/auto/fi-FI', 'new-commit-sha')
+    expect(outcome).toBe('conflict')
+    expect(calls).toEqual([
+      {
+        method: 'PATCH',
+        url: 'https://api.github.com/repos/sanity-io/locales/git/refs/heads/fix/auto/fi-FI',
+        body: {sha: 'new-commit-sha', force: false},
       },
     ])
   })
@@ -211,7 +216,8 @@ void describe('createGitHubGitClient', () => {
         },
       ],
     })
-    await client.upsertBranchRef('fix/auto/sv-SE', commit.commitSha, {force: false})
+    const outcome = await client.fastForwardBranchRef('fix/auto/sv-SE', commit.commitSha)
+    expect(outcome).toBe('updated')
 
     const commitCall = calls.find((c) => c.method === 'POST' && c.url.endsWith('/git/commits'))
     expect(commitCall?.body).toEqual({

@@ -35,7 +35,7 @@ export default removeUndefinedLocaleResources({
     'Þetta Studio er fest við úrelta útgáfu. Veldu aðra útgáfu í Manage.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
-    'Uppfærðu sanity pakkann í nýrri útgáfu og birtu Studio aftur.',
+    'Uppfærðu sanity pakkann í nýrri útgáfu og settu Studio upp aftur (redeploy).',
   /** Deprecation warning in About-dialog: link to the upgrade guide for studios that are not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade.learn-how': 'Lærðu hvernig á að uppfæra',
   /** Deprecation warning in About-dialog: the reason given when the version was deprecated */
@@ -578,7 +578,7 @@ export default removeUndefinedLocaleResources({
   /** The label for the input that filters the variants in the document group inventory */
   'document-group-inventory.filter-string.label': 'Sía {{subject}}',
   /** The title of the document group inventory panel, in its header */
-  'document-group-inventory.panel-title': 'Skjalayfirlit',
+  'document-group-inventory.panel-title': 'Skjalaskrá',
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -609,7 +609,7 @@ export default removeUndefinedLocaleResources({
    * The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created
    * @deprecated no longer in use
    */
-  'document-group.create-variant.base-option-nearest': 'Næsta útgáfa',
+  'document-group.create-variant.base-option-nearest': 'Nánasta útgáfa',
   /** The text of the button that closes the variant creation form without creating anything */
   'document-group.create-variant.cancel-button.text': 'Hætta við',
   /**
@@ -2028,15 +2028,15 @@ export default removeUndefinedLocaleResources({
   /** Label above a release's title in the navbar perspective chip's tooltip */
   'release.navbar.chip-label.release': 'Útgáfa',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.version': 'Útgáfuafbrigði',
+  'release.navbar.chip-label.version': 'Útgáfa',
   /** Label for draft perspective in navbar */
   'release.navbar.drafts': 'Drög',
   /** Placeholder for the releases perspective filter. */
-  'release.navbar.filter-placeholder': 'Finna útgáfuafbrigði eða útgáfu',
+  'release.navbar.filter-placeholder': 'Finna útgáfu eða útgáfupakka',
   /** Placeholder for the perspective filter in a studio with content releases off, where the menu lists no releases. */
-  'release.navbar.filter-placeholder-no-releases': 'Leita að útgáfuafbrigðum…',
+  'release.navbar.filter-placeholder-no-releases': 'Leita að útgáfum…',
   /** Placeholder for the releases perspective filter in a studio with the variants beta. */
-  'release.navbar.filter-placeholder-variants': 'Leita að útgáfuafbrigðum og útgáfum…',
+  'release.navbar.filter-placeholder-variants': 'Leita að útgáfum og útgáfupökkum…',
   /** Accessible name for the chevron that opens the releases menu */
   'release.navbar.open-releases': 'Opna útgáfur',
   /** Label for published releases in navbar */
