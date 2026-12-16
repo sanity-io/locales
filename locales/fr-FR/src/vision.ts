@@ -1130,7 +1130,7 @@ export default removeUndefinedLocaleResources({
     "Le dataset « {{dataset}} » de l'URL collée n'est pas disponible ici ; le dataset actuel est conservé.",
   /** Toast shown when the perspective of a pasted URL cannot be used */
   'vision.paste.unsupported-perspective':
-    'Le perspective de l’URL collée n’est pas pris en charge ici ; le perspective actuel est conservé.',
+    'La perspective de l’URL collée n’est pas prise en charge ici ; la perspective actuelle est conservée.',
   /** Toast shown when a pasted URL used a content variant, but this workspace has variants switched off */
   'vision.paste.variants-disabled':
     'L’URL collée utilisait la variante « {{variant}} » ; les variantes sont désactivées dans cet espace de travail, la requête s’exécute donc sans elle.',
