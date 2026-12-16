@@ -887,7 +887,8 @@ export interface GitHubGitClient {
     message: string
     entries: GitTreeEntry[]
   }): Promise<{commitSha: string; treeSha: string}>
-  upsertBranchRef(branch: string, commitSha: string, options?: {force?: boolean}): Promise<void>
+  fastForwardBranchRef(branch: string, commitSha: string): Promise<'updated' | 'conflict'>
+  recreateBranchRef(branch: string, commitSha: string): Promise<void>
 }
 
 /**
@@ -1253,32 +1254,38 @@ export function createGitHubGitClient(options: {
       return {commitSha: commit.sha, treeSha: commit.tree.sha}
     },
 
-    async upsertBranchRef(branch, commitSha, refOptions) {
-      const force = refOptions?.force ?? true
+    async fastForwardBranchRef(branch, commitSha) {
       const updateRes = await request('PATCH', `/git/refs/heads/${branch}`, {
         sha: commitSha,
-        force,
+        force: false,
       })
       if (updateRes.ok) {
-        return
+        return 'updated'
       }
+      if (updateRes.status === 422) {
+        return 'conflict'
+      }
+      throw new Error(
+        `GitHub API PATCH /repos/${repository}/git/refs/heads/${branch} failed with ${updateRes.status}: ${await updateRes.text()}`,
+      )
+    },
 
-      if (updateRes.status === 404 || (force && updateRes.status === 422)) {
-        const createRes = await request('POST', '/git/refs', {
-          ref: `refs/heads/${branch}`,
-          sha: commitSha,
-        })
-        if (createRes.ok) {
-          return
-        }
+    async recreateBranchRef(branch, commitSha) {
+      const deleteRes = await request('DELETE', `/git/refs/heads/${branch}`)
+      if (!deleteRes.ok && deleteRes.status !== 404 && deleteRes.status !== 422) {
+        throw new Error(
+          `GitHub API DELETE /repos/${repository}/git/refs/heads/${branch} failed with ${deleteRes.status}: ${await deleteRes.text()}`,
+        )
+      }
+      const createRes = await request('POST', '/git/refs', {
+        ref: `refs/heads/${branch}`,
+        sha: commitSha,
+      })
+      if (!createRes.ok) {
         throw new Error(
           `GitHub API POST /repos/${repository}/git/refs failed with ${createRes.status}: ${await createRes.text()}`,
         )
       }
-
-      throw new Error(
-        `GitHub API PATCH /repos/${repository}/git/refs/heads/${branch} failed with ${updateRes.status}: ${await updateRes.text()}`,
-      )
     },
   }
 }
@@ -1538,7 +1545,7 @@ export async function pushChanges(options: {
         entries,
       })
     }
-    await gitClient.upsertBranchRef(`${AUTO_TRANSLATE_BRANCH_PREFIX}/translate`, head.commitSha)
+    await gitClient.recreateBranchRef(`${AUTO_TRANSLATE_BRANCH_PREFIX}/translate`, head.commitSha)
   }
 
   for (const locale of localesToProcess.values()) {
@@ -1563,8 +1570,16 @@ export async function pushChanges(options: {
           message: commitMessage,
           entries,
         })
-        await gitClient.upsertBranchRef(branchName, commitSha, {force: false})
-        logger(`[${locale.id}] Updated PR #${openPR.prNumber} with merge from main (${commitSha})`)
+        const outcome = await gitClient.fastForwardBranchRef(branchName, commitSha)
+        if (outcome === 'conflict') {
+          logger(
+            `[${locale.id}] Fast-forward rejected for PR #${openPR.prNumber} due to concurrent update, skipping`,
+          )
+        } else {
+          logger(
+            `[${locale.id}] Updated PR #${openPR.prNumber} with merge from main (${commitSha})`,
+          )
+        }
         continue
       }
 
@@ -1609,8 +1624,14 @@ export async function pushChanges(options: {
         message: commitMessage,
         entries: entriesRelativeToPR,
       })
-      await gitClient.upsertBranchRef(branchName, commitSha, {force: false})
-      logger(`[${locale.id}] Pushed follow-up commit to PR #${openPR.prNumber} (${commitSha})`)
+      const outcome = await gitClient.fastForwardBranchRef(branchName, commitSha)
+      if (outcome === 'conflict') {
+        logger(
+          `[${locale.id}] Fast-forward rejected for PR #${openPR.prNumber} due to concurrent update, skipping`,
+        )
+      } else {
+        logger(`[${locale.id}] Pushed follow-up commit to PR #${openPR.prNumber} (${commitSha})`)
+      }
       continue
     }
 
@@ -1634,7 +1655,7 @@ export async function pushChanges(options: {
       entries,
     })
 
-    await gitClient.upsertBranchRef(branchName, commitSha)
+    await gitClient.recreateBranchRef(branchName, commitSha)
 
     let body = `This PR includes AI-generated, automated translation updates for the ${locale.englishName} locale.`
 
