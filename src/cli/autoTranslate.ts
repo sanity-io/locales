@@ -2,7 +2,13 @@ import {parseArgs} from 'node:util'
 
 import dotenv from 'dotenv'
 
-import {autoTranslate, getLocalesWithReviewedPRs, pushChanges} from '../api/autoTranslate'
+import {
+  autoTranslate,
+  type GitHubGitClient,
+  loadOpenPRContexts,
+  type OpenLocalePRContext,
+  pushChanges,
+} from '../api/autoTranslate'
 import {getLocaleRegistry} from '../api/registry'
 import {runScript} from '../util/runScript'
 
@@ -35,25 +41,40 @@ async function autoTranslateWithParams() {
     },
   })
 
-  // When running in git mode, skip locales whose PRs have already been reviewed
-  // to avoid wasting translation API calls on changes that won't be pushed.
   let targetLocales = args.values.locale
+  let openPRContexts: Map<string, OpenLocalePRContext> | undefined
+  let baseHead: {commitSha: string; treeSha: string} | undefined
+  let gitClient: GitHubGitClient | undefined
+
   if (args.values.git) {
-    const reviewedLocales = await getLocalesWithReviewedPRs({logger})
-    if (reviewedLocales.length > 0) {
+    const loaded = await loadOpenPRContexts({targetLocales, logger})
+    openPRContexts = loaded.openPRContexts
+    baseHead = loaded.baseHead
+    gitClient = loaded.gitClient
+
+    if (loaded.approvedLocales.length > 0) {
+      const approvedSet = new Set(loaded.approvedLocales.map((id) => id.toLowerCase()))
       const allLocales = targetLocales ?? (await getLocaleRegistry()).map((l) => l.id)
-      targetLocales = allLocales.filter((id) => !reviewedLocales.includes(id))
+      targetLocales = allLocales.filter((id) => !approvedSet.has(id.toLowerCase()))
     }
   }
 
   await autoTranslate({
     targetLocales,
     namespaces: args.values.namespace,
+    openPRContexts,
     logger,
   })
 
   if (args.values.git) {
-    await pushChanges({allLocales: !args.values.locale, logger})
+    await pushChanges({
+      allLocales: !args.values.locale,
+      targetLocales,
+      openPRContexts,
+      baseHead,
+      gitClient,
+      logger,
+    })
   }
 }
 

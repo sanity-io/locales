@@ -605,7 +605,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
   'document-group.create-variant.form.target-info-published': 'เผยแพร่ หรือรีลีสที่เวอร์ชันนี้จะเข้าร่วม',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
-  'document-group.create-variant.form.target-info-published-no-releases': 'เวอร์ชันนี้เผยแพร่แล้ว',
+  'document-group.create-variant.form.target-info-published-no-releases': 'เวอร์ชันนี้จะถูกเผยแพร่',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
   'document-group.create-variant.form.target-label': 'เพิ่มไปยัง',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */

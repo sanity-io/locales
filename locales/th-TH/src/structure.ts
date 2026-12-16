@@ -240,7 +240,7 @@ export default removeUndefinedLocaleResources({
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
    */
-  'banners.variant.action.create-in-document-inventory': 'สร้างในรายการเอกสาร',
+  'banners.variant.action.create-in-document-inventory': 'สร้างในคลังเอกสาร',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
   'banners.variant.action.open-release': 'เปิดรีลีส',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
