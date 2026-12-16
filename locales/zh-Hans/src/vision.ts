@@ -848,7 +848,7 @@ export default removeUndefinedLocaleResources({
   'vision.options.include-source-map': '包含内容源映射',
   /** Description for the "Include content source map" switch, in its info tooltip */
   'vision.options.include-source-map.description':
-    '将 resultSourceMap 添加到响应中，显示在“内容源映射”选项卡中。',
+    '将 resultSourceMap 添加到响应中，并在“内容源映射”标签页中显示。',
   /** Under the perspective menu's Auto option; the name is the navbar's perspective */
   'vision.options.perspective.auto.subtitle': '跟随 Studio：{{name}}',
   /** Under the perspective menu's API default option while the API version does not parse */
@@ -898,7 +898,7 @@ export default removeUndefinedLocaleResources({
   'vision.options.use-cdn.blocked.title': '查询将发送到 API，而不是 CDN',
   /** Description of the API CDN switch, in its info tooltip */
   'vision.options.use-cdn.description':
-    '将查询发送到 API CDN，类似于 @sanity/client 中的 useCdn: true，适用于 published 和 raw perspective：草稿和 release 始终发送到 API。其响应最多缓存一分钟；Response 面板会显示响应何时来自缓存。',
+    '将查询发送到 API CDN，类似于 @sanity/client 中的 useCdn: true，适用于 published 和 raw perspective；草稿和 release 始终发送到 API。响应最多缓存 1 分钟，“响应”面板会显示结果是否来自缓存。',
   /** The short line under the API CDN switch; the rest is in its tooltip */
   'vision.options.use-cdn.summary': '缓存的响应，适用于 published 和 raw',
   /** Button in the API CDN notice switching the tab to the published perspective */
@@ -955,7 +955,7 @@ export default removeUndefinedLocaleResources({
   /** Label of the "Response" tab in the response panel */
   'vision.panel.response': '响应',
   /** Label of the "Content Source Map" tab in the response panel */
-  'vision.panel.source-map': 'Content Source Map',
+  'vision.panel.source-map': '内容源映射',
   /** Button adding an item to a list param in the params form */
   'vision.params-form.add-item': '添加项目',
   /** Placeholder of a params form field that takes any JSON value */
@@ -1184,7 +1184,7 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.fit.progress': '正在更新列表的查询…',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
-    '此结果不是数组,因此 Documents 无法列出它。_id 为必填项。_type、title、subtitle 和 media 为可选项。预期结构:',
+    '此结果不是数组，因此无法在“文档”视图中列出。_id 为必填项；_type、title、subtitle 和 media 为可选项。预期结构：',
   /** Button on a row of the document list opening the document in a new browser tab */
   'vision.result.documents.open-new-tab': '在新标签页中打开',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
@@ -1321,7 +1321,7 @@ export default removeUndefinedLocaleResources({
   'vision.settings.editor.auto-format-on-resize': '调整大小时自动格式化 GROQ',
   /** Description of the switch that reformats a prettified query when the query editor is resized */
   'vision.settings.editor.auto-format-on-resize.description':
-    '当查询编辑器变宽或变窄时,通过“美化”排版的查询会按新的宽度重新排版。您自己格式化的查询将保持原样。',
+    '当查询编辑器变宽或变窄时，通过“格式化”排版的查询会按新宽度重新排版。您手动格式化的查询将保持原样。',
   /** Title of the settings section about the query editor */
   'vision.settings.editor.title': '查询编辑器',
   /** Explains the settings that pick the snippets of the Export query dialog and their order */
@@ -1350,22 +1350,22 @@ export default removeUndefinedLocaleResources({
   /** Title of the settings section about the Response panel */
   'vision.settings.response.title': '响应面板',
   /** Switch in the settings that turns the Content Source Map features on */
-  'vision.settings.source-map.enabled': 'Content Source Map 功能',
+  'vision.settings.source-map.enabled': '内容源映射功能',
   /** Description of the switch in the settings that turns the Content Source Map features on */
   'vision.settings.source-map.enabled.description':
-    '显示“包含 content source map”选项和 Content Source Map 标签页。关闭时,查询和导出查询片段不会请求 source map。',
+    '显示“包含内容源映射”选项和“内容源映射”标签页。关闭后，查询和“导出查询”代码片段均不会请求源映射。',
   /** Label of the setting picking the `resultSourceMap` value queries send */
-  'vision.settings.source-map.format': 'Source map 格式',
+  'vision.settings.source-map.format': '源映射格式',
   /** Option of the content source map format setting: `resultSourceMap: true` */
   'vision.settings.source-map.format.default': '标准 (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
   'vision.settings.source-map.format.description':
-    '每当查询请求 source map 时发送的 resultSourceMap 值:包括开启“包含 content source map”时、通过获取 source map 时,以及在导出查询片段中。',
+    '查询请求源映射时发送的 resultSourceMap 值，适用于开启“包含内容源映射”、点击“获取源映射”以及使用“导出查询”代码片段时。',
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
   'vision.settings.source-map.format.with-key-array-selector':
     '按 _key 选择数组项 (withKeyArraySelector)',
   /** Title of the settings section about Content Source Maps */
-  'vision.settings.source-map.title': 'Content Source Map',
+  'vision.settings.source-map.title': '内容源映射',
   /** Title of the settings dialog */
   'vision.settings.title': '设置',
   /** Empty state of the shared tabs panel */
@@ -1436,7 +1436,7 @@ export default removeUndefinedLocaleResources({
   'vision.source-map.fetch.error': '无法获取源映射:{{message}}',
   /** Explains the "Include content source map" option, next to the button that shows it */
   'vision.source-map.include-hint':
-    '若要在每次获取时都得到源映射,请在“选项”中开启“包含内容源映射”。导出查询代码片段时也会请求源映射。',
+    '如需每次获取时都包含源映射，请在“选项”中开启“包含内容源映射”。“导出查询”代码片段也会一并请求源映射。',
   /** Beside the content source map's view menu, when the map came from "Fetch source map" */
   'vision.source-map.one-off': '已获取一次,直到下次获取',
   /** Button in the content source map panel that opens Options on "Include content source map" */
