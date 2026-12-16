@@ -32,7 +32,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Устаревшая версия',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Этот Studio закреплён на устаревшей версии. Выберите другую версию в разделе Manage.',
+    'Этот Studio закреплён на устаревшей версии. Выберите другую версию через «Управление версией».',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Обновите пакет sanity до более новой версии и повторно разверните Studio.',
@@ -1084,7 +1084,7 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Удалить',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_one': 'Показать 1 элемент',
+  'inputs.array.action.show-all-items_one': 'Показать {{count}} элемент',
   /** Label for collapsing an expanded array back to a limited number of items */
   'inputs.array.action.show-fewer-items': 'Показать меньше элементов',
   /** Label for viewing the item of a specific type, eg "View Person" */
@@ -1532,7 +1532,7 @@ export default removeUndefinedLocaleResources({
   /** Tooltip on a block whose list type is not defined in the schema */
   'inputs.portable-text.unknown-value.list-item': 'Тип списка не определён в схеме: {{name}}',
   /** Tooltip on text carrying a mark that is not defined in the schema */
-  'inputs.portable-text.unknown-value.mark': 'Метка не определена в схеме: {{name}}',
+  'inputs.portable-text.unknown-value.mark': 'Маркировка не определена в схеме: {{name}}',
   /** Tooltip on a block whose style is not defined in the schema */
   'inputs.portable-text.unknown-value.style': 'Стиль не определён в схеме: {{name}}',
   /** Label for action to clear the current value of the reference field */
