@@ -256,7 +256,7 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Utwórz wariant',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': 'Wróć do domyślnej',
+  'banners.variant.action.back-to-default': 'Wróć do domyślnej treści',
   /**
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant

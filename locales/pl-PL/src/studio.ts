@@ -32,7 +32,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Przestarzała wersja',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'To Studio jest przypięte do przestarzałej wersji. Wybierz inną wersję w sekcji Manage.',
+    'To Studio jest przypięte do przestarzałej wersji. Wybierz inną wersję w sekcji Zarządzaj wersją.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Zaktualizuj pakiet sanity do nowszej wersji i ponownie wdróż Studio.',

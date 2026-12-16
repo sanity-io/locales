@@ -10,12 +10,23 @@ import {z} from 'zod'
 import {fromZodError} from 'zod-validation-error'
 
 import {buildResourceBundle} from '../api/builders/buildResourceBundle'
-import {findMissingResources} from '../api/resources'
-import type {Locale, Resource} from '../types'
+import type {Locale, LocaleWithResources, Resource} from '../types'
 import {getOrderedResources} from '../util/getOrderedResources'
 import {getRootPath} from '../util/getRootPath'
 import {writeFormattedFile} from '../util/writeFormattedFile'
-import {PR_LABEL_APPROVED, PR_LABEL_CHANGES_REQUESTED} from './ghLabels'
+import {
+  extractMentionedKeys,
+  filterTrustedReviewFeedback,
+  type GeneralFeedbackItem,
+  type InlineFeedbackItem,
+  mergeTranslationValue,
+  normalizeGraphQLAuthorLogin,
+  parseResourceBundleSource,
+  type PRReviewFeedback,
+  type RawPRReviewData,
+  WRITE_PERMISSIONS,
+} from './autoTranslateReviews'
+import {getLocaleMaintainers, PR_LABEL_APPROVED} from './ghLabels'
 import {getLocaleRegistry} from './registry'
 
 const execFile = promisify(execFileCb)
@@ -50,6 +61,9 @@ const MAX_BATCH_ATTEMPTS = 3
  */
 export const AUTO_TRANSLATE_BRANCH_PREFIX = 'fix/auto'
 
+const GITHUB_REPO = 'sanity-io/locales'
+const GITHUB_OWNER = 'sanity-io'
+
 /**
  * Memoized getter for the Anthropic API client
  *
@@ -64,6 +78,29 @@ const getAnthropicApi = (() => {
     return anthropic
   }
 })()
+
+/**
+ * State loaded for an already-open `fix/auto/<locale>` PR so a re-run continues
+ * from the PR's existing translations and applies trusted review feedback.
+ *
+ * @internal
+ */
+export interface OpenLocalePRContext {
+  localeId: string
+  prNumber: number
+  headSha: string
+  labels: string[]
+  behindBy: number
+  mergeable: boolean | null
+  prTranslationsByNamespace: Map<string, Record<string, string>>
+  baseTranslationsByNamespace: Map<string, Record<string, string>>
+  prRawFiles: Map<string, string>
+  prChangedKeysByNamespace: Map<string, string[]>
+  hasChangesetFile: boolean
+  rawReviewData: RawPRReviewData
+  maintainers: string[]
+  hasWriteAccess: (login: string) => Promise<boolean>
+}
 
 /**
  * Options for the auto translate operation
@@ -84,11 +121,56 @@ export interface AutoTranslateOptions {
   namespaces?: string[]
 
   /**
+   * Optional map of open PR contexts keyed by locale ID, used in git mode to continue
+   * existing PRs instead of re-translating from `main`.
+   */
+  openPRContexts?: Map<string, OpenLocalePRContext>
+
+  /**
    * Optional logging function that will be called with progress messages
    *
    * @param message - The message to log
    */
   logger?: (message: string) => void
+}
+
+/**
+ * Merge an open PR's existing translations onto the reconciled `main` locale resources
+ * in memory, returning namespaces whose values changed relative to `main`.
+ */
+function mergeOpenPRIntoLocale(
+  locale: LocaleWithResources,
+  openPR: OpenLocalePRContext,
+): Set<string> {
+  const modifiedNamespaces = new Set<string>()
+
+  for (const ns of locale.namespaces) {
+    const prTranslations = openPR.prTranslationsByNamespace.get(ns.namespace)
+    if (!prTranslations) {
+      continue
+    }
+    const baseTranslations = openPR.baseTranslationsByNamespace.get(ns.namespace) ?? {}
+    let changed = false
+
+    for (const resource of ns.resources) {
+      const merged = mergeTranslationValue(
+        baseTranslations[resource.key] ?? null,
+        resource.value,
+        prTranslations[resource.key] ?? null,
+      )
+      if (merged !== resource.value) {
+        resource.value = merged
+        changed = true
+      }
+    }
+
+    if (changed) {
+      ns.missingResources = ns.resources.filter((resource) => resource.value === null)
+      modifiedNamespaces.add(ns.namespace)
+    }
+  }
+
+  return modifiedNamespaces
 }
 
 /**
@@ -100,10 +182,9 @@ export interface AutoTranslateOptions {
  * @internal
  */
 export async function autoTranslate(options: AutoTranslateOptions): Promise<number> {
-  const {targetLocales, namespaces, logger = noop} = options
+  const {targetLocales, namespaces, openPRContexts, logger = noop} = options
   const {locales} = await getOrderedResources()
 
-  // Filter out locales that are not requested
   const targetLocaleIds = targetLocales?.map((id) => id.toLowerCase())
   const filteredLocales = locales.filter((locale) => {
     return !targetLocaleIds || targetLocaleIds.includes(locale.id.toLowerCase())
@@ -119,27 +200,74 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
 
   let numTotalTranslated = 0
   for (const locale of filteredLocales) {
-    const missingResources = await findMissingResources(locale)
     const localeName = locale.englishName || locale.name
+    const openPR = openPRContexts?.get(locale.id)
+    let reviewFeedback: PRReviewFeedback | null = null
 
-    for (const entry of missingResources) {
-      if (namespaces && !namespaces.includes(entry.namespace)) {
-        continue
-      }
+    if (openPR) {
       logger(
-        `[${locale.id}] Found ${entry.missingKeys.length} missing resources for ${localeName} in ${entry.namespace}`,
+        `[${locale.id}] Continuing open PR #${openPR.prNumber} (merging existing translations)`,
       )
-      const ns = locale.namespaces.find((namespace) => namespace.namespace === entry.namespace)
-      if (!ns) {
-        logger(`[${locale.id}] Could not find namespace ${entry.namespace} in locale ${localeName}`)
+      const mergedNamespaces = mergeOpenPRIntoLocale(locale, openPR)
+      for (const ns of locale.namespaces) {
+        if (mergedNamespaces.has(ns.namespace)) {
+          const moduleCode = buildResourceBundle(ns.resources)
+          await writeFormattedFile(ns.filePath, moduleCode)
+        }
+      }
+
+      const currentTranslationsByNamespace = new Map<string, Record<string, string>>()
+      const namespaceKeysByNamespace = new Map<string, Set<string>>()
+      for (const ns of locale.namespaces) {
+        const translations: Record<string, string> = {}
+        const keys = new Set<string>()
+        for (const resource of ns.resources) {
+          keys.add(resource.key)
+          if (resource.value !== null) {
+            translations[resource.key] = resource.value
+          }
+        }
+        currentTranslationsByNamespace.set(ns.namespace, translations)
+        namespaceKeysByNamespace.set(ns.namespace, keys)
+      }
+
+      reviewFeedback = await filterTrustedReviewFeedback(openPR.rawReviewData, {
+        localeId: locale.id,
+        maintainers: openPR.maintainers,
+        hasWriteAccess: openPR.hasWriteAccess,
+        currentTranslationsByNamespace,
+        namespaceKeysByNamespace,
+      })
+
+      if (reviewFeedback.inline.length > 0 || reviewFeedback.general.length > 0) {
+        logger(
+          `[${locale.id}] Found ${reviewFeedback.inline.length} inline thread(s) and ` +
+            `${reviewFeedback.general.length} general review item(s) from trusted authors`,
+        )
+      }
+    }
+
+    for (const ns of locale.namespaces) {
+      if (namespaces && !namespaces.includes(ns.namespace)) {
+        continue
+      }
+      if (ns.missingResources.length === 0) {
         continue
       }
 
-      // Group entry.missingKeys into max 25 keys per request
+      const missingKeys = ns.missingResources.map((resource) => ({
+        key: resource.key,
+        pluralizable: resource.isPluralizable,
+      }))
+
+      logger(
+        `[${locale.id}] Found ${missingKeys.length} missing resources for ${localeName} in ${ns.namespace}`,
+      )
+
       const BATCH_SIZE = 25
-      const batches = []
-      let batch = []
-      for (const key of entry.missingKeys) {
+      const batches: Array<typeof missingKeys> = []
+      let batch: typeof missingKeys = []
+      for (const key of missingKeys) {
         if (batch.length === BATCH_SIZE) {
           batches.push(batch)
           batch = []
@@ -155,7 +283,7 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
         `[${locale.id}] Translating ${batches.length} key batches for namespace ${ns.namespace}`,
       )
 
-      // For each of the batches, translate the keys (do X batches in parallel)
+      const generalGuidance = reviewFeedback?.general ?? []
       const numTranslatedInBatches = await pMap(
         batches,
         async function translateBatch(currentBatch, index) {
@@ -164,7 +292,7 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
           const startTime = Date.now()
           let translation: Record<string, string> = {}
           for (let attempt = 1; attempt <= MAX_BATCH_ATTEMPTS; attempt++) {
-            translation = await translateText(tpl, localeName)
+            translation = await translateText(tpl, localeName, generalGuidance)
             if (Object.keys(translation).length > 0) {
               break
             }
@@ -174,8 +302,6 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
           }
           const duration = prettyMs(Date.now() - startTime)
 
-          // The keys stay missing, so the next run picks them up again. Failing here
-          // would throw away every other locale's translations from this run.
           if (Object.keys(translation).length === 0) {
             logger(
               `[${locale.id}] [WARN] Skipping ${batchLabel} after ${MAX_BATCH_ATTEMPTS} empty responses, ` +
@@ -186,7 +312,6 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
 
           logger(`[${locale.id}] Translated batch ${index + 1} in ${duration}`)
 
-          // Set the values from translation into the namespace
           let batchTranslated = 0
           let batchExpected = 0
           for (const key of currentBatch) {
@@ -206,10 +331,6 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
             batchTranslated++
           }
 
-          // Translations came back, but under none of the requested keys: the model
-          // returned a differently keyed payload, not that individual translations are
-          // missing. Fail loudly (with what was actually returned) instead of letting the
-          // run "succeed" without translating anything.
           if (batchExpected > 0 && batchTranslated === 0) {
             throw new Error(
               `[${locale.id}] Model returned no matching translations for ${batchLabel}. ` +
@@ -225,15 +346,144 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
       const numTranslatedInNamespace = numTranslatedInBatches.reduce((acc, val) => acc + val, 0)
       numTotalTranslated += numTranslatedInNamespace
 
-      // Only write back changes if there are actual changes
       if (numTranslatedInNamespace > 0) {
         const moduleCode = buildResourceBundle(ns.resources)
         await writeFormattedFile(ns.filePath, moduleCode)
       }
     }
+
+    if (
+      openPR &&
+      reviewFeedback &&
+      (reviewFeedback.inline.length > 0 || reviewFeedback.general.length > 0)
+    ) {
+      numTotalTranslated += await applyReviewFeedbackToLocale({
+        locale,
+        localeName,
+        openPR,
+        feedback: reviewFeedback,
+        namespaces,
+        logger,
+      })
+    }
   }
 
   return numTotalTranslated
+}
+
+async function applyReviewFeedbackToLocale(params: {
+  locale: LocaleWithResources
+  localeName: string
+  openPR: OpenLocalePRContext
+  feedback: PRReviewFeedback
+  namespaces?: string[]
+  logger: (message: string) => void
+}): Promise<number> {
+  const {locale, localeName, openPR, feedback, namespaces, logger} = params
+
+  const inlineByNamespace = new Map<string, InlineFeedbackItem[]>()
+  for (const item of feedback.inline) {
+    const list = inlineByNamespace.get(item.namespace) ?? []
+    list.push(item)
+    inlineByNamespace.set(item.namespace, list)
+  }
+
+  let totalUpdated = 0
+
+  for (const ns of locale.namespaces) {
+    if (namespaces && !namespaces.includes(ns.namespace)) {
+      continue
+    }
+
+    const nsInline = inlineByNamespace.get(ns.namespace) ?? []
+    const prChangedKeys = openPR.prChangedKeysByNamespace.get(ns.namespace) ?? []
+    const generalMentionedKeys: string[] = []
+    if (feedback.general.length > 0) {
+      const nsKeys = ns.resources.map((resource) => resource.key)
+      const mentioned = new Set<string>()
+      for (const item of feedback.general) {
+        for (const key of extractMentionedKeys(item.body, nsKeys)) {
+          mentioned.add(key)
+        }
+      }
+      generalMentionedKeys.push(...mentioned)
+    }
+
+    if (
+      nsInline.length === 0 &&
+      (feedback.general.length === 0 ||
+        (prChangedKeys.length === 0 && generalMentionedKeys.length === 0))
+    ) {
+      continue
+    }
+
+    const candidateKeys = new Set<string>()
+    for (const item of nsInline) {
+      if (item.targetKeys.length > 0) {
+        for (const key of item.targetKeys) {
+          candidateKeys.add(key)
+        }
+      } else {
+        for (const key of prChangedKeys) {
+          candidateKeys.add(key)
+        }
+      }
+    }
+    if (feedback.general.length > 0) {
+      for (const key of prChangedKeys) {
+        candidateKeys.add(key)
+      }
+      for (const key of generalMentionedKeys) {
+        candidateKeys.add(key)
+      }
+    }
+
+    const keysToReview = Array.from(candidateKeys).filter((key) => {
+      const resource = ns.indexedResources[key]
+      return resource !== undefined && resource.value !== null
+    })
+
+    if (keysToReview.length === 0) {
+      continue
+    }
+
+    logger(
+      `[${locale.id}] Applying review feedback to ${keysToReview.length} key(s) in ${ns.namespace}`,
+    )
+    const startTime = Date.now()
+    const prompt = templateReviewFeedback({
+      indexedResources: ns.indexedResources,
+      keys: keysToReview,
+      inlineFeedback: nsInline,
+      generalFeedback: feedback.general,
+    })
+    const updates = await applyReviewFeedbackText(prompt, localeName)
+    const duration = prettyMs(Date.now() - startTime)
+
+    const allowedKeys = new Set(keysToReview)
+    let nsUpdated = 0
+    for (const [key, value] of Object.entries(updates)) {
+      if (!allowedKeys.has(key)) {
+        continue
+      }
+      const resource = ns.indexedResources[key]
+      if (!resource || resource.value === value) {
+        continue
+      }
+      resource.value = value
+      nsUpdated++
+    }
+
+    logger(`[${locale.id}] Applied ${nsUpdated} review update(s) in ${ns.namespace} (${duration})`)
+    totalUpdated += nsUpdated
+
+    if (nsUpdated > 0) {
+      const moduleCode = buildResourceBundle(ns.resources)
+      await writeFormattedFile(ns.filePath, moduleCode)
+    }
+  }
+
+  return totalUpdated
 }
 
 /**
@@ -263,6 +513,51 @@ export function templateMissingResources(
 }
 
 /**
+ * Formats existing translations alongside trusted PR review feedback for the model.
+ *
+ * @internal
+ */
+export function templateReviewFeedback(params: {
+  indexedResources: Record<string, Resource | undefined>
+  keys: string[]
+  inlineFeedback: InlineFeedbackItem[]
+  generalFeedback: GeneralFeedbackItem[]
+}): string {
+  const {indexedResources, keys, inlineFeedback, generalFeedback} = params
+  const lines: string[] = ['// Existing translations on this PR (English base -> current value)']
+
+  for (const key of keys) {
+    const val = indexedResources[key]
+    if (!val || val.value === null) {
+      continue
+    }
+    const comment = (val.comments ?? []).map(flattenBlockComment).join(' ')
+    if (comment) {
+      lines.push(`// ${comment}`)
+    }
+    lines.push(
+      `${JSON.stringify(key)}: { english: ${JSON.stringify(val.baseValue)}, current: ${JSON.stringify(val.value)} }`,
+    )
+  }
+
+  lines.push('', 'Review feedback from trusted reviewers:')
+
+  for (const item of inlineFeedback) {
+    const keyInfo = item.targetKeys.length > 0 ? ` (${item.targetKeys.join(', ')})` : ''
+    lines.push(`- File ${item.path}${keyInfo}:`)
+    for (const comment of item.comments) {
+      lines.push(`  @${comment.author}: ${comment.body}`)
+    }
+  }
+
+  for (const item of generalFeedback) {
+    lines.push(`- General review by @${item.author}: ${item.body}`)
+  }
+
+  return `${lines.join('\n')}\n`
+}
+
+/**
  * Block comment values keep their newlines and JSDoc `*` gutters. Collapse them to a
  * single line, so they cannot spill out of the `//` comment in the template.
  */
@@ -283,86 +578,62 @@ const translationPairsSchema = z.object({
   translations: z.array(z.object({key: z.string(), value: z.string()})),
 })
 
-/**
- * Translate the given text to the given target language, returning a map of
- * resource keys to translated values
- *
- * @param text
- * @param targetLanguage
- * @returns
- */
-async function translateText(
-  text: string,
-  targetLanguage: string,
-): Promise<Record<string, string>> {
-  // Note: will throw on missing environment variable
-  const anthropic = getAnthropicApi()
-
-  if (text.trim() === '') {
-    return {}
+function buildSubmitTranslationsTool(minItems: 0 | 1) {
+  return {
+    name: 'submit_translations',
+    description:
+      'Submit the translated resources. Each entry holds the original resource key (copied exactly, character for character) and the translated string as its value.',
+    strict: true,
+    input_schema: {
+      type: 'object' as const,
+      properties: {
+        translations: {
+          type: 'array',
+          minItems,
+          items: {
+            type: 'object',
+            properties: {
+              key: {
+                type: 'string',
+                description: 'The resource key, copied exactly from the input',
+              },
+              value: {
+                type: 'string',
+                description: 'The translated string',
+              },
+            },
+            required: ['key', 'value'],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ['translations'],
+      additionalProperties: false,
+    },
   }
+}
 
-  // Use `strict: true` to guarantee the response shape. Strict mode grammar-constrains
-  // sampling to the schema, so the model cannot invent its own payload shape - which
-  // Sonnet 5.x otherwise does for custom, non-strict tool schemas (it drifts towards
-  // tool shapes from its training data, silently dropping or renaming our keys).
-  // Sonnet 5.5 rejects forced tool choice (`tool` and `any`) with a 400, so we use
-  // `auto` and the system prompt tells the model to call the tool.
+async function callTranslationModel(params: {
+  system: string
+  userContent: string
+  minItems: 0 | 1
+}): Promise<Record<string, string>> {
+  const anthropic = getAnthropicApi()
+  // Use `strict: true` to guarantee the response shape. Sonnet 5.5 rejects forced tool
+  // choice (`tool` and `any`) with a 400, so we use `auto` and instruct the model to
+  // call the tool in the system prompt.
   const message = await anthropic.messages.create({
     model: ANTHROPIC_MODEL,
     max_tokens: ANTHROPIC_MAX_TOKENS,
-    system: getSystemPrompt(),
-    messages: [
-      {
-        role: 'user',
-        content: `I would like this translated to ${targetLanguage}:\n\n${text}`,
-      },
-    ],
+    system: params.system,
+    messages: [{role: 'user', content: params.userContent}],
     output_config: {effort: ANTHROPIC_EFFORT},
-    tools: [
-      {
-        name: 'submit_translations',
-        description:
-          'Submit the translated resources. Each entry holds the original resource key (copied exactly, character for character) and the translated string as its value.',
-        strict: true,
-        input_schema: {
-          type: 'object' as const,
-          properties: {
-            translations: {
-              type: 'array',
-              // Strict mode enforces this (only 0 or 1 is supported), which stops the
-              // model from submitting an empty array.
-              minItems: 1,
-              items: {
-                type: 'object',
-                properties: {
-                  key: {
-                    type: 'string',
-                    description: 'The resource key, copied exactly from the input',
-                  },
-                  value: {
-                    type: 'string',
-                    description: 'The translated string',
-                  },
-                },
-                required: ['key', 'value'],
-                additionalProperties: false,
-              },
-            },
-          },
-          required: ['translations'],
-          additionalProperties: false,
-        },
-      },
-    ],
+    tools: [buildSubmitTranslationsTool(params.minItems)],
     tool_choice: {type: 'auto' as const},
   })
 
   const toolBlock = message.content.find((block) => block.type === 'tool_use')
   if (!toolBlock || toolBlock.type !== 'tool_use') {
-    // With `auto` tool choice the model may answer in text instead of calling the tool,
-    // and a `max_tokens` stop reason means thinking plus response outgrew the budget.
-    // The stop reason helps tell those apart.
     throw new Error(`No tool_use block in response (stop_reason: ${message.stop_reason})`)
   }
 
@@ -377,12 +648,43 @@ async function translateText(
   return Object.fromEntries(parsed.data.translations.map(({key, value}) => [key, value]))
 }
 
-/**
- * Get the system prompt for the AI to translate our source code and return JSON.
- *
- * @returns The system prompt
- * @internal
- */
+async function translateText(
+  text: string,
+  targetLanguage: string,
+  generalGuidance: GeneralFeedbackItem[] = [],
+): Promise<Record<string, string>> {
+  if (text.trim() === '') {
+    return {}
+  }
+
+  let userContent = `I would like this translated to ${targetLanguage}:\n\n${text}`
+  if (generalGuidance.length > 0) {
+    const guidanceLines = generalGuidance.map((item) => `- @${item.author}: ${item.body}`)
+    userContent += `\nReviewer terminology/style guidance to follow:\n${guidanceLines.join('\n')}\n`
+  }
+
+  return callTranslationModel({
+    system: getSystemPrompt(),
+    userContent,
+    minItems: 1,
+  })
+}
+
+async function applyReviewFeedbackText(
+  prompt: string,
+  targetLanguage: string,
+): Promise<Record<string, string>> {
+  if (prompt.trim() === '') {
+    return {}
+  }
+
+  return callTranslationModel({
+    system: getReviewSystemPrompt(),
+    userContent: `Apply the trusted review feedback for ${targetLanguage}:\n\n${prompt}`,
+    minItems: 0,
+  })
+}
+
 function getSystemPrompt(): string {
   return `You are a translation assistant. You receive i18next resource bundle keys and their English values. Translate the values into the requested target language and submit them using the submit_translations tool, as an array of {key, value} entries. Always respond by calling the submit_translations tool exactly once; never reply with plain text.
 
@@ -394,41 +696,32 @@ Rules:
 - The values may contain branded feature names of the Sanity.io platform, such as "dataset", "webhook", "GROQ", "perspective", "Content Lake" etc. Do not translate these branded terms.`
 }
 
-/**
- * Returns locale IDs that have an open, reviewed PR (approved or changes requested).
- * These should be excluded from translation to avoid wasting API calls on translations
- * that won't be pushed.
- *
- * @internal
- */
-export async function getLocalesWithReviewedPRs(options?: {
-  logger?: (message: string) => void
-}): Promise<string[]> {
-  const {logger = noop} = options ?? {}
-  const locales = await getLocaleRegistry()
-  const skipped: string[] = []
+function getReviewSystemPrompt(): string {
+  return `You are a translation assistant applying trusted pull request review feedback to existing i18next resource bundle translations. Always respond by calling the submit_translations tool exactly once; never reply with plain text.
 
-  for (const locale of locales) {
-    const branchName = `${AUTO_TRANSLATE_BRANCH_PREFIX}/${locale.id}`
-    const prLabels = await getPRLabels(branchName)
-    if (prLabels?.includes(PR_LABEL_APPROVED) || prLabels?.includes(PR_LABEL_CHANGES_REQUESTED)) {
-      logger(`Skipping ${locale.id}: existing PR has been reviewed`)
-      skipped.push(locale.id)
-    }
-  }
-
-  return skipped
+Rules:
+- Apply every actionable correction, terminology change, or suggestion in the review feedback to the affected keys.
+- Copy each key exactly as given - including any dots, underscores, and plural suffixes.
+- Only include keys whose translation actually needs to change. If a key's current translation already satisfies the review feedback, omit it. If all feedback is already addressed, submit an empty translations array.
+- Preserve placeholders like {{mimeType}} or {{count}} and branded Sanity.io terms ("dataset", "webhook", "GROQ", "perspective", "Content Lake", etc.).`
 }
 
-const GITHUB_REPO = 'sanity-io/locales'
-
 const gitCompareSchema = z.object({
+  behind_by: z.number().default(0),
   merge_base_commit: z.object({
     sha: z.string(),
     commit: z.object({
       tree: z.object({sha: z.string()}),
     }),
   }),
+  files: z
+    .array(
+      z.object({
+        filename: z.string(),
+        status: z.string(),
+      }),
+    )
+    .default([]),
 })
 
 const gitTreeSchema = z.object({
@@ -439,6 +732,130 @@ const gitCommitSchema = z.object({
   sha: z.string(),
   tree: z.object({sha: z.string()}),
 })
+
+const openPullSummarySchema = z.object({
+  number: z.number(),
+  head: z.object({sha: z.string(), ref: z.string()}),
+  base: z.object({ref: z.string()}),
+  labels: z.array(z.object({name: z.string()})),
+})
+
+const pullDetailsSchema = z.object({
+  mergeable: z.boolean().nullable(),
+})
+
+const fileContentsSchema = z.object({
+  content: z.string(),
+  encoding: z.string().optional(),
+})
+
+const collaboratorPermissionSchema = z.object({
+  permission: z.string(),
+})
+
+const graphqlActorSchema = z
+  .object({
+    __typename: z.string().optional(),
+    login: z.string(),
+  })
+  .nullable()
+
+const graphqlPageInfoSchema = z.object({
+  hasNextPage: z.boolean(),
+  endCursor: z.string().nullable(),
+})
+
+const graphqlThreadCommentSchema = z.object({
+  author: graphqlActorSchema,
+  body: z.string(),
+  diffHunk: z.string(),
+  createdAt: z.string(),
+})
+
+const prReviewsGraphQLSchema = z.object({
+  data: z.object({
+    repository: z.object({
+      pullRequest: z
+        .object({
+          commits: z.object({
+            nodes: z.array(
+              z.object({
+                commit: z.object({
+                  committedDate: z.string(),
+                }),
+              }),
+            ),
+          }),
+          reviewThreads: z.object({
+            pageInfo: graphqlPageInfoSchema,
+            nodes: z.array(
+              z.object({
+                id: z.string(),
+                isResolved: z.boolean(),
+                isOutdated: z.boolean(),
+                path: z.string(),
+                comments: z.object({
+                  pageInfo: graphqlPageInfoSchema,
+                  nodes: z.array(graphqlThreadCommentSchema),
+                }),
+              }),
+            ),
+          }),
+          reviews: z.object({
+            pageInfo: graphqlPageInfoSchema,
+            nodes: z.array(
+              z.object({
+                author: graphqlActorSchema,
+                state: z.string(),
+                body: z.string(),
+                submittedAt: z.string().nullable(),
+              }),
+            ),
+          }),
+          comments: z.object({
+            pageInfo: graphqlPageInfoSchema,
+            nodes: z.array(
+              z.object({
+                author: graphqlActorSchema,
+                body: z.string(),
+                createdAt: z.string(),
+              }),
+            ),
+          }),
+        })
+        .nullable(),
+    }),
+  }),
+})
+
+const threadCommentsGraphQLSchema = z.object({
+  data: z.object({
+    node: z
+      .object({
+        comments: z.object({
+          pageInfo: graphqlPageInfoSchema,
+          nodes: z.array(graphqlThreadCommentSchema),
+        }),
+      })
+      .nullable(),
+  }),
+})
+
+interface OpenPullRequest {
+  number: number
+  headSha: string
+  headRef: string
+  baseRef: string
+  labels: string[]
+  mergeable: boolean | null
+}
+
+interface CommitComparison {
+  mergeBaseSha: string
+  mergeBaseTreeSha: string
+  behindBy: number
+  files: Array<{filename: string; status: string}>
+}
 
 /**
  * @internal
@@ -457,13 +874,20 @@ type GitTreeEntry =
  */
 export interface GitHubGitClient {
   getMergeBase(base: string, head: string): Promise<{commitSha: string; treeSha: string}>
+  compareCommits(base: string, head: string): Promise<CommitComparison>
+  getCommitTree(commitSha: string): Promise<{commitSha: string; treeSha: string}>
+  getFileContent(path: string, ref: string): Promise<string | null>
+  getOpenPR(branch: string): Promise<OpenPullRequest | null>
+  getPRReviewData(prNumber: number): Promise<RawPRReviewData>
+  hasWriteAccess(username: string): Promise<boolean>
   createCommit(params: {
     parentCommitSha: string
+    additionalParentShas?: string[]
     baseTreeSha: string
     message: string
     entries: GitTreeEntry[]
   }): Promise<{commitSha: string; treeSha: string}>
-  upsertBranchRef(branch: string, commitSha: string): Promise<void>
+  upsertBranchRef(branch: string, commitSha: string, options?: {force?: boolean}): Promise<void>
 }
 
 /**
@@ -502,7 +926,7 @@ export function parsePorcelainStatus(stdout: string): PorcelainFileChange[] {
 }
 
 /**
- * Create a minimal GitHub Git Data API client. Commits created without explicit
+ * Create a minimal GitHub Git Data & PR API client. Commits created without explicit
  * `author` or `committer` fields are automatically signed by GitHub (`web-flow`,
  * `verified: true`) under the authenticated token's identity.
  *
@@ -514,14 +938,18 @@ export function createGitHubGitClient(options: {
   fetchImpl?: typeof fetch
 }): GitHubGitClient {
   const {repository, token, fetchImpl = fetch} = options
+  const [owner = '', repoName = ''] = repository.split('/')
   const baseHeaders = {
     'Accept': 'application/vnd.github+json',
     'Authorization': `Bearer ${token}`,
     'X-GitHub-Api-Version': '2022-11-28',
   }
+  const writeAccessCache = new Map<string, boolean>()
 
   async function request(method: string, path: string, body?: unknown): Promise<Response> {
-    const url = `https://api.github.com/repos/${repository}${path}`
+    const url = path.startsWith('https://')
+      ? path
+      : `https://api.github.com/repos/${repository}${path}`
     return fetchImpl(url, {
       method,
       headers:
@@ -539,7 +967,7 @@ export function createGitHubGitClient(options: {
     const res = await request(method, path, body)
     if (!res.ok) {
       throw new Error(
-        `GitHub API ${method} /repos/${repository}${path} failed with ${res.status}: ${await res.text()}`,
+        `GitHub API ${method} ${path.startsWith('https://') ? path : `/repos/${repository}${path}`} failed with ${res.status}: ${await res.text()}`,
       )
     }
     return schema.parse(await res.json())
@@ -554,29 +982,288 @@ export function createGitHubGitClient(options: {
       }
     },
 
-    async createCommit({parentCommitSha, baseTreeSha, message, entries}) {
-      const tree = await requestJson('POST', '/git/trees', gitTreeSchema, {
-        base_tree: baseTreeSha,
-        tree: entries,
-      })
+    async compareCommits(base, head) {
+      const comparison = await requestJson('GET', `/compare/${base}...${head}`, gitCompareSchema)
+      return {
+        mergeBaseSha: comparison.merge_base_commit.sha,
+        mergeBaseTreeSha: comparison.merge_base_commit.commit.tree.sha,
+        behindBy: comparison.behind_by,
+        files: comparison.files,
+      }
+    },
+
+    async getCommitTree(commitSha) {
+      const commit = await requestJson('GET', `/git/commits/${commitSha}`, gitCommitSchema)
+      return {commitSha: commit.sha, treeSha: commit.tree.sha}
+    },
+
+    async getFileContent(path, ref) {
+      const encodedPath = path.split('/').map(encodeURIComponent).join('/')
+      const res = await request('GET', `/contents/${encodedPath}?ref=${encodeURIComponent(ref)}`)
+      if (res.status === 404) {
+        return null
+      }
+      if (!res.ok) {
+        throw new Error(
+          `GitHub API GET /repos/${repository}/contents/${path} failed with ${res.status}: ${await res.text()}`,
+        )
+      }
+      const parsed = fileContentsSchema.parse(await res.json())
+      return Buffer.from(parsed.content, 'base64').toString('utf8')
+    },
+
+    async getOpenPR(branch) {
+      const headParam = encodeURIComponent(`${owner || GITHUB_OWNER}:${branch}`)
+      const pulls = await requestJson(
+        'GET',
+        `/pulls?state=open&head=${headParam}&base=main&per_page=1`,
+        z.array(openPullSummarySchema),
+      )
+      const pr = pulls[0]
+      if (!pr) {
+        return null
+      }
+      const details = await requestJson('GET', `/pulls/${pr.number}`, pullDetailsSchema)
+      return {
+        number: pr.number,
+        headSha: pr.head.sha,
+        headRef: pr.head.ref,
+        baseRef: pr.base.ref,
+        labels: pr.labels.map((label) => label.name),
+        mergeable: details.mergeable,
+      }
+    },
+
+    async getPRReviewData(prNumber) {
+      const threads: RawPRReviewData['threads'] = []
+      const reviews: RawPRReviewData['reviews'] = []
+      const issueComments: RawPRReviewData['issueComments'] = []
+      let headCommittedAt: string | null = null
+
+      let threadsCursor: string | null = null
+      let reviewsCursor: string | null = null
+      let commentsCursor: string | null = null
+      let hasMoreThreads = true
+      let hasMoreReviews = true
+      let hasMoreComments = true
+
+      while (hasMoreThreads || hasMoreReviews || hasMoreComments) {
+        const result: z.infer<typeof prReviewsGraphQLSchema> = await requestJson(
+          'POST',
+          'https://api.github.com/graphql',
+          prReviewsGraphQLSchema,
+          {
+            query: `query(
+              $owner: String!
+              $name: String!
+              $number: Int!
+              $threadsCursor: String
+              $reviewsCursor: String
+              $commentsCursor: String
+            ) {
+              repository(owner: $owner, name: $name) {
+                pullRequest(number: $number) {
+                  commits(last: 1) { nodes { commit { committedDate } } }
+                  reviewThreads(first: 100, after: $threadsCursor) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes {
+                      id
+                      isResolved
+                      isOutdated
+                      path
+                      comments(first: 50) {
+                        pageInfo { hasNextPage endCursor }
+                        nodes {
+                          author { __typename login }
+                          body
+                          diffHunk
+                          createdAt
+                        }
+                      }
+                    }
+                  }
+                  reviews(first: 100, after: $reviewsCursor) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes {
+                      author { __typename login }
+                      state
+                      body
+                      submittedAt
+                    }
+                  }
+                  comments(first: 100, after: $commentsCursor) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes {
+                      author { __typename login }
+                      body
+                      createdAt
+                    }
+                  }
+                }
+              }
+            }`,
+            variables: {
+              owner,
+              name: repoName,
+              number: prNumber,
+              threadsCursor,
+              reviewsCursor,
+              commentsCursor,
+            },
+          },
+        )
+
+        const pr = result.data.repository.pullRequest
+        if (!pr) {
+          break
+        }
+
+        if (headCommittedAt === null) {
+          headCommittedAt = pr.commits.nodes[0]?.commit.committedDate ?? null
+        }
+
+        if (hasMoreThreads) {
+          for (const thread of pr.reviewThreads.nodes) {
+            const threadComments = thread.comments.nodes.map((comment) => ({
+              authorLogin: normalizeGraphQLAuthorLogin(comment.author),
+              body: comment.body,
+              diffHunk: comment.diffHunk,
+              createdAt: comment.createdAt,
+            }))
+
+            let nextCommentCursor = thread.comments.pageInfo.hasNextPage
+              ? thread.comments.pageInfo.endCursor
+              : null
+            while (nextCommentCursor !== null) {
+              const moreComments: z.infer<typeof threadCommentsGraphQLSchema> = await requestJson(
+                'POST',
+                'https://api.github.com/graphql',
+                threadCommentsGraphQLSchema,
+                {
+                  query: `query($threadId: ID!, $cursor: String) {
+                    node(id: $threadId) {
+                      ... on PullRequestReviewThread {
+                        comments(first: 100, after: $cursor) {
+                          pageInfo { hasNextPage endCursor }
+                          nodes {
+                            author { __typename login }
+                            body
+                            diffHunk
+                            createdAt
+                          }
+                        }
+                      }
+                    }
+                  }`,
+                  variables: {threadId: thread.id, cursor: nextCommentCursor},
+                },
+              )
+              const page = moreComments.data.node?.comments
+              if (!page) {
+                break
+              }
+              for (const comment of page.nodes) {
+                threadComments.push({
+                  authorLogin: normalizeGraphQLAuthorLogin(comment.author),
+                  body: comment.body,
+                  diffHunk: comment.diffHunk,
+                  createdAt: comment.createdAt,
+                })
+              }
+              nextCommentCursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null
+            }
+
+            threads.push({
+              isResolved: thread.isResolved,
+              isOutdated: thread.isOutdated,
+              path: thread.path,
+              comments: threadComments,
+            })
+          }
+          hasMoreThreads = pr.reviewThreads.pageInfo.hasNextPage
+          threadsCursor = pr.reviewThreads.pageInfo.endCursor
+        }
+
+        if (hasMoreReviews) {
+          for (const review of pr.reviews.nodes) {
+            reviews.push({
+              authorLogin: normalizeGraphQLAuthorLogin(review.author),
+              state: review.state,
+              body: review.body,
+              submittedAt: review.submittedAt ?? '',
+            })
+          }
+          hasMoreReviews = pr.reviews.pageInfo.hasNextPage
+          reviewsCursor = pr.reviews.pageInfo.endCursor
+        }
+
+        if (hasMoreComments) {
+          for (const comment of pr.comments.nodes) {
+            issueComments.push({
+              authorLogin: normalizeGraphQLAuthorLogin(comment.author),
+              body: comment.body,
+              createdAt: comment.createdAt,
+            })
+          }
+          hasMoreComments = pr.comments.pageInfo.hasNextPage
+          commentsCursor = pr.comments.pageInfo.endCursor
+        }
+      }
+
+      return {headCommittedAt, threads, reviews, issueComments}
+    },
+
+    async hasWriteAccess(username) {
+      const key = username.toLowerCase()
+      const cached = writeAccessCache.get(key)
+      if (cached !== undefined) {
+        return cached
+      }
+
+      const res = await request('GET', `/collaborators/${encodeURIComponent(username)}/permission`)
+      if (res.status === 404) {
+        writeAccessCache.set(key, false)
+        return false
+      }
+      if (!res.ok) {
+        return false
+      }
+      const parsed = collaboratorPermissionSchema.safeParse(await res.json())
+      const allowed = parsed.success && WRITE_PERMISSIONS.has(parsed.data.permission)
+      writeAccessCache.set(key, allowed)
+      return allowed
+    },
+
+    async createCommit({parentCommitSha, additionalParentShas, baseTreeSha, message, entries}) {
+      const treeSha =
+        entries.length === 0
+          ? baseTreeSha
+          : (
+              await requestJson('POST', '/git/trees', gitTreeSchema, {
+                base_tree: baseTreeSha,
+                tree: entries,
+              })
+            ).sha
+      const parents = [parentCommitSha, ...(additionalParentShas ?? [])]
       const commit = await requestJson('POST', '/git/commits', gitCommitSchema, {
         message,
-        tree: tree.sha,
-        parents: [parentCommitSha],
+        tree: treeSha,
+        parents,
       })
       return {commitSha: commit.sha, treeSha: commit.tree.sha}
     },
 
-    async upsertBranchRef(branch, commitSha) {
+    async upsertBranchRef(branch, commitSha, refOptions) {
+      const force = refOptions?.force ?? true
       const updateRes = await request('PATCH', `/git/refs/heads/${branch}`, {
         sha: commitSha,
-        force: true,
+        force,
       })
       if (updateRes.ok) {
         return
       }
 
-      if (updateRes.status === 404 || updateRes.status === 422) {
+      if (updateRes.status === 404 || (force && updateRes.status === 422)) {
         const createRes = await request('POST', '/git/refs', {
           ref: `refs/heads/${branch}`,
           sha: commitSha,
@@ -610,20 +1297,159 @@ async function getGitHubToken(cwd: string): Promise<string> {
 }
 
 /**
+ * Inspect open `fix/auto/<locale>` PRs for the requested locales so git mode can:
+ * - skip human-approved PRs (`approved` label)
+ * - continue unapproved open PRs from their existing translations + trusted review feedback
+ *
+ * @internal
+ */
+export async function loadOpenPRContexts(options?: {
+  targetLocales?: string[]
+  logger?: (message: string) => void
+  gitClient?: GitHubGitClient
+}): Promise<{
+  approvedLocales: string[]
+  openPRContexts: Map<string, OpenLocalePRContext>
+  baseHead: {commitSha: string; treeSha: string}
+  gitClient: GitHubGitClient
+}> {
+  const {targetLocales, logger = noop} = options ?? {}
+  const rootPath = await getRootPath()
+  const locales = await getLocaleRegistry()
+  const targetLocaleIds = targetLocales?.map((id) => id.toLowerCase())
+  const filteredLocales = locales.filter(
+    (locale) => !targetLocaleIds || targetLocaleIds.includes(locale.id.toLowerCase()),
+  )
+
+  const gitClient =
+    options?.gitClient ??
+    createGitHubGitClient({repository: GITHUB_REPO, token: await getGitHubToken(rootPath)})
+  const {stdout: headSha} = await execFile('git', ['rev-parse', 'HEAD'], {cwd: rootPath})
+  const baseHead = await gitClient.getMergeBase('main', headSha.trim())
+
+  const approvedLocales: string[] = []
+  const openPRContexts = new Map<string, OpenLocalePRContext>()
+
+  for (const locale of filteredLocales) {
+    const branchName = `${AUTO_TRANSLATE_BRANCH_PREFIX}/${locale.id}`
+    const openPR = await gitClient.getOpenPR(branchName)
+    if (!openPR) {
+      continue
+    }
+
+    if (openPR.labels.includes(PR_LABEL_APPROVED)) {
+      logger(`Skipping ${locale.id}: existing PR #${openPR.number} has been approved`)
+      approvedLocales.push(locale.id)
+      continue
+    }
+
+    const comparison = await gitClient.compareCommits(baseHead.commitSha, openPR.headSha)
+    const localeSrcPrefix = `locales/${locale.id}/src/`
+    const changesetPath = `.changeset/auto-translate-${locale.id.toLowerCase()}.md`
+    const hasChangesetFile = comparison.files.some(
+      (file) => file.filename === changesetPath && file.status !== 'removed',
+    )
+
+    const prTranslationsByNamespace = new Map<string, Record<string, string>>()
+    const baseTranslationsByNamespace = new Map<string, Record<string, string>>()
+    const prRawFiles = new Map<string, string>()
+    const prChangedKeysByNamespace = new Map<string, string[]>()
+
+    for (const file of comparison.files) {
+      if (
+        file.status === 'removed' ||
+        !file.filename.startsWith(localeSrcPrefix) ||
+        !file.filename.endsWith('.ts')
+      ) {
+        continue
+      }
+      const namespace = file.filename.slice(localeSrcPrefix.length, -'.ts'.length)
+      if (!namespace || namespace === 'index' || namespace.includes('/')) {
+        continue
+      }
+
+      const [prContent, baseContent] = await Promise.all([
+        gitClient.getFileContent(file.filename, openPR.headSha),
+        gitClient.getFileContent(file.filename, comparison.mergeBaseSha),
+      ])
+      if (prContent === null) {
+        continue
+      }
+
+      prRawFiles.set(file.filename, prContent)
+      const prTranslations = parseResourceBundleSource(prContent)
+      const baseTranslations = baseContent ? parseResourceBundleSource(baseContent) : {}
+      prTranslationsByNamespace.set(namespace, prTranslations)
+      baseTranslationsByNamespace.set(namespace, baseTranslations)
+
+      const changedKeys = Object.keys(prTranslations).filter(
+        (key) => prTranslations[key] !== baseTranslations[key],
+      )
+      if (changedKeys.length > 0) {
+        prChangedKeysByNamespace.set(namespace, changedKeys)
+      }
+    }
+
+    const [rawReviewData, maintainers] = await Promise.all([
+      gitClient.getPRReviewData(openPR.number),
+      getLocaleMaintainers(locale.id),
+    ])
+
+    openPRContexts.set(locale.id, {
+      localeId: locale.id,
+      prNumber: openPR.number,
+      headSha: openPR.headSha,
+      labels: openPR.labels,
+      behindBy: comparison.behindBy,
+      mergeable: openPR.mergeable,
+      prTranslationsByNamespace,
+      baseTranslationsByNamespace,
+      prRawFiles,
+      prChangedKeysByNamespace,
+      hasChangesetFile,
+      rawReviewData,
+      maintainers,
+      hasWriteAccess: (login) => gitClient.hasWriteAccess(login),
+    })
+  }
+
+  return {approvedLocales, openPRContexts, baseHead, gitClient}
+}
+
+function changesetEntryFor(locale: Locale): GitTreeEntry {
+  const changesetFileName = `auto-translate-${locale.id.toLowerCase()}.md`
+  return {
+    path: `.changeset/${changesetFileName}`,
+    mode: '100644',
+    type: 'blob',
+    content: `---\n'${locale.packageName}': patch\n---\n\nAutomated translation updates\n`,
+  }
+}
+
+/**
  * Push the automated changes back to origin repository
  *
  * @internal
  */
 export async function pushChanges(options: {
   allLocales: boolean
+  targetLocales?: string[]
+  openPRContexts?: Map<string, OpenLocalePRContext>
+  baseHead?: {commitSha: string; treeSha: string}
+  gitClient?: GitHubGitClient
   logger?: (message: string) => void
 }): Promise<void> {
-  const {logger = noop} = options
+  const {logger = noop, openPRContexts, targetLocales} = options
   const rootPath = await getRootPath()
-  const locales = await getLocaleRegistry()
+  const allRegistryLocales = await getLocaleRegistry()
+  const targetLocaleIds = targetLocales?.map((id) => id.toLowerCase())
+  const locales = allRegistryLocales.filter(
+    (locale) => !targetLocaleIds || targetLocaleIds.includes(locale.id.toLowerCase()),
+  )
   const execGitCommand = (args: string[]) => execFile('git', args, {cwd: rootPath})
 
   const changedLocales: Array<{locale: Locale; changes: PorcelainFileChange[]}> = []
+  const changesByLocaleId = new Map<string, PorcelainFileChange[]>()
   for (const locale of locales) {
     const {stdout} = await execGitCommand([
       'status',
@@ -636,21 +1462,52 @@ export async function pushChanges(options: {
     const changes = parsePorcelainStatus(stdout)
     if (changes.length > 0) {
       changedLocales.push({locale, changes})
+      changesByLocaleId.set(locale.id, changes)
     }
   }
 
-  if (changedLocales.length === 0) {
+  const localesToProcess = new Map<string, Locale>()
+  for (const {locale} of changedLocales) {
+    localesToProcess.set(locale.id, locale)
+  }
+  if (openPRContexts) {
+    for (const localeId of openPRContexts.keys()) {
+      const locale = locales.find((candidate) => candidate.id === localeId)
+      if (locale) {
+        localesToProcess.set(locale.id, locale)
+      }
+    }
+  }
+
+  if (localesToProcess.size === 0) {
     return
   }
 
-  const token = await getGitHubToken(rootPath)
-  const gitClient = createGitHubGitClient({repository: GITHUB_REPO, token})
-  const {stdout: headSha} = await execGitCommand(['rev-parse', 'HEAD'])
-  const baseHead = await gitClient.getMergeBase('main', headSha.trim())
+  const gitClient =
+    options.gitClient ??
+    createGitHubGitClient({repository: GITHUB_REPO, token: await getGitHubToken(rootPath)})
+  const baseHead =
+    options.baseHead ??
+    (await gitClient.getMergeBase(
+      'main',
+      (await execGitCommand(['rev-parse', 'HEAD'])).stdout.trim(),
+    ))
+
+  async function readFileOrNull(relPath: string): Promise<string | null> {
+    try {
+      return await readFile(joinPath(rootPath, relPath), 'utf8')
+    } catch (err: unknown) {
+      if (err && typeof err === 'object' && 'code' in err && err.code === 'ENOENT') {
+        return null
+      }
+      throw err
+    }
+  }
 
   async function buildTreeEntries(
     locale: Locale,
     changes: PorcelainFileChange[],
+    includeChangeset = true,
   ): Promise<GitTreeEntry[]> {
     const entries: GitTreeEntry[] = []
     for (const change of changes) {
@@ -662,24 +1519,14 @@ export async function pushChanges(options: {
       }
     }
 
-    // Include a changeset so the translation update is released once the PR is merged.
-    // Releases are managed by changesets, which only publishes packages that have a pending
-    // changeset - a conventional commit message alone does not trigger a release.
-    const changesetFileName = `auto-translate-${locale.id.toLowerCase()}.md`
-    entries.push({
-      path: `.changeset/${changesetFileName}`,
-      mode: '100644',
-      type: 'blob',
-      content: `---\n'${locale.packageName}': patch\n---\n\nAutomated translation updates\n`,
-    })
+    if (includeChangeset) {
+      entries.push(changesetEntryFor(locale))
+    }
 
     return entries
   }
 
-  // Create a branch with _all_ changes and push it, but do not create a PR for it.
-  // This allows us to mass-merge all changes in one go should we _want_ to,
-  // while the _default_ approach would be to wait for approvals on individual PRs.
-  if (options.allLocales) {
+  if (options.allLocales && changedLocales.length > 0) {
     let head = baseHead
     for (const {locale, changes} of changedLocales) {
       const entries = await buildTreeEntries(locale, changes)
@@ -694,23 +1541,92 @@ export async function pushChanges(options: {
     await gitClient.upsertBranchRef(`${AUTO_TRANSLATE_BRANCH_PREFIX}/translate`, head.commitSha)
   }
 
-  // Now do individual branches and send PRs
-  for (const {locale, changes} of changedLocales) {
+  for (const locale of localesToProcess.values()) {
+    const changes = changesByLocaleId.get(locale.id) ?? []
     const hasMaintainers = locale.maintainers.length > 0
     const branchName = `${AUTO_TRANSLATE_BRANCH_PREFIX}/${locale.id}`
+    const commitMessage = `fix(${locale.id}): automated translation updates`
+    const openPR = openPRContexts?.get(locale.id)
 
-    // Check if an existing PR has been reviewed (approved or changes requested).
-    // If so, skip this locale to avoid overwriting reviewed translations with
-    // new non-deterministic AI translations. Labels are managed by the
-    // translate-labels workflow which handles nuanced review states.
-    const prLabels = await getPRLabels(branchName)
-    if (prLabels?.includes(PR_LABEL_APPROVED) || prLabels?.includes(PR_LABEL_CHANGES_REQUESTED)) {
-      logger(`Skipping ${locale.id}: existing PR has been reviewed`)
+    if (openPR) {
+      if (openPR.labels.includes(PR_LABEL_APPROVED)) {
+        logger(`Skipping ${locale.id}: existing PR #${openPR.prNumber} has been approved`)
+        continue
+      }
+
+      if (openPR.behindBy > 0) {
+        const entries = changes.length > 0 ? await buildTreeEntries(locale, changes) : []
+        const {commitSha} = await gitClient.createCommit({
+          parentCommitSha: openPR.headSha,
+          additionalParentShas: [baseHead.commitSha],
+          baseTreeSha: baseHead.treeSha,
+          message: commitMessage,
+          entries,
+        })
+        await gitClient.upsertBranchRef(branchName, commitSha, {force: false})
+        logger(`[${locale.id}] Updated PR #${openPR.prNumber} with merge from main (${commitSha})`)
+        continue
+      }
+
+      const candidatePaths = new Set<string>(openPR.prRawFiles.keys())
+      for (const change of changes) {
+        candidatePaths.add(change.path)
+      }
+
+      const entriesRelativeToPR: GitTreeEntry[] = []
+      for (const relPath of candidatePaths) {
+        const diskContent = await readFileOrNull(relPath)
+        const prContent = openPR.prRawFiles.get(relPath)
+        if (diskContent === null) {
+          if (prContent !== undefined) {
+            entriesRelativeToPR.push({path: relPath, mode: '100644', type: 'blob', sha: null})
+          }
+        } else if (diskContent !== prContent) {
+          entriesRelativeToPR.push({
+            path: relPath,
+            mode: '100644',
+            type: 'blob',
+            content: diskContent,
+          })
+        }
+      }
+
+      if (entriesRelativeToPR.length === 0) {
+        logger(
+          `[${locale.id}] Existing PR #${openPR.prNumber} is already up to date, skipping push`,
+        )
+        continue
+      }
+
+      if (!openPR.hasChangesetFile && changes.length > 0) {
+        entriesRelativeToPR.push(changesetEntryFor(locale))
+      }
+
+      const prHead = await gitClient.getCommitTree(openPR.headSha)
+      const {commitSha} = await gitClient.createCommit({
+        parentCommitSha: openPR.headSha,
+        baseTreeSha: prHead.treeSha,
+        message: commitMessage,
+        entries: entriesRelativeToPR,
+      })
+      await gitClient.upsertBranchRef(branchName, commitSha, {force: false})
+      logger(`[${locale.id}] Pushed follow-up commit to PR #${openPR.prNumber} (${commitSha})`)
+      continue
+    }
+
+    if (changes.length === 0) {
+      continue
+    }
+
+    const existingPR = await gitClient.getOpenPR(branchName)
+    if (existingPR) {
+      logger(
+        `Skipping ${locale.id}: open PR #${existingPR.number} was not preloaded; refusing to overwrite`,
+      )
       continue
     }
 
     const entries = await buildTreeEntries(locale, changes)
-    const commitMessage = `fix(${locale.id}): automated translation updates`
     const {commitSha} = await gitClient.createCommit({
       parentCommitSha: baseHead.commitSha,
       baseTreeSha: baseHead.treeSha,
@@ -720,84 +1636,44 @@ export async function pushChanges(options: {
 
     await gitClient.upsertBranchRef(branchName, commitSha)
 
-    if (prLabels === null) {
-      let body = `This PR includes AI-generated, automated translation updates for the ${locale.englishName} locale.`
+    let body = `This PR includes AI-generated, automated translation updates for the ${locale.englishName} locale.`
 
-      if (hasMaintainers) {
-        const maintainers = locale.maintainers.map((maintainer) => `@${maintainer}`)
-        body += `\n\nCC: ${maintainers.join(', ')}`
-      }
+    if (hasMaintainers) {
+      const maintainers = locale.maintainers.map((maintainer) => `@${maintainer}`)
+      body += `\n\nCC: ${maintainers.join(', ')}`
+    }
 
-      const labels = ['autotranslate', hasMaintainers ? 'awaiting-review' : 'maintainerless']
-      const labelFlags = labels.flatMap((label) => ['--label', label])
+    const labels = ['autotranslate', hasMaintainers ? 'awaiting-review' : 'maintainerless']
+    const labelFlags = labels.flatMap((label) => ['--label', label])
 
-      // Now create the PR 🎉
+    await execFile(
+      'gh',
+      [
+        'pr',
+        'create',
+        '--title',
+        commitMessage,
+        '--body',
+        body,
+        '--head',
+        branchName,
+        '--base',
+        'main',
+        '--repo',
+        GITHUB_REPO,
+        ...labelFlags,
+      ],
+      {cwd: rootPath},
+    )
+
+    if (!hasMaintainers) {
       await execFile(
         'gh',
-        [
-          'pr',
-          'create',
-          '--title',
-          commitMessage,
-          '--body',
-          body,
-          '--head',
-          branchName,
-          '--base',
-          'main',
-          '--repo',
-          GITHUB_REPO,
-          ...labelFlags,
-        ],
+        ['pr', 'merge', branchName, '--repo', GITHUB_REPO, '--squash', '--delete-branch', '--auto'],
         {cwd: rootPath},
       )
-
-      if (!hasMaintainers) {
-        // Automatically merge PRs that are missing maintainers - there's no one to review
-        await execFile(
-          'gh',
-          [
-            'pr',
-            'merge',
-            branchName,
-            '--repo',
-            GITHUB_REPO,
-            '--squash',
-            '--delete-branch',
-            '--auto',
-          ],
-          {cwd: rootPath},
-        )
-      }
     }
   }
-}
-
-/**
- * Get the labels for an existing PR on the given branch.
- *
- * @returns Array of label names if a PR exists, or `null` if no PR exists.
- */
-async function getPRLabels(branchName: string): Promise<string[] | null> {
-  const {stdout} = await execFile('gh', [
-    'pr',
-    'list',
-    '--head',
-    branchName,
-    '--repo',
-    'sanity-io/locales',
-    '--limit',
-    '1',
-    '--json',
-    'labels',
-  ])
-
-  const prs = JSON.parse(stdout.trim() || '[]')
-  if (prs.length === 0) {
-    return null
-  }
-
-  return prs[0].labels.map((label: {name: string}) => label.name)
 }
 
 function noop() {
