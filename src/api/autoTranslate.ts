@@ -1639,14 +1639,6 @@ export async function pushChanges(options: {
       continue
     }
 
-    const existingPR = await gitClient.getOpenPR(branchName)
-    if (existingPR) {
-      logger(
-        `Skipping ${locale.id}: open PR #${existingPR.number} was not preloaded; refusing to overwrite`,
-      )
-      continue
-    }
-
     const entries = await buildTreeEntries(locale, changes)
     const {commitSha} = await gitClient.createCommit({
       parentCommitSha: baseHead.commitSha,
@@ -1654,6 +1646,14 @@ export async function pushChanges(options: {
       message: commitMessage,
       entries,
     })
+
+    const existingPR = await gitClient.getOpenPR(branchName)
+    if (existingPR) {
+      logger(
+        `Skipping ${locale.id}: open PR #${existingPR.number} was not preloaded; refusing to overwrite`,
+      )
+      continue
+    }
 
     await gitClient.recreateBranchRef(branchName, commitSha)
 
