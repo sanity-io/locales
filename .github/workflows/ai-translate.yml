@@ -44,6 +44,9 @@ name: AI translate
       - main
     paths:
       - package.json
+concurrency:
+  group: ai-translate
+  cancel-in-progress: false
 jobs:
   translate-and-pr:
     runs-on: ubuntu-latest
