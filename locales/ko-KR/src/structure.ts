@@ -257,7 +257,7 @@ export default removeUndefinedLocaleResources({
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
    */
-  'banners.variant.action.create-in-document-inventory': undefined, // 'Create it in the document inventory.'
+  'banners.variant.action.create-in-document-inventory': '문서 인벤토리에서 생성하세요.',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
   'banners.variant.action.open-release': '릴리스 열기',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
@@ -308,11 +308,14 @@ export default removeUndefinedLocaleResources({
   'banners.variant.not-in-variant-published-switch-to-drafts':
     '이 문서에는 아직 <VariantBadge>{{variantTitle}}</VariantBadge>에 대한 게시된 버전이 없습니다. 초안은 <DraftsBadge>{{draftsTitle}}</DraftsBadge>에 있습니다.',
   /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
-  'banners.variant.not-in-variant-release': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release':
+    '이 문서에는 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>에 <VariantBadge>{{variantTitle}}</VariantBadge>용 버전이 아직 없습니다. 편집을 시작하려면 버전을 생성하세요.',
   /** The variant banner in an ASAP release */
-  'banners.variant.not-in-variant-release-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-asap':
+    '이 문서에는 ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>에 <VariantBadge>{{variantTitle}}</VariantBadge>용 버전이 아직 없습니다. 편집을 시작하려면 버전을 생성하세요.',
   /** The variant banner in an undecided release */
-  'banners.variant.not-in-variant-release-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-undecided':
+    '이 문서에는 미정 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>에 <VariantBadge>{{variantTitle}}</VariantBadge>용 버전이 아직 없습니다. 편집을 시작하려면 버전을 생성하세요.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
@@ -546,17 +549,17 @@ export default removeUndefinedLocaleResources({
   'doc-title.unknown-schema-type.text': '알 수 없는 스키마 유형: {{schemaType}}',
 
   /** Accessibility label for the close button of the "Inspect" inspector */
-  'document-inspector.close-button.aria-label': undefined, // 'Close inspector'
+  'document-inspector.close-button.aria-label': '인스펙터 닫기',
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': '닫기',
   /** Accessibility label and tooltip of the button on the top line of the "Inspect" inspector, which copies the whole document */
-  'document-inspector.copy-document-button.label': undefined, // 'Copy document'
+  'document-inspector.copy-document-button.label': '문서 복사',
   /** Accessibility label and tooltip of the button of a line in the "Inspect" inspector, right after it copied the line's value */
-  'document-inspector.copy-value-button.copied': undefined, // 'Copied'
+  'document-inspector.copy-value-button.copied': '복사됨',
   /** Accessibility label and tooltip of the button that copies the value of a line in the "Inspect" inspector */
-  'document-inspector.copy-value-button.label': undefined, // 'Copy value'
+  'document-inspector.copy-value-button.label': '값 복사',
   /** Title of the toast shown when the "Inspect" inspector could not copy a line's value */
-  'document-inspector.copy-value-toast.title-failed': undefined, // 'Failed to copy value'
+  'document-inspector.copy-value-toast.title-failed': '값을 복사하지 못했습니다',
   /**
    * The title shown in the dialog header, when inspecting a valid document
    * @deprecated no longer in use
