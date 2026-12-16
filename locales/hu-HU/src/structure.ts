@@ -329,10 +329,10 @@ export default removeUndefinedLocaleResources({
     'Ennek a dokumentumnak még nincs verziója ehhez: <VariantBadge>{{variantTitle}}</VariantBadge> a következőben: <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. A szerkesztéshez hozzon létre egyet.',
   /** The variant banner in an ASAP release */
   'banners.variant.not-in-variant-release-asap':
-    'Ennek a dokumentumnak még nincs verziója ehhez: <VariantBadge>{{variantTitle}}</VariantBadge> a következő ASAP kiadásban: <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. A szerkesztéshez hozzon létre egyet.',
+    'Ennek a dokumentumnak még nincs verziója ehhez: <VariantBadge>{{variantTitle}}</VariantBadge> a következő ASAP: <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. A szerkesztéshez hozzon létre egyet.',
   /** The variant banner in an undecided release */
   'banners.variant.not-in-variant-release-undecided':
-    'Ennek a dokumentumnak még nincs verziója ehhez: <VariantBadge>{{variantTitle}}</VariantBadge> a következő eldöntetlen kiadásban: <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. A szerkesztéshez hozzon létre egyet.',
+    'Ennek a dokumentumnak még nincs verziója ehhez: <VariantBadge>{{variantTitle}}</VariantBadge> a következő határozatlan kiadásban: <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. A szerkesztéshez hozzon létre egyet.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
@@ -347,10 +347,10 @@ export default removeUndefinedLocaleResources({
     'Ennek a dokumentumnak még nincs verziója ehhez: <VariantBadge>{{variantTitle}}</VariantBadge> a következőben: <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner's sentence in an ASAP release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version-asap':
-    'Ennek a dokumentumnak még nincs verziója ehhez: <VariantBadge>{{variantTitle}}</VariantBadge> a következő ASAP kiadásban: <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
+    'Ennek a dokumentumnak még nincs verziója ehhez: <VariantBadge>{{variantTitle}}</VariantBadge> a következő ASAP: <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version-undecided':
-    'Ennek a dokumentumnak még nincs verziója a(z) <VariantBadge>{{variantTitle}}</VariantBadge> variánshoz a függőben lévő <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> kiadásban.',
+    'Ennek a dokumentumnak még nincs verziója ehhez: <VariantBadge>{{variantTitle}}</VariantBadge> a következő határozatlan kiadásban: <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'Kérjük, várjon, amíg a dokumentum hozzáadódik a változathoz. Ez nem tarthat tovább néhány másodpercnél.',

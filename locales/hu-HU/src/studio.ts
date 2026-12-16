@@ -32,7 +32,7 @@ export default removeUndefinedLocaleResources({
   'about-dialog.version-info.deprecated.header': 'Elavult verzió',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
   'about-dialog.version-info.deprecated.next-step.pinned':
-    'Ez a Studio egy elavult verzióhoz van rögzítve. Válasszon másik verziót a Manage felületen.',
+    'Ez a Studio egy elavult verzióhoz van rögzítve. Válasszon másik verziót a Verzió kezelése felületen.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
   'about-dialog.version-info.deprecated.next-step.upgrade':
     'Frissítse a sanity csomagot újabb verzióra, majd telepítse újra a Studiót.',
@@ -599,7 +599,7 @@ export default removeUndefinedLocaleResources({
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Minden felhasználó (Alapértelmezett)',
   /** The button in the inventory's action bar that clears the selection */
-  'document-group.clear-selection': 'Törlés',
+  'document-group.clear-selection': 'Kijelölés törlése',
   /** The text of the actions that open the variant creation form and confirm the creation */
   'document-group.create-variant': 'Variáns létrehozása',
   /**
@@ -871,9 +871,9 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': 'Szerkeszd az űrlapot a piszkozat létrehozásához',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
-  'document-group.version.presence_one': '{{names}} megnyitotta ezt a verziót',
+  'document-group.version.presence_one': '{{names}} jelenleg megnyitva tartja ezt a verziót',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  'document-group.version.presence_other': '{{names}} megnyitották ezt a verziót',
+  'document-group.version.presence_other': '{{names}} jelenleg megnyitva tartják ezt a verziót',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'Kiszolgálva',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
