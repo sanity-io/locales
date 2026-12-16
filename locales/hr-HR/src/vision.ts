@@ -1185,7 +1185,7 @@ export default removeUndefinedLocaleResources({
     'Ovaj tag obuhvaća cijeli dataset. Uz Sanity Live ili live fetch, svaka promjena u datasetu pokreće ponovno dohvaćanje.',
   /** Under the query URL when the request went out as a POST body rather than that URL */
   'vision.response.url.sent-as-post':
-    'Poslano kao POST tijelo: upit i parametri预 su predugi za URL, pa ih je @sanity/client poslao kao JSON. Lijepljenjem ovog URL-a u Vision upit se i dalje učitava.',
+    'Poslano kao POST tijelo: upit i parametri su predugi za URL, pa ih je @sanity/client poslao kao JSON. Lijepljenjem ovog URL-a u Vision upit se i dalje učitava.',
   /** Toast shown after the whole result was copied from the result tree or graph */
   'vision.result.copied': 'Rezultat je kopiran u međuspremnik',
   /** Toast shown after a value in the result was copied, with its path such as [0].author.name */

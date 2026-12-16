@@ -799,7 +799,7 @@ export default removeUndefinedLocaleResources({
   'document-group.scheduled-draft.pause.confirm': 'Pauziraj zakazivanje',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
   'document-group.scheduled-draft.pause.description':
-    'Ovaj dokument više nije zakazan. Datum objave ostaje sačuvan, pa ga možete ponovno zakazati u odjeljku Scheduled drafts.',
+    'Ovaj dokument više nije zakazan. Datum objave ostaje sačuvan, pa ga možete ponovno zakazati u odjeljku Zakazane skice.',
   /** The toast when pausing a scheduled draft from the inventory fails */
   'document-group.scheduled-draft.pause.error': 'Nije moguće pauzirati zakazanu objavu',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
@@ -1084,7 +1084,7 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Ukloni',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_one': 'Prikaži 1 stavku',
+  'inputs.array.action.show-all-items_one': 'Prikaži {{count}} stavku',
   /** Label for expanding a collapsed array to show every item */
   'inputs.array.action.show-all-items_other': 'Prikaži svih {{count}} stavki',
   /** Label for collapsing an expanded array back to a limited number of items */
@@ -1853,7 +1853,7 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': 'Slika se trenutno učitava',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
-  'relative-time.compact.days-ago_one': 'prije {{count}} dan',
+  'relative-time.compact.days-ago_one': 'prije {{count}} dana',
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
   'relative-time.compact.days-ago_other': 'prije {{count}} dana',
   'relative-time.just-now': 'upravo sada',

@@ -217,7 +217,7 @@ export default removeUndefinedLocaleResources({
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': 'izdanje',
+  'banners.release.lead.release': 'release',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Dokument postoji samo u',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
