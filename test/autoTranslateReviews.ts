@@ -2,17 +2,22 @@ import {describe, test} from 'node:test'
 
 import {expect} from 'expect'
 
-import {templateReviewFeedback} from '../src/api/autoTranslate'
+import {planNamespaceReview, templateReviewFeedback} from '../src/api/autoTranslate'
 import {
   cleanReviewCommentBody,
+  collectInlineSuggestions,
   extractDiffHunkEntries,
   extractMentionedKeys,
+  extractSuggestionBlocks,
   filterTrustedReviewFeedback,
+  type InlineFeedbackItem,
+  type InlineSuggestion,
   isTrustedReviewAuthor,
   mergeTranslationValue,
   normalizeGraphQLAuthorLogin,
   parseResourceBundleSource,
   type RawPRReviewData,
+  resolveSuggestionEntries,
 } from '../src/api/autoTranslateReviews'
 import type {Resource} from '../src/types'
 
@@ -248,6 +253,8 @@ void describe('filterTrustedReviewFeedback', () => {
               body: 'Possibly swap “accepteras inte” to ”stöds ej”',
             },
           ],
+          suggestions: [],
+          resolvedBySuggestions: false,
         },
       ],
       general: [
@@ -378,6 +385,8 @@ void describe('filterTrustedReviewFeedback', () => {
             body: '### Retention called storage policy\n\n`document-preview.history-unavailable` and `document-preview.history-unavailable.no-published-document` blame `lagringspolicy` instead of `historikbevarandepolicy`.',
           },
         ],
+        suggestions: [],
+        resolvedBySuggestions: false,
       },
     ])
   })
@@ -403,6 +412,8 @@ void describe('templateReviewFeedback', () => {
           path: 'locales/sv-SE/src/validation.ts',
           targetKeys: ['object.asset-not-accepted'],
           comments: [{author: 'Henkisch', body: 'Swap "accepteras inte" to "stöds ej"'}],
+          suggestions: [],
+          resolvedBySuggestions: false,
         },
       ],
       generalFeedback: [],
@@ -443,5 +454,665 @@ void describe('extractMentionedKeys', () => {
       'document-preview.history-unavailable',
       'document-preview.history-unavailable.no-published-document',
     ])
+  })
+})
+
+// Real diff hunks and comment bodies from the trusted review on PR #2297 (zh-Hans)
+const SENTIMENT_HUNK = [
+  '@@ -465,11 +465,11 @@ export default removeUndefinedLocaleResources({',
+  "+  'content-variants.feedback.action': '向 Sanity 发送反馈',",
+  '   /** The question in the Content Variants feedback dialog that asks how easy the feature is to use */',
+  "-  'content-variants.feedback.sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions and variants?'",
+  "+  'content-variants.feedback.sentiment-label': '创建和管理文档版本及变体的难易程度如何?',",
+].join('\n')
+const SENTIMENT_BODY =
+  "Use full-width Chinese question mark.\n```suggestion\n  'content-variants.feedback.sentiment-label': '创建和管理文档版本及变体的难易程度如何？',\n```"
+
+const UNSCHEDULE_HUNK = [
+  '@@ -703,72 +703,75 @@ export default removeUndefinedLocaleResources({',
+  '   /** The text of that dialog: unscheduling acts on every document in the release */',
+  "-  'document-group.release.unschedule.description': undefined, // 'Every document in this release stops being scheduled, not only this one. You can schedule the release again from Releases.'",
+  "+  'document-group.release.unschedule.description':",
+  "+    '此发布中的所有文档都将取消排期,而不仅是这一个。您可以在“发布”中重新为该发布安排排期。',",
+].join('\n')
+const UNSCHEDULE_BODY =
+  "Use full-width Chinese comma.\n```suggestion\n    '此发布中的所有文档都将取消排期，而不仅是这一个。您可以在“发布”中重新为该发布安排排期。',\n```"
+
+const RELEASE_NOTE_HUNK = [
+  '@@ -703,72 +703,75 @@ export default removeUndefinedLocaleResources({',
+  '    * @deprecated no longer in use',
+  '    */',
+  "-  'document-group.select.blocked.scheduled-release-note': undefined, // 'Scheduled, so it can\\'t be changed'",
+  "+  'document-group.select.blocked.scheduled-release-note': '已排期,因此无法修改',",
+].join('\n')
+
+const DRAFTS_VARIANTS_HUNK = [
+  '@@ -1858,25 +1862,25 @@ export default removeUndefinedLocaleResources({',
+  "   'release.menu.scheduled-drafts': '查看计划中的草稿',",
+  '   /** Menu item label for scheduled drafts, in the releases menu of a studio with the variants beta */',
+  "-  'release.menu.scheduled-drafts-variants': undefined, // 'View scheduled drafts'",
+  "+  'release.menu.scheduled-drafts-variants': '查看已排期的草稿',",
+].join('\n')
+const DRAFTS_VARIANTS_BODY =
+  "Match `release.menu.scheduled-drafts` right above (`查看计划中的草稿`).\n```suggestion\n  'release.menu.scheduled-drafts-variants': '查看计划中的草稿',\n```"
+
+function suggestionComment(body: string, diffHunk: string, createdAt = '2026-12-17T04:40:58Z') {
+  return {authorLogin: 'LeonShaoBuilds', body, diffHunk, createdAt}
+}
+
+function suggestionItem(suggestions: InlineSuggestion[]): InlineFeedbackItem {
+  return {
+    namespace: 'studio',
+    path: 'locales/zh-Hans/src/studio.ts',
+    targetKeys: [],
+    comments: [],
+    suggestions,
+    resolvedBySuggestions: true,
+  }
+}
+
+function resolvedSuggestionItem(key: string, value: string): InlineFeedbackItem {
+  return {
+    namespace: 'studio',
+    path: 'locales/zh-Hans/src/studio.ts',
+    targetKeys: [key],
+    comments: [
+      {author: 'LeonShaoBuilds', body: `\`\`\`suggestion\n  '${key}': '${value}',\n\`\`\``},
+    ],
+    suggestions: [{key, value, author: 'LeonShaoBuilds', createdAt: '2026-12-17T04:40:58Z'}],
+    resolvedBySuggestions: true,
+  }
+}
+
+function makeResource(key: string, value: string | null): Resource {
+  return {key, value, baseValue: `English ${key}`, canonicalKey: key, isPluralizable: false}
+}
+
+void describe('extractSuggestionBlocks', () => {
+  void test('extracts suggestion contents, including CRLF bodies, longer fences, and several blocks', () => {
+    expect(extractSuggestionBlocks(SENTIMENT_BODY)).toEqual([
+      "  'content-variants.feedback.sentiment-label': '创建和管理文档版本及变体的难易程度如何？',",
+    ])
+    expect(extractSuggestionBlocks(SENTIMENT_BODY.replaceAll('\n', '\r\n'))).toEqual([
+      "  'content-variants.feedback.sentiment-label': '创建和管理文档版本及变体的难易程度如何？',",
+    ])
+    expect(
+      extractSuggestionBlocks(
+        "Fix:\n````suggestion\n  'a': 'A',\n  'b': 'B',\n````\nand\n```suggestion\n  'c': 'C',\n```",
+      ),
+    ).toEqual(["  'a': 'A',\n  'b': 'B',", "  'c': 'C',"])
+    expect(extractSuggestionBlocks('Use full-width `，` here.\n```ts\nconst a = 1\n```')).toEqual(
+      [],
+    )
+  })
+})
+
+void describe('resolveSuggestionEntries', () => {
+  void test('applies punctuation-only suggestions exactly instead of leaving them to the model', () => {
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: SENTIMENT_HUNK,
+        suggestion: extractSuggestionBlocks(SENTIMENT_BODY)[0] ?? '',
+      }),
+    ).toEqual([
+      {
+        key: 'content-variants.feedback.sentiment-label',
+        value: '创建和管理文档版本及变体的难易程度如何？',
+      },
+    ])
+  })
+
+  void test('maps a value-only suggestion on a wrapped entry back to its key', () => {
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: UNSCHEDULE_HUNK,
+        suggestion: extractSuggestionBlocks(UNSCHEDULE_BODY)[0] ?? '',
+      }),
+    ).toEqual([
+      {
+        key: 'document-group.release.unschedule.description',
+        value:
+          '此发布中的所有文档都将取消排期，而不仅是这一个。您可以在“发布”中重新为该发布安排排期。',
+      },
+    ])
+  })
+
+  void test('only returns the commented entry, not context entries named in the hunk', () => {
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: DRAFTS_VARIANTS_HUNK,
+        suggestion: extractSuggestionBlocks(DRAFTS_VARIANTS_BODY)[0] ?? '',
+      }),
+    ).toEqual([{key: 'release.menu.scheduled-drafts-variants', value: '查看计划中的草稿'}])
+  })
+
+  void test('unescapes quotes in single- and double-quoted suggestions', () => {
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: RELEASE_NOTE_HUNK,
+        suggestion:
+          "  'document-group.select.blocked.scheduled-release-note': 'It can\\'t be \"changed\"',",
+      }),
+    ).toEqual([
+      {
+        key: 'document-group.select.blocked.scheduled-release-note',
+        value: 'It can\'t be "changed"',
+      },
+    ])
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: RELEASE_NOTE_HUNK,
+        suggestion: "  'document-group.select.blocked.scheduled-release-note': \"It can't\",",
+      }),
+    ).toEqual([{key: 'document-group.select.blocked.scheduled-release-note', value: "It can't"}])
+  })
+
+  void test('replaces every line of a multi-line comment range', () => {
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: UNSCHEDULE_HUNK,
+        lineCount: 2,
+        suggestion: "  'document-group.release.unschedule.description': '全部取消排期。',",
+      }),
+    ).toEqual([{key: 'document-group.release.unschedule.description', value: '全部取消排期。'}])
+
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: RELEASE_NOTE_HUNK,
+        lineCount: 2,
+        suggestion:
+          "    */\n  'document-group.select.blocked.scheduled-release-note': '已排期，因此无法修改',",
+      }),
+    ).toEqual([
+      {key: 'document-group.select.blocked.scheduled-release-note', value: '已排期，因此无法修改'},
+    ])
+  })
+
+  void test('refuses suggestions it cannot apply deterministically', () => {
+    // Deleting the line
+    expect(resolveSuggestionEntries({diffHunk: SENTIMENT_HUNK, suggestion: ''})).toBeNull()
+    // Comment on a removed line
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: SENTIMENT_HUNK.split('\n').slice(0, -1).join('\n'),
+        suggestion: "  'content-variants.feedback.sentiment-label': '如何？',",
+      }),
+    ).toBeNull()
+    // Values that are not plain string literals
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: SENTIMENT_HUNK,
+        suggestion: "  'content-variants.feedback.sentiment-label': `${prefix}如何？`,",
+      }),
+    ).toBeNull()
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: SENTIMENT_HUNK,
+        suggestion: "  'content-variants.feedback.sentiment-label': '如何？",
+      }),
+    ).toBeNull()
+    // A full entry on the value line of a wrapped entry would orphan the key line
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: UNSCHEDULE_HUNK,
+        suggestion: "  'document-group.release.unschedule.description': '全部取消排期。',",
+      }),
+    ).toBeNull()
+    // Renaming the commented key, even onto another existing key
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: DRAFTS_VARIANTS_HUNK,
+        suggestion: "  'release.menu.scheduled-drafts': '查看计划中的草稿',",
+      }),
+    ).toBeNull()
+    // Adding an entry that was not on the commented line
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: DRAFTS_VARIANTS_HUNK,
+        suggestion:
+          "  'release.menu.scheduled-drafts': '查看计划中的草稿',\n  'release.menu.scheduled-drafts-variants': '查看计划中的草稿',",
+      }),
+    ).toBeNull()
+    // Replacing two entries with one would leave the dropped entry in the bundle
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: SENTIMENT_HUNK,
+        lineCount: 3,
+        suggestion: "  'content-variants.feedback.sentiment-label': '如何？',",
+      }),
+    ).toBeNull()
+    // Range longer than the hunk
+    expect(
+      resolveSuggestionEntries({
+        diffHunk: SENTIMENT_HUNK,
+        lineCount: 10,
+        suggestion: "  'content-variants.feedback.sentiment-label': '如何？',",
+      }),
+    ).toBeNull()
+  })
+})
+
+void describe('filterTrustedReviewFeedback with suggestion blocks', () => {
+  const maintainers = ['LeonShaoBuilds']
+  const path = 'locales/zh-Hans/src/studio.ts'
+  const studioKeys = new Set([
+    'content-variants.feedback.sentiment-label',
+    'document-group.release.unschedule.description',
+    'document-group.select.blocked.scheduled-release-note',
+    'release.menu.scheduled-drafts',
+    'release.menu.scheduled-drafts-variants',
+  ])
+  const exactThread = (createdAt: string) => ({
+    isResolved: false,
+    isOutdated: false,
+    path,
+    line: 470,
+    startLine: 470,
+    comments: [suggestionComment(SENTIMENT_BODY, SENTIMENT_HUNK, createdAt)],
+  })
+  const unparseableThread = (createdAt: string) => ({
+    isResolved: false,
+    isOutdated: false,
+    path,
+    line: 470,
+    startLine: 470,
+    comments: [
+      suggestionComment(
+        "```suggestion\n  'content-variants.feedback.sentiment-label': `${count} 如何？`,\n```",
+        SENTIMENT_HUNK,
+        createdAt,
+      ),
+    ],
+  })
+  const filterSuggestionThreads = (threads: RawPRReviewData['threads']) =>
+    filterTrustedReviewFeedback(
+      {headCommittedAt: '2026-12-16T15:37:58Z', threads, reviews: [], issueComments: []},
+      {
+        localeId: 'zh-Hans',
+        maintainers,
+        hasWriteAccess: async () => false,
+        namespaceKeysByNamespace: new Map([['studio', studioKeys]]),
+      },
+    )
+
+  void test('turns the #2297 suggestions into exact values and keeps prose for the model', async () => {
+    const logs: string[] = []
+    const raw: RawPRReviewData = {
+      headCommittedAt: '2026-12-16T15:37:58Z',
+      threads: [
+        {
+          isResolved: false,
+          isOutdated: false,
+          path,
+          line: 470,
+          startLine: 470,
+          comments: [suggestionComment(SENTIMENT_BODY, SENTIMENT_HUNK)],
+        },
+        {
+          isResolved: false,
+          isOutdated: false,
+          path,
+          line: 711,
+          startLine: 711,
+          comments: [suggestionComment(UNSCHEDULE_BODY, UNSCHEDULE_HUNK)],
+        },
+        {
+          isResolved: false,
+          isOutdated: false,
+          path,
+          line: 1865,
+          startLine: 1865,
+          comments: [suggestionComment(DRAFTS_VARIANTS_BODY, DRAFTS_VARIANTS_HUNK)],
+        },
+        {
+          // Suggestion followed by a prose-only reply: the reply still needs the model
+          isResolved: false,
+          isOutdated: false,
+          path,
+          line: 757,
+          startLine: 757,
+          comments: [
+            suggestionComment(
+              "Use full-width Chinese comma.\n```suggestion\n  'document-group.select.blocked.scheduled-release-note': '已排期，因此无法修改',\n```",
+              RELEASE_NOTE_HUNK,
+            ),
+            suggestionComment(
+              'Also mention that the release must be unscheduled first.',
+              RELEASE_NOTE_HUNK,
+              '2026-12-17T04:45:00Z',
+            ),
+          ],
+        },
+        {
+          // Suggestion for a key the reconciled bundle no longer has
+          isResolved: false,
+          isOutdated: false,
+          path,
+          line: 480,
+          startLine: 480,
+          comments: [
+            suggestionComment(
+              "```suggestion\n  'content-variants.feedback.legacy-label': '旧标签？',\n```",
+              "@@ -478,3 +478,3 @@\n-  'content-variants.feedback.legacy-label': undefined, // 'Legacy label?'\n+  'content-variants.feedback.legacy-label': '旧标签?',",
+            ),
+          ],
+        },
+        {
+          isResolved: false,
+          isOutdated: false,
+          path,
+          comments: [
+            {
+              authorLogin: 'cursor[bot]',
+              body: '### Scheduled drafts destination name mismatches\n\n<!-- DESCRIPTION START -->\n`document-group.release.unschedule.description` should match `计划草稿`.\n<!-- DESCRIPTION END -->',
+              diffHunk: UNSCHEDULE_HUNK,
+              createdAt: '2026-12-16T15:41:52Z',
+            },
+          ],
+        },
+      ],
+      reviews: [
+        {
+          authorLogin: 'cursor[bot]',
+          state: 'COMMENTED',
+          body: '<!-- BUGBOT_REVIEW -->\n<!-- BUGBOT_REVIEW_STALE -->\nStale Bugbot comment from a previous run.',
+          submittedAt: '2026-12-16T15:41:52Z',
+        },
+        {
+          authorLogin: 'LeonShaoBuilds',
+          state: 'CHANGES_REQUESTED',
+          body: '`structure.ts` looks great! Left inline suggestions in `studio.ts`.',
+          submittedAt: '2026-12-17T04:40:58Z',
+        },
+      ],
+      issueComments: [],
+    }
+
+    const filtered = await filterTrustedReviewFeedback(raw, {
+      localeId: 'zh-Hans',
+      maintainers,
+      hasWriteAccess: async () => false,
+      namespaceKeysByNamespace: new Map([['studio', studioKeys]]),
+      logger: (message) => logs.push(message),
+    })
+
+    expect(filtered.general).toEqual([
+      {
+        author: 'LeonShaoBuilds',
+        body: '`structure.ts` looks great! Left inline suggestions in `studio.ts`.',
+      },
+    ])
+    expect(
+      filtered.inline.map(({suggestions, resolvedBySuggestions}) => ({
+        resolvedBySuggestions,
+        suggestions: suggestions.map(({key, value}) => ({key, value})),
+      })),
+    ).toEqual([
+      {
+        resolvedBySuggestions: true,
+        suggestions: [
+          {
+            key: 'content-variants.feedback.sentiment-label',
+            value: '创建和管理文档版本及变体的难易程度如何？',
+          },
+        ],
+      },
+      {
+        resolvedBySuggestions: true,
+        suggestions: [
+          {
+            key: 'document-group.release.unschedule.description',
+            value:
+              '此发布中的所有文档都将取消排期，而不仅是这一个。您可以在“发布”中重新为该发布安排排期。',
+          },
+        ],
+      },
+      {
+        resolvedBySuggestions: true,
+        suggestions: [{key: 'release.menu.scheduled-drafts-variants', value: '查看计划中的草稿'}],
+      },
+      // The newer prose reply supersedes the earlier exact suggestion on the same line
+      {resolvedBySuggestions: false, suggestions: []},
+      {resolvedBySuggestions: false, suggestions: []},
+      {resolvedBySuggestions: false, suggestions: []},
+    ])
+    expect(filtered.inline[3]?.targetKeys).toEqual([
+      'document-group.select.blocked.scheduled-release-note',
+    ])
+    expect(filtered.inline[0]?.suggestions[0]).toEqual({
+      key: 'content-variants.feedback.sentiment-label',
+      value: '创建和管理文档版本及变体的难易程度如何？',
+      author: 'LeonShaoBuilds',
+      createdAt: '2026-12-17T04:40:58Z',
+    })
+    expect(logs).toEqual([
+      '[zh-Hans] [WARN] Could not apply a suggestion from @LeonShaoBuilds in locales/zh-Hans/src/studio.ts exactly (unknown key(s): content-variants.feedback.legacy-label), sending it to the model instead',
+    ])
+  })
+
+  void test('lets a newer inexact comment on the same line unlock an older exact suggestion', async () => {
+    const newerInexact = await filterSuggestionThreads([
+      exactThread('2026-12-17T04:40:58Z'),
+      unparseableThread('2026-12-17T05:00:00Z'),
+    ])
+    expect(
+      newerInexact.inline.map(({suggestions, resolvedBySuggestions, targetKeys}) => ({
+        suggestions: suggestions.length,
+        resolvedBySuggestions,
+        targetKeys,
+      })),
+    ).toEqual([
+      {
+        suggestions: 0,
+        resolvedBySuggestions: false,
+        targetKeys: ['content-variants.feedback.sentiment-label'],
+      },
+      {
+        suggestions: 0,
+        resolvedBySuggestions: false,
+        targetKeys: ['content-variants.feedback.sentiment-label'],
+      },
+    ])
+
+    const newerExact = await filterSuggestionThreads([
+      unparseableThread('2026-12-17T04:40:58Z'),
+      exactThread('2026-12-17T05:00:00Z'),
+    ])
+    expect(newerExact.inline[1]?.resolvedBySuggestions).toBe(true)
+    expect(newerExact.inline[1]?.suggestions.map(({value}) => value)).toEqual([
+      '创建和管理文档版本及变体的难易程度如何？',
+    ])
+  })
+
+  void test('keeps exact suggestions on outdated threads that an earlier run only partially applied', async () => {
+    const pauseHunk = [
+      '@@ -703,72 +703,75 @@ export default removeUndefinedLocaleResources({',
+      "+  'document-group.scheduled-draft.pause.description':",
+      "+    '此文档将取消排期。其发布日期会保留,因此您可以在“已排期草稿”中重新为其安排排期。',",
+    ].join('\n')
+    const raw: RawPRReviewData = {
+      headCommittedAt: '2026-12-18T09:31:16Z',
+      threads: [
+        {
+          isResolved: false,
+          isOutdated: true,
+          path,
+          line: null,
+          originalLine: 724,
+          comments: [
+            suggestionComment(
+              "Align destination name with `计划草稿` used in the UI and use full-width Chinese comma.\n```suggestion\n    '此文档将取消排期。其发布日期会保留，因此您可以在“计划草稿”中重新安排排期。',\n```",
+              pauseHunk,
+            ),
+          ],
+        },
+      ],
+      reviews: [],
+      issueComments: [],
+    }
+
+    const filtered = await filterTrustedReviewFeedback(raw, {
+      localeId: 'zh-Hans',
+      maintainers,
+      hasWriteAccess: async () => false,
+      namespaceKeysByNamespace: new Map([
+        ['studio', new Set(['document-group.scheduled-draft.pause.description'])],
+      ]),
+      currentTranslationsByNamespace: new Map([
+        [
+          'studio',
+          {
+            // What the model wrote in 9bc5b23: new wording, still a half-width comma
+            'document-group.scheduled-draft.pause.description':
+              '此文档将取消排期。其发布日期会保留,因此您可以在“计划草稿”中重新安排排期。',
+          },
+        ],
+      ]),
+    })
+
+    expect(filtered.inline).toHaveLength(1)
+    expect(filtered.inline[0]?.resolvedBySuggestions).toBe(true)
+    expect(filtered.inline[0]?.suggestions.map(({key, value}) => ({key, value}))).toEqual([
+      {
+        key: 'document-group.scheduled-draft.pause.description',
+        value: '此文档将取消排期。其发布日期会保留，因此您可以在“计划草稿”中重新安排排期。',
+      },
+    ])
+  })
+})
+
+void describe('collectInlineSuggestions', () => {
+  void test('lets the most recent suggestion for a key win across threads', () => {
+    const values = collectInlineSuggestions([
+      suggestionItem([{key: 'a', value: 'newest', author: 'x', createdAt: '2026-12-17T05:00:00Z'}]),
+      suggestionItem([
+        {key: 'a', value: 'older', author: 'y', createdAt: '2026-12-17T04:00:00Z'},
+        {key: 'b', value: 'B', author: 'y', createdAt: '2026-12-17T04:00:00Z'},
+      ]),
+    ])
+    expect(Object.fromEntries(values)).toEqual({a: 'newest', b: 'B'})
+  })
+})
+
+void describe('planNamespaceReview', () => {
+  void test('applies suggestions without the model and batches the remaining keys', () => {
+    const generatedKeys = Array.from({length: 63}, (_, i) => `generated.key-${i}`)
+    const suggestedKeys = [
+      'content-variants.feedback.sentiment-label',
+      'document-group.release.unschedule.description',
+      'release.menu.scheduled-drafts-variants',
+    ]
+    const allKeys = [...suggestedKeys, ...generatedKeys]
+    const indexedResources = Object.fromEntries(
+      allKeys.map((key) => [key, makeResource(key, `当前 ${key}`)]),
+    )
+    const bugbotThread: InlineFeedbackItem = {
+      namespace: 'studio',
+      path: 'locales/zh-Hans/src/studio.ts',
+      targetKeys: ['generated.key-40', 'document-group.release.unschedule.description'],
+      comments: [{author: 'cursor[bot]', body: 'Wording mismatch'}],
+      suggestions: [],
+      resolvedBySuggestions: false,
+    }
+
+    const plan = planNamespaceReview({
+      indexedResources,
+      inlineFeedback: [
+        resolvedSuggestionItem('content-variants.feedback.sentiment-label', '如何？'),
+        resolvedSuggestionItem('document-group.release.unschedule.description', '而不仅是这一个，'),
+        resolvedSuggestionItem('release.menu.scheduled-drafts-variants', '查看计划中的草稿'),
+        bugbotThread,
+      ],
+      generalFeedback: [{author: 'LeonShaoBuilds', body: 'Left inline suggestions in studio.ts'}],
+      prChangedKeys: allKeys,
+    })
+
+    expect(Object.fromEntries(plan.suggestedValues)).toEqual({
+      'content-variants.feedback.sentiment-label': '如何？',
+      'document-group.release.unschedule.description': '而不仅是这一个，',
+      'release.menu.scheduled-drafts-variants': '查看计划中的草稿',
+    })
+    expect(plan.unaddressedInline).toEqual([])
+    expect(plan.batches.map((batch) => batch.keys.length)).toEqual([25, 25, 13])
+
+    const reviewedKeys = plan.batches.flatMap((batch) => batch.keys)
+    expect(reviewedKeys.toSorted()).toEqual(generatedKeys.toSorted())
+    for (const key of suggestedKeys) {
+      expect(reviewedKeys).not.toContain(key)
+    }
+    expect(plan.batches.map((batch) => batch.inline)).toEqual([[bugbotThread], [], []])
+  })
+
+  void test('does not silently drop prose whose only target key is set by a suggestion', () => {
+    const key = 'document-group.select.blocked.scheduled-release-note'
+    const followUp: InlineFeedbackItem = {
+      namespace: 'studio',
+      path: 'locales/zh-Hans/src/studio.ts',
+      targetKeys: [key],
+      comments: [
+        {
+          author: 'LeonShaoBuilds',
+          body: `\`\`\`suggestion\n  '${key}': '已排期，因此无法修改',\n\`\`\``,
+        },
+        {author: 'LeonShaoBuilds', body: 'Use the same comma in the other blocked notes.'},
+      ],
+      suggestions: [
+        {
+          key,
+          value: '已排期，因此无法修改',
+          author: 'LeonShaoBuilds',
+          createdAt: '2026-12-17T04:40:58Z',
+        },
+      ],
+      resolvedBySuggestions: false,
+    }
+    const indexedResources = {
+      [key]: makeResource(key, '已排期,因此无法修改'),
+      'document-group.select.blocked.scheduled-release': makeResource(
+        'document-group.select.blocked.scheduled-release',
+        '已排期 · 请取消发布排期以修改此版本',
+      ),
+    }
+
+    const withChangedKeys = planNamespaceReview({
+      indexedResources,
+      inlineFeedback: [followUp],
+      generalFeedback: [],
+      prChangedKeys: Object.keys(indexedResources),
+    })
+    expect(withChangedKeys.batches).toEqual([
+      {keys: ['document-group.select.blocked.scheduled-release'], inline: [followUp]},
+    ])
+
+    const withoutChangedKeys = planNamespaceReview({
+      indexedResources,
+      inlineFeedback: [followUp],
+      generalFeedback: [],
+      prChangedKeys: [],
+    })
+    expect(withoutChangedKeys.batches).toEqual([])
+    expect(withoutChangedKeys.unaddressedInline).toEqual([followUp])
+  })
+
+  void test('does not widen feedback on an untranslated or unknown key to other changed keys', () => {
+    const thread: InlineFeedbackItem = {
+      namespace: 'studio',
+      path: 'locales/zh-Hans/src/studio.ts',
+      targetKeys: ['still.untranslated', 'removed.key'],
+      comments: [{author: 'LeonShaoBuilds', body: 'Use 计划草稿 here.'}],
+      suggestions: [],
+      resolvedBySuggestions: false,
+    }
+    const plan = planNamespaceReview({
+      indexedResources: {
+        'still.untranslated': makeResource('still.untranslated', null),
+        'other.changed': makeResource('other.changed', '其他'),
+      },
+      inlineFeedback: [thread],
+      generalFeedback: [],
+      prChangedKeys: ['other.changed'],
+    })
+    expect(plan.batches).toEqual([])
+    expect(plan.unaddressedInline).toEqual([thread])
   })
 })
