@@ -15,6 +15,7 @@ import {getOrderedResources} from '../util/getOrderedResources'
 import {getRootPath} from '../util/getRootPath'
 import {writeFormattedFile} from '../util/writeFormattedFile'
 import {
+  collectInlineSuggestions,
   extractMentionedKeys,
   filterTrustedReviewFeedback,
   type GeneralFeedbackItem,
@@ -41,6 +42,17 @@ const ANTHROPIC_MODEL = 'claude-sonnet-5-5'
  * explicit. Step up to `medium` if translations regress.
  */
 const ANTHROPIC_EFFORT = 'low'
+
+/**
+ * Review feedback asks for small, exact edits (often punctuation only, like half-width to
+ * full-width), which `low` effort tends to judge as already satisfied and skip.
+ */
+const ANTHROPIC_REVIEW_EFFORT = 'medium'
+
+/**
+ * Keys per review feedback request; one large request lets the model skip corrections.
+ */
+const REVIEW_BATCH_SIZE = 25
 
 /**
  * Ceiling for thinking plus response tokens. Generous on purpose: unused budget is not
@@ -237,6 +249,7 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
         hasWriteAccess: openPR.hasWriteAccess,
         currentTranslationsByNamespace,
         namespaceKeysByNamespace,
+        logger,
       })
 
       if (reviewFeedback.inline.length > 0 || reviewFeedback.general.length > 0) {
@@ -395,86 +408,107 @@ async function applyReviewFeedbackToLocale(params: {
       continue
     }
 
-    const nsInline = inlineByNamespace.get(ns.namespace) ?? []
-    const prChangedKeys = openPR.prChangedKeysByNamespace.get(ns.namespace) ?? []
-    const generalMentionedKeys: string[] = []
-    if (feedback.general.length > 0) {
-      const nsKeys = ns.resources.map((resource) => resource.key)
-      const mentioned = new Set<string>()
-      for (const item of feedback.general) {
-        for (const key of extractMentionedKeys(item.body, nsKeys)) {
-          mentioned.add(key)
-        }
-      }
-      generalMentionedKeys.push(...mentioned)
-    }
-
-    if (
-      nsInline.length === 0 &&
-      (feedback.general.length === 0 ||
-        (prChangedKeys.length === 0 && generalMentionedKeys.length === 0))
-    ) {
-      continue
-    }
-
-    const candidateKeys = new Set<string>()
-    for (const item of nsInline) {
-      if (item.targetKeys.length > 0) {
-        for (const key of item.targetKeys) {
-          candidateKeys.add(key)
-        }
-      } else {
-        for (const key of prChangedKeys) {
-          candidateKeys.add(key)
-        }
-      }
-    }
-    if (feedback.general.length > 0) {
-      for (const key of prChangedKeys) {
-        candidateKeys.add(key)
-      }
-      for (const key of generalMentionedKeys) {
-        candidateKeys.add(key)
-      }
-    }
-
-    const keysToReview = Array.from(candidateKeys).filter((key) => {
-      const resource = ns.indexedResources[key]
-      return resource !== undefined && resource.value !== null
-    })
-
-    if (keysToReview.length === 0) {
-      continue
-    }
-
-    logger(
-      `[${locale.id}] Applying review feedback to ${keysToReview.length} key(s) in ${ns.namespace}`,
-    )
-    const startTime = Date.now()
-    const prompt = templateReviewFeedback({
+    const plan = planNamespaceReview({
       indexedResources: ns.indexedResources,
-      keys: keysToReview,
-      inlineFeedback: nsInline,
+      inlineFeedback: inlineByNamespace.get(ns.namespace) ?? [],
       generalFeedback: feedback.general,
+      prChangedKeys: openPR.prChangedKeysByNamespace.get(ns.namespace) ?? [],
     })
-    const updates = await applyReviewFeedbackText(prompt, localeName)
-    const duration = prettyMs(Date.now() - startTime)
 
-    const allowedKeys = new Set(keysToReview)
     let nsUpdated = 0
-    for (const [key, value] of Object.entries(updates)) {
-      if (!allowedKeys.has(key)) {
-        continue
+
+    if (plan.suggestedValues.size > 0) {
+      let applied = 0
+      for (const [key, value] of plan.suggestedValues) {
+        const resource = ns.indexedResources[key]
+        if (!resource || resource.value === value) {
+          continue
+        }
+        resource.value = value
+        applied++
       }
-      const resource = ns.indexedResources[key]
-      if (!resource || resource.value === value) {
-        continue
-      }
-      resource.value = value
-      nsUpdated++
+      logger(
+        `[${locale.id}] Applied ${applied} exact review suggestion(s) in ${ns.namespace}` +
+          ` (${plan.suggestedValues.size - applied} already up to date)`,
+      )
+      nsUpdated += applied
     }
 
-    logger(`[${locale.id}] Applied ${nsUpdated} review update(s) in ${ns.namespace} (${duration})`)
+    for (const item of plan.unaddressedInline) {
+      logger(
+        `[${locale.id}] [WARN] No reviewable keys for inline feedback in ${item.path} ` +
+          `from ${item.comments.map((comment) => `@${comment.author}`).join(', ')}`,
+      )
+    }
+
+    if (plan.batches.length > 0) {
+      const numKeys = plan.batches.reduce((acc, batch) => acc + batch.keys.length, 0)
+      logger(
+        `[${locale.id}] Applying review feedback to ${numKeys} key(s) in ${ns.namespace} ` +
+          `(${plan.batches.length} batch(es))`,
+      )
+      const startTime = Date.now()
+      // A failed batch must not discard the exact suggestions or the other batches; its
+      // threads stay unresolved, so the next run retries them
+      const results = await pMap(
+        plan.batches,
+        async (batch, index) => {
+          try {
+            return await applyReviewFeedbackText(
+              templateReviewFeedback({
+                indexedResources: ns.indexedResources,
+                keys: batch.keys,
+                inlineFeedback: batch.inline,
+                generalFeedback: feedback.general,
+              }),
+              localeName,
+            )
+          } catch (err: unknown) {
+            logger(
+              `[${locale.id}] [WARN] Review feedback batch ${index + 1} of ${ns.namespace} failed, ` +
+                `leaving ${batch.keys.length} key(s) for the next run: ${err instanceof Error ? err.message : String(err)}`,
+            )
+            return null
+          }
+        },
+        {concurrency: 3},
+      )
+      const duration = prettyMs(Date.now() - startTime)
+
+      let modelUpdated = 0
+      const unchangedTargetKeys: string[] = []
+      for (const [index, batch] of plan.batches.entries()) {
+        const updates = results[index]
+        if (!updates) {
+          continue
+        }
+        const allowedKeys = new Set(batch.keys)
+        for (const [key, value] of Object.entries(updates)) {
+          const resource = ns.indexedResources[key]
+          if (!allowedKeys.has(key) || !resource || resource.value === value) {
+            continue
+          }
+          resource.value = value
+          modelUpdated++
+        }
+        const targetKeys = new Set(batch.inline.flatMap((item) => item.targetKeys))
+        unchangedTargetKeys.push(
+          ...batch.keys.filter((key) => targetKeys.has(key) && !(key in updates)),
+        )
+      }
+
+      logger(
+        `[${locale.id}] Applied ${modelUpdated} review update(s) in ${ns.namespace} (${duration})`,
+      )
+      if (unchangedTargetKeys.length > 0) {
+        logger(
+          `[${locale.id}] Model left ${unchangedTargetKeys.length} key(s) targeted by inline feedback ` +
+            `unchanged in ${ns.namespace}: ${unchangedTargetKeys.join(', ')}`,
+        )
+      }
+      nsUpdated += modelUpdated
+    }
+
     totalUpdated += nsUpdated
 
     if (nsUpdated > 0) {
@@ -484,6 +518,103 @@ async function applyReviewFeedbackToLocale(params: {
   }
 
   return totalUpdated
+}
+
+/**
+ * @internal
+ */
+export interface NamespaceReviewPlan {
+  /**
+   * Exact values from trusted `suggestion` blocks, applied without the model
+   */
+  suggestedValues: Map<string, string>
+  /**
+   * Model requests for the remaining feedback, each with the keys it may change
+   */
+  batches: Array<{keys: string[]; inline: InlineFeedbackItem[]}>
+  /**
+   * Inline feedback that needs the model but has no key it could change
+   */
+  unaddressedInline: InlineFeedbackItem[]
+}
+
+/**
+ * Split a namespace's trusted review feedback into exact suggestions and batched model
+ * requests. Keys set by a suggestion are never handed to the model, so the reviewer's
+ * exact value cannot be rewritten.
+ *
+ * @internal
+ */
+export function planNamespaceReview(params: {
+  indexedResources: Record<string, Resource | undefined>
+  inlineFeedback: InlineFeedbackItem[]
+  generalFeedback: GeneralFeedbackItem[]
+  prChangedKeys: string[]
+}): NamespaceReviewPlan {
+  const {indexedResources, inlineFeedback, generalFeedback, prChangedKeys} = params
+
+  const suggestedValues = new Map(
+    Array.from(collectInlineSuggestions(inlineFeedback)).filter(
+      ([key]) => indexedResources[key] !== undefined,
+    ),
+  )
+
+  const isReviewable = (key: string) => {
+    const resource = indexedResources[key]
+    return !suggestedValues.has(key) && resource !== undefined && resource.value !== null
+  }
+  const fallbackKeys = prChangedKeys.filter(isReviewable)
+
+  const keysByInlineItem = new Map<InlineFeedbackItem, string[]>()
+  const unaddressedInline: InlineFeedbackItem[] = []
+  for (const item of inlineFeedback) {
+    if (item.resolvedBySuggestions) {
+      continue
+    }
+    // Only feedback without a specific key, or whose keys are all set by suggestions, may
+    // touch the PR's other changed keys
+    const targetKeys = item.targetKeys.filter(isReviewable)
+    const canFallBack = item.targetKeys.every((key) => suggestedValues.has(key))
+    const keys = targetKeys.length > 0 ? targetKeys : canFallBack ? fallbackKeys : []
+    if (keys.length === 0) {
+      unaddressedInline.push(item)
+      continue
+    }
+    keysByInlineItem.set(item, keys)
+  }
+
+  const candidateKeys = new Set<string>()
+  for (const keys of keysByInlineItem.values()) {
+    for (const key of keys) {
+      candidateKeys.add(key)
+    }
+  }
+  if (generalFeedback.length > 0) {
+    for (const key of fallbackKeys) {
+      candidateKeys.add(key)
+    }
+    const nsKeys = Object.keys(indexedResources)
+    for (const item of generalFeedback) {
+      for (const key of extractMentionedKeys(item.body, nsKeys)) {
+        if (isReviewable(key)) {
+          candidateKeys.add(key)
+        }
+      }
+    }
+  }
+
+  const keysToReview = Array.from(candidateKeys)
+  const batches: NamespaceReviewPlan['batches'] = []
+  for (let i = 0; i < keysToReview.length; i += REVIEW_BATCH_SIZE) {
+    const keys = keysToReview.slice(i, i + REVIEW_BATCH_SIZE)
+    const batchKeys = new Set(keys)
+    const inline = Array.from(keysByInlineItem)
+      .filter(([, itemKeys]) => itemKeys.some((key) => batchKeys.has(key)))
+      .map(([item]) => item)
+    batches.push({keys, inline})
+  }
+
+  return {suggestedValues, batches, unaddressedInline}
 }
 
 /**
@@ -617,6 +748,7 @@ async function callTranslationModel(params: {
   system: string
   userContent: string
   minItems: 0 | 1
+  effort: typeof ANTHROPIC_EFFORT | typeof ANTHROPIC_REVIEW_EFFORT
 }): Promise<Record<string, string>> {
   const anthropic = getAnthropicApi()
   // Use `strict: true` to guarantee the response shape. Sonnet 5.5 rejects forced tool
@@ -627,7 +759,7 @@ async function callTranslationModel(params: {
     max_tokens: ANTHROPIC_MAX_TOKENS,
     system: params.system,
     messages: [{role: 'user', content: params.userContent}],
-    output_config: {effort: ANTHROPIC_EFFORT},
+    output_config: {effort: params.effort},
     tools: [buildSubmitTranslationsTool(params.minItems)],
     tool_choice: {type: 'auto' as const},
   })
@@ -667,6 +799,7 @@ async function translateText(
     system: getSystemPrompt(),
     userContent,
     minItems: 1,
+    effort: ANTHROPIC_EFFORT,
   })
 }
 
@@ -682,6 +815,7 @@ async function applyReviewFeedbackText(
     system: getReviewSystemPrompt(),
     userContent: `Apply the trusted review feedback for ${targetLanguage}:\n\n${prompt}`,
     minItems: 0,
+    effort: ANTHROPIC_REVIEW_EFFORT,
   })
 }
 
@@ -701,6 +835,8 @@ function getReviewSystemPrompt(): string {
 
 Rules:
 - Apply every actionable correction, terminology change, or suggestion in the review feedback to the affected keys.
+- Punctuation-only corrections are real changes: apply them exactly, for example half-width "," or "?" to full-width "，" or "？".
+- When feedback contains a GitHub suggestion block for a key, use the suggested value exactly.
 - Copy each key exactly as given - including any dots, underscores, and plural suffixes.
 - Only include keys whose translation actually needs to change. If a key's current translation already satisfies the review feedback, omit it. If all feedback is already addressed, submit an empty translations array.
 - Preserve placeholders like {{mimeType}} or {{count}} and branded Sanity.io terms ("dataset", "webhook", "GROQ", "perspective", "Content Lake", etc.).`
@@ -794,6 +930,10 @@ const prReviewsGraphQLSchema = z.object({
                 isResolved: z.boolean(),
                 isOutdated: z.boolean(),
                 path: z.string(),
+                line: z.number().nullish(),
+                startLine: z.number().nullish(),
+                originalLine: z.number().nullish(),
+                originalStartLine: z.number().nullish(),
                 comments: z.object({
                   pageInfo: graphqlPageInfoSchema,
                   nodes: z.array(graphqlThreadCommentSchema),
@@ -1080,6 +1220,10 @@ export function createGitHubGitClient(options: {
                       isResolved
                       isOutdated
                       path
+                      line
+                      startLine
+                      originalLine
+                      originalStartLine
                       comments(first: 50) {
                         pageInfo { hasNextPage endCursor }
                         nodes {
@@ -1186,6 +1330,10 @@ export function createGitHubGitClient(options: {
               isResolved: thread.isResolved,
               isOutdated: thread.isOutdated,
               path: thread.path,
+              line: thread.line ?? null,
+              startLine: thread.startLine ?? null,
+              originalLine: thread.originalLine ?? null,
+              originalStartLine: thread.originalStartLine ?? null,
               comments: threadComments,
             })
           }
