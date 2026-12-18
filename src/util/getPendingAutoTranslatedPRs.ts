@@ -30,7 +30,7 @@ export async function getPendingAutoTranslatedPRs(): Promise<GitHubPRList> {
       '--label',
       PR_LABEL_AWAITING_REVIEW,
       '--json',
-      'createdAt,mergeable,number,headRefName,headRepository,headRepositoryOwner,labels',
+      'autoMergeRequest,createdAt,mergeable,number,headRefName,headRepository,headRepositoryOwner,labels',
     ],
     {
       cwd: rootPath,
