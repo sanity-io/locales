@@ -782,7 +782,7 @@ export default removeUndefinedLocaleResources({
   'document-group.release.unschedule.confirm': 'Afturkalla áætlun útgáfupakka',
   /** The text of that dialog: unscheduling acts on every document in the release */
   'document-group.release.unschedule.description':
-    'Áætlun allra skjala í þessum útgáfupakka er afturkölluð, ekki aðeins þessa skjals. Þú getur áætlað útgáfupakkann aftur undir Releases.',
+    'Áætlun allra skjala í þessum útgáfupakka er afturkölluð, ekki aðeins þessa skjals. Þú getur áætlað útgáfupakkann aftur undir Útgáfur.',
   /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
   'document-group.release.unschedule.error': 'Tókst ekki að afturkalla áætlun {{title}}',
   /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
@@ -1525,7 +1525,7 @@ export default removeUndefinedLocaleResources({
   /** Tooltip on a block whose list type is not defined in the schema */
   'inputs.portable-text.unknown-value.list-item': 'Listagerð er ekki skilgreind í schema: {{name}}',
   /** Tooltip on text carrying a mark that is not defined in the schema */
-  'inputs.portable-text.unknown-value.mark': 'Merking er ekki skilgreind í schema: {{name}}',
+  'inputs.portable-text.unknown-value.mark': 'Mark er ekki skilgreint í schema: {{name}}',
   /** Tooltip on a block whose style is not defined in the schema */
   'inputs.portable-text.unknown-value.style': 'Stíll er ekki skilgreindur í schema: {{name}}',
   /** Label for action to clear the current value of the reference field */
