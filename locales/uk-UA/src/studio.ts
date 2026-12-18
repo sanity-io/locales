@@ -813,7 +813,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': 'Відредагуйте форму, щоб створити цю чернетку',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
-  'document-group.version.presence_one': '{{names}} має відкриту цю версію',
+  'document-group.version.presence_one': 'Ця версія відкрита в: {{names}}',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'Віддається',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
