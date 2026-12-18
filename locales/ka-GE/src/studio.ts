@@ -805,7 +805,7 @@ export default removeUndefinedLocaleResources({
   'document-group.scheduled-draft.pause.title': 'დაპაუზდეს დაგეგმილი გამოქვეყნება?',
   /** The tooltip of that action */
   'document-group.scheduled-draft.pause.tooltip':
-    'დააპაუზეთ განრიგი, რათა ეს დოკუმენტი შეიძლებოდეს შეიცვალოს',
+    'დააპაუზეთ განრიგი, რათა ამ დოკუმენტის შეცვლა შესაძლებელი გახდეს',
   /** The action in the header of a paused scheduled draft's set in the inventory: opens the schedule dialog to schedule it again */
   'document-group.scheduled-draft.schedule.action': 'დაგეგმვა',
   /** The toast when scheduling a paused scheduled draft from the inventory fails */

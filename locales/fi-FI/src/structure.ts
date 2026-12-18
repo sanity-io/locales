@@ -270,7 +270,7 @@ export default removeUndefinedLocaleResources({
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
    */
-  'banners.variant.action.create-in-document-inventory': undefined, // 'Create it in the document inventory.'
+  'banners.variant.action.create-in-document-inventory': 'Luo se dokumenttiluettelossa.',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
   'banners.variant.action.open-release': 'Avaa julkaisu',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
@@ -322,11 +322,14 @@ export default removeUndefinedLocaleResources({
   'banners.variant.not-in-variant-published-switch-to-drafts':
     'Tällä dokumentilla ei ole vielä julkaistua versiota kohteelle <VariantBadge>{{variantTitle}}</VariantBadge>. Sen luonnos on kohteessa <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
   /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
-  'banners.variant.not-in-variant-release': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release':
+    'Tällä dokumentilla ei ole vielä versiota kohteelle <VariantBadge>{{variantTitle}}</VariantBadge> julkaisussa <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Luo versio aloittaaksesi muokkaamisen.',
   /** The variant banner in an ASAP release */
-  'banners.variant.not-in-variant-release-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-asap':
+    'Tällä dokumentilla ei ole vielä versiota kohteelle <VariantBadge>{{variantTitle}}</VariantBadge> ASAP-julkaisussa <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Luo versio aloittaaksesi muokkaamisen.',
   /** The variant banner in an undecided release */
-  'banners.variant.not-in-variant-release-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-undecided':
+    'Tällä dokumentilla ei ole vielä versiota kohteelle <VariantBadge>{{variantTitle}}</VariantBadge> ratkaisemattomassa julkaisussa <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Luo versio aloittaaksesi muokkaamisen.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
@@ -573,17 +576,17 @@ export default removeUndefinedLocaleResources({
   'doc-title.unknown-schema-type.text': 'Tuntematon skeematyyppi: {{schemaType}}',
 
   /** Accessibility label for the close button of the "Inspect" inspector */
-  'document-inspector.close-button.aria-label': undefined, // 'Close inspector'
+  'document-inspector.close-button.aria-label': 'Sulje tarkastelija',
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': 'Sulje',
   /** Accessibility label and tooltip of the button on the top line of the "Inspect" inspector, which copies the whole document */
-  'document-inspector.copy-document-button.label': undefined, // 'Copy document'
+  'document-inspector.copy-document-button.label': 'Kopioi dokumentti',
   /** Accessibility label and tooltip of the button of a line in the "Inspect" inspector, right after it copied the line's value */
-  'document-inspector.copy-value-button.copied': undefined, // 'Copied'
+  'document-inspector.copy-value-button.copied': 'Kopioitu',
   /** Accessibility label and tooltip of the button that copies the value of a line in the "Inspect" inspector */
-  'document-inspector.copy-value-button.label': undefined, // 'Copy value'
+  'document-inspector.copy-value-button.label': 'Kopioi arvo',
   /** Title of the toast shown when the "Inspect" inspector could not copy a line's value */
-  'document-inspector.copy-value-toast.title-failed': undefined, // 'Failed to copy value'
+  'document-inspector.copy-value-toast.title-failed': 'Arvon kopiointi epäonnistui',
   /**
    * The title shown in the dialog header, when inspecting a valid document
    * @deprecated no longer in use

@@ -187,7 +187,7 @@ export default removeUndefinedLocaleResources({
   'banners.published-release.description':
     'თქვენ ნახულობთ მხოლოდ წაკითხვის დოკუმენტს, რომელიც გამოქვეყნდა <VersionBadge>{{title}}</VersionBadge> რელიზის ნაწილად. იგი ვერ შეიცვლება',
   /** Action that switches from the published perspective to drafts */
-  'banners.published.see-draft.action': ' დრაფტის ნახვა',
+  'banners.published.see-draft.action': 'დრაფტის ნახვა',
   /** Banner shown for non-live-edit documents with a published sibling in the published perspective */
   'banners.published.see-draft.text':
     'ეს გამოქვეყნებული დოკუმენტია. რედაქტირებისთვის გადართეთ დრაფტებზე.',
@@ -348,7 +348,7 @@ export default removeUndefinedLocaleResources({
     'ამ დოკუმენტს ჯერ არ აქვს ვერსია <VariantBadge>{{variantTitle}}</VariantBadge>-ისთვის ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>-ში.',
   /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version-undecided':
-    'ამ დოკუმენტს ჯერ არ აქვს ვერსია <VariantBadge>{{variantTitle}}</VariantBadge>-სთვის გადაუწყვეტელ <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>-ში.',
+    'ამ დოკუმენტს ჯერ არ აქვს ვერსია <VariantBadge>{{variantTitle}}</VariantBadge>-ისთვის გადაუწყვეტელ <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>-ში.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'გთხოვთ, მოიცადოთ, სანამ დოკუმენტი ვარიანტში დაემატება. ეს რამდენიმე წამზე მეტს არ უნდა გაგრძელდეს.',
@@ -447,7 +447,7 @@ export default removeUndefinedLocaleResources({
   /** The next side's picker in Compare versions before a version is picked */
   'compare-versions.picker.placeholder': 'აირჩიეთ ვერსია',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
-  'compare-versions.side.compared': 'შედარება with',
+  'compare-versions.side.compared': 'შედარება:',
   /** The label before the left side's picker in Compare versions: the version the other side is compared against */
   'compare-versions.side.reference': 'საბაზისო',
   /** The string used to label draft documents */
