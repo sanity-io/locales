@@ -527,7 +527,8 @@ export default removeUndefinedLocaleResources({
    */
   'document-group-inventory.feedback.sentiment-label': '新版本清单的使用难易程度如何？',
   /** The question in the version inventory's feedback dialog in a studio without Content Variants */
-  'document-group-inventory.feedback.versions-sentiment-label': '创建和管理文档版本的难易程度如何？',
+  'document-group-inventory.feedback.versions-sentiment-label':
+    '创建和管理文档版本的难易程度如何？',
   /** The title of the version inventory's feedback dialog in a studio without Content Variants */
   'document-group-inventory.feedback.versions-title': '向 Sanity 分享关于版本的反馈',
   /** The label for the input that filters the variants in the document group inventory */
