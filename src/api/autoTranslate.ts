@@ -1739,13 +1739,11 @@ export async function pushChanges(options: {
       {cwd: rootPath},
     )
 
-    if (!hasMaintainers) {
-      await execFile(
-        'gh',
-        ['pr', 'merge', branchName, '--repo', GITHUB_REPO, '--squash', '--delete-branch', '--auto'],
-        {cwd: rootPath},
-      )
-    }
+    await execFile(
+      'gh',
+      ['pr', 'merge', branchName, '--repo', GITHUB_REPO, '--squash', '--delete-branch', '--auto'],
+      {cwd: rootPath},
+    )
   }
 }
 
