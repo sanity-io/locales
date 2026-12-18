@@ -329,7 +329,7 @@ export default removeUndefinedLocaleResources({
     'У этого документа ещё нет версии для <VariantBadge>{{variantTitle}}</VariantBadge> в <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Создайте её, чтобы начать редактирование.',
   /** The variant banner in an ASAP release */
   'banners.variant.not-in-variant-release-asap':
-    'У этого документа ещё нет версии для <VariantBadge>{{variantTitle}}</VariantBadge> в ASAP-релизе <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Создайте её, чтобы начать редактирование.',
+    'У этого документа ещё нет версии для <VariantBadge>{{variantTitle}}</VariantBadge> в ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Создайте её, чтобы начать редактирование.',
   /** The variant banner in an undecided release */
   'banners.variant.not-in-variant-release-undecided':
     'У этого документа ещё нет версии для <VariantBadge>{{variantTitle}}</VariantBadge> в неопределённом релизе <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Создайте её, чтобы начать редактирование.',
@@ -350,7 +350,7 @@ export default removeUndefinedLocaleResources({
     'У этого документа ещё нет версии для <VariantBadge>{{variantTitle}}</VariantBadge> в ASAP-релизе <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version-undecided':
-    'У этого документа пока нет версии для <VariantBadge>{{variantTitle}}</VariantBadge> в неопределённом релизе <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
+    'У этого документа пока нет версии для <VariantBadge>{{variantTitle}}</VariantBadge> в неопределённом <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>.',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'Пожалуйста, подождите, пока документ будет добавлен в вариант. Это не должно занять более нескольких секунд.',
