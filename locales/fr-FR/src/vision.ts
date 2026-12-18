@@ -444,7 +444,8 @@ export default removeUndefinedLocaleResources({
   'vision.explain.invalid-options':
     'Corrigez la version de l’API dans Options pour expliquer la requête.',
   /** Shown in the Explain panel while there is a query but the params are not valid */
-  'vision.explain.invalid-params': 'Corrigez les erreurs dans Params pour expliquer la requête.',
+  'vision.explain.invalid-params':
+    'Corrigez les erreurs dans Paramètres pour expliquer la requête.',
   /** Button in the Explain panel fetching the query plan */
   'vision.explain.plan': 'Afficher le plan de requête',
   /** Shown when the query plan could not be fetched */
@@ -707,7 +708,7 @@ export default removeUndefinedLocaleResources({
     'Récupérer à nouveau chaque fois que les documents du résultat changent',
   /** Tooltip of the Stop live button, while the tab refetches automatically */
   'vision.live.button.stop':
-    "Arrêter la récupération quand les documents du résultat changent. Fetch récupère toujours à la demande, pour les résultats qu'aucune modification de document n'affecte, comme now()",
+    "Arrêter la récupération quand les documents du résultat changent. Récupérer récupère toujours à la demande, pour les résultats qu'aucune modification de document n'affecte, comme now()",
   /** Error shown when the live connection breaks */
   'vision.live.error': 'Mises à jour en direct déconnectées : {{message}}',
   /** The Live fetch button while the tab refetches automatically, stopping it */
@@ -804,7 +805,8 @@ export default removeUndefinedLocaleResources({
   'vision.network.cache.hit-explained':
     "Le CDN a répondu avec une réponse qu'il avait mise en cache, depuis un emplacement proche de vous ; la requête n'a pas atteint l'API.",
   /** The API CDN answered with a response this session had not seen */
-  'vision.network.cache.miss': 'Échec (miss), pour autant que cette session puisse en juger',
+  'vision.network.cache.miss':
+    'Absent du cache (miss), pour autant que cette session puisse en juger',
   /** The API answered, which caches nothing */
   'vision.network.cache.none': "Aucun, l'API répond à chaque requête avec du contenu à jour",
   /** In the Response panel: the round trip, from sending the query to the end of the response */
@@ -839,7 +841,7 @@ export default removeUndefinedLocaleResources({
   'vision.network.trace': 'ID de trace',
   /** Tooltip next to the endpoint in the Response panel while queries go to the API */
   'vision.network.use-cdn-hint':
-    'Activez Use the API CDN dans les Options pour envoyer les requêtes via le CDN.',
+    "Activez Utiliser le CDN de l'API dans les Options pour envoyer les requêtes via le CDN.",
   /** Names the info button that shows how to send queries through the API CDN */
   'vision.network.use-cdn-hint.label': "À propos du CDN de l'API",
   /** Label of the browser's marker on the Response panel's globe, placed from its time zone */
@@ -1328,29 +1330,30 @@ export default removeUndefinedLocaleResources({
   /** Switch in the settings for editing queries with Agent Actions */
   'vision.settings.ai.edit-query': 'Modifier les requêtes',
   /** Description of the switch for editing queries with Agent Actions */
-  'vision.settings.ai.edit-query.description': 'Edit modifie la requête selon votre description.',
+  'vision.settings.ai.edit-query.description':
+    'Modifier change la requête selon votre description.',
   /** Switch in the settings that turns every AI feature on or off */
   'vision.settings.ai.enabled': "Utiliser les fonctionnalités d'IA",
   /** Switch in the settings for explaining queries with Agent Actions */
   'vision.settings.ai.explain-query': 'Expliquer les requêtes',
   /** Description of the switch for explaining queries with Agent Actions */
   'vision.settings.ai.explain-query.description':
-    'Explain this to me dans le panneau Explain. Le plan de requête reste disponible.',
+    'Explique-moi ça dans le panneau Expliquer. Le plan de requête reste disponible.',
   /** Switch in the settings for fixing lint problems with Agent Actions */
   'vision.settings.ai.fix-lint': 'Corriger les problèmes de lint',
   /** Description of the switch for fixing lint problems with Agent Actions */
   'vision.settings.ai.fix-lint.description':
-    'Fix with AI dans le panneau Lint corrige les problèmes trouvés par le linter.',
+    "Corriger avec l'IA dans le panneau Lint corrige les problèmes trouvés par le linter.",
   /** Switch in the settings for generating mutations with Agent Actions */
   'vision.settings.ai.generate-mutations': 'Générer des mutations',
   /** Description of the switch for generating mutations with Agent Actions */
   'vision.settings.ai.generate-mutations.description':
-    "Generate dans le panneau Mutate rédige des mutations à partir d'une description.",
+    "Générer dans le panneau Muter rédige des mutations à partir d'une description.",
   /** Switch in the settings for generating queries with Agent Actions */
   'vision.settings.ai.generate-query': 'Générer des requêtes',
   /** Description of the switch for generating queries with Agent Actions */
   'vision.settings.ai.generate-query.description':
-    "Generate rédige la requête à partir d'une description.",
+    "Générer rédige la requête à partir d'une description.",
   /** Title of the settings that switch Vision's AI features off */
   'vision.settings.ai.title': "Fonctionnalités d'IA",
   /** Button in the settings dialog that clears the stored state */
@@ -1409,7 +1412,7 @@ export default removeUndefinedLocaleResources({
   'vision.settings.source-map.format.default': 'Standard (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
   'vision.settings.source-map.format.description':
-    "La valeur resultSourceMap envoyée chaque fois qu'une requête demande une source map : avec « Inclure la content source map » activé, depuis Fetch source map et dans les extraits d'export de requête.",
+    "La valeur resultSourceMap envoyée chaque fois qu'une requête demande une source map : avec « Inclure la content source map » activé, depuis Récupérer la source map et dans les extraits d'export de requête.",
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
   'vision.settings.source-map.format.with-key-array-selector':
     'Éléments de tableau par _key (withKeyArraySelector)',
@@ -1442,7 +1445,7 @@ export default removeUndefinedLocaleResources({
   /** Shortcut description: open a new query tab */
   'vision.shortcuts.new-tab': 'Ouvrir un nouvel onglet',
   /** Shortcut description: move the cursor to the next lint finding in the query editor */
-  'vision.shortcuts.next-finding': 'Aller à l’avertissement de lint suivant',
+  'vision.shortcuts.next-finding': 'Aller au résultat de lint suivant',
   /** Shortcut description: show the query tab after the current one, the first after the last */
   'vision.shortcuts.next-tab': 'Aller à l’onglet suivant',
   /** Shortcut description: reformat the query, or the params JSON while it has focus */
@@ -1487,7 +1490,7 @@ export default removeUndefinedLocaleResources({
   'vision.source-map.fetch.error': 'Impossible de récupérer la source map : {{message}}',
   /** Explains the "Include content source map" option, next to the button that shows it */
   'vision.source-map.include-hint':
-    'Pour obtenir une source map à chaque exécution, activez « Include content source map » dans Options. Les extraits de requête exportés en demanderont alors une aussi.',
+    'Pour obtenir une source map à chaque exécution, activez « Inclure la content source map » dans Options. Les extraits de requête exportés en demanderont alors une aussi.',
   /** Beside the content source map's view menu, when the map came from "Fetch source map" */
   'vision.source-map.one-off': 'Récupérée une seule fois, jusqu’à la prochaine exécution',
   /** Button in the content source map panel that opens Options on "Include content source map" */
