@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.45
+
+### Patch Changes
+
+- [#2293](https://github.com/sanity-io/locales/pull/2293) [`db0a5b1`](https://github.com/sanity-io/locales/commit/db0a5b1d72bd4ca6d6a95c7cadace82317633fdb) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - Automated translation updates
+
 ## 1.1.44
 
 ### Patch Changes

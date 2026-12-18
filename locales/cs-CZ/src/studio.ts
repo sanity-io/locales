@@ -225,7 +225,7 @@ export default removeUndefinedLocaleResources({
   'asset-sources.federated.dialog.close-label': 'Zavřít dialog',
   /** Error message shown when a federated (workbench-brokered) asset source view fails to load */
   'asset-sources.federated.error.unavailable':
-    'Tento zdroj souborů se nepodařilo načíst. Zavřete dialog a zkuste to znovu.',
+    'Tento zdroj médií se nepodařilo načíst. Zavřete dialog a zkuste to znovu.',
   /** Error messages for the Media Library Asset Source  */
   'asset-sources.media-library.error.library-could-not-be-resolved':
     'Něco se pokazilo při pokusu o vyřešení Media Library pro tento projekt.',
@@ -773,7 +773,7 @@ export default removeUndefinedLocaleResources({
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_one': '{{count}} verze',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  'document-group.marks.label_other': '{{count}} verze',
+  'document-group.marks.label_other': '{{count}} verzí',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': 'Zrušit naplánování',
   /** The confirm button of that dialog */
