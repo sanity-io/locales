@@ -345,7 +345,7 @@ export default removeUndefinedLocaleResources({
     'このドキュメントには、ASAPの<ReleaseBadge>{{releaseTitle}}</ReleaseBadge>に<VariantBadge>{{variantTitle}}</VariantBadge>のバージョンがまだありません。',
   /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version-undecided':
-    'このドキュメントには、未確定の<ReleaseBadge>{{releaseTitle}}</ReleaseBadge>内の<VariantBadge>{{variantTitle}}</VariantBadge>用のバージョンがまだありません。',
+    'このドキュメントには、未定の<ReleaseBadge>{{releaseTitle}}</ReleaseBadge>に<VariantBadge>{{variantTitle}}</VariantBadge>のバージョンがまだありません。',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'ドキュメントをバリアントに追加しています。数秒以上かかることはありません。しばらくお待ちください。',
