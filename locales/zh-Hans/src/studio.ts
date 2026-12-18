@@ -603,7 +603,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
   'document-group.create-variant.form.variant-info': '此版本面向的受众',
   /** The accessible name of the info button after the "Variant" title in the variant creation form */
-  'document-group.create-variant.form.variant-info-label': '关于 Variant',
+  'document-group.create-variant.form.variant-info-label': '关于“变体”',
   /**
    * Describes the variant creation form's picker for the draft or release to create the variant in
    * @deprecated no longer in use
@@ -721,7 +721,7 @@ export default removeUndefinedLocaleResources({
   'document-group.scheduled-draft.pause.confirm': '暂停排期',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
   'document-group.scheduled-draft.pause.description':
-    '此文档将取消排期。其发布日期会保留,因此您可以在“已排期草稿”中重新为其安排排期。',
+    '此文档将取消排期。其发布日期会保留,因此您可以在“计划草稿”中重新安排排期。',
   /** The toast when pausing a scheduled draft from the inventory fails */
   'document-group.scheduled-draft.pause.error': '无法暂停定时发布',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
@@ -919,11 +919,11 @@ export default removeUndefinedLocaleResources({
   'help-resources.register-studio': '注册工作室',
   /** Explains the command in the dialog that "Register studio" opens */
   'help-resources.register-studio-dialog.description':
-    '请在 studio 的项目文件夹中运行此命令。它会将 studio 注册到您的项目,将其添加到 Dashboard,并部署其 schema。',
+    '请在 Studio 的项目文件夹中运行此命令。它会将 Studio 注册到您的项目,将其添加到 Dashboard,并部署其 schema。',
   /** Link to the docs from the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.learn-more': '了解如何注册 studio',
+  'help-resources.register-studio-dialog.learn-more': '了解如何注册 Studio',
   /** Title of the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.title': '注册此 studio',
+  'help-resources.register-studio-dialog.title': '注册此 Studio',
   /** Name of the sanity studio */
   'help-resources.studio': 'Sanity Studio',
   /** Menu item for registered studios (i.e. copies app id) */
@@ -1862,7 +1862,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for scheduled drafts */
   'release.menu.scheduled-drafts': '查看计划中的草稿',
   /** Menu item label for scheduled drafts, in the releases menu of a studio with the variants beta */
-  'release.menu.scheduled-drafts-variants': '查看已排期的草稿',
+  'release.menu.scheduled-drafts-variants': '查看计划中的草稿',
   /** Tooltip for the release menu */
   'release.menu.tooltip': '操作',
   /** Menu item label for viewing content releases */
