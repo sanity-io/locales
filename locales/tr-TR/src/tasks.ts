@@ -9,7 +9,7 @@ export default removeUndefinedLocaleResources({
   /** The label for the button to create a new task */
   'buttons.create.text': 'Görev Oluştur',
   /** The label for the button to discard changes */
-  'buttons.discard.text': 'İptal Et',
+  'buttons.discard.text': 'Taslağı sil',
   /** The label for the button to open the draft */
   'buttons.draft.text': 'Taslak',
   /** The label for the button to create a new task */
@@ -22,13 +22,13 @@ export default removeUndefinedLocaleResources({
   'buttons.previous.tooltip': 'Önceki göreve git',
 
   /** Text for the remove task dialog asking for confirmation of deletion */
-  'dialog.remove-task.body': 'Bu görevi silmek istediğinizden emin misiniz?',
+  'dialog.remove-task.body': 'Silinen görev geri getirilemez.',
   /** The label for the cancel button on the remove task dialog */
   'dialog.remove-task.buttons.cancel.text': 'İptal',
   /** The label for the confirmation button on the remove task dialog */
-  'dialog.remove-task.buttons.confirm.text': 'Kaldır',
+  'dialog.remove-task.buttons.confirm.text': 'Sil',
   /** The title for the remove task dialog */
-  'dialog.remove-task.title': 'Görevi Kaldır',
+  'dialog.remove-task.title': 'Bu görev silinsin mi?',
 
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Görevi aç',
