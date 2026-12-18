@@ -816,7 +816,7 @@ export default removeUndefinedLocaleResources({
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': 'Yeniden deniyor…',
   /** The error text on the document list pane */
-  'panes.document-list-pane.error.text': 'Hata: <Code>{{error}}</Code>',
+  'panes.document-list-pane.error.text': 'Belgeler alınırken bir hata oluştu.',
   /** The error text on the document list pane */
   'panes.document-list-pane.error.text.dev': 'Hata: <Code>{{error}}</Code>',
   /** The error text on the document list pane if the browser appears to be offlline */

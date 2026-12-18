@@ -576,7 +576,7 @@ export default removeUndefinedLocaleResources({
   'vision.history.ai.explanation': 'Açıklama',
   /** In a history entry, what the AI was asked when it fitted the query to the document list */
   'vision.history.ai.fit-document-list':
-    'Documents görünümünün sonucu listeleyebilmesi için sorguyu değiştirmesi istendi',
+    'Belgeler görünümünün sonucu listeleyebilmesi için sorguyu değiştirmesi istendi',
   /** Heading of the lint findings Fix with AI was asked to fix, in the history */
   'vision.history.ai.lint-findings': 'Lint bulguları',
   /** Where a lint finding Fix with AI was asked to fix is, in the history */
@@ -978,7 +978,7 @@ export default removeUndefinedLocaleResources({
   /** Label of the "Response" tab in the response panel */
   'vision.panel.response': 'Yanıt',
   /** Label of the "Content Source Map" tab in the response panel */
-  'vision.panel.source-map': 'Content Source Map',
+  'vision.panel.source-map': 'İçerik Kaynak Haritası',
   /** Button adding an item to a list param in the params form */
   'vision.params-form.add-item': 'Öğe ekle',
   /** Placeholder of a params form field that takes any JSON value */
@@ -1217,7 +1217,7 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.fit.progress': 'Liste için sorgu güncelleniyor…',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
-    'Bu sonuç bir dizi olmadığı için Documents onu listeleyemez. _id zorunludur. _type, title, subtitle ve media isteğe bağlıdır. Beklenen yapı:',
+    'Bu sonuç bir dizi olmadığı için Belgeler onu listeleyemez. _id zorunludur. _type, title, subtitle ve media isteğe bağlıdır. Beklenen yapı:',
   /** Button on a row of the document list opening the document in a new browser tab */
   'vision.result.documents.open-new-tab': 'Yeni sekmede aç',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
