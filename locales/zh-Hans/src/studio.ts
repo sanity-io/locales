@@ -721,7 +721,7 @@ export default removeUndefinedLocaleResources({
   'document-group.scheduled-draft.pause.confirm': '暂停排期',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
   'document-group.scheduled-draft.pause.description':
-    '此文档将取消排期。其发布日期会保留,因此您可以在“计划草稿”中重新安排排期。',
+    '此文档将取消排期。其发布日期会保留，因此您可以在“计划草稿”中重新安排排期。',
   /** The toast when pausing a scheduled draft from the inventory fails */
   'document-group.scheduled-draft.pause.error': '无法暂停定时发布',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
@@ -919,7 +919,7 @@ export default removeUndefinedLocaleResources({
   'help-resources.register-studio': '注册工作室',
   /** Explains the command in the dialog that "Register studio" opens */
   'help-resources.register-studio-dialog.description':
-    '请在 Studio 的项目文件夹中运行此命令。它会将 Studio 注册到您的项目,将其添加到 Dashboard,并部署其 schema。',
+    '请在 Studio 的项目文件夹中运行此命令。它会将 Studio 注册到您的项目，将其添加到 Dashboard，并部署其 schema。',
   /** Link to the docs from the dialog that "Register studio" opens */
   'help-resources.register-studio-dialog.learn-more': '了解如何注册 Studio',
   /** Title of the dialog that "Register studio" opens */
