@@ -63,7 +63,7 @@ export default removeUndefinedLocaleResources({
     'Prekidate vezu <strong>“{{documentTitle}}”</strong> s Canvasom.',
 
   /** The text for the "Navigate to Canvas" error message when the host fails to open Canvas. */
-  'navigate-to-canvas-doc.error.failed': undefined, // 'Failed to open Canvas'
+  'navigate-to-canvas-doc.error.failed': 'Otvaranje Canvasa nije uspjelo',
   /** The text for the "Navigate to Canvas" dialog error message. */
   'navigate-to-canvas-doc.error.missing-permissions': 'Nedostaju dozvole za navigaciju do Canvasa',
 })
