@@ -477,7 +477,7 @@ export default removeUndefinedLocaleResources({
   'vision.export-query.title': 'Sorguyu dışa aktar',
   /** Note under a snippet that reads an API token, because its perspective includes drafts or releases */
   'vision.export-query.token-env-note':
-    '{{perspective}} perspective, yalnızca kimliği doğrulanmış bir isteğin okuyabileceği taslakları veya sürüm versiyonlarını döndürür. SANITY_API_TOKEN değişkenini okuma erişimi olan bir token olarak yalnızca sunucuda ayarlayın.',
+    '{{perspective}} perspective, yalnızca kimliği doğrulanmış bir isteğin okuyabileceği taslakları veya release sürümlerini döndürür. SANITY_API_TOKEN değişkenini okuma erişimi olan bir token olarak yalnızca sunucuda ayarlayın.',
   /** Toast shown after the generated code was copied */
   'vision.export-types.copied': 'Kod panoya kopyalandı',
   /** Label for the button that copies the generated code */
@@ -921,7 +921,7 @@ export default removeUndefinedLocaleResources({
   'vision.options.use-cdn.blocked.title': "Sorgular CDN'e değil API'ye gidiyor",
   /** Description of the API CDN switch, in its info tooltip */
   'vision.options.use-cdn.description':
-    "Sorguyu, @sanity/client içindeki useCdn: true gibi, published ve raw perspective'leriyle API CDN'e gönderir: taslaklar ve release'ler her zaman API'ye gider. Yanıtlar en fazla bir dakika önbelleğe alınır; Response paneli yanıtın önbellekten geldiğini gösterir.",
+    "Sorguyu, @sanity/client içindeki useCdn: true gibi, published ve raw perspective'leriyle API CDN'e gönderir: taslaklar ve release'ler her zaman API'ye gider. Yanıtlar en fazla bir dakika önbelleğe alınır; Yanıt paneli yanıtın önbellekten geldiğini gösterir.",
   /** The short line under the API CDN switch; the rest is in its tooltip */
   'vision.options.use-cdn.summary': 'Önbelleğe alınmış yanıtlar, published ve raw için',
   /** Button in the API CDN notice switching the tab to the published perspective */
@@ -1337,7 +1337,7 @@ export default removeUndefinedLocaleResources({
   'vision.settings.ai.generate-mutations': 'Mutasyon oluştur',
   /** Description of the switch for generating mutations with Agent Actions */
   'vision.settings.ai.generate-mutations.description':
-    'Mutate panelindeki Oluştur, bir açıklamadan mutasyonlar yazar.',
+    'Mutate panelindeki Mutasyon oluştur, bir açıklamadan mutasyonlar yazar.',
   /** Switch in the settings for generating queries with Agent Actions */
   'vision.settings.ai.generate-query': 'Sorgu oluştur',
   /** Description of the switch for generating queries with Agent Actions */
@@ -1386,21 +1386,21 @@ export default removeUndefinedLocaleResources({
   'vision.settings.response.resolve-sync-tags': 'Eşitleme etiketlerini çöz',
   /** Description of the switch that lets the Sync tags row show what each tag stands for */
   'vision.settings.response.resolve-sync-tags.description':
-    "Yanıt panelindeki her eşitleme etiketinin temsil ettiği dokümanları gösterir: her doküman, bir tür, bir kimlik veya bir slug. Etiketleri geldiği haliyle görmek için Eşitleme etiketleri'ne tıklayın. Dokümanları bulmak, yanıtın geldiği dataset'e birkaç ek sorgu gönderir.",
+    "Yanıt panelindeki her eşitleme etiketinin temsil ettiği dokümanları gösterir: her doküman, bir tür, bir kimlik veya bir slug. Etiketleri geldiği haliyle görmek için Sync tag'leri'ne tıklayın. Dokümanları bulmak, yanıtın geldiği dataset'e birkaç ek sorgu gönderir.",
   /** Title of the settings section about the Response panel */
   'vision.settings.response.title': 'Yanıt paneli',
   /** Switch in the settings that turns the Content Source Map features on */
   'vision.settings.source-map.enabled': 'Content Source Map özellikleri',
   /** Description of the switch in the settings that turns the Content Source Map features on */
   'vision.settings.source-map.enabled.description':
-    '"Content source map ekle" seçeneğini ve Content Source Map sekmesini gösterir. Kapalıyken sorgular ve Sorguyu dışa aktar kod parçacıkları hiçbir zaman source map istemez.',
+    '"İçerik kaynak haritasını dahil et" seçeneğini ve Content Source Map sekmesini gösterir. Kapalıyken sorgular ve Sorguyu dışa aktar kod parçacıkları hiçbir zaman source map istemez.',
   /** Label of the setting picking the `resultSourceMap` value queries send */
   'vision.settings.source-map.format': 'Source map biçimi',
   /** Option of the content source map format setting: `resultSourceMap: true` */
   'vision.settings.source-map.format.default': 'Standart (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
   'vision.settings.source-map.format.description':
-    'Bir sorgu source map istediğinde gönderilen resultSourceMap değeri: "Content source map ekle" açıkken, Source map getir ile ve Sorguyu dışa aktar kod parçacıklarında.',
+    'Bir sorgu source map istediğinde gönderilen resultSourceMap değeri: "İçerik kaynak haritasını dahil et" açıkken, Kaynak haritasını getir ile ve Sorguyu dışa aktar kod parçacıklarında.',
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
   'vision.settings.source-map.format.with-key-array-selector':
     'Dizi öğeleri _key ile (withKeyArraySelector)',
@@ -1410,7 +1410,7 @@ export default removeUndefinedLocaleResources({
   'vision.settings.title': 'Ayarlar',
   /** Empty state of the shared tabs panel */
   'vision.shared.empty':
-    "Henüz paylaşılan sekme yok. Birini bu dataset'i kullanan herkesle paylaşmak için sorgusunun üstündeki Diğer eylemler menüsünde Sekmeyi paylaş'ı kullanın.",
+    "Henüz paylaşılan sekme yok. Birini bu dataset'i kullanan herkesle paylaşmak için sorgusunun üstündeki Daha fazla eylem menüsünde Sekmeyi paylaş'ı kullanın.",
   /** Shortcut description: close dialogs and menus */
   'vision.shortcuts.close': 'İletişim kutularını ve menüleri kapat',
   /** Shortcut description: close the query tab that is showing */
@@ -1476,7 +1476,7 @@ export default removeUndefinedLocaleResources({
   'vision.source-map.fetch.error': 'Kaynak haritası getirilemedi: {{message}}',
   /** Explains the "Include content source map" option, next to the button that shows it */
   'vision.source-map.include-hint':
-    'Her getirmede kaynak haritası almak için Seçenekler\'de "Include content source map" seçeneğini açın. Sorgu parçacıklarını dışa aktarma da bu durumda bir harita ister.',
+    'Her getirmede kaynak haritası almak için Seçenekler\'de "İçerik kaynak haritasını dahil et" seçeneğini açın. Sorgu parçacıklarını dışa aktarma da bu durumda bir harita ister.',
   /** Beside the content source map's view menu, when the map came from "Fetch source map" */
   'vision.source-map.one-off': 'Bir kez getirildi, sonraki getirmeye kadar',
   /** Button in the content source map panel that opens Options on "Include content source map" */

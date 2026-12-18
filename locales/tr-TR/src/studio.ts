@@ -649,7 +649,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
   'document-group.create-variant.form.target-info-published-no-releases': 'Bu sürüm yayımlandı',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
-  'document-group.create-variant.form.target-label': 'Ekle',
+  'document-group.create-variant.form.target-label': 'Şuraya ekle',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
   'document-group.create-variant.form.variant-hint': 'Kimin göreceğini seçin',
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
@@ -799,7 +799,7 @@ export default removeUndefinedLocaleResources({
   'document-group.scheduled-draft.pause.confirm': 'Zamanlamayı duraklat',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
   'document-group.scheduled-draft.pause.description':
-    'Bu belgenin zamanlaması kaldırılır. Yayın tarihi korunur, bu nedenle belgeyi Scheduled drafts bölümünden yeniden zamanlayabilirsiniz.',
+    'Bu belgenin zamanlaması kaldırılır. Yayın tarihi korunur, bu nedenle belgeyi Zamanlanmış taslaklar bölümünden yeniden zamanlayabilirsiniz.',
   /** The toast when pausing a scheduled draft from the inventory fails */
   'document-group.scheduled-draft.pause.error': 'Zamanlanmış yayın duraklatılamadı',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
@@ -2032,9 +2032,9 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for viewing content releases */
   'release.menu.view-releases': 'İçerik Yayınlarını Görüntüle',
   /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
-  'release.menu.view-releases-variants': 'İçerik sürümlerini görüntüle',
+  'release.menu.view-releases-variants': "Content release'leri görüntüle",
   /** Label above a release's title in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.release': 'Sürüm paketi',
+  'release.navbar.chip-label.release': 'Release',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
   'release.navbar.chip-label.version': 'Sürüm',
   /** Label for draft perspective in navbar */
@@ -2044,7 +2044,7 @@ export default removeUndefinedLocaleResources({
   /** Placeholder for the perspective filter in a studio with content releases off, where the menu lists no releases. */
   'release.navbar.filter-placeholder-no-releases': 'Sürümlerde ara…',
   /** Placeholder for the releases perspective filter in a studio with the variants beta. */
-  'release.navbar.filter-placeholder-variants': 'Sürümlerde ve sürüm paketlerinde ara…',
+  'release.navbar.filter-placeholder-variants': "Sürümlerde ve release'lerde ara…",
   /** Accessible name for the chevron that opens the releases menu */
   'release.navbar.open-releases': "Release'leri aç",
   /** Label for published releases in navbar */
