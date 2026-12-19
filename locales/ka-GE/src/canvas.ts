@@ -63,7 +63,7 @@ export default removeUndefinedLocaleResources({
     'თქვენ გამორთავთ <strong>“{{documentTitle}}”</strong> Canvas-დან.',
 
   /** The text for the "Navigate to Canvas" error message when the host fails to open Canvas. */
-  'navigate-to-canvas-doc.error.failed': undefined, // 'Failed to open Canvas'
+  'navigate-to-canvas-doc.error.failed': 'Canvas-ის გახსნა ვერ მოხერხდა',
   /** The text for the "Navigate to Canvas" dialog error message. */
   'navigate-to-canvas-doc.error.missing-permissions': 'Canvas-ზე გადასვლისთვის ნებართვა აკლია',
 })
