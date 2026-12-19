@@ -63,7 +63,7 @@ export default removeUndefinedLocaleResources({
     'Esteu desenllaçant <strong>“{{documentTitle}}”</strong> de Canvas.',
 
   /** The text for the "Navigate to Canvas" error message when the host fails to open Canvas. */
-  'navigate-to-canvas-doc.error.failed': undefined, // 'Failed to open Canvas'
+  'navigate-to-canvas-doc.error.failed': "No s'ha pogut obrir Canvas",
   /** The text for the "Navigate to Canvas" dialog error message. */
   'navigate-to-canvas-doc.error.missing-permissions': 'Falten permisos per navegar al Canvas',
 })
