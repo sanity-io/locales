@@ -111,7 +111,7 @@ export default removeUndefinedLocaleResources({
   'asset-source.delete-dialog.loading': 'Yükleniyor…',
   /** Message confirming to delete *named* file */
   'asset-source.delete-dialog.usage-list.confirm-delete-file_named':
-    '<strong>{{filename}}}</strong> dosyasını ve metaverilerini silmek üzeresiniz. Emin misiniz?',
+    '<strong>{{filename}}</strong> dosyasını ve metaverilerini silmek üzeresiniz. Emin misiniz?',
   /** Message confirming to delete *unnamed* file */
   'asset-source.delete-dialog.usage-list.confirm-delete-file_unnamed':
     'Dosyayı ve metaverilerini silmek üzeresiniz. Emin misiniz?',
@@ -1081,8 +1081,7 @@ export default removeUndefinedLocaleResources({
   'inputs.array.error.cannot-resolve-initial-value-description':
     'Tür için başlangıç değeri çözümlenemedi: {{schemaTypeTitle}}: {{errorMessage}}.',
   /** Error label for toast when array could not resolve the initial value */
-  'inputs.array.error.cannot-resolve-initial-value-title':
-    'Tür için başlangıç değeri çözümlenemiyor: {{schemaTypeTitle}}: {{errorMessage}}.',
+  'inputs.array.error.cannot-resolve-initial-value-title': 'Başlangıç değeri belirlenemedi',
   /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_one':
     'Aşağıdaki öğe yüklenemiyor çünkü içerik türünden dizi öğesine bilinen bir dönüşüm yok:',

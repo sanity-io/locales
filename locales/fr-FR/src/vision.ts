@@ -279,7 +279,7 @@ export default removeUndefinedLocaleResources({
   /** Button in the out-of-credits card leading to the organization's spending limits in Manage */
   'vision.ai-credits.limit.manage': 'Gérer les crédits IA',
   /** Title of the card shown where the organization is out of AI credits */
-  'vision.ai-credits.limit.title': 'Plus de crédits IA',
+  'vision.ai-credits.limit.title': 'Crédits IA épuisés',
   /** Button in the out-of-credits card opening the upsell dialog for a plan with more AI credits */
   'vision.ai-credits.limit.upgrade': "Mettre à niveau l'offre",
   /** Link after the AI credits note, to the organization's AI usage in Manage */
