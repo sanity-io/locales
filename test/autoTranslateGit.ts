@@ -391,6 +391,12 @@ void describe('createGitHubGitClient', () => {
     })
 
     const data = await client.getPRReviewData(2244)
+    expect(data.threads[0]).toMatchObject({
+      line: 48,
+      startLine: 47,
+      originalLine: 46,
+      originalStartLine: 45,
+    })
     expect(data.threads[0]?.comments.map((c) => c.body)).toEqual([
       'Page 1 thread comment',
       'Page 2 thread comment',
@@ -624,6 +630,10 @@ const paginatedReviewFetchMock: typeof fetch = async (_input, init) => {
                     isResolved: false,
                     isOutdated: false,
                     path: 'locales/sv-SE/src/validation.ts',
+                    line: 48,
+                    startLine: 47,
+                    originalLine: 46,
+                    originalStartLine: 45,
                     comments: {
                       pageInfo: {hasNextPage: true, endCursor: 'tc-1'},
                       nodes: [

@@ -636,7 +636,7 @@ export default removeUndefinedLocaleResources({
   'document-group.create-variant.form.target-hint': 'Veldu hvert það fer',
   /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */
   'document-group.create-variant.form.target-info':
-    'Uppkastið eða útgáfan sem þessi útgáfa tilheyrir',
+    'Uppkastið eða útgáfupakkinn sem þessi útgáfa tilheyrir',
   /** The accessible name of the info button after the "Add to" title in the variant creation form */
   'document-group.create-variant.form.target-info-label': 'Um Bæta við',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
@@ -826,7 +826,7 @@ export default removeUndefinedLocaleResources({
     'Tímasett til birtingar · settu tímasetninguna á bið til að breyta þessum útgáfum',
   /** Why a version in a scheduled release cannot be selected for deletion in the document group inventory */
   'document-group.select.blocked.scheduled-release':
-    'Tímasett · afturkallaðu tímasetningu útgáfunnar til að breyta þessari útgáfu',
+    'Tímasett · afturkallaðu tímasetningu útgáfupakkans til að breyta þessari útgáfu',
   /** The tooltip on the lock of a set header whose release is scheduled, so none of its versions can be selected */
   'document-group.select.blocked.scheduled-release-group':
     'Tímasett · afturkallaðu tímasetningu útgáfunnar til að breyta þessum útgáfum',
@@ -2026,7 +2026,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
   'release.menu.view-releases-variants': 'Skoða efnisútgáfur',
   /** Label above a release's title in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.release': 'Útgáfa',
+  'release.navbar.chip-label.release': 'Útgáfupakki',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
   'release.navbar.chip-label.version': 'Útgáfa',
   /** Label for draft perspective in navbar */
