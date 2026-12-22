@@ -285,13 +285,13 @@ export default removeUndefinedLocaleResources({
     '此文档尚无<VariantBadge>{{variantTitle}}</VariantBadge>的已发布版本。其草稿位于<DraftsBadge>{{draftsTitle}}</DraftsBadge>中。',
   /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
   'banners.variant.not-in-variant-release':
-    '此文档在 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> 中尚无 <VariantBadge>{{variantTitle}}</VariantBadge> 的版本。请创建一个以开始编辑。',
+    '此文档在 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> 中尚无 <VariantBadge>{{variantTitle}}</VariantBadge> 的版本。创建一个即可开始编辑。',
   /** The variant banner in an ASAP release */
   'banners.variant.not-in-variant-release-asap':
-    '此文档在 ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> 中尚无 <VariantBadge>{{variantTitle}}</VariantBadge> 的版本。请创建一个以开始编辑。',
+    '此文档在 ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> 中尚无 <VariantBadge>{{variantTitle}}</VariantBadge> 的版本。创建一个即可开始编辑。',
   /** The variant banner in an undecided release */
   'banners.variant.not-in-variant-release-undecided':
-    '此文档在未决定的 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> 中尚无 <VariantBadge>{{variantTitle}}</VariantBadge> 的版本。请创建一个以开始编辑。',
+    '此文档在未确定的 <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> 中尚无 <VariantBadge>{{variantTitle}}</VariantBadge> 的版本。创建一个即可开始编辑。',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open

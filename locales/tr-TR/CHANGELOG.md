@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.43
+
+### Patch Changes
+
+- [#2310](https://github.com/sanity-io/locales/pull/2310) [`476a9b4`](https://github.com/sanity-io/locales/commit/476a9b4c202427d686e7d9489f4a3922718ccf80) Thanks [@ssyunuss](https://github.com/ssyunuss)! - Fix unresolved placeholders in Turkish error messages, remove a stray brace after file names, and clarify the draft and task deletion prompts.
+
 ## 1.2.42
 
 ### Patch Changes

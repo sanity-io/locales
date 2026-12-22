@@ -467,7 +467,7 @@ export default removeUndefinedLocaleResources({
   /** The label and tooltip for the icons that open the Content Variants feedback dialog */
   'content-variants.feedback.action': '向 Sanity 发送反馈',
   /** The question in the Content Variants feedback dialog that asks how easy the feature is to use */
-  'content-variants.feedback.sentiment-label': '创建和管理文档版本及变体的难易程度如何?',
+  'content-variants.feedback.sentiment-label': '创建和管理文档版本及变体的难易程度如何？',
   /** The title of the Content Variants feedback dialog */
   'content-variants.feedback.title': '向 Sanity 分享关于版本和变体的反馈',
 
@@ -527,7 +527,8 @@ export default removeUndefinedLocaleResources({
    */
   'document-group-inventory.feedback.sentiment-label': '新版本清单的使用难易程度如何？',
   /** The question in the version inventory's feedback dialog in a studio without Content Variants */
-  'document-group-inventory.feedback.versions-sentiment-label': '创建和管理文档版本的难易程度如何?',
+  'document-group-inventory.feedback.versions-sentiment-label':
+    '创建和管理文档版本的难易程度如何？',
   /** The title of the version inventory's feedback dialog in a studio without Content Variants */
   'document-group-inventory.feedback.versions-title': '向 Sanity 分享关于版本的反馈',
   /** The label for the input that filters the variants in the document group inventory */
@@ -575,7 +576,7 @@ export default removeUndefinedLocaleResources({
   /** Placeholder of the filter input in the variant creation form's pickers */
   'document-group.create-variant.filter-placeholder': '查找',
   /** The tooltip of the info button after the "Start from" title in the variant creation form: what the new version copies */
-  'document-group.create-variant.form.base-info': '选择要复制的版本,然后仅更改需要不同的内容',
+  'document-group.create-variant.form.base-info': '选择要复制的版本，然后只修改需要不同的部分',
   /** The accessible name of the info button after the "Start from" title in the variant creation form */
   'document-group.create-variant.form.base-info-label': '关于“起始版本”',
   /** The title of the variant creation form's picker for the version the new variant starts from */
@@ -585,25 +586,25 @@ export default removeUndefinedLocaleResources({
   /** The second line of the Published row in the variant creation form's "Add to" picker (a workspace with drafts off) when the picked variant is already published, so Published cannot be picked */
   'document-group.create-variant.form.published-taken': '已发布',
   /** The hint of the variant creation form's picker for the draft or release, shown while nothing is picked */
-  'document-group.create-variant.form.target-hint': '选择放置位置',
+  'document-group.create-variant.form.target-hint': '选择添加位置',
   /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */
-  'document-group.create-variant.form.target-info': '此版本要加入的草稿或发布',
+  'document-group.create-variant.form.target-info': '此版本将加入的草稿或发布',
   /** The accessible name of the info button after the "Add to" title in the variant creation form */
   'document-group.create-variant.form.target-info-label': '关于“添加到”',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
-  'document-group.create-variant.form.target-info-no-releases': '此版本要加入的草稿',
+  'document-group.create-variant.form.target-info-no-releases': '此版本将加入的草稿',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
-  'document-group.create-variant.form.target-info-published': '已发布,或此版本要加入的发布',
+  'document-group.create-variant.form.target-info-published': '已发布，或此版本将加入的发布',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
   'document-group.create-variant.form.target-info-published-no-releases': '此版本已发布',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
   'document-group.create-variant.form.target-label': '添加到',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
-  'document-group.create-variant.form.variant-hint': '选择谁可以看到',
+  'document-group.create-variant.form.variant-hint': '选择可见对象',
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
   'document-group.create-variant.form.variant-info': '此版本面向的受众',
   /** The accessible name of the info button after the "Variant" title in the variant creation form */
-  'document-group.create-variant.form.variant-info-label': '关于 Variant',
+  'document-group.create-variant.form.variant-info-label': '关于“变体”',
   /**
    * Describes the variant creation form's picker for the draft or release to create the variant in
    * @deprecated no longer in use
@@ -708,38 +709,38 @@ export default removeUndefinedLocaleResources({
   'document-group.release.unschedule.confirm': '取消发布排期',
   /** The text of that dialog: unscheduling acts on every document in the release */
   'document-group.release.unschedule.description':
-    '此 release 中的所有文档都将取消排期,而不仅仅是这一个。您可以在 Releases 中重新为该 release 排期。',
+    '此发布中的所有文档都将取消排期，而不仅是这一个。您可以在“内容发布”中重新为该发布安排排期。',
   /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
   'document-group.release.unschedule.error': '无法取消 {{title}} 的排期',
   /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
-  'document-group.release.unschedule.title': '取消 {{title}} 的排期?',
+  'document-group.release.unschedule.title': '取消 {{title}} 的排期？',
   /** The tooltip of that action */
-  'document-group.release.unschedule.tooltip': '取消 release 的排期,以便修改其版本',
+  'document-group.release.unschedule.tooltip': '取消发布排期，以便修改其中的版本',
   /** The action in the header of a scheduled draft's set in the inventory: opens a dialog that pauses its schedule, as Studio calls unscheduling a scheduled draft */
   'document-group.scheduled-draft.pause.action': '暂停',
   /** The confirm button of that dialog */
   'document-group.scheduled-draft.pause.confirm': '暂停排期',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
   'document-group.scheduled-draft.pause.description':
-    '此文档将取消排期。其发布日期会保留,因此您可以在 Scheduled drafts 中重新为其排期。',
+    '此文档将取消排期。其发布日期会保留，因此您可以在“计划草稿”中重新安排排期。',
   /** The toast when pausing a scheduled draft from the inventory fails */
   'document-group.scheduled-draft.pause.error': '无法暂停定时发布',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
-  'document-group.scheduled-draft.pause.title': '暂停定时发布?',
+  'document-group.scheduled-draft.pause.title': '暂停定时发布？',
   /** The tooltip of that action */
-  'document-group.scheduled-draft.pause.tooltip': '暂停排期,以便修改此文档',
+  'document-group.scheduled-draft.pause.tooltip': '暂停排期，以便修改此文档',
   /** The action in the header of a paused scheduled draft's set in the inventory: opens the schedule dialog to schedule it again */
   'document-group.scheduled-draft.schedule.action': '排期',
   /** The toast when scheduling a paused scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.schedule.error': '无法设置定时发布',
+  'document-group.scheduled-draft.schedule.error': '无法安排发布排期',
   /** The tooltip of that action */
-  'document-group.scheduled-draft.schedule.tooltip': '重新为此文档排期发布',
+  'document-group.scheduled-draft.schedule.tooltip': '重新安排此文档的发布排期',
   /** The tooltip of that action while the version has validation errors, which keep it from being scheduled */
   'document-group.scheduled-draft.schedule.validation-errors':
-    '请先修复此版本中的验证错误,然后再排期',
+    '请先修复此版本中的验证错误，再安排排期',
   /** The number of variants currently selected in the document group inventory */
   /** Accessible name of a group checkbox in the document group inventory, which selects every version in the group */
-  'document-group.select-group': '全选 {{name}} 中的项目',
+  'document-group.select-group': '全选 {{name}} 中的内容',
   /** Accessible name of a version's checkbox in the document group inventory */
   'document-group.select-version': '选择 {{name}}',
   /** Why a version in a scheduled draft (a release of one document) cannot be selected for deletion in the document group inventory */
@@ -747,15 +748,14 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the lock of a set header whose scheduled draft is scheduled, so none of its versions can be selected */
   'document-group.select.blocked.scheduled-draft-group': '已排期发布 · 请暂停排期以修改这些版本',
   /** Why a version in a scheduled release cannot be selected for deletion in the document group inventory */
-  'document-group.select.blocked.scheduled-release': '已排期 · 请取消 release 的排期以修改此版本',
+  'document-group.select.blocked.scheduled-release': '已排期 · 请取消发布排期以修改此版本',
   /** The tooltip on the lock of a set header whose release is scheduled, so none of its versions can be selected */
-  'document-group.select.blocked.scheduled-release-group':
-    '已排期 · 请取消 release 的排期以修改这些版本',
+  'document-group.select.blocked.scheduled-release-group': '已排期 · 请取消发布排期以修改这些版本',
   /**
    * The second line of a set header in the document group inventory when none of its versions can be selected because its release is scheduled. Short, so it fits the narrow panel; the checkbox's tooltip has the full reason
    * @deprecated no longer in use
    */
-  'document-group.select.blocked.scheduled-release-note': '已排期,因此无法修改',
+  'document-group.select.blocked.scheduled-release-note': '已排期，因此无法修改',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
   'document-group.status.more_other': '还有 {{count}} 个版本',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
@@ -920,11 +920,11 @@ export default removeUndefinedLocaleResources({
   'help-resources.register-studio': '注册工作室',
   /** Explains the command in the dialog that "Register studio" opens */
   'help-resources.register-studio-dialog.description':
-    '请在 studio 的项目文件夹中运行此命令。它会将 studio 注册到您的项目,将其添加到 Dashboard,并部署其 schema。',
+    '请在 Studio 的项目文件夹中运行此命令。它会将 Studio 注册到您的项目，将其添加到 Dashboard，并部署其 schema。',
   /** Link to the docs from the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.learn-more': '了解如何注册 studio',
+  'help-resources.register-studio-dialog.learn-more': '了解如何注册 Studio',
   /** Title of the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.title': '注册此 studio',
+  'help-resources.register-studio-dialog.title': '注册此 Studio',
   /** Name of the sanity studio */
   'help-resources.studio': 'Sanity Studio',
   /** Menu item for registered studios (i.e. copies app id) */
@@ -1863,7 +1863,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for scheduled drafts */
   'release.menu.scheduled-drafts': '查看计划中的草稿',
   /** Menu item label for scheduled drafts, in the releases menu of a studio with the variants beta */
-  'release.menu.scheduled-drafts-variants': '查看已排期的草稿',
+  'release.menu.scheduled-drafts-variants': '查看计划中的草稿',
   /** Tooltip for the release menu */
   'release.menu.tooltip': '操作',
   /** Menu item label for viewing content releases */
