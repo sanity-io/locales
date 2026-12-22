@@ -29,6 +29,14 @@ minimumReleaseAgeExclude:
   - get-it
   - '@vitejs/plugin-react@6.3.1'
   - vite@8.4.1
+  # @sanity/pkg-utils@14.3.7 requires these releases inside minimumReleaseAge
+  - browserslist@4.30.0
+  - '@vitejs/plugin-react@6.4.0'
+  - '@microsoft/api-extractor@7.61.2'
+  - '@microsoft/api-extractor-model@7.33.20'
+  - '@rushstack/node-core-library@5.26.0'
+  - '@rushstack/terminal@0.24.12'
+  - '@rushstack/ts-command-line@5.3.22'
   - 'oxfmt@0.83.0'
   - '@oxfmt/binding-android-arm-eabi@0.83.0'
   - '@oxfmt/binding-android-arm64@0.83.0'
