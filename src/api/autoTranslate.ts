@@ -32,14 +32,13 @@ import {getLocaleRegistry} from './registry'
 
 const execFile = promisify(execFileCb)
 
-const ANTHROPIC_MODEL = 'claude-sonnet-5-5'
+const ANTHROPIC_MODEL = 'claude-sonnet-5-6'
 
 /**
  * Controls how many tokens the model spends (thinking depth, verbosity), not sampling
- * randomness. Adaptive thinking is on by default on this model, and `low` lets it skip
- * thinking entirely on simple requests - closest to how this workload behaved on
- * Sonnet 4.6, which ran without thinking. The model default is `high`, so keep this
- * explicit. Step up to `medium` if translations regress.
+ * randomness. Adaptive thinking is always on for this model, and `low` lets it skip
+ * thinking on simple requests. The model default is `medium`, so keep this explicit.
+ * Step up to `medium` if translations regress.
  */
 const ANTHROPIC_EFFORT = 'low'
 
@@ -61,9 +60,16 @@ const REVIEW_BATCH_SIZE = 25
 const ANTHROPIC_MAX_TOKENS = 16000
 
 /**
- * How many times to request a batch when the model submits an empty `translations` array.
+ * How many times to request a batch when the model submits no usable translations: an empty
+ * `translations` array, or output that fails the strict tool schema.
  */
 const MAX_BATCH_ATTEMPTS = 3
+
+/**
+ * How many times to send a review feedback request when the model's output fails the strict
+ * tool schema.
+ */
+const MAX_REVIEW_SCHEMA_ATTEMPTS = 3
 
 /**
  * Prefix that preceeds the name of the auto-translated locale branch
@@ -317,7 +323,7 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
 
           if (Object.keys(translation).length === 0) {
             logger(
-              `[${locale.id}] [WARN] Skipping ${batchLabel} after ${MAX_BATCH_ATTEMPTS} empty responses, ` +
+              `[${locale.id}] [WARN] Skipping ${batchLabel} after ${MAX_BATCH_ATTEMPTS} attempts, ` +
                 `leaving ${currentBatch.length} keys untranslated: ${currentBatch.map(({key}) => key).join(', ')}`,
             )
             return 0
@@ -744,6 +750,11 @@ function buildSubmitTranslationsTool(minItems: 0 | 1) {
   }
 }
 
+/**
+ * The model's output did not match the strict tool schema, so there is nothing to use.
+ */
+class SchemaEnforcementError extends Error {}
+
 async function callTranslationModel(params: {
   system: string
   userContent: string
@@ -751,7 +762,7 @@ async function callTranslationModel(params: {
   effort: typeof ANTHROPIC_EFFORT | typeof ANTHROPIC_REVIEW_EFFORT
 }): Promise<Record<string, string>> {
   const anthropic = getAnthropicApi()
-  // Use `strict: true` to guarantee the response shape. Sonnet 5.5 rejects forced tool
+  // Use `strict: true` to constrain the response shape. Sonnet 5.6 rejects forced tool
   // choice (`tool` and `any`) with a 400, so we use `auto` and instruct the model to
   // call the tool in the system prompt.
   const message = await anthropic.messages.create({
@@ -764,9 +775,17 @@ async function callTranslationModel(params: {
     tool_choice: {type: 'auto' as const},
   })
 
+  if (isSchemaEnforcementFailure(message.stop_reason)) {
+    throw new SchemaEnforcementError(
+      `Model output did not match the tool schema (stop_reason: ${message.stop_reason})`,
+    )
+  }
+
+  // Any other stop reason can come with an unfinished tool call that still parses, which
+  // would silently drop translations.
   const toolBlock = message.content.find((block) => block.type === 'tool_use')
-  if (!toolBlock || toolBlock.type !== 'tool_use') {
-    throw new Error(`No tool_use block in response (stop_reason: ${message.stop_reason})`)
+  if (message.stop_reason !== 'tool_use' || !toolBlock) {
+    throw new Error(`No complete tool call in response (stop_reason: ${message.stop_reason})`)
   }
 
   const parsed = translationPairsSchema.safeParse(toolBlock.input)
@@ -780,7 +799,21 @@ async function callTranslationModel(params: {
   return Object.fromEntries(parsed.data.translations.map(({key, value}) => [key, value]))
 }
 
-async function translateText(
+/**
+ * Sonnet 5.6 can end a response with this stop reason when its output does not match a
+ * strict tool schema. Takes a string because older SDK versions do not type it.
+ */
+function isSchemaEnforcementFailure(stopReason: string | null): boolean {
+  return stopReason === 'schema_enforcement_failed'
+}
+
+/**
+ * Requests translations for a template of missing resources. Resolves to an empty object when
+ * the model submits nothing usable, so the caller can retry or skip the batch.
+ *
+ * @internal
+ */
+export async function translateText(
   text: string,
   targetLanguage: string,
   generalGuidance: GeneralFeedbackItem[] = [],
@@ -795,15 +828,28 @@ async function translateText(
     userContent += `\nReviewer terminology/style guidance to follow:\n${guidanceLines.join('\n')}\n`
   }
 
-  return callTranslationModel({
-    system: getSystemPrompt(),
-    userContent,
-    minItems: 1,
-    effort: ANTHROPIC_EFFORT,
-  })
+  try {
+    return await callTranslationModel({
+      system: getSystemPrompt(),
+      userContent,
+      minItems: 1,
+      effort: ANTHROPIC_EFFORT,
+    })
+  } catch (err: unknown) {
+    if (err instanceof SchemaEnforcementError) {
+      return {}
+    }
+    throw err
+  }
 }
 
-async function applyReviewFeedbackText(
+/**
+ * Requests updates for a review feedback prompt. An empty result means no key needs to change,
+ * so repeated schema failures throw instead.
+ *
+ * @internal
+ */
+export async function applyReviewFeedbackText(
   prompt: string,
   targetLanguage: string,
 ): Promise<Record<string, string>> {
@@ -811,12 +857,20 @@ async function applyReviewFeedbackText(
     return {}
   }
 
-  return callTranslationModel({
-    system: getReviewSystemPrompt(),
-    userContent: `Apply the trusted review feedback for ${targetLanguage}:\n\n${prompt}`,
-    minItems: 0,
-    effort: ANTHROPIC_REVIEW_EFFORT,
-  })
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await callTranslationModel({
+        system: getReviewSystemPrompt(),
+        userContent: `Apply the trusted review feedback for ${targetLanguage}:\n\n${prompt}`,
+        minItems: 0,
+        effort: ANTHROPIC_REVIEW_EFFORT,
+      })
+    } catch (err: unknown) {
+      if (!(err instanceof SchemaEnforcementError) || attempt >= MAX_REVIEW_SCHEMA_ATTEMPTS) {
+        throw err
+      }
+    }
+  }
 }
 
 function getSystemPrompt(): string {
