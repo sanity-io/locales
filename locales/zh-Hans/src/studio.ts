@@ -709,7 +709,7 @@ export default removeUndefinedLocaleResources({
   'document-group.release.unschedule.confirm': '取消发布排期',
   /** The text of that dialog: unscheduling acts on every document in the release */
   'document-group.release.unschedule.description':
-    '此发布中的所有文档都将取消排期，而不仅是这一个。您可以在“发布”中重新为该发布安排排期。',
+    '此发布中的所有文档都将取消排期，而不仅是这一个。您可以在“内容发布”中重新为该发布安排排期。',
   /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
   'document-group.release.unschedule.error': '无法取消 {{title}} 的排期',
   /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
