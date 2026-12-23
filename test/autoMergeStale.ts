@@ -5,7 +5,7 @@ import {expect} from 'expect'
 import {
   approveStalePullRequest,
   getStaleApprovalBlocker,
-  isApprovalStillValid,
+  isStaleApprovalValid,
   type MaintainerApprovalInput,
   verifyMaintainerApproval,
 } from '../src/api/maintainerApproval'
@@ -22,6 +22,7 @@ function input(overrides: Partial<MaintainerApprovalInput> = {}): MaintainerAppr
     defaultBranch: 'main',
     isFork: false,
     openedBy: BOT,
+    labels: ['autotranslate', 'nudged'],
     files: [{path: 'locales/ro-RO/src/studio.ts'}],
     changesets: [],
     commits: [{author: BOT, committer: 'web-flow'}],
@@ -52,6 +53,12 @@ void describe('getStaleApprovalBlocker', () => {
     expect(getStaleApprovalBlocker(input(), 'ro-RO')).toBeNull()
   })
 
+  void test('only counts unresolved threads once changes are requested', () => {
+    expect(getStaleApprovalBlocker(input({unresolvedThreads: 1}), 'ro-RO')).toBeNull()
+    const labels = ['autotranslate', 'nudged', 'changes-requested']
+    expect(getStaleApprovalBlocker(input({labels, unresolvedThreads: 1}), 'ro-RO')).not.toBeNull()
+  })
+
   void test('blocks when anyone but squiggler-app opened it or wrote a commit', () => {
     expect(getStaleApprovalBlocker(input({openedBy: 'someone'}), 'ro-RO')).not.toBeNull()
     const commits = [...input().commits, {author: 'someone', committer: 'web-flow'}]
@@ -60,7 +67,6 @@ void describe('getStaleApprovalBlocker', () => {
 
   void test('blocks on open feedback, other files and another locale', () => {
     const blocked = [
-      input({unresolvedThreads: 1}),
       input({inlineComments: [{login: 'rusbers', body: 'Typo'}]}),
       input({issueComments: [{login: 'rusbers', body: 'Please wait'}]}),
       input({
@@ -75,25 +81,25 @@ void describe('getStaleApprovalBlocker', () => {
   })
 })
 
-void describe('isApprovalStillValid', () => {
-  const awaiting = {
-    kind: 'hold',
-    locale: 'ro-RO',
-    reason: 'No maintainer approved',
-    awaitingMaintainer: true,
-  } as const
+void describe('isStaleApprovalValid', () => {
+  const stale = {body: STALE_BODY, commit_id: HEAD}
 
   void test('keeps a stale approval while only the maintainer is missing', () => {
-    expect(isApprovalStillValid({body: STALE_BODY, commit_id: HEAD}, awaiting, HEAD)).toBe(true)
+    expect(isStaleApprovalValid(stale, input())).toBe(true)
+    expect(isStaleApprovalValid(stale, input({unresolvedThreads: 1}))).toBe(true)
   })
 
-  void test('drops it on a new push or an objection, and drops verified maintainer approvals', () => {
-    const stale = {body: STALE_BODY, commit_id: HEAD}
-    expect(isApprovalStillValid(stale, awaiting, 'newer')).toBe(false)
-    const objection = {kind: 'hold', locale: 'ro-RO', reason: 'Changes requested'} as const
-    expect(isApprovalStillValid(stale, objection, HEAD)).toBe(false)
+  void test('drops it on a new push or an objection', () => {
+    expect(isStaleApprovalValid(stale, input({headSha: 'newer'}))).toBe(false)
+    const inlineComments = [{login: 'rusbers', body: 'Typo'}]
+    expect(isStaleApprovalValid(stale, input({inlineComments}))).toBe(false)
+    const labels = ['autotranslate', 'nudged', 'changes-requested']
+    expect(isStaleApprovalValid(stale, input({labels, unresolvedThreads: 1}))).toBe(false)
+  })
+
+  void test('does not cover verified maintainer approvals', () => {
     const verified = {body: 'Verified maintainer approval: `rusbers`', commit_id: HEAD}
-    expect(isApprovalStillValid(verified, awaiting, HEAD)).toBe(false)
+    expect(isStaleApprovalValid(verified, input())).toBe(false)
   })
 })
 
@@ -105,6 +111,7 @@ void describe('approveStalePullRequest', () => {
       '/pulls/1': {
         number: 1,
         user: {login: BOT, type: 'Bot'},
+        labels: [{name: 'autotranslate'}, {name: 'nudged'}],
         base: {ref: 'main'},
         head: {sha: HEAD, repo: {full_name: 'sanity-io/locales'}},
       },
@@ -117,7 +124,7 @@ void describe('approveStalePullRequest', () => {
     t.mock.method(globalThis, 'fetch', async (url: string, init: RequestInit & {body?: string}) => {
       const {pathname} = new URL(url)
       if (pathname === '/graphql') {
-        const reviewThreads = {totalCount: 0, nodes: []}
+        const reviewThreads = {totalCount: 1, nodes: [{isResolved: false}]}
         return Response.json({data: {repository: {pullRequest: {reviewThreads}}}})
       }
       const path = pathname.replace('/repos/sanity-io/locales', '')

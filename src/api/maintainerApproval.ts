@@ -1,5 +1,6 @@
 import {z} from 'zod'
 
+import {PR_LABEL_CHANGES_REQUESTED} from './ghLabels'
 import {getLocaleRegistry} from './registry'
 
 const MAINTAINER_APPROVAL_CHECK_NAME = 'Maintainer approval'
@@ -19,6 +20,7 @@ const userSchema = z.object({login: z.string(), type: z.string()})
 const pullSchema = z.object({
   number: z.number(),
   user: userSchema,
+  labels: z.array(z.object({name: z.string()})),
   base: z.object({ref: z.string()}),
   head: z.object({sha: z.string(), repo: z.object({full_name: z.string()}).nullable()}),
 })
@@ -72,6 +74,7 @@ export interface MaintainerApprovalInput {
   defaultBranch: string
   isFork: boolean
   openedBy: string
+  labels: string[]
   files: {path: string; previousPath?: string}[]
   changesets: {path: string; content: string}[]
   commits: {author: string | null; committer: string | null}[]
@@ -261,6 +264,16 @@ export function evaluateMaintainerApproval(
 }
 
 /**
+ * Evaluate a stale pull request, where unresolved threads only matter once changes are requested:
+ * nobody is around to resolve the ones that bots leave behind.
+ */
+function evaluateStalePullRequest(input: MaintainerApprovalInput): MaintainerApprovalVerdict {
+  return evaluateMaintainerApproval(
+    input.labels.includes(PR_LABEL_CHANGES_REQUESTED) ? input : {...input, unresolvedThreads: 0},
+  )
+}
+
+/**
  * Decide why a stale auto-translation pull request can't be approved without its maintainers, or
  * return `null` when it can: squiggler-app wrote all of it, it only translates the given locale,
  * and nothing but the maintainer's approval is missing.
@@ -275,7 +288,7 @@ export function getStaleApprovalBlocker(
   if (authors.some((author) => author !== AUTO_TRANSLATE_LOGIN)) {
     return `Not everything in it was written by ${AUTO_TRANSLATE_LOGIN}`
   }
-  const verdict = evaluateMaintainerApproval(input)
+  const verdict = evaluateStalePullRequest(input)
   if (verdict.kind === 'out-of-scope') {
     return verdict.reason
   }
@@ -286,25 +299,25 @@ export function getStaleApprovalBlocker(
 }
 
 /**
- * Whether an earlier github-actions[bot] approval still holds under the current verdict. A stale
- * auto-merge approval never had a maintainer behind it, so it only stops holding when the head
- * commit moves or something other than the maintainer's approval stands in the way.
+ * Whether a github-actions[bot] approval is a stale auto-merge approval that still holds. It never
+ * had a maintainer behind it, so it only stops holding when the head commit moves or something other
+ * than the maintainer's approval stands in the way.
  *
  * @internal
  */
-export function isApprovalStillValid(
+export function isStaleApprovalValid(
   review: {body: string | null; commit_id: string | null},
-  verdict: MaintainerApprovalVerdict,
-  headSha: string,
+  input: MaintainerApprovalInput,
 ): boolean {
-  if (verdict.kind === 'approved') {
-    return true
+  if (
+    review.commit_id !== input.headSha ||
+    !(review.body ?? '').startsWith(STALE_APPROVAL_PREFIX)
+  ) {
+    return false
   }
+  const verdict = evaluateStalePullRequest(input)
   return (
-    verdict.kind === 'hold' &&
-    verdict.awaitingMaintainer === true &&
-    review.commit_id === headSha &&
-    (review.body ?? '').startsWith(STALE_APPROVAL_PREFIX)
+    verdict.kind === 'approved' || (verdict.kind === 'hold' && verdict.awaitingMaintainer === true)
   )
 }
 
@@ -398,7 +411,7 @@ export async function verifyMaintainerApproval(
 
   if (verdict.kind !== 'approved') {
     for (const review of ownApprovals) {
-      if (isApprovalStillValid(review, verdict, headSha)) {
+      if (isStaleApprovalValid(review, input)) {
         logger(`Keeping stale auto-merge approval ${review.id}`)
         continue
       }
@@ -538,6 +551,7 @@ async function loadPullRequest(
     defaultBranch,
     isFork: pull.head.repo?.full_name !== repository,
     openedBy: pull.user.login,
+    labels: pull.labels.map((label) => label.name),
     files: files.map((file) => ({path: file.filename, previousPath: file.previous_filename})),
     changesets,
     commits: commits.map((commit) => ({
