@@ -1015,7 +1015,7 @@ export default removeUndefinedLocaleResources({
   'help-resources.register-studio': 'Skrá stúdíó',
   /** Explains the command in the dialog that "Register studio" opens */
   'help-resources.register-studio-dialog.description':
-    'Keyrðu þessa skipun úr verkefnamöppu studio. Hún skráir studio hjá verkefninu þínu, bætir því við Dashboard og birtir skema þess.',
+    'Keyrðu þessa skipun úr verkefnamöppu studio. Hún skráir studio hjá verkefninu þínu, bætir því við Dashboard og setur skema þess í notkun.',
   /** Link to the docs from the dialog that "Register studio" opens */
   'help-resources.register-studio-dialog.learn-more': 'Lærðu um skráningu studio',
   /** Title of the dialog that "Register studio" opens */
