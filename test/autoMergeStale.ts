@@ -104,8 +104,10 @@ void describe('isStaleApprovalValid', () => {
 })
 
 void describe('approveStalePullRequest', () => {
-  void test('approves once as github-actions[bot], and the maintainer check keeps it', async (t) => {
-    const reviews: {id: number; user: object; state: string; body: string; commit_id: string}[] = []
+  void test('approves once, and asks for one rerun when no thread is left open', async (t) => {
+    const reviews: object[] = []
+    const comments: object[] = []
+    let isResolved = false
     const writes: {method: string; path: string; token: string}[] = []
     const responses: Record<string, unknown> = {
       '/pulls/1': {
@@ -119,12 +121,12 @@ void describe('approveStalePullRequest', () => {
       '/pulls/1/commits': [{author: {login: BOT}, committer: {login: 'web-flow'}}],
       '/pulls/1/reviews': reviews,
       '/pulls/1/comments': [],
-      '/issues/1/comments': [],
+      '/issues/1/comments': comments,
     }
     t.mock.method(globalThis, 'fetch', async (url: string, init: RequestInit & {body?: string}) => {
       const {pathname} = new URL(url)
       if (pathname === '/graphql') {
-        const reviewThreads = {totalCount: 1, nodes: [{isResolved: false}]}
+        const reviewThreads = {totalCount: 1, nodes: [{isResolved}]}
         return Response.json({data: {repository: {pullRequest: {reviewThreads}}}})
       }
       const path = pathname.replace('/repos/sanity-io/locales', '')
@@ -136,7 +138,18 @@ void describe('approveStalePullRequest', () => {
       if (path === '/pulls/1/reviews') {
         const {body, commit_id} = JSON.parse(init.body ?? '')
         const user = {login: 'github-actions[bot]', type: 'Bot'}
-        reviews.push({id: 7, user, state: 'APPROVED', body, commit_id})
+        reviews.push({
+          id: 7,
+          user,
+          state: 'APPROVED',
+          body,
+          commit_id,
+          submitted_at: '2026-12-23T12:00:00Z',
+        })
+      }
+      if (path === '/issues/1/comments') {
+        const {body} = JSON.parse(init.body ?? '')
+        comments.push({user: {login: BOT, type: 'Bot'}, body, created_at: '2026-12-23T12:00:01Z'})
       }
       return Response.json({})
     })
@@ -149,18 +162,24 @@ void describe('approveStalePullRequest', () => {
       appToken: 'app',
     }
     const stale = {...options, localeId: 'ro-RO', staleDays: 14}
-    const expected = [
-      {method: 'POST', path: '/pulls/1/reviews', token: 'Bearer actions'},
-      {method: 'POST', path: '/issues/1/comments', token: 'Bearer app'},
-    ]
+    const approve = {method: 'POST', path: '/pulls/1/reviews', token: 'Bearer actions'}
+    const checkRun = {method: 'POST', path: '/check-runs', token: 'Bearer app'}
+    const rerun = {method: 'POST', path: '/issues/1/comments', token: 'Bearer app'}
+
     expect(await approveStalePullRequest({...stale, dryRun: true})).toBe(true)
     expect(writes).toEqual([])
-    expect(await approveStalePullRequest(stale)).toBe(true)
-    expect(writes).toEqual(expected)
-    expect(await approveStalePullRequest(stale)).toBe(true)
-    expect(writes).toEqual(expected)
 
+    expect(await approveStalePullRequest(stale)).toBe(true)
+    expect(await approveStalePullRequest(stale)).toBe(true)
+    expect(writes).toEqual([approve])
+
+    // The maintainer check doesn't dismiss it
     await verifyMaintainerApproval(options)
-    expect(writes.slice(2)).toEqual([{method: 'POST', path: '/check-runs', token: 'Bearer app'}])
+    expect(writes).toEqual([approve, checkRun])
+
+    isResolved = true
+    expect(await approveStalePullRequest(stale)).toBe(true)
+    expect(await approveStalePullRequest(stale)).toBe(true)
+    expect(writes).toEqual([approve, checkRun, rerun])
   })
 })

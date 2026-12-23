@@ -15,6 +15,8 @@ const AUTO_TRANSLATE_LOGIN = 'squiggler-app[bot]'
 // github-actions[bot].
 const STALE_APPROVAL_PREFIX = 'Stale auto-merge approval:'
 
+const RERUN_COMMAND = '@claude approvals rerun'
+
 const userSchema = z.object({login: z.string(), type: z.string()})
 
 const pullSchema = z.object({
@@ -42,11 +44,13 @@ const reviewSchema = z.object({
   state: z.string(),
   body: z.string().nullable(),
   commit_id: z.string().nullable(),
+  submitted_at: z.string(),
 })
 
 const commentSchema = z.object({
   user: userSchema.nullable(),
   body: z.string().nullable(),
+  created_at: z.string(),
 })
 
 const threadsSchema = z.object({
@@ -432,12 +436,12 @@ export async function verifyMaintainerApproval(
     if (!alreadyApproved) {
       await approveHead({
         gh,
-        app,
         prNumber,
         headSha,
         body: `Verified maintainer approval: \`${verdict.maintainer}\` maintains ${verdict.locale} in locales/registry.ts on ${defaultBranch} and approved ${headSha} with no change asked for.`,
         logger,
       })
+      await requestRerun(app, prNumber, logger)
     }
   }
 
@@ -459,46 +463,64 @@ export async function approveStalePullRequest(
   const gh = createGitHubClient({repository, token: options.githubToken})
   const app = options.appToken ? createGitHubClient({repository, token: options.appToken}) : null
 
-  const {input, ownApprovals} = await loadPullRequest(gh, {repository, defaultBranch, prNumber})
+  const {input, ownApprovals, rerunRequestedAt} = await loadPullRequest(gh, {
+    repository,
+    defaultBranch,
+    prNumber,
+  })
   const {headSha} = input
   const blocker = getStaleApprovalBlocker(input, localeId)
   if (blocker) {
     logger(`Not approving PR #${prNumber}: ${blocker}`)
     return false
   }
-  if (ownApprovals.some((review) => review.commit_id === headSha)) {
-    logger(`PR #${prNumber} is already approved at ${headSha}`)
-    return true
-  }
+  const approval = ownApprovals.findLast((review) => review.commit_id === headSha)
   if (dryRun) {
-    logger(`Would have approved PR #${prNumber} at ${headSha}`)
+    logger(`${approval ? 'Already' : 'Would have'} approved PR #${prNumber} at ${headSha}`)
     return true
   }
-  await approveHead({
-    gh,
-    app,
-    prNumber,
-    headSha,
-    body: `${STALE_APPROVAL_PREFIX} no maintainer of ${localeId} has responded in ${staleDays} days, and no change was asked for on ${headSha}.`,
-    logger,
-  })
+  if (approval) {
+    logger(`PR #${prNumber} is already approved at ${headSha}`)
+  } else {
+    await approveHead({
+      gh,
+      prNumber,
+      headSha,
+      body: `${STALE_APPROVAL_PREFIX} no maintainer of ${localeId} has responded in ${staleDays} days, and no change was asked for on ${headSha}.`,
+      logger,
+    })
+  }
+
+  // Claude Approvals can't pass while a thread is open, and resolving one doesn't trigger it. So wait
+  // for a run that finds them all resolved, then ask once per approval.
+  const alreadyRequested =
+    approval && rerunRequestedAt.some((requestedAt) => requestedAt >= approval.submitted_at)
+  if (input.unresolvedThreads === 0 && !alreadyRequested) {
+    await requestRerun(app, prNumber, logger)
+  }
   return true
 }
 
 async function approveHead(options: {
   gh: GitHubClient
-  app: GitHubClient | null
   prNumber: number
   headSha: string
   body: string
   logger: (message: string) => void
 }) {
-  const {gh, app, prNumber, headSha, body, logger} = options
+  const {gh, prNumber, headSha, body, logger} = options
   logger(`Approving ${headSha} as ${GITHUB_ACTIONS_LOGIN}`)
   await gh.post(`/pulls/${prNumber}/reviews`, {commit_id: headSha, event: 'APPROVE', body})
+}
+
+async function requestRerun(
+  app: GitHubClient | null,
+  prNumber: number,
+  logger: (message: string) => void,
+) {
   if (app) {
     logger('Asking Claude Approvals to rerun')
-    await app.post(`/issues/${prNumber}/comments`, {body: '@claude approvals rerun'})
+    await app.post(`/issues/${prNumber}/comments`, {body: RERUN_COMMAND})
   }
 }
 
@@ -572,7 +594,10 @@ async function loadPullRequest(
   const ownApprovals = reviews.filter(
     (review) => review.user?.login === GITHUB_ACTIONS_LOGIN && review.state === 'APPROVED',
   )
-  return {input, ownApprovals}
+  const rerunRequestedAt = issueComments
+    .filter((c) => c.user?.login === AUTO_TRANSLATE_LOGIN && c.body?.trim() === RERUN_COMMAND)
+    .map((c) => c.created_at)
+  return {input, ownApprovals, rerunRequestedAt}
 }
 
 async function publishCheckRun(
