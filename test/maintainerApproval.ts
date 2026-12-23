@@ -17,6 +17,7 @@ function input(overrides: Partial<MaintainerApprovalInput> = {}): MaintainerAppr
     defaultBranch: 'main',
     isFork: false,
     openedBy: 'squiggler-app[bot]',
+    labels: ['autotranslate', 'awaiting-review'],
     files: [{path: 'locales/kn-IN/src/studio.ts'}, {path: '.changeset/auto-translate-kn-in.md'}],
     changesets: [
       {

@@ -31,7 +31,7 @@ export const PR_LABEL_AWAITING_REVIEW = 'awaiting-review'
  *
  * @internal
  */
-const PR_LABEL_CHANGES_REQUESTED = 'changes-requested'
+export const PR_LABEL_CHANGES_REQUESTED = 'changes-requested'
 /**
  * Label applied when the PR has been nudged for inactivity (maintainers notified by comment)
  *
