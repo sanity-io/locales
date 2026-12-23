@@ -4,9 +4,15 @@ name: Auto-merge stale PRs
   schedule:
     # Every 12 hours
     - cron: '0 */12 * * *'
+
+permissions: {}
+
 jobs:
   auto-merge:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read # for checkout
+      pull-requests: write # to approve as github-actions[bot]
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -30,3 +36,5 @@ jobs:
         run: pnpm run ci:auto-merge-stale
         env:
           GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
+          # squiggler-app authors these pull requests, so its own approval wouldn't count
+          APPROVAL_TOKEN: ${{ github.token }}

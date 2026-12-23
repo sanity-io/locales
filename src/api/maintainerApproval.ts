@@ -8,6 +8,12 @@ const MAINTAINER_APPROVAL_CHECK_NAME = 'Maintainer approval'
 // see approvals from read-only accounts.
 const GITHUB_ACTIONS_LOGIN = 'github-actions[bot]'
 
+const AUTO_TRANSLATE_LOGIN = 'squiggler-app[bot]'
+
+// Tells a stale auto-merge approval apart from a verified maintainer approval, as both come from
+// github-actions[bot].
+const STALE_APPROVAL_PREFIX = 'Stale auto-merge approval:'
+
 const userSchema = z.object({login: z.string(), type: z.string()})
 
 const pullSchema = z.object({
@@ -86,7 +92,13 @@ export interface MaintainerApprovalInput {
  */
 export type MaintainerApprovalVerdict =
   | {kind: 'out-of-scope'; reason: string}
-  | {kind: 'hold'; locale: string; reason: string}
+  | {
+      kind: 'hold'
+      locale: string
+      reason: string
+      /** Set when a maintainer's approval is the only thing missing */
+      awaitingMaintainer?: true
+    }
   | {kind: 'approved'; locale: string; maintainer: string}
 
 const LOCALE_FILE = /^locales\/([^/]+)\/src\//
@@ -241,10 +253,59 @@ export function evaluateMaintainerApproval(
       kind: 'hold',
       locale,
       reason: `No maintainer of ${locale} who isn't an author has approved the head commit`,
+      awaitingMaintainer: true,
     }
   }
 
   return {kind: 'approved', locale, maintainer: approver[0]}
+}
+
+/**
+ * Decide why a stale auto-translation pull request can't be approved without its maintainers, or
+ * return `null` when it can: squiggler-app wrote all of it, it only translates the given locale,
+ * and nothing but the maintainer's approval is missing.
+ *
+ * @internal
+ */
+export function getStaleApprovalBlocker(
+  input: MaintainerApprovalInput,
+  localeId: string,
+): string | null {
+  const authors = [input.openedBy, ...input.commits.map((commit) => commit.author)]
+  if (authors.some((author) => author !== AUTO_TRANSLATE_LOGIN)) {
+    return `Not everything in it was written by ${AUTO_TRANSLATE_LOGIN}`
+  }
+  const verdict = evaluateMaintainerApproval(input)
+  if (verdict.kind === 'out-of-scope') {
+    return verdict.reason
+  }
+  if (verdict.locale !== localeId) {
+    return `It changes ${verdict.locale}, not ${localeId}`
+  }
+  return verdict.kind === 'approved' || verdict.awaitingMaintainer ? null : verdict.reason
+}
+
+/**
+ * Whether an earlier github-actions[bot] approval still holds under the current verdict. A stale
+ * auto-merge approval never had a maintainer behind it, so it only stops holding when the head
+ * commit moves or something other than the maintainer's approval stands in the way.
+ *
+ * @internal
+ */
+export function isApprovalStillValid(
+  review: {body: string | null; commit_id: string | null},
+  verdict: MaintainerApprovalVerdict,
+  headSha: string,
+): boolean {
+  if (verdict.kind === 'approved') {
+    return true
+  }
+  return (
+    verdict.kind === 'hold' &&
+    verdict.awaitingMaintainer === true &&
+    review.commit_id === headSha &&
+    (review.body ?? '').startsWith(STALE_APPROVAL_PREFIX)
+  )
 }
 
 interface GitHubClientOptions {
@@ -294,6 +355,8 @@ function createGitHubClient({repository, token}: GitHubClientOptions) {
   }
 }
 
+type GitHubClient = ReturnType<typeof createGitHubClient>
+
 /**
  * @internal
  */
@@ -323,6 +386,114 @@ export async function verifyMaintainerApproval(
   const logger = options.logger ?? (() => {})
   const gh = createGitHubClient({repository, token: options.githubToken})
   const app = options.appToken ? createGitHubClient({repository, token: options.appToken}) : null
+
+  const {input, ownApprovals} = await loadPullRequest(gh, {repository, defaultBranch, prNumber})
+  const {headSha} = input
+  const verdict = evaluateMaintainerApproval(input)
+
+  logger(`PR #${prNumber} at ${headSha}: ${JSON.stringify(verdict)}`)
+  if (dryRun) {
+    return verdict
+  }
+
+  if (verdict.kind !== 'approved') {
+    for (const review of ownApprovals) {
+      if (isApprovalStillValid(review, verdict, headSha)) {
+        logger(`Keeping stale auto-merge approval ${review.id}`)
+        continue
+      }
+      logger(`Dismissing approval ${review.id}`)
+      await gh.put(`/pulls/${prNumber}/reviews/${review.id}/dismissals`, {
+        message: `Maintainer approval no longer holds: ${verdict.reason}`,
+        event: 'DISMISS',
+      })
+    }
+  }
+
+  if (verdict.kind !== 'out-of-scope') {
+    await publishCheckRun(app, headSha, verdict, logger)
+  }
+
+  if (verdict.kind === 'approved') {
+    const alreadyApproved = ownApprovals.some((review) => review.commit_id === headSha)
+    if (!alreadyApproved) {
+      await approveHead({
+        gh,
+        app,
+        prNumber,
+        headSha,
+        body: `Verified maintainer approval: \`${verdict.maintainer}\` maintains ${verdict.locale} in locales/registry.ts on ${defaultBranch} and approved ${headSha} with no change asked for.`,
+        logger,
+      })
+    }
+  }
+
+  return verdict
+}
+
+/**
+ * Approve a stale auto-translation pull request as github-actions[bot], in place of the maintainer
+ * who never responded, so that Claude Approvals can pass.
+ *
+ * @returns Whether the head commit is, or in a dry run would be, approved
+ * @internal
+ */
+export async function approveStalePullRequest(
+  options: MaintainerApprovalOptions & {localeId: string; staleDays: number},
+): Promise<boolean> {
+  const {repository, defaultBranch, prNumber, localeId, staleDays, dryRun = false} = options
+  const logger = options.logger ?? (() => {})
+  const gh = createGitHubClient({repository, token: options.githubToken})
+  const app = options.appToken ? createGitHubClient({repository, token: options.appToken}) : null
+
+  const {input, ownApprovals} = await loadPullRequest(gh, {repository, defaultBranch, prNumber})
+  const {headSha} = input
+  const blocker = getStaleApprovalBlocker(input, localeId)
+  if (blocker) {
+    logger(`Not approving PR #${prNumber}: ${blocker}`)
+    return false
+  }
+  if (ownApprovals.some((review) => review.commit_id === headSha)) {
+    logger(`PR #${prNumber} is already approved at ${headSha}`)
+    return true
+  }
+  if (dryRun) {
+    logger(`Would have approved PR #${prNumber} at ${headSha}`)
+    return true
+  }
+  await approveHead({
+    gh,
+    app,
+    prNumber,
+    headSha,
+    body: `${STALE_APPROVAL_PREFIX} no maintainer of ${localeId} has responded in ${staleDays} days, and no change was asked for on ${headSha}.`,
+    logger,
+  })
+  return true
+}
+
+async function approveHead(options: {
+  gh: GitHubClient
+  app: GitHubClient | null
+  prNumber: number
+  headSha: string
+  body: string
+  logger: (message: string) => void
+}) {
+  const {gh, app, prNumber, headSha, body, logger} = options
+  logger(`Approving ${headSha} as ${GITHUB_ACTIONS_LOGIN}`)
+  await gh.post(`/pulls/${prNumber}/reviews`, {commit_id: headSha, event: 'APPROVE', body})
+  if (app) {
+    logger('Asking Claude Approvals to rerun')
+    await app.post(`/issues/${prNumber}/comments`, {body: '@claude approvals rerun'})
+  }
+}
+
+async function loadPullRequest(
+  gh: GitHubClient,
+  options: {repository: string; defaultBranch: string; prNumber: number},
+) {
+  const {repository, defaultBranch, prNumber} = options
   const [owner = '', name = ''] = repository.split('/')
 
   const pull = await gh.get(`/pulls/${prNumber}`, pullSchema)
@@ -361,7 +532,7 @@ export async function verifyMaintainerApproval(
   )
 
   const {nodes, totalCount} = threads.data.repository.pullRequest.reviewThreads
-  const verdict = evaluateMaintainerApproval({
+  const input: MaintainerApprovalInput = {
     headSha,
     baseRef: pull.base.ref,
     defaultBranch,
@@ -383,52 +554,15 @@ export async function verifyMaintainerApproval(
     issueComments: issueComments.map((c) => ({login: c.user?.login ?? '', body: c.body ?? ''})),
     unresolvedThreads: totalCount - nodes.filter((thread) => thread.isResolved).length,
     maintainersByLocale: new Map(registry.map((locale) => [locale.id, locale.maintainers])),
-  })
-
-  logger(`PR #${prNumber} at ${headSha}: ${JSON.stringify(verdict)}`)
-  if (dryRun) {
-    return verdict
   }
-
   const ownApprovals = reviews.filter(
     (review) => review.user?.login === GITHUB_ACTIONS_LOGIN && review.state === 'APPROVED',
   )
-
-  if (verdict.kind !== 'approved') {
-    for (const review of ownApprovals) {
-      logger(`Dismissing approval ${review.id}`)
-      await gh.put(`/pulls/${prNumber}/reviews/${review.id}/dismissals`, {
-        message: `Maintainer approval no longer holds: ${verdict.reason}`,
-        event: 'DISMISS',
-      })
-    }
-  }
-
-  if (verdict.kind !== 'out-of-scope') {
-    await publishCheckRun(app, headSha, verdict, logger)
-  }
-
-  if (verdict.kind === 'approved') {
-    const alreadyApproved = ownApprovals.some((review) => review.commit_id === headSha)
-    if (!alreadyApproved) {
-      logger(`Approving ${headSha} as ${GITHUB_ACTIONS_LOGIN}`)
-      await gh.post(`/pulls/${prNumber}/reviews`, {
-        commit_id: headSha,
-        event: 'APPROVE',
-        body: `Verified maintainer approval: \`${verdict.maintainer}\` maintains ${verdict.locale} in locales/registry.ts on ${defaultBranch} and approved ${headSha} with no change asked for.`,
-      })
-      if (app) {
-        logger('Asking Claude Approvals to rerun')
-        await app.post(`/issues/${prNumber}/comments`, {body: '@claude approvals rerun'})
-      }
-    }
-  }
-
-  return verdict
+  return {input, ownApprovals}
 }
 
 async function publishCheckRun(
-  app: ReturnType<typeof createGitHubClient> | null,
+  app: GitHubClient | null,
   headSha: string,
   verdict: Exclude<MaintainerApprovalVerdict, {kind: 'out-of-scope'}>,
   logger: (message: string) => void,

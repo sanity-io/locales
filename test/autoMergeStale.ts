@@ -1,0 +1,159 @@
+import {describe, test} from 'node:test'
+
+import {expect} from 'expect'
+
+import {
+  approveStalePullRequest,
+  getStaleApprovalBlocker,
+  isApprovalStillValid,
+  type MaintainerApprovalInput,
+  verifyMaintainerApproval,
+} from '../src/api/maintainerApproval'
+import {isAwaitingMaintainer} from '../src/util/getPendingAutoTranslatedPRs'
+
+const HEAD = 'fc46a39cc8099298cd6070a2e3dbe32d8e1283dc'
+const BOT = 'squiggler-app[bot]'
+const STALE_BODY = 'Stale auto-merge approval: no maintainer of ro-RO has responded in 14 days'
+
+function input(overrides: Partial<MaintainerApprovalInput> = {}): MaintainerApprovalInput {
+  return {
+    headSha: HEAD,
+    baseRef: 'main',
+    defaultBranch: 'main',
+    isFork: false,
+    openedBy: BOT,
+    files: [{path: 'locales/ro-RO/src/studio.ts'}],
+    changesets: [],
+    commits: [{author: BOT, committer: 'web-flow'}],
+    reviews: [{login: 'cursor[bot]', state: 'COMMENTED', body: 'Found 1 issue', commitId: HEAD}],
+    inlineComments: [{login: 'cursor[bot]', body: 'Release translated as version'}],
+    issueComments: [{login: BOT, body: 'It has been 14 days since this PR was created'}],
+    unresolvedThreads: 0,
+    maintainersByLocale: new Map([['ro-RO', ['rusbers']]]),
+    ...overrides,
+  }
+}
+
+void describe('isAwaitingMaintainer', () => {
+  void test('includes pull requests an earlier stale run already took the label from', () => {
+    expect(isAwaitingMaintainer(['autotranslate', 'awaiting-review'])).toBe(true)
+    expect(isAwaitingMaintainer(['autotranslate', 'nudged'])).toBe(true)
+  })
+
+  void test('excludes pull requests a maintainer responded to, or that have no maintainer', () => {
+    expect(isAwaitingMaintainer(['autotranslate', 'nudged', 'approved'])).toBe(false)
+    expect(isAwaitingMaintainer(['autotranslate', 'nudged', 'changes-requested'])).toBe(false)
+    expect(isAwaitingMaintainer(['autotranslate', 'maintainerless'])).toBe(false)
+  })
+})
+
+void describe('getStaleApprovalBlocker', () => {
+  void test('allows a pull request that only lacks its maintainer', () => {
+    expect(getStaleApprovalBlocker(input(), 'ro-RO')).toBeNull()
+  })
+
+  void test('blocks when anyone but squiggler-app opened it or wrote a commit', () => {
+    expect(getStaleApprovalBlocker(input({openedBy: 'someone'}), 'ro-RO')).not.toBeNull()
+    const commits = [...input().commits, {author: 'someone', committer: 'web-flow'}]
+    expect(getStaleApprovalBlocker(input({commits}), 'ro-RO')).not.toBeNull()
+  })
+
+  void test('blocks on open feedback, other files and another locale', () => {
+    const blocked = [
+      input({unresolvedThreads: 1}),
+      input({inlineComments: [{login: 'rusbers', body: 'Typo'}]}),
+      input({issueComments: [{login: 'rusbers', body: 'Please wait'}]}),
+      input({
+        reviews: [{login: 'someone', state: 'CHANGES_REQUESTED', body: '', commitId: HEAD}],
+      }),
+      input({files: [...input().files, {path: '.github/workflows/x.yml'}]}),
+    ]
+    for (const pr of blocked) {
+      expect(getStaleApprovalBlocker(pr, 'ro-RO')).not.toBeNull()
+    }
+    expect(getStaleApprovalBlocker(input(), 'pt-PT')).not.toBeNull()
+  })
+})
+
+void describe('isApprovalStillValid', () => {
+  const awaiting = {
+    kind: 'hold',
+    locale: 'ro-RO',
+    reason: 'No maintainer approved',
+    awaitingMaintainer: true,
+  } as const
+
+  void test('keeps a stale approval while only the maintainer is missing', () => {
+    expect(isApprovalStillValid({body: STALE_BODY, commit_id: HEAD}, awaiting, HEAD)).toBe(true)
+  })
+
+  void test('drops it on a new push or an objection, and drops verified maintainer approvals', () => {
+    const stale = {body: STALE_BODY, commit_id: HEAD}
+    expect(isApprovalStillValid(stale, awaiting, 'newer')).toBe(false)
+    const objection = {kind: 'hold', locale: 'ro-RO', reason: 'Changes requested'} as const
+    expect(isApprovalStillValid(stale, objection, HEAD)).toBe(false)
+    const verified = {body: 'Verified maintainer approval: `rusbers`', commit_id: HEAD}
+    expect(isApprovalStillValid(verified, awaiting, HEAD)).toBe(false)
+  })
+})
+
+void describe('approveStalePullRequest', () => {
+  void test('approves once as github-actions[bot], and the maintainer check keeps it', async (t) => {
+    const reviews: {id: number; user: object; state: string; body: string; commit_id: string}[] = []
+    const writes: {method: string; path: string; token: string}[] = []
+    const responses: Record<string, unknown> = {
+      '/pulls/1': {
+        number: 1,
+        user: {login: BOT, type: 'Bot'},
+        base: {ref: 'main'},
+        head: {sha: HEAD, repo: {full_name: 'sanity-io/locales'}},
+      },
+      '/pulls/1/files': [{filename: 'locales/ro-RO/src/studio.ts', status: 'modified'}],
+      '/pulls/1/commits': [{author: {login: BOT}, committer: {login: 'web-flow'}}],
+      '/pulls/1/reviews': reviews,
+      '/pulls/1/comments': [],
+      '/issues/1/comments': [],
+    }
+    t.mock.method(globalThis, 'fetch', async (url: string, init: RequestInit & {body?: string}) => {
+      const {pathname} = new URL(url)
+      if (pathname === '/graphql') {
+        const reviewThreads = {totalCount: 0, nodes: []}
+        return Response.json({data: {repository: {pullRequest: {reviewThreads}}}})
+      }
+      const path = pathname.replace('/repos/sanity-io/locales', '')
+      if (init.method === 'GET') {
+        return Response.json(responses[path])
+      }
+      const token = new Headers(init.headers).get('authorization') ?? ''
+      writes.push({method: init.method ?? '', path, token})
+      if (path === '/pulls/1/reviews') {
+        const {body, commit_id} = JSON.parse(init.body ?? '')
+        const user = {login: 'github-actions[bot]', type: 'Bot'}
+        reviews.push({id: 7, user, state: 'APPROVED', body, commit_id})
+      }
+      return Response.json({})
+    })
+
+    const options = {
+      repository: 'sanity-io/locales',
+      defaultBranch: 'main',
+      prNumber: 1,
+      githubToken: 'actions',
+      appToken: 'app',
+    }
+    const stale = {...options, localeId: 'ro-RO', staleDays: 14}
+    const expected = [
+      {method: 'POST', path: '/pulls/1/reviews', token: 'Bearer actions'},
+      {method: 'POST', path: '/issues/1/comments', token: 'Bearer app'},
+    ]
+    expect(await approveStalePullRequest({...stale, dryRun: true})).toBe(true)
+    expect(writes).toEqual([])
+    expect(await approveStalePullRequest(stale)).toBe(true)
+    expect(writes).toEqual(expected)
+    expect(await approveStalePullRequest(stale)).toBe(true)
+    expect(writes).toEqual(expected)
+
+    await verifyMaintainerApproval(options)
+    expect(writes.slice(2)).toEqual([{method: 'POST', path: '/check-runs', token: 'Bearer app'}])
+  })
+})
