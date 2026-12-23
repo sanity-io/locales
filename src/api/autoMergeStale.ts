@@ -7,7 +7,7 @@ import type {GitHubPRList, Locale} from '../types'
 import {getPendingAutoTranslatedPRs} from '../util/getPendingAutoTranslatedPRs'
 import {getRootPath} from '../util/getRootPath'
 import {AUTO_TRANSLATE_BRANCH_PREFIX} from './autoTranslate'
-import {PR_LABEL_AWAITING_REVIEW} from './ghLabels'
+import {PR_LABEL_AWAITING_REVIEW, PR_LABEL_NUDGED} from './ghLabels'
 import {approveStalePullRequest} from './maintainerApproval'
 import {getLocaleRegistry} from './registry'
 
@@ -139,7 +139,12 @@ async function commentAndMergeStalePR(
 
   if (shouldComment) {
     await execFile('gh', ['pr', 'comment', `${pr.number}`, '--body', comment], execOptions)
-    await execFile('gh', ['pr', 'edit', `${pr.number}`, '--remove-label', removeLabel], execOptions)
+    // Later runs find the pull request by `nudged` if this one doesn't end in a merge
+    await execFile(
+      'gh',
+      ['pr', 'edit', `${pr.number}`, '--remove-label', removeLabel, '--add-label', PR_LABEL_NUDGED],
+      execOptions,
+    )
   }
   if (!pr.autoMergeRequest) {
     await execFile(
