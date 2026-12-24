@@ -58,7 +58,7 @@ export default removeUndefinedLocaleResources({
     '您正在取消 <strong>“{{documentTitle}}”</strong> 與 Canvas 的連結。',
 
   /** The text for the "Navigate to Canvas" error message when the host fails to open Canvas. */
-  'navigate-to-canvas-doc.error.failed': undefined, // 'Failed to open Canvas'
+  'navigate-to-canvas-doc.error.failed': '無法開啟 Canvas',
   /** The text for the "Navigate to Canvas" dialog error message. */
   'navigate-to-canvas-doc.error.missing-permissions': '缺少導航至Canvas的權限',
 })
