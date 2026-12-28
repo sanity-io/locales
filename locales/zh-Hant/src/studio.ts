@@ -310,6 +310,8 @@ export default removeUndefinedLocaleResources({
   'changes.action.revert-all-cancel': '取消',
   /** Revert all confirm label for revert button action - used on prompt button + review changes pane */
   'changes.action.revert-all-confirm': '全部還原',
+  /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
+  'changes.action.revert-all-description': '確定要還原全部 {{count}} 項變更嗎？',
   /** Revert for confirming revert (plural) label for field change action */
   'changes.action.revert-changes-confirm-change_other': '還原更改',
   /** Prompt for reverting changes for a field change */
@@ -515,6 +517,8 @@ export default removeUndefinedLocaleResources({
   'divergence.effect.changed': '已變更',
   /** Summary of the change that occurred */
   'divergence.effect.summary': '{{title}} 在 {{versionName}} 版本中{{effect}}',
+  /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
+  'divergence.pagination': '第 {{position}} 個，共 {{count}} 個',
   /** Label for divergences in multiple nodes */
   'divergence.unresolved-divergence_other': '{{versionName}} 版本中有 {{count}} 個未解決的變更',
 
@@ -534,6 +538,8 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.filter-string.label': '篩選 {{subject}}',
   /** The title of the document group inventory panel, in its header */
   'document-group-inventory.panel-title': '文件清單',
+  /** The document inventory title (singular) */
+  'document-group-inventory.title': '{{count}} 個{{subject}}',
   /** The document inventory title (plural) */
   'document-group-inventory.title_other': '{{count}} {{subject}}',
   /** The label text that indicates an item in the document group inventory is currently being viewed */
@@ -694,6 +700,8 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.avatars.one': '{{displayName}} 正在編輯',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
   'document-group.flyout.avatars.other_other': '{{displayName}} 和其他 {{count}} 人正在編輯',
+  /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
+  'document-group.flyout.footer.hidden-count': '+{{count}}',
   /** The accessible name of that count (plural) */
   'document-group.flyout.footer.hidden-count.aria-label_other': '還有 {{count}} 個',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
@@ -756,6 +764,8 @@ export default removeUndefinedLocaleResources({
    * @deprecated no longer in use
    */
   'document-group.select.blocked.scheduled-release-note': '已排程,因此無法變更',
+  /** The number of variants currently selected in the document group inventory */
+  'document-group.selected-count': '已選取 {{count}} 個',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
   'document-group.status.more_other': '以及另外 {{count}} 個版本',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
@@ -1696,6 +1706,8 @@ export default removeUndefinedLocaleResources({
   'presence.tooltip.one': '{{displayName}} 目前正在「{{releaseTitle}}」release 中編輯此文件',
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release': '{{displayName}} 目前正在編輯此文件',
+  /** Tooltip text for document previews when multiple users are editing the document */
+  'presence.tooltip.other': '目前有 {{count}} 人正在編輯此文件',
   /** Release title used in the document preview presence tooltip when the release has no title */
   'presence.tooltip.untitled-release': '無標題',
 
@@ -1708,6 +1720,16 @@ export default removeUndefinedLocaleResources({
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
   'relative-time.compact.days-ago_other': '{{count}} 天前',
+  /** Compact relative time in the past, in hours, eg "3 hr ago" */
+  'relative-time.compact.hours-ago': '{{count}} 小時前',
+  /** Compact relative time in the past, in minutes, eg "5 min ago" */
+  'relative-time.compact.minutes-ago': '{{count}} 分鐘前',
+  /** Compact relative time in the past, in months, eg "2 mo ago" */
+  'relative-time.compact.months-ago': '{{count}} 個月前',
+  /** Compact relative time in the past, in weeks, eg "2 wk ago" */
+  'relative-time.compact.weeks-ago': '{{count}} 週前',
+  /** Compact relative time in the past, in years, eg "1 yr ago" */
+  'relative-time.compact.years-ago': '{{count}} 年前',
   'relative-time.just-now': '剛剛',
 
   /** Action message to add document to new release */
@@ -1736,6 +1758,8 @@ export default removeUndefinedLocaleResources({
   'release.action.edit-schedule': '編輯排程',
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': '新發布',
+  /** Explanation provided when releases can't be created because the workspace release limit has been reached */
+  'release.action.new-release.limit-reached': '此工作區的 release 數量上限為 {{count}} 個',
   'release.action.new-release.limit-reached_other': '此工作區最多只能有 {{count}} 個發布',
   /** Action message for pausing a scheduled draft so it can be edited */
   'release.action.pause-to-edit': '暫停以進行編輯',
@@ -2017,6 +2041,12 @@ export default removeUndefinedLocaleResources({
    * searching, and can fit within the space assigned by the design.
    */
   'search.action.search-specific-types': '搜索 {{types, list}}',
+  /**
+   * Text displayed when we are able to determine one or more document types that will be used for
+   * searching, but cannot list them all within the space assigned by the design, so we need an
+   * additional "and X more" suffix. Allows using pluralization suffixes, eg `_one`, `_other` etc.
+   */
+  'search.action.search-specific-types-truncated': '搜尋 {{types, list}}，以及另外 {{count}} 個',
   /** Dialog title for action to select an asset of unknown type */
   'search.action.select-asset': '選擇資產',
   /** Dialog title for action to select a file asset */
@@ -2042,6 +2072,12 @@ export default removeUndefinedLocaleResources({
    * thus the default is "all types".
    */
   'search.document-type-list-all-types': '所有類型',
+  /**
+   * A list of provided types that has been truncated - more types are included but not displayed,
+   * thus we need to indicate that there are more. Allows using pluralization suffixes,
+   * eg `_one`, `_other` etc.
+   */
+  'search.document-type-list-truncated': '{{types, list}}，以及另外 {{count}} 個',
   /** Accessibility label for list displaying the available document types */
   'search.document-types-aria-label': '文件類型',
   /** Label for when no document types matching the filter are found */
@@ -2504,6 +2540,8 @@ export default removeUndefinedLocaleResources({
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
   'variants.definitions.search.placeholder': '搜尋變體定義…',
+  /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
+  'variants.definitions.section.of-document': '此文件的 variant（{{count}}）',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
   'variants.definitions.section.other': '其他變體',
 
