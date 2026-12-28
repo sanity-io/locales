@@ -45,6 +45,9 @@ export default removeUndefinedLocaleResources({
   /** The validation message that is shown when primitive types are incompatible */
   'copy-paste.on-paste.validation.primitive-type-incompatible.description':
     'Valoarea de tip "{{type}}" nu este permisă în acest câmp',
+  /** The validation message for skipped read-only fields when truncated */
+  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
+    'Câmpuri doar pentru citire omise: {{fieldNames}} și încă {{count}}',
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     'Câmpuri doar pentru citire omise: {{fieldNames}}',
