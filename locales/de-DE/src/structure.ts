@@ -655,6 +655,9 @@ export default removeUndefinedLocaleResources({
    * @deprecated no longer in use
    */
   'document-panel-navigation.releases.section.other': 'Andere Releases',
+  /** Section header listing the releases the document has a version in, with how many */
+  'document-panel-navigation.releases.section.with-document':
+    'Releases mit diesem Dokument ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'Geplante Entwürfe',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
@@ -681,6 +684,9 @@ export default removeUndefinedLocaleResources({
    */
   'document-panel-navigation.variants.section.no-variants-tooltip':
     'Dieses Dokument hat noch keine Varianten. Wähle unten eine aus, um eine Variante zu erstellen.',
+  /** Section header listing the variants the document has versions in, with how many */
+  'document-panel-navigation.variants.section.of-document':
+    'Varianten dieses Dokuments ({{count}})',
   /** Section header listing the variants the document has no version in */
   'document-panel-navigation.variants.section.other': 'Andere Varianten',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
@@ -832,6 +838,9 @@ export default removeUndefinedLocaleResources({
   'panes.document-header-title.new.text': 'Neu: {{schemaType}}',
   /** The text used in the document header title if no other title can be determined */
   'panes.document-header-title.untitled.text': 'Ohne Titel',
+  /** The help text saying that we have given up on automatic retry */
+  'panes.document-list-pane.error.max-retries-attempted':
+    'Nach {{count}} erfolglosen Versuchen wird nicht mehr automatisch wiederholt.',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': 'Erneuter Versuch…',
   /** The error text on the document list pane */
