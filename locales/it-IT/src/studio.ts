@@ -563,6 +563,8 @@ export default removeUndefinedLocaleResources({
   'divergence.effect.changed': 'modificato',
   /** Summary of the change that occurred */
   'divergence.effect.summary': '{{title}} {{effect}} nella versione {{versionName}}',
+  /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
+  'divergence.pagination': '{{position}} di {{count}}',
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one': 'Modifica non risolta nella versione {{versionName}}',
   /** Label for divergences in multiple nodes */
@@ -588,6 +590,8 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.filter-string.label': 'Filtra {{subject}}',
   /** The title of the document group inventory panel, in its header */
   'document-group-inventory.panel-title': 'Inventario dei documenti',
+  /** The document inventory title (singular) */
+  'document-group-inventory.title': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -780,6 +784,8 @@ export default removeUndefinedLocaleResources({
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
   'document-group.flyout.avatars.other_other':
     '{{displayName}} e altre {{count}} persone stanno modificando',
+  /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
+  'document-group.flyout.footer.hidden-count': '+{{count}}',
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': '{{count}} altro',
   /** The accessible name of that count (plural) */
@@ -854,6 +860,8 @@ export default removeUndefinedLocaleResources({
    */
   'document-group.select.blocked.scheduled-release-note':
     'Programmata, quindi non può essere modificata',
+  /** The number of variants currently selected in the document group inventory */
+  'document-group.selected-count': 'Selezionate: {{count}}',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'e ancora {{count}} versione',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
@@ -1862,6 +1870,8 @@ export default removeUndefinedLocaleResources({
     '{{displayName}} sta modificando questo documento nel rilascio "{{releaseTitle}}"',
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release': '{{displayName}} sta modificando questo documento',
+  /** Tooltip text for document previews when multiple users are editing the document */
+  'presence.tooltip.other': '{{count}} persone stanno modificando questo documento',
   /** Release title used in the document preview presence tooltip when the release has no title */
   'presence.tooltip.untitled-release': 'Senza titolo',
 
@@ -1876,6 +1886,16 @@ export default removeUndefinedLocaleResources({
   'relative-time.compact.days-ago_one': '{{count}} giorno fa',
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
   'relative-time.compact.days-ago_other': '{{count}} giorni fa',
+  /** Compact relative time in the past, in hours, eg "3 hr ago" */
+  'relative-time.compact.hours-ago': '{{count}} h fa',
+  /** Compact relative time in the past, in minutes, eg "5 min ago" */
+  'relative-time.compact.minutes-ago': '{{count}} min fa',
+  /** Compact relative time in the past, in months, eg "2 mo ago" */
+  'relative-time.compact.months-ago': '{{count}} mes. fa',
+  /** Compact relative time in the past, in weeks, eg "2 wk ago" */
+  'relative-time.compact.weeks-ago': '{{count}} sett. fa',
+  /** Compact relative time in the past, in years, eg "1 yr ago" */
+  'relative-time.compact.years-ago': '{{count}} ann. fa',
   'relative-time.just-now': 'proprio ora',
 
   /** Action message to add document to new release */
@@ -1904,6 +1924,9 @@ export default removeUndefinedLocaleResources({
   'release.action.edit-schedule': 'Modifica pianificazione',
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'Nuova release',
+  /** Explanation provided when releases can't be created because the workspace release limit has been reached */
+  'release.action.new-release.limit-reached':
+    'Questo spazio di lavoro è limitato a {{count}} release',
   'release.action.new-release.limit-reached_other':
     'Questo spazio di lavoro è limitato a {{count}} release',
   /** Action message for pausing a scheduled draft so it can be edited */
@@ -2758,6 +2781,8 @@ export default removeUndefinedLocaleResources({
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
   'variants.definitions.search.placeholder': 'Cerca definizioni di varianti…',
+  /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
+  'variants.definitions.section.of-document': 'Varianti di questo documento ({{count}})',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
   'variants.definitions.section.other': 'Altre varianti',
 
