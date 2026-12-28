@@ -81,7 +81,7 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'Noget gik galt under indlæsning af kommentarer',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text': 'Kommentarer er ikke tilgængelige lige nu. Prøv igen senere.',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': 'Gå til {{field}} felt',

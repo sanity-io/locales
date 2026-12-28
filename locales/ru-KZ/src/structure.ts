@@ -644,6 +644,9 @@ export default removeUndefinedLocaleResources({
    * @deprecated no longer in use
    */
   'document-panel-navigation.releases.section.other': 'Другие релизы',
+  /** Section header listing the releases the document has a version in, with how many */
+  'document-panel-navigation.releases.section.with-document':
+    'Релизы с этим документом ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'Запланированные черновики',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
@@ -666,6 +669,8 @@ export default removeUndefinedLocaleResources({
    */
   'document-panel-navigation.variants.section.no-variants-tooltip':
     'У этого документа пока нет вариантов. Выберите вариант ниже, чтобы создать его',
+  /** Section header listing the variants the document has versions in, with how many */
+  'document-panel-navigation.variants.section.of-document': 'Варианты этого документа ({{count}})',
   /** Section header listing the variants the document has no version in */
   'document-panel-navigation.variants.section.other': 'Другие варианты',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */

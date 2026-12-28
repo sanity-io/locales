@@ -773,6 +773,8 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.avatars.one': '{{displayName}} редактирует',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_one': '{{displayName}} и ещё {{count}} человек редактируют',
+  /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
+  'document-group.flyout.footer.hidden-count': '+{{count}}',
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': 'Ещё {{count}}',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
@@ -842,6 +844,8 @@ export default removeUndefinedLocaleResources({
    * @deprecated no longer in use
    */
   'document-group.select.blocked.scheduled-release-note': 'Запланировано, поэтому изменить нельзя',
+  /** The number of variants currently selected in the document group inventory */
+  'document-group.selected-count': 'Выбрано: {{count}}',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'и ещё {{count}} версия',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
@@ -1844,6 +1848,8 @@ export default removeUndefinedLocaleResources({
     '{{displayName}} сейчас редактирует этот документ в релизе «{{releaseTitle}}»',
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release': '{{displayName}} сейчас редактирует этот документ',
+  /** Tooltip text for document previews when multiple users are editing the document */
+  'presence.tooltip.other': 'Пользователей, редактирующих этот документ прямо сейчас: {{count}}',
   /** Release title used in the document preview presence tooltip when the release has no title */
   'presence.tooltip.untitled-release': 'Без названия',
 
@@ -1856,6 +1862,16 @@ export default removeUndefinedLocaleResources({
 
   /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_one': '{{count}} дн. назад',
+  /** Compact relative time in the past, in hours, eg "3 hr ago" */
+  'relative-time.compact.hours-ago': '{{count}} ч назад',
+  /** Compact relative time in the past, in minutes, eg "5 min ago" */
+  'relative-time.compact.minutes-ago': '{{count}} мин назад',
+  /** Compact relative time in the past, in months, eg "2 mo ago" */
+  'relative-time.compact.months-ago': '{{count}} мес. назад',
+  /** Compact relative time in the past, in weeks, eg "2 wk ago" */
+  'relative-time.compact.weeks-ago': '{{count}} нед. назад',
+  /** Compact relative time in the past, in years, eg "1 yr ago" */
+  'relative-time.compact.years-ago': '{{count}} г. назад',
   'relative-time.just-now': 'только что',
 
   /** Action message to add document to new release */
@@ -2742,6 +2758,8 @@ export default removeUndefinedLocaleResources({
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
   'variants.definitions.search.placeholder': 'Поиск определений вариантов…',
+  /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
+  'variants.definitions.section.of-document': 'Варианты этого документа ({{count}})',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
   'variants.definitions.section.other': 'Другие варианты',
 

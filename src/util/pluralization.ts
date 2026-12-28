@@ -34,6 +34,23 @@ export function getPluralSuffix(resource: BaseResource | Resource | string): str
 }
 
 /**
+ * Checks whether the resource key ends with a plural suffix that the locale does not use,
+ * eg `_one` for Japanese.
+ *
+ * Keys without a suffix are never unsupported, even when their value contains `{{count}}`:
+ * i18next falls back to them for any count, so every locale needs a translation.
+ *
+ * @param key - The resource key to check
+ * @param cardinalSuffixes - The plural suffixes the locale uses
+ * @returns `true` if the key has a suffix the locale does not use, `false` otherwise
+ * @internal
+ */
+export function hasUnsupportedPluralSuffix(key: string, cardinalSuffixes: string[]): boolean {
+  const suffix = getPluralSuffix(key)
+  return suffix !== '' && !cardinalSuffixes.includes(suffix)
+}
+
+/**
  * Gets a "canonical" resource key, which is the key without a plural suffix.
  *
  * This is useful for finding missing keys between languages, where one language
