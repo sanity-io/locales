@@ -45,6 +45,9 @@ export default removeUndefinedLocaleResources({
   /** The validation message that is shown when primitive types are incompatible */
   'copy-paste.on-paste.validation.primitive-type-incompatible.description':
     'El valor del tipus "{{type}}" no està permès en aquest camp',
+  /** The validation message for skipped read-only fields when truncated */
+  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
+    "S'han omès els camps només de lectura: {{fieldNames}} i {{count}} més",
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     "S'han omès els camps de només lectura: {{fieldNames}}",
