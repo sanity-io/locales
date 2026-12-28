@@ -720,6 +720,9 @@ export default removeUndefinedLocaleResources({
   'vision.mutate.add.patch': 'Bir dokümanı yamala',
   /** Adds a mutation patching the documents of the shown result */
   'vision.mutate.add.patch-result': 'Sonuçtaki dokümanları yamala',
+  /** Shown once the mutations were applied */
+  'vision.mutate.applied':
+    "{{transactionId}} işleminde {{dataset}} dataset'ine uygulandı. Değiştirilen belge sayısı: {{count}}.",
   /** Button applying the mutations a dry run showed */
   'vision.mutate.apply': '{{dataset}} üzerine uygula',
   /** Heading of the error shown when applying the mutations failed */
@@ -773,6 +776,8 @@ export default removeUndefinedLocaleResources({
   /** Shown when the JSON is not a list of mutations */
   'vision.mutate.not-a-list':
     'Bir mutasyon listesi, tek bir mutasyon veya mutasyon listesi içeren bir istek gövdesi yazın.',
+  /** Under the dry run when it touched more documents than it compares */
+  'vision.mutate.not-shown': 'Etkilenen ancak burada karşılaştırılmayan diğer belgeler: {{count}}',
   /** A document the mutations create */
   'vision.mutate.operation.create': 'Oluştur',
   /** A document the mutations delete */
@@ -971,6 +976,8 @@ export default removeUndefinedLocaleResources({
   'vision.panel.history': 'Geçmiş',
   /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
   'vision.panel.lint': 'Lint',
+  /** Label of the Lint tab when the query has findings. `count` is how many */
+  'vision.panel.lint-count': 'Lint ({{count}})',
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
   'vision.panel.mutate': 'Mutate',
   /** Label of the "Options" panel in the request column */
@@ -1017,6 +1024,12 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.item-label': '${{name}}, öğe {{index}}',
   /** Placeholder of an item input of a list param in the params form */
   'vision.params-form.item-placeholder': 'Öğe',
+  /**
+   * Shown under a list param in the Form view when it has more items than the form renders.
+   * Switch to the JSON view to edit the rest.
+   */
+  'vision.params-form.list-truncated':
+    '{{count}} öğeden ilk {{shown}} tanesi gösteriliyor. Kalanını düzenlemek için JSON görünümüne geçin.',
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema': 'Türler yalnızca sorgudan gelir: çalışma alanı şeması okunamadı.',
   /** Shown in the params form while the params JSON is valid but not an object, such as a list; fields would replace it */
@@ -1066,6 +1079,8 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.type.number': 'sayı',
   /** Type hint of a params form field: an object whose keys the query reads */
   'vision.params-form.type.object': 'nesne',
+  /** Type hint of a params form field: one of the values the schema allows */
+  'vision.params-form.type.options': '{{type}}, {{count}} değerden biri',
   /** Type hint of a params form field: a number between a smallest and a largest value */
   'vision.params-form.type.range': '{{type}}, {{min}} ile {{max}} arasında',
   /** Type hint of a params form field: text */
@@ -1169,6 +1184,9 @@ export default removeUndefinedLocaleResources({
   /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
   'vision.response.sync-tags.other-dataset':
     "Bu etiket, “{{dataset}}” dataset'inin tamamını kapsar ve dataset'ler arası bir referans üzerinden okunur. Sanity Live veya canlı getirme ile bu dataset'teki herhangi bir değişiklik yeniden getirmeyi tetikler.",
+  /** Under the sync tags when some of them stand for nothing the lookup could find */
+  'vision.response.sync-tags.partly-resolved':
+    '{{total}} eşitleme etiketinden {{count}} tanesi çözümlenemedi ve geldiği gibi gösteriliyor.',
   /** Under the sync tags when looking up what they stand for failed */
   'vision.response.sync-tags.resolve-failed': "Sync tag'ler çözümlenemedi: {{message}}",
   /** Under the sync tags while the lookup of what they stand for is running */
@@ -1215,6 +1233,9 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.fit.failed': 'Sorgu güncellenemedi',
   /** Shown while the first attempt at the query for the document list is written */
   'vision.result.documents.fit.progress': 'Liste için sorgu güncelleniyor…',
+  /** Shown when some items of the result have no _id, with how many and how many items there are */
+  'vision.result.documents.invalid.missing-id':
+    '{{total}} öğeden {{count}} tanesinde _id yok, bu nedenle Belgeler bunları listeleyemiyor. _id zorunludur. _type, title, subtitle ve media isteğe bağlıdır. Beklenen yapı:',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
     'Bu sonuç bir dizi olmadığı için Belgeler onu listeleyemez. _id zorunludur. _type, title, subtitle ve media isteğe bağlıdır. Beklenen yapı:',
@@ -1236,6 +1257,8 @@ export default removeUndefinedLocaleResources({
   'vision.result.export-zod': "Zod'u dışa aktar…",
   /** Button on a graph node hiding the objects and arrays it holds */
   'vision.result.graph.collapse': 'İçerdiklerini gizle',
+  /** Button on a collapsed graph node showing the objects and arrays it holds again */
+  'vision.result.graph.expand': 'İçerdiği {{count}} nesne ve diziyi göster',
   /** Button fitting the whole graph in view */
   'vision.result.graph.fit': 'Görünüme sığdır',
   /** Accessible label of the graph, saying how to move around in it */
@@ -1243,6 +1266,8 @@ export default removeUndefinedLocaleResources({
     'Sonuç grafiği: taşımak için sürükleyin, yakınlaştırmak için kaydırın; odaktayken ok tuşları hareket ettirir, + ve - yakınlaştırır, 0 sığdırır',
   /** Ends the note on a graph that leaves part of this result out */
   'vision.result.graph.left-out-hint': 'Ağaç ve JSON görünümleri hepsini gösterir.',
+  /** The last row of a graph node with more entries than it lists */
+  'vision.result.graph.more': '… {{count}} tane daha',
   /** Note on a graph of a result with more objects and arrays than it draws */
   'vision.result.graph.node-limit': 'Yalnızca ilk {{nodes}} nesne ve dizi çizilir.',
   /**
@@ -1250,6 +1275,8 @@ export default removeUndefinedLocaleResources({
    * ones in this result, each with its number of entries
    */
   'vision.result.graph.partial': '{{nodes}} için yalnızca ilk {{rows}} girdi listelenir.',
+  /** After the objects and arrays the note names, how many more list only their first entries */
+  'vision.result.graph.partial.more': 've {{count}} tane daha',
   /** An object or array in the note, with how many entries it has (always more than listed) */
   'vision.result.graph.partial.node': '{{name}} ({{entries}} girdi)',
   /** Title of the graph node of the result itself */
@@ -1289,6 +1316,8 @@ export default removeUndefinedLocaleResources({
   'vision.saved.load-in-current-tab': 'Geçerli sekmeye yükle',
   /** Menu item opening a shared tab in a new tab */
   'vision.saved.open-in-new-tab': 'Yeni sekmede aç',
+  /** Toast shown when saved queries were opened as tabs, which happens once in each browser */
+  'vision.saved.opened-as-tabs': 'Sekme olarak açılan kayıtlı sorgular: {{count}}',
   /** Menu item renaming a shared tab */
   'vision.saved.rename': 'Yeniden adlandır',
   /** Toast shown when an opened shared tab used a content variant the tab does not send */

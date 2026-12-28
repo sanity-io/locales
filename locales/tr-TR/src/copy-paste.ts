@@ -45,6 +45,9 @@ export default removeUndefinedLocaleResources({
   /** The validation message that is shown when primitive types are incompatible */
   'copy-paste.on-paste.validation.primitive-type-incompatible.description':
     '"{{type}}" tipindeki değer bu alanda kabul edilmiyor',
+  /** The validation message for skipped read-only fields when truncated */
+  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
+    'Salt okunur alanlar atlandı: {{fieldNames}} ve {{count}} alan daha',
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     'Atlandı salt okunur alanlar: {{fieldNames}}',

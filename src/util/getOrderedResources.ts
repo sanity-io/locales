@@ -16,7 +16,7 @@ import {getBaseBundles} from './getBaseBundles'
 import {getNamespacePath} from './getLocalesPath'
 import {
   getCanonicalResourceKey,
-  getPluralSuffix,
+  hasUnsupportedPluralSuffix,
   isPluralizableEnglishResource,
 } from './pluralization'
 
@@ -82,8 +82,7 @@ export async function getOrderedResources(): Promise<OrderedResources> {
         // supported by the locale, do not count it as missing, and skip including it in the output
         if (
           resource.value === null &&
-          resource.isPluralizable &&
-          !locale.cardinalSuffixes.includes(getPluralSuffix(resource))
+          hasUnsupportedPluralSuffix(resource.key, locale.cardinalSuffixes)
         ) {
           continue
         }

@@ -7,7 +7,8 @@ import type {GitHubPRList, Locale} from '../types'
 import {getPendingAutoTranslatedPRs} from '../util/getPendingAutoTranslatedPRs'
 import {getRootPath} from '../util/getRootPath'
 import {AUTO_TRANSLATE_BRANCH_PREFIX} from './autoTranslate'
-import {PR_LABEL_AWAITING_REVIEW} from './ghLabels'
+import {PR_LABEL_AWAITING_REVIEW, PR_LABEL_NUDGED} from './ghLabels'
+import {approveStalePullRequest} from './maintainerApproval'
 import {getLocaleRegistry} from './registry'
 
 const execFile = promisify(execFileCb)
@@ -27,6 +28,15 @@ const ONE_DAY_MS = 864e5
  * @internal
  */
 export interface AutoMergeStaleOptions {
+  repository: string
+  defaultBranch: string
+
+  /** Acts as github-actions[bot]: submits the approving review */
+  approvalToken: string
+
+  /** Acts as squiggler-app: asks Claude Approvals to rerun */
+  appToken: string
+
   /**
    * If true, the operation will not actually merge/comment on any PRs, but will instead log what
    * it would have done. Useful for testing.
@@ -43,7 +53,8 @@ export interface AutoMergeStaleOptions {
 
 /**
  * Finds auto-translation PRs that are stale, eg the maintainers of the locales have
- * not responded to pull request review requests for X days, and merges them with a
+ * not responded to pull request review requests for X days, approves them as
+ * github-actions[bot] in the maintainers' place, and merges them with a
  * comment for the maintainers indicating why it was done and how they can address
  * any issues with the automatic translations.
  *
@@ -76,13 +87,28 @@ export async function autoMergeStale(options: AutoMergeStaleOptions): Promise<vo
     return
   }
 
-  // For each PR, comment on it and then merge it
+  // For each PR, approve it, comment on it and then merge it
   for (const pr of stale) {
     logger(`Processing PR #${pr.number}`)
     const localeId = pr.headRefName.slice(AUTO_TRANSLATE_BRANCH_PREFIX.length + 1)
     const locale = locales.find((candidate) => candidate.id === localeId)
     if (!locale) {
       logger(`No locale found for ${localeId}, skipping`)
+      continue
+    }
+
+    const approved = await approveStalePullRequest({
+      repository: options.repository,
+      defaultBranch: options.defaultBranch,
+      prNumber: pr.number,
+      githubToken: options.approvalToken,
+      appToken: options.appToken,
+      localeId,
+      staleDays: STALE_MERGE_THRESHOLD_DAYS,
+      dryRun,
+      logger,
+    })
+    if (!approved) {
       continue
     }
 
@@ -100,15 +126,26 @@ async function commentAndMergeStalePR(
   const execOptions = {cwd: rootPath, env: {...process.env, CLICOLOR: '0'}}
   const comment = getCommentBody(locale)
   const removeLabel = PR_LABEL_AWAITING_REVIEW
+  // The label is removed right after commenting, so without it an earlier run already commented
+  const shouldComment = pr.labels.some((label) => label.name === removeLabel)
 
   if (dryRun) {
-    logger(`Would have commented on PR #${pr.number} with:\n\`\`\`\n${comment}\n\`\`\``)
+    if (shouldComment) {
+      logger(`Would have commented on PR #${pr.number} with:\n\`\`\`\n${comment}\n\`\`\``)
+    }
     logger(`Would have merged PR #${pr.number}`)
     return
   }
 
-  await execFile('gh', ['pr', 'comment', `${pr.number}`, '--body', comment], execOptions)
-  await execFile('gh', ['pr', 'edit', `${pr.number}`, '--remove-label', removeLabel], execOptions)
+  if (shouldComment) {
+    await execFile('gh', ['pr', 'comment', `${pr.number}`, '--body', comment], execOptions)
+    // Later runs find the pull request by `nudged` if this one doesn't end in a merge
+    await execFile(
+      'gh',
+      ['pr', 'edit', `${pr.number}`, '--remove-label', removeLabel, '--add-label', PR_LABEL_NUDGED],
+      execOptions,
+    )
+  }
   if (!pr.autoMergeRequest) {
     await execFile(
       'gh',
