@@ -45,6 +45,9 @@ export default removeUndefinedLocaleResources({
   /** The validation message that is shown when primitive types are incompatible */
   'copy-paste.on-paste.validation.primitive-type-incompatible.description':
     'Vrijednost tipa "{{type}}" nije dopuštena u ovom polju',
+  /** The validation message for skipped read-only fields when truncated */
+  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
+    'Preskočena polja samo za čitanje: {{fieldNames}} i još {{count}}',
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     'Preskočena polja samo za čitanje: {{fieldNames}}',
