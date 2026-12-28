@@ -649,6 +649,9 @@ export default removeUndefinedLocaleResources({
    * @deprecated no longer in use
    */
   'document-panel-navigation.releases.section.other': 'Otros releases',
+  /** Section header listing the releases the document has a version in, with how many */
+  'document-panel-navigation.releases.section.with-document':
+    'Lanzamientos con este documento ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'Borradores programados',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
@@ -675,6 +678,9 @@ export default removeUndefinedLocaleResources({
    */
   'document-panel-navigation.variants.section.no-variants-tooltip':
     'Este documento aún no tiene variantes. Elige una a continuación para crear una variante',
+  /** Section header listing the variants the document has versions in, with how many */
+  'document-panel-navigation.variants.section.of-document':
+    'Variantes de este documento ({{count}})',
   /** Section header listing the variants the document has no version in */
   'document-panel-navigation.variants.section.other': 'Otras variantes',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
@@ -825,6 +831,9 @@ export default removeUndefinedLocaleResources({
   'panes.document-header-title.new.text': 'Nuevo {{schemaType}}',
   /** The text used in the document header title if no other title can be determined */
   'panes.document-header-title.untitled.text': 'Sin título',
+  /** The help text saying that we have given up on automatic retry */
+  'panes.document-list-pane.error.max-retries-attempted':
+    'No se reintentará automáticamente después de {{count}} intentos fallidos.',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': 'Reintentando…',
   /** The error text on the document list pane */
