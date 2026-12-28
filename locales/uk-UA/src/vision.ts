@@ -718,6 +718,9 @@ export default removeUndefinedLocaleResources({
   'vision.mutate.add.patch': 'Внести зміни в документ (patch)',
   /** Adds a mutation patching the documents of the shown result */
   'vision.mutate.add.patch-result': 'Внести зміни в документи з результату (patch)',
+  /** Shown once the mutations were applied */
+  'vision.mutate.applied':
+    'Застосовано до {{dataset}} у транзакції {{transactionId}}. Змінено документів: {{count}}.',
   /** Button applying the mutations a dry run showed */
   'vision.mutate.apply': 'Застосувати до {{dataset}}',
   /** Heading of the error shown when applying the mutations failed */
@@ -770,6 +773,8 @@ export default removeUndefinedLocaleResources({
   /** Shown when the JSON is not a list of mutations */
   'vision.mutate.not-a-list':
     'Напишіть список мутацій, одну мутацію або тіло запиту зі списком мутацій.',
+  /** Under the dry run when it touched more documents than it compares */
+  'vision.mutate.not-shown': 'Також зачеплено документів, які тут не порівнюються: {{count}}',
   /** A document the mutations create */
   'vision.mutate.operation.create': 'Створити',
   /** A document the mutations delete */
@@ -969,6 +974,8 @@ export default removeUndefinedLocaleResources({
   'vision.panel.history': 'Історія',
   /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
   'vision.panel.lint': 'Lint',
+  /** Label of the Lint tab when the query has findings. `count` is how many */
+  'vision.panel.lint-count': 'Lint ({{count}})',
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
   'vision.panel.mutate': 'Мутація',
   /** Label of the "Options" panel in the request column */
@@ -1014,6 +1021,12 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.item-label': '${{name}}, елемент {{index}}',
   /** Placeholder of an item input of a list param in the params form */
   'vision.params-form.item-placeholder': 'Елемент',
+  /**
+   * Shown under a list param in the Form view when it has more items than the form renders.
+   * Switch to the JSON view to edit the rest.
+   */
+  'vision.params-form.list-truncated':
+    'Показано перші елементи: {{shown}} з {{count}}. Перейдіть до JSON, щоб редагувати решту.',
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema':
     'Типи визначаються лише за запитом: не вдалося прочитати схему workspace.',
@@ -1065,6 +1078,8 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.type.number': 'число',
   /** Type hint of a params form field: an object whose keys the query reads */
   'vision.params-form.type.object': 'об’єкт',
+  /** Type hint of a params form field: one of the values the schema allows */
+  'vision.params-form.type.options': '{{type}}, одне з доступних значень (усього: {{count}})',
   /** Type hint of a params form field: a number between a smallest and a largest value */
   'vision.params-form.type.range': '{{type}}, від {{min}} до {{max}}',
   /** Type hint of a params form field: text */
@@ -1168,6 +1183,9 @@ export default removeUndefinedLocaleResources({
   /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
   'vision.response.sync-tags.other-dataset':
     'Цей тег охоплює весь dataset «{{dataset}}», прочитаний через перехресне посилання між dataset. З Sanity Live або live fetch будь-яка зміна в цьому dataset спричиняє повторне отримання.',
+  /** Under the sync tags when some of them stand for nothing the lookup could find */
+  'vision.response.sync-tags.partly-resolved':
+    'Не вдалося розпізнати sync tags: {{count}} з {{total}}. Їх показано в отриманому вигляді.',
   /** Under the sync tags when looking up what they stand for failed */
   'vision.response.sync-tags.resolve-failed':
     'Не вдалося розпізнати теги синхронізації: {{message}}',
@@ -1215,6 +1233,9 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.fit.failed': 'Не вдалося оновити запит',
   /** Shown while the first attempt at the query for the document list is written */
   'vision.result.documents.fit.progress': 'Оновлення запиту для списку…',
+  /** Shown when some items of the result have no _id, with how many and how many items there are */
+  'vision.result.documents.invalid.missing-id':
+    'Елементів без _id: {{count}} з {{total}}, тому Documents не може показати їх у списку. _id є обов’язковим. _type, title, subtitle і media необов’язкові. Очікувана структура:',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
     'Цей результат не є масивом, тому Documents не може його показати. Поле _id обов’язкове. _type, title, subtitle і media необов’язкові. Очікувана структура:',
@@ -1236,6 +1257,8 @@ export default removeUndefinedLocaleResources({
   'vision.result.export-zod': 'Експортувати Zod…',
   /** Button on a graph node hiding the objects and arrays it holds */
   'vision.result.graph.collapse': 'Приховати вміст',
+  /** Button on a collapsed graph node showing the objects and arrays it holds again */
+  'vision.result.graph.expand': 'Показати вкладені об’єкти й масиви ({{count}})',
   /** Button fitting the whole graph in view */
   'vision.result.graph.fit': 'Вмістити у вікно',
   /** Accessible label of the graph, saying how to move around in it */
@@ -1243,6 +1266,8 @@ export default removeUndefinedLocaleResources({
     'Граф результату: перетягуйте для переміщення, прокручуйте для масштабування; у фокусі стрілки переміщують, + і - масштабують, 0 вміщує у вікно',
   /** Ends the note on a graph that leaves part of this result out */
   'vision.result.graph.left-out-hint': 'Подання дерева та JSON показують усе.',
+  /** The last row of a graph node with more entries than it lists */
+  'vision.result.graph.more': '… ще {{count}}',
   /** Note on a graph of a result with more objects and arrays than it draws */
   'vision.result.graph.node-limit': 'Відображено лише перші {{nodes}} об’єктів і масивів.',
   /**
@@ -1250,6 +1275,8 @@ export default removeUndefinedLocaleResources({
    * ones in this result, each with its number of entries
    */
   'vision.result.graph.partial': 'Перелічено лише перші {{rows}} записів для {{nodes}}.',
+  /** After the objects and arrays the note names, how many more list only their first entries */
+  'vision.result.graph.partial.more': 'і ще {{count}}',
   /** An object or array in the note, with how many entries it has (always more than listed) */
   'vision.result.graph.partial.node': '{{name}} (записів: {{entries}})',
   /** Title of the graph node of the result itself */
@@ -1290,6 +1317,8 @@ export default removeUndefinedLocaleResources({
   'vision.saved.load-in-current-tab': 'Завантажити в поточну вкладку',
   /** Menu item opening a shared tab in a new tab */
   'vision.saved.open-in-new-tab': 'Відкрити в новій вкладці',
+  /** Toast shown when saved queries were opened as tabs, which happens once in each browser */
+  'vision.saved.opened-as-tabs': 'Збережені запити відкрито у вкладках: {{count}}',
   /** Menu item renaming a shared tab */
   'vision.saved.rename': 'Перейменувати',
   /** Toast shown when an opened shared tab used a content variant the tab does not send */
