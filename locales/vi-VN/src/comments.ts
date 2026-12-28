@@ -79,7 +79,7 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'Đã xảy ra lỗi trong quá trình tải bình luận',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text': 'Hiện không thể sử dụng bình luận. Vui lòng thử lại sau.',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': 'Đi đến trường {{field}}',

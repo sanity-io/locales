@@ -570,6 +570,8 @@ export default removeUndefinedLocaleResources({
    * @deprecated no longer in use
    */
   'document-panel-navigation.releases.section.other': '其他发行版',
+  /** Section header listing the releases the document has a version in, with how many */
+  'document-panel-navigation.releases.section.with-document': '包含此文档的 Release（{{count}}）',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': '计划草稿',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
@@ -591,6 +593,8 @@ export default removeUndefinedLocaleResources({
    */
   'document-panel-navigation.variants.section.no-variants-tooltip':
     '此文档尚未加入任何变体。请在下方选择一个变体以创建。',
+  /** Section header listing the variants the document has versions in, with how many */
+  'document-panel-navigation.variants.section.of-document': '此文档的变体（{{count}}）',
   /** Section header listing the variants the document has no version in */
   'document-panel-navigation.variants.section.other': '其他变体',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
@@ -734,6 +738,9 @@ export default removeUndefinedLocaleResources({
   'panes.document-header-title.new.text': '新建 {{schemaType}}',
   /** The text used in the document header title if no other title can be determined */
   'panes.document-header-title.untitled.text': '无标题',
+  /** The help text saying that we have given up on automatic retry */
+  'panes.document-list-pane.error.max-retries-attempted':
+    '已尝试 {{count}} 次均未成功，不再自动重试。',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': '正在重试…',
   /** The error text on the document list pane */
