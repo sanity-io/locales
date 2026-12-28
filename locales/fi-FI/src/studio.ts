@@ -505,11 +505,12 @@ export default removeUndefinedLocaleResources({
 
   /** --- Content Variants open beta feedback --- */
   /** The label and tooltip for the icons that open the Content Variants feedback dialog */
-  'content-variants.feedback.action': undefined, // 'Send feedback to Sanity'
+  'content-variants.feedback.action': 'Lähetä palautetta Sanitylle',
   /** The question in the Content Variants feedback dialog that asks how easy the feature is to use */
-  'content-variants.feedback.sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions and variants?'
+  'content-variants.feedback.sentiment-label':
+    'Kuinka helppoa tai vaikeaa dokumenttiversioiden ja -varianttien luominen ja hallinta on?',
   /** The title of the Content Variants feedback dialog */
-  'content-variants.feedback.title': undefined, // 'Share feedback with Sanity on versions and variants'
+  'content-variants.feedback.title': 'Jaa palautetta Sanitylle versioista ja varianteista',
 
   /** The fallback title for an ordering menu item if no localized titles are provided. */
   'default-menu-item.fallback-title': 'Lajittele {{title}} mukaan',
@@ -530,13 +531,13 @@ export default removeUndefinedLocaleResources({
   'default-orderings.title': 'Lajittele otsikon mukaan',
 
   /** Toast shown when the command that registers a self-hosted studio is copied */
-  'deploy-studio-command.copied': undefined, // 'Command copied'
+  'deploy-studio-command.copied': 'Komento kopioitu',
   /** Button that copies the command that registers a self-hosted studio */
-  'deploy-studio-command.copy': undefined, // 'Copy command'
+  'deploy-studio-command.copy': 'Kopioi komento',
   /** Toast shown when the command that registers a self-hosted studio fails to copy */
-  'deploy-studio-command.copy-failed': undefined, // 'Couldn\'t copy the command'
+  'deploy-studio-command.copy-failed': 'Komentoa ei voitu kopioida',
   /** Description of the toast shown when the command that registers a self-hosted studio fails to copy */
-  'deploy-studio-command.copy-failed.description': undefined, // 'Select the command and copy it yourself.'
+  'deploy-studio-command.copy-failed.description': 'Valitse komento ja kopioi se itse.',
 
   /** Menu item that opens Studio diagnostics */
   'diagnostics.menu-item': 'Diagnostiikka',
@@ -571,13 +572,14 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.feedback.sentiment-label':
     'Kuinka helppoa tai vaikeaa uuden versioluettelon käyttäminen on?',
   /** The question in the version inventory's feedback dialog in a studio without Content Variants */
-  'document-group-inventory.feedback.versions-sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions?'
+  'document-group-inventory.feedback.versions-sentiment-label':
+    'Kuinka helppoa tai vaikeaa dokumenttiversioiden luominen ja hallinta on?',
   /** The title of the version inventory's feedback dialog in a studio without Content Variants */
-  'document-group-inventory.feedback.versions-title': undefined, // 'Share feedback with Sanity on versions'
+  'document-group-inventory.feedback.versions-title': 'Jaa palautetta Sanitylle versioista',
   /** The label for the input that filters the variants in the document group inventory */
   'document-group-inventory.filter-string.label': 'Suodata {{subject}}',
   /** The title of the document group inventory panel, in its header */
-  'document-group-inventory.panel-title': undefined, // 'Document inventory'
+  'document-group-inventory.panel-title': 'Dokumenttien luettelo',
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -589,7 +591,7 @@ export default removeUndefinedLocaleResources({
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Oletus',
   /** The button in the inventory's action bar that clears the selection */
-  'document-group.clear-selection': undefined, // 'Clear'
+  'document-group.clear-selection': 'Tyhjennä',
   /** The text of the actions that open the variant creation form and confirm the creation */
   'document-group.create-variant': 'Luo versio',
   /**
@@ -621,35 +623,40 @@ export default removeUndefinedLocaleResources({
   /** Placeholder of the filter input in the variant creation form's pickers */
   'document-group.create-variant.filter-placeholder': 'Etsi',
   /** The tooltip of the info button after the "Start from" title in the variant creation form: what the new version copies */
-  'document-group.create-variant.form.base-info': undefined, // 'Pick a version to copy, then change only what should differ'
+  'document-group.create-variant.form.base-info':
+    'Valitse kopioitava versio ja muuta vain se, minkä kuuluu poiketa',
   /** The accessible name of the info button after the "Start from" title in the variant creation form */
-  'document-group.create-variant.form.base-info-label': undefined, // 'About Start from'
+  'document-group.create-variant.form.base-info-label': 'Tietoja kohdasta Lähtökohta',
   /** The title of the variant creation form's picker for the version the new variant starts from */
-  'document-group.create-variant.form.base-label': undefined, // 'Start from'
+  'document-group.create-variant.form.base-label': 'Lähtökohta',
   /** The second line of the Drafts row in the variant creation form's "Add to" picker when the picked variant already has a draft, so Drafts cannot be picked */
-  'document-group.create-variant.form.drafts-taken': undefined, // 'Already has a draft'
+  'document-group.create-variant.form.drafts-taken': 'Luonnos on jo olemassa',
   /** The second line of the Published row in the variant creation form's "Add to" picker (a workspace with drafts off) when the picked variant is already published, so Published cannot be picked */
-  'document-group.create-variant.form.published-taken': undefined, // 'Already published'
+  'document-group.create-variant.form.published-taken': 'Jo julkaistu',
   /** The hint of the variant creation form's picker for the draft or release, shown while nothing is picked */
-  'document-group.create-variant.form.target-hint': undefined, // 'Choose where it goes'
+  'document-group.create-variant.form.target-hint': 'Valitse, minne se menee',
   /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */
-  'document-group.create-variant.form.target-info': undefined, // 'The draft or release this version joins'
+  'document-group.create-variant.form.target-info':
+    'Luonnos tai julkaisu, johon tämä versio liitetään',
   /** The accessible name of the info button after the "Add to" title in the variant creation form */
-  'document-group.create-variant.form.target-info-label': undefined, // 'About Add to'
+  'document-group.create-variant.form.target-info-label': 'Tietoja kohdasta Lisää kohteeseen',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
-  'document-group.create-variant.form.target-info-no-releases': undefined, // 'The draft this version joins'
+  'document-group.create-variant.form.target-info-no-releases':
+    'Luonnos, johon tämä versio liitetään',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
-  'document-group.create-variant.form.target-info-published': undefined, // 'Published, or the release this version joins'
+  'document-group.create-variant.form.target-info-published':
+    'Julkaistu tai julkaisu, johon tämä versio liitetään',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
-  'document-group.create-variant.form.target-info-published-no-releases': undefined, // 'This version is published'
+  'document-group.create-variant.form.target-info-published-no-releases':
+    'Tämä versio on julkaistu',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
-  'document-group.create-variant.form.target-label': undefined, // 'Add to'
+  'document-group.create-variant.form.target-label': 'Lisää kohteeseen',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
-  'document-group.create-variant.form.variant-hint': undefined, // 'Choose who sees it'
+  'document-group.create-variant.form.variant-hint': 'Valitse, kuka sen näkee',
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
-  'document-group.create-variant.form.variant-info': undefined, // 'The audience this version is for'
+  'document-group.create-variant.form.variant-info': 'Yleisö, jolle tämä versio on tarkoitettu',
   /** The accessible name of the info button after the "Variant" title in the variant creation form */
-  'document-group.create-variant.form.variant-info-label': undefined, // 'About Variant'
+  'document-group.create-variant.form.variant-info-label': 'Tietoa Variantista',
   /**
    * Describes the variant creation form's picker for the draft or release to create the variant in
    * @deprecated no longer in use
@@ -776,55 +783,66 @@ export default removeUndefinedLocaleResources({
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
   'document-group.marks.label_other': '{{count}} versiota',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
-  'document-group.release.unschedule.action': undefined, // 'Unschedule'
+  'document-group.release.unschedule.action': 'Peruuta ajastus',
   /** The confirm button of that dialog */
-  'document-group.release.unschedule.confirm': undefined, // 'Unschedule release'
+  'document-group.release.unschedule.confirm': 'Peruuta julkaisun ajastus',
   /** The text of that dialog: unscheduling acts on every document in the release */
-  'document-group.release.unschedule.description': undefined, // 'Every document in this release stops being scheduled, not only this one. You can schedule the release again from Releases.'
+  'document-group.release.unschedule.description':
+    'Kaikkien tämän julkaisun dokumenttien ajastus peruutetaan, ei vain tämän yhden. Voit ajastaa julkaisun uudelleen Releases-näkymässä.',
   /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
-  'document-group.release.unschedule.error': undefined, // 'Could not unschedule {{title}}'
+  'document-group.release.unschedule.error':
+    'Julkaisun {{title}} ajastuksen peruuttaminen epäonnistui',
   /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
-  'document-group.release.unschedule.title': undefined, // 'Unschedule {{title}}?'
+  'document-group.release.unschedule.title': 'Peruutetaanko julkaisun {{title}} ajastus?',
   /** The tooltip of that action */
-  'document-group.release.unschedule.tooltip': undefined, // 'Unschedule the release so its versions can be changed'
+  'document-group.release.unschedule.tooltip':
+    'Peruuta julkaisun ajastus, jotta sen versioita voi muokata',
   /** The action in the header of a scheduled draft's set in the inventory: opens a dialog that pauses its schedule, as Studio calls unscheduling a scheduled draft */
-  'document-group.scheduled-draft.pause.action': undefined, // 'Pause'
+  'document-group.scheduled-draft.pause.action': 'Keskeytä',
   /** The confirm button of that dialog */
-  'document-group.scheduled-draft.pause.confirm': undefined, // 'Pause schedule'
+  'document-group.scheduled-draft.pause.confirm': 'Keskeytä ajastus',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
-  'document-group.scheduled-draft.pause.description': undefined, // 'This document stops being scheduled. Its publish date is kept, so you can schedule it again from Scheduled drafts.'
+  'document-group.scheduled-draft.pause.description':
+    'Tämän dokumentin ajastus peruutetaan. Sen julkaisupäivä säilyy, joten voit ajastaa sen uudelleen Scheduled drafts -näkymässä.',
   /** The toast when pausing a scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.pause.error': undefined, // 'Could not pause the scheduled publish'
+  'document-group.scheduled-draft.pause.error': 'Ajastetun julkaisun keskeyttäminen epäonnistui',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
-  'document-group.scheduled-draft.pause.title': undefined, // 'Pause the scheduled publish?'
+  'document-group.scheduled-draft.pause.title': 'Keskeytetäänkö ajastettu julkaisu?',
   /** The tooltip of that action */
-  'document-group.scheduled-draft.pause.tooltip': undefined, // 'Pause the schedule so this document can be changed'
+  'document-group.scheduled-draft.pause.tooltip':
+    'Keskeytä ajastus, jotta tätä dokumenttia voi muokata',
   /** The action in the header of a paused scheduled draft's set in the inventory: opens the schedule dialog to schedule it again */
-  'document-group.scheduled-draft.schedule.action': undefined, // 'Schedule'
+  'document-group.scheduled-draft.schedule.action': 'Ajasta',
   /** The toast when scheduling a paused scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.schedule.error': undefined, // 'Could not schedule the publish'
+  'document-group.scheduled-draft.schedule.error': 'Julkaisun ajastaminen epäonnistui',
   /** The tooltip of that action */
-  'document-group.scheduled-draft.schedule.tooltip': undefined, // 'Schedule this document to publish again'
+  'document-group.scheduled-draft.schedule.tooltip':
+    'Ajasta tämä dokumentti julkaistavaksi uudelleen',
   /** The tooltip of that action while the version has validation errors, which keep it from being scheduled */
-  'document-group.scheduled-draft.schedule.validation-errors': undefined, // 'Fix the validation errors in this version before you schedule it'
+  'document-group.scheduled-draft.schedule.validation-errors':
+    'Korjaa tämän version validointivirheet ennen ajastamista',
   /** The number of variants currently selected in the document group inventory */
   /** Accessible name of a group checkbox in the document group inventory, which selects every version in the group */
-  'document-group.select-group': undefined, // 'Select all in {{name}}'
+  'document-group.select-group': 'Valitse kaikki kohteessa {{name}}',
   /** Accessible name of a version's checkbox in the document group inventory */
-  'document-group.select-version': undefined, // 'Select {{name}}'
+  'document-group.select-version': 'Valitse {{name}}',
   /** Why a version in a scheduled draft (a release of one document) cannot be selected for deletion in the document group inventory */
-  'document-group.select.blocked.scheduled-draft': undefined, // 'Scheduled to publish · pause the schedule to change this version'
+  'document-group.select.blocked.scheduled-draft':
+    'Ajastettu julkaistavaksi · keskeytä ajastus muokataksesi tätä versiota',
   /** The tooltip on the lock of a set header whose scheduled draft is scheduled, so none of its versions can be selected */
-  'document-group.select.blocked.scheduled-draft-group': undefined, // 'Scheduled to publish · pause the schedule to change these versions'
+  'document-group.select.blocked.scheduled-draft-group':
+    'Ajastettu julkaistavaksi · keskeytä ajastus muokataksesi näitä versioita',
   /** Why a version in a scheduled release cannot be selected for deletion in the document group inventory */
-  'document-group.select.blocked.scheduled-release': undefined, // 'Scheduled · unschedule the release to change this version'
+  'document-group.select.blocked.scheduled-release':
+    'Ajastettu · peruuta julkaisun ajastus muokataksesi tätä versiota',
   /** The tooltip on the lock of a set header whose release is scheduled, so none of its versions can be selected */
-  'document-group.select.blocked.scheduled-release-group': undefined, // 'Scheduled · unschedule the release to change these versions'
+  'document-group.select.blocked.scheduled-release-group':
+    'Ajastettu · peruuta julkaisun ajastus muokataksesi näitä versioita',
   /**
    * The second line of a set header in the document group inventory when none of its versions can be selected because its release is scheduled. Short, so it fits the narrow panel; the checkbox's tooltip has the full reason
    * @deprecated no longer in use
    */
-  'document-group.select.blocked.scheduled-release-note': undefined, // 'Scheduled, so it can\'t be changed'
+  'document-group.select.blocked.scheduled-release-note': 'Ajastettu, joten sitä ei voi muokata',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'ja {{count}} versio lisää',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
@@ -838,18 +856,18 @@ export default removeUndefinedLocaleResources({
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.version_other': 'versiot',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
-  'document-group.version.not-published-yet': undefined, // '{{status}} · not published yet'
+  'document-group.version.not-published-yet': '{{status}} · ei vielä julkaistu',
   /**
    * The second line of the inventory's ghost row: in Drafts, the open audience has no draft yet, and
    * the first edit in the form creates it
    */
-  'document-group.version.pending-draft': undefined, // 'Not created yet'
+  'document-group.version.pending-draft': 'Ei vielä luotu',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
-  'document-group.version.pending-draft.tooltip': undefined, // 'Edit the form to create this draft'
+  'document-group.version.pending-draft.tooltip': 'Muokkaa lomaketta luodaksesi tämän luonnoksen',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
-  'document-group.version.presence_one': undefined, // '{{names}} has this version open'
+  'document-group.version.presence_one': '{{names}} on avannut tämän version',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  'document-group.version.presence_other': undefined, // '{{names}} have this version open'
+  'document-group.version.presence_other': '{{names}} ovat avanneet tämän version',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'Näytetään',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
@@ -1004,11 +1022,12 @@ export default removeUndefinedLocaleResources({
   /** Text for link to register a studio */
   'help-resources.register-studio': 'Rekisteröi studio',
   /** Explains the command in the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.description': undefined, // 'Run this command from the studio\'s project folder. It registers the studio with your project, adds it to Dashboard, and deploys its schema.'
+  'help-resources.register-studio-dialog.description':
+    'Suorita tämä komento studion projektikansiossa. Se rekisteröi studion projektiisi, lisää sen Dashboardiin ja julkaisee sen skeeman.',
   /** Link to the docs from the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.learn-more': undefined, // 'Learn about registering studios'
+  'help-resources.register-studio-dialog.learn-more': 'Lisätietoja studioiden rekisteröinnistä',
   /** Title of the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.title': undefined, // 'Register this studio'
+  'help-resources.register-studio-dialog.title': 'Rekisteröi tämä studio',
   /** Name of the sanity studio */
   'help-resources.studio': 'Sanity Studio',
   /** Menu item for registered studios (i.e. copies app id) */
@@ -2013,25 +2032,25 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for scheduled drafts */
   'release.menu.scheduled-drafts': 'Näytä aikataulutetut luonnokset',
   /** Menu item label for scheduled drafts, in the releases menu of a studio with the variants beta */
-  'release.menu.scheduled-drafts-variants': undefined, // 'View scheduled drafts'
+  'release.menu.scheduled-drafts-variants': 'Näytä ajastetut luonnokset',
   /** Tooltip for the release menu */
   'release.menu.tooltip': 'Toiminnot',
   /** Menu item label for viewing content releases */
   'release.menu.view-releases': 'Näytä sisältöjulkaisut',
   /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
-  'release.menu.view-releases-variants': undefined, // 'View content releases'
+  'release.menu.view-releases-variants': 'Näytä sisältöjulkaisut',
   /** Label above a release's title in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.release': undefined, // 'Release'
+  'release.navbar.chip-label.release': 'Julkaisu',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.version': undefined, // 'Version'
+  'release.navbar.chip-label.version': 'Versio',
   /** Label for draft perspective in navbar */
   'release.navbar.drafts': 'Luonnokset',
   /** Placeholder for the releases perspective filter. */
   'release.navbar.filter-placeholder': 'Etsi versiota tai julkaisua',
   /** Placeholder for the perspective filter in a studio with content releases off, where the menu lists no releases. */
-  'release.navbar.filter-placeholder-no-releases': undefined, // 'Search versions…'
+  'release.navbar.filter-placeholder-no-releases': 'Hae versioita…',
   /** Placeholder for the releases perspective filter in a studio with the variants beta. */
-  'release.navbar.filter-placeholder-variants': undefined, // 'Search versions and releases…'
+  'release.navbar.filter-placeholder-variants': 'Hae versioita ja julkaisuja…',
   /** Accessible name for the chevron that opens the releases menu */
   'release.navbar.open-releases': 'Avaa julkaisut',
   /** Label for published releases in navbar */
@@ -2707,9 +2726,9 @@ export default removeUndefinedLocaleResources({
   'user-menu.open-menu': 'Avaa valikko',
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
-  'variants.definitions.search.placeholder': undefined, // 'Search variant definitions…'
+  'variants.definitions.search.placeholder': 'Hae varianttimäärityksiä…',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
-  'variants.definitions.section.other': undefined, // 'Other variants'
+  'variants.definitions.section.other': 'Muut variantit',
 
   /** Label for other users' agent bundle versions */
   'version.agent-bundle.agent-changes': 'Agentin muutokset',

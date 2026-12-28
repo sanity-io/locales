@@ -240,6 +240,7 @@ export const githubPrSchema = z.object({
  */
 export const githubPrListSchema = z.array(
   z.object({
+    autoMergeRequest: z.object({enabledAt: z.string()}).nullable(),
     createdAt: z.string(),
     headRefName: z.string(),
     headRepository: z.object({id: z.string(), name: z.string()}),

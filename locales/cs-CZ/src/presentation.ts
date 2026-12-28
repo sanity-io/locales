@@ -11,7 +11,7 @@ export default removeUndefinedLocaleResources({
   'channel.status_reconnecting': 'Opětovné připojování',
 
   /** The text shown in the breadcrumb for a document without a title */
-  'document-breadcrumb.untitled.text': undefined, // 'Untitled'
+  'document-breadcrumb.untitled.text': 'Bez názvu',
 
   /** The title shown above the document list */
   'document-list-pane.document-list.title': 'Dokumenty na této stránce',
@@ -66,19 +66,21 @@ export default removeUndefinedLocaleResources({
   /** The text shown on the button for dismissing the error overlay after a timeout */
   'preview-frame.continue-button.text': 'Přesto pokračovat',
   /** The `aria-label` for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.aria-label': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.aria-label': 'Přepnout panel dokumentu',
   /** The tooltip text for the document panel toggle button */
-  'preview-frame.document-panel.toggle-button.tooltip': undefined, // 'Toggle document panel'
+  'preview-frame.document-panel.toggle-button.tooltip': 'Přepnout panel dokumentu',
   /** The label for the loader's connection status */
   'preview-frame.loader.connection-status.label': 'Stav připojení loaderu',
   /** The text shown on the button that dismisses the missing permissions card and shows the preview without draft content */
-  'preview-frame.missing-permissions.continue-button.text': undefined, // 'Continue without drafts'
+  'preview-frame.missing-permissions.continue-button.text': 'Pokračovat bez konceptů',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.description': undefined, // 'You don\'t have permission to open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description':
+    'Nemáte oprávnění otevřít náhled s obsahem konceptů. Požádejte správce projektu o roli, která může upravovat dokumenty, nebo o sdílení tohoto náhledu.',
   /** The message of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off. `roles` is a list of the user's role titles */
-  'preview-frame.missing-permissions.description_roles': undefined, // 'Your role ({{roles}}) can\'t open the preview with draft content. Ask a project administrator for a role that can edit documents, or to share this preview.'
+  'preview-frame.missing-permissions.description_roles':
+    'Vaše role ({{roles}}) nemůže otevřít náhled s obsahem konceptů. Požádejte správce projektu o roli, která může upravovat dokumenty, nebo o sdílení tohoto náhledu.',
   /** The title of the card shown over the preview when the current user can't create the secret that enables preview mode, and preview sharing is off */
-  'preview-frame.missing-permissions.title': undefined, // 'You don\'t have access to the preview'
+  'preview-frame.missing-permissions.title': 'Nemáte přístup k náhledu',
   /** The `aria-label` for the navigator toggle button */
   'preview-frame.navigator.toggle-button.aria-label': 'Přepnout navigátor',
   /** The tooltip text for the navigator toggle button */

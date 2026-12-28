@@ -323,6 +323,9 @@ export default removeUndefinedLocaleResources({
   'changes.action.revert-all-cancel': 'Адмяніць',
   /** Revert all confirm label for revert button action - used on prompt button + review changes pane */
   'changes.action.revert-all-confirm': 'Адкаціць усё',
+  /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
+  'changes.action.revert-all-description':
+    'Вы ўпэўнены, што хочаце адмяніць усе змены (колькасць: {{count}})?',
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'Адкаціць змену',
   /** Prompt for reverting changes for a field change */
@@ -544,6 +547,8 @@ export default removeUndefinedLocaleResources({
   'divergence.effect.changed': 'зменены',
   /** Summary of the change that occurred */
   'divergence.effect.summary': '{{title}} {{effect}} у версіі {{versionName}}',
+  /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
+  'divergence.pagination': '{{position}} з {{count}}',
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one': 'Неразгледжаная змена ў версіі {{versionName}}',
 
@@ -565,6 +570,8 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.filter-string.label': 'Фільтраваць {{subject}}',
   /** The title of the document group inventory panel, in its header */
   'document-group-inventory.panel-title': 'Інвентар дакументаў',
+  /** The document inventory title (singular) */
+  'document-group-inventory.title': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The label text that indicates an item in the document group inventory is currently being viewed */
@@ -731,6 +738,8 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.avatars.one': '{{displayName}} рэдагуе',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_one': '{{displayName}} і яшчэ {{count}} чалавек рэдагуюць',
+  /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
+  'document-group.flyout.footer.hidden-count': '+{{count}}',
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': 'Яшчэ {{count}}',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
@@ -798,6 +807,8 @@ export default removeUndefinedLocaleResources({
    * @deprecated no longer in use
    */
   'document-group.select.blocked.scheduled-release-note': 'Запланавана, таму змяніць нельга',
+  /** The number of variants currently selected in the document group inventory */
+  'document-group.selected-count': 'Выбрана: {{count}}',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'і яшчэ {{count}} версія',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
@@ -1769,6 +1780,8 @@ export default removeUndefinedLocaleResources({
   'presence.tooltip.one': '{{displayName}} зараз рэдагуе гэты дакумент у рэлізе "{{releaseTitle}}"',
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release': '{{displayName}} зараз рэдагуе гэты дакумент',
+  /** Tooltip text for document previews when multiple users are editing the document */
+  'presence.tooltip.other': 'Колькасць людзей, якія зараз рэдагуюць гэты дакумент: {{count}}',
   /** Release title used in the document preview presence tooltip when the release has no title */
   'presence.tooltip.untitled-release': 'Без назвы',
 
@@ -1781,6 +1794,16 @@ export default removeUndefinedLocaleResources({
 
   /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_one': '{{count}} дзень таму',
+  /** Compact relative time in the past, in hours, eg "3 hr ago" */
+  'relative-time.compact.hours-ago': '{{count}} гадз таму',
+  /** Compact relative time in the past, in minutes, eg "5 min ago" */
+  'relative-time.compact.minutes-ago': '{{count}} хв таму',
+  /** Compact relative time in the past, in months, eg "2 mo ago" */
+  'relative-time.compact.months-ago': '{{count}} мес. таму',
+  /** Compact relative time in the past, in weeks, eg "2 wk ago" */
+  'relative-time.compact.weeks-ago': '{{count}} тыд. таму',
+  /** Compact relative time in the past, in years, eg "1 yr ago" */
+  'relative-time.compact.years-ago': '{{count}} г. таму',
   'relative-time.just-now': 'толькі што',
 
   /** Action message to add document to new release */
@@ -1809,6 +1832,9 @@ export default removeUndefinedLocaleResources({
   'release.action.edit-schedule': 'Рэдагаваць расклад',
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'Новы Рэліз',
+  /** Explanation provided when releases can't be created because the workspace release limit has been reached */
+  'release.action.new-release.limit-reached':
+    'Ліміт рэлізаў для гэтай працоўнай прасторы: {{count}}',
   /** Action message for pausing a scheduled draft so it can be edited */
   'release.action.pause-to-edit': 'Прыпыніць для рэдагавання',
   /** Tooltip message for not having permissions for creating new releases */
@@ -2097,6 +2123,12 @@ export default removeUndefinedLocaleResources({
    * searching, and can fit within the space assigned by the design.
    */
   'search.action.search-specific-types': 'Шукаць {{types, list}}',
+  /**
+   * Text displayed when we are able to determine one or more document types that will be used for
+   * searching, but cannot list them all within the space assigned by the design, so we need an
+   * additional "and X more" suffix. Allows using pluralization suffixes, eg `_one`, `_other` etc.
+   */
+  'search.action.search-specific-types-truncated': 'Шукаць {{types, list}} і яшчэ {{count}}',
   /** Dialog title for action to select an asset of unknown type */
   'search.action.select-asset': 'Выбраць рэсурс',
   /** Dialog title for action to select a file asset */
@@ -2122,6 +2154,12 @@ export default removeUndefinedLocaleResources({
    * thus the default is "all types".
    */
   'search.document-type-list-all-types': 'Усе тыпы',
+  /**
+   * A list of provided types that has been truncated - more types are included but not displayed,
+   * thus we need to indicate that there are more. Allows using pluralization suffixes,
+   * eg `_one`, `_other` etc.
+   */
+  'search.document-type-list-truncated': '{{types, list}} і яшчэ {{count}}',
   /** Accessibility label for list displaying the available document types */
   'search.document-types-aria-label': 'Тыпы дакументаў',
   /** Label for when no document types matching the filter are found */
@@ -2626,6 +2664,8 @@ export default removeUndefinedLocaleResources({
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
   'variants.definitions.search.placeholder': 'Пошук азначэнняў варыянтаў…',
+  /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
+  'variants.definitions.section.of-document': 'Варыянты гэтага дакумента ({{count}})',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
   'variants.definitions.section.other': 'Іншыя варыянты',
 

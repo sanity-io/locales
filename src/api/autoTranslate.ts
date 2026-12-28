@@ -15,6 +15,7 @@ import {getOrderedResources} from '../util/getOrderedResources'
 import {getRootPath} from '../util/getRootPath'
 import {writeFormattedFile} from '../util/writeFormattedFile'
 import {
+  collectInlineSuggestions,
   extractMentionedKeys,
   filterTrustedReviewFeedback,
   type GeneralFeedbackItem,
@@ -31,16 +32,26 @@ import {getLocaleRegistry} from './registry'
 
 const execFile = promisify(execFileCb)
 
-const ANTHROPIC_MODEL = 'claude-sonnet-5-5'
+const ANTHROPIC_MODEL = 'claude-sonnet-5-6'
 
 /**
  * Controls how many tokens the model spends (thinking depth, verbosity), not sampling
- * randomness. Adaptive thinking is on by default on this model, and `low` lets it skip
- * thinking entirely on simple requests - closest to how this workload behaved on
- * Sonnet 4.6, which ran without thinking. The model default is `high`, so keep this
- * explicit. Step up to `medium` if translations regress.
+ * randomness. Adaptive thinking is always on for this model, and `low` lets it skip
+ * thinking on simple requests. The model default is `medium`, so keep this explicit.
+ * Step up to `medium` if translations regress.
  */
 const ANTHROPIC_EFFORT = 'low'
+
+/**
+ * Review feedback asks for small, exact edits (often punctuation only, like half-width to
+ * full-width), which `low` effort tends to judge as already satisfied and skip.
+ */
+const ANTHROPIC_REVIEW_EFFORT = 'medium'
+
+/**
+ * Keys per review feedback request; one large request lets the model skip corrections.
+ */
+const REVIEW_BATCH_SIZE = 25
 
 /**
  * Ceiling for thinking plus response tokens. Generous on purpose: unused budget is not
@@ -49,9 +60,16 @@ const ANTHROPIC_EFFORT = 'low'
 const ANTHROPIC_MAX_TOKENS = 16000
 
 /**
- * How many times to request a batch when the model submits an empty `translations` array.
+ * How many times to request a batch when the model submits no usable translations: an empty
+ * `translations` array, or output that fails the strict tool schema.
  */
 const MAX_BATCH_ATTEMPTS = 3
+
+/**
+ * How many times to send a review feedback request when the model's output fails the strict
+ * tool schema.
+ */
+const MAX_REVIEW_SCHEMA_ATTEMPTS = 3
 
 /**
  * Prefix that preceeds the name of the auto-translated locale branch
@@ -237,6 +255,7 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
         hasWriteAccess: openPR.hasWriteAccess,
         currentTranslationsByNamespace,
         namespaceKeysByNamespace,
+        logger,
       })
 
       if (reviewFeedback.inline.length > 0 || reviewFeedback.general.length > 0) {
@@ -304,7 +323,7 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
 
           if (Object.keys(translation).length === 0) {
             logger(
-              `[${locale.id}] [WARN] Skipping ${batchLabel} after ${MAX_BATCH_ATTEMPTS} empty responses, ` +
+              `[${locale.id}] [WARN] Skipping ${batchLabel} after ${MAX_BATCH_ATTEMPTS} attempts, ` +
                 `leaving ${currentBatch.length} keys untranslated: ${currentBatch.map(({key}) => key).join(', ')}`,
             )
             return 0
@@ -395,86 +414,107 @@ async function applyReviewFeedbackToLocale(params: {
       continue
     }
 
-    const nsInline = inlineByNamespace.get(ns.namespace) ?? []
-    const prChangedKeys = openPR.prChangedKeysByNamespace.get(ns.namespace) ?? []
-    const generalMentionedKeys: string[] = []
-    if (feedback.general.length > 0) {
-      const nsKeys = ns.resources.map((resource) => resource.key)
-      const mentioned = new Set<string>()
-      for (const item of feedback.general) {
-        for (const key of extractMentionedKeys(item.body, nsKeys)) {
-          mentioned.add(key)
-        }
-      }
-      generalMentionedKeys.push(...mentioned)
-    }
-
-    if (
-      nsInline.length === 0 &&
-      (feedback.general.length === 0 ||
-        (prChangedKeys.length === 0 && generalMentionedKeys.length === 0))
-    ) {
-      continue
-    }
-
-    const candidateKeys = new Set<string>()
-    for (const item of nsInline) {
-      if (item.targetKeys.length > 0) {
-        for (const key of item.targetKeys) {
-          candidateKeys.add(key)
-        }
-      } else {
-        for (const key of prChangedKeys) {
-          candidateKeys.add(key)
-        }
-      }
-    }
-    if (feedback.general.length > 0) {
-      for (const key of prChangedKeys) {
-        candidateKeys.add(key)
-      }
-      for (const key of generalMentionedKeys) {
-        candidateKeys.add(key)
-      }
-    }
-
-    const keysToReview = Array.from(candidateKeys).filter((key) => {
-      const resource = ns.indexedResources[key]
-      return resource !== undefined && resource.value !== null
-    })
-
-    if (keysToReview.length === 0) {
-      continue
-    }
-
-    logger(
-      `[${locale.id}] Applying review feedback to ${keysToReview.length} key(s) in ${ns.namespace}`,
-    )
-    const startTime = Date.now()
-    const prompt = templateReviewFeedback({
+    const plan = planNamespaceReview({
       indexedResources: ns.indexedResources,
-      keys: keysToReview,
-      inlineFeedback: nsInline,
+      inlineFeedback: inlineByNamespace.get(ns.namespace) ?? [],
       generalFeedback: feedback.general,
+      prChangedKeys: openPR.prChangedKeysByNamespace.get(ns.namespace) ?? [],
     })
-    const updates = await applyReviewFeedbackText(prompt, localeName)
-    const duration = prettyMs(Date.now() - startTime)
 
-    const allowedKeys = new Set(keysToReview)
     let nsUpdated = 0
-    for (const [key, value] of Object.entries(updates)) {
-      if (!allowedKeys.has(key)) {
-        continue
+
+    if (plan.suggestedValues.size > 0) {
+      let applied = 0
+      for (const [key, value] of plan.suggestedValues) {
+        const resource = ns.indexedResources[key]
+        if (!resource || resource.value === value) {
+          continue
+        }
+        resource.value = value
+        applied++
       }
-      const resource = ns.indexedResources[key]
-      if (!resource || resource.value === value) {
-        continue
-      }
-      resource.value = value
-      nsUpdated++
+      logger(
+        `[${locale.id}] Applied ${applied} exact review suggestion(s) in ${ns.namespace}` +
+          ` (${plan.suggestedValues.size - applied} already up to date)`,
+      )
+      nsUpdated += applied
     }
 
-    logger(`[${locale.id}] Applied ${nsUpdated} review update(s) in ${ns.namespace} (${duration})`)
+    for (const item of plan.unaddressedInline) {
+      logger(
+        `[${locale.id}] [WARN] No reviewable keys for inline feedback in ${item.path} ` +
+          `from ${item.comments.map((comment) => `@${comment.author}`).join(', ')}`,
+      )
+    }
+
+    if (plan.batches.length > 0) {
+      const numKeys = plan.batches.reduce((acc, batch) => acc + batch.keys.length, 0)
+      logger(
+        `[${locale.id}] Applying review feedback to ${numKeys} key(s) in ${ns.namespace} ` +
+          `(${plan.batches.length} batch(es))`,
+      )
+      const startTime = Date.now()
+      // A failed batch must not discard the exact suggestions or the other batches; its
+      // threads stay unresolved, so the next run retries them
+      const results = await pMap(
+        plan.batches,
+        async (batch, index) => {
+          try {
+            return await applyReviewFeedbackText(
+              templateReviewFeedback({
+                indexedResources: ns.indexedResources,
+                keys: batch.keys,
+                inlineFeedback: batch.inline,
+                generalFeedback: feedback.general,
+              }),
+              localeName,
+            )
+          } catch (err: unknown) {
+            logger(
+              `[${locale.id}] [WARN] Review feedback batch ${index + 1} of ${ns.namespace} failed, ` +
+                `leaving ${batch.keys.length} key(s) for the next run: ${err instanceof Error ? err.message : String(err)}`,
+            )
+            return null
+          }
+        },
+        {concurrency: 3},
+      )
+      const duration = prettyMs(Date.now() - startTime)
+
+      let modelUpdated = 0
+      const unchangedTargetKeys: string[] = []
+      for (const [index, batch] of plan.batches.entries()) {
+        const updates = results[index]
+        if (!updates) {
+          continue
+        }
+        const allowedKeys = new Set(batch.keys)
+        for (const [key, value] of Object.entries(updates)) {
+          const resource = ns.indexedResources[key]
+          if (!allowedKeys.has(key) || !resource || resource.value === value) {
+            continue
+          }
+          resource.value = value
+          modelUpdated++
+        }
+        const targetKeys = new Set(batch.inline.flatMap((item) => item.targetKeys))
+        unchangedTargetKeys.push(
+          ...batch.keys.filter((key) => targetKeys.has(key) && !(key in updates)),
+        )
+      }
+
+      logger(
+        `[${locale.id}] Applied ${modelUpdated} review update(s) in ${ns.namespace} (${duration})`,
+      )
+      if (unchangedTargetKeys.length > 0) {
+        logger(
+          `[${locale.id}] Model left ${unchangedTargetKeys.length} key(s) targeted by inline feedback ` +
+            `unchanged in ${ns.namespace}: ${unchangedTargetKeys.join(', ')}`,
+        )
+      }
+      nsUpdated += modelUpdated
+    }
+
     totalUpdated += nsUpdated
 
     if (nsUpdated > 0) {
@@ -484,6 +524,103 @@ async function applyReviewFeedbackToLocale(params: {
   }
 
   return totalUpdated
+}
+
+/**
+ * @internal
+ */
+export interface NamespaceReviewPlan {
+  /**
+   * Exact values from trusted `suggestion` blocks, applied without the model
+   */
+  suggestedValues: Map<string, string>
+  /**
+   * Model requests for the remaining feedback, each with the keys it may change
+   */
+  batches: Array<{keys: string[]; inline: InlineFeedbackItem[]}>
+  /**
+   * Inline feedback that needs the model but has no key it could change
+   */
+  unaddressedInline: InlineFeedbackItem[]
+}
+
+/**
+ * Split a namespace's trusted review feedback into exact suggestions and batched model
+ * requests. Keys set by a suggestion are never handed to the model, so the reviewer's
+ * exact value cannot be rewritten.
+ *
+ * @internal
+ */
+export function planNamespaceReview(params: {
+  indexedResources: Record<string, Resource | undefined>
+  inlineFeedback: InlineFeedbackItem[]
+  generalFeedback: GeneralFeedbackItem[]
+  prChangedKeys: string[]
+}): NamespaceReviewPlan {
+  const {indexedResources, inlineFeedback, generalFeedback, prChangedKeys} = params
+
+  const suggestedValues = new Map(
+    Array.from(collectInlineSuggestions(inlineFeedback)).filter(
+      ([key]) => indexedResources[key] !== undefined,
+    ),
+  )
+
+  const isReviewable = (key: string) => {
+    const resource = indexedResources[key]
+    return !suggestedValues.has(key) && resource !== undefined && resource.value !== null
+  }
+  const fallbackKeys = prChangedKeys.filter(isReviewable)
+
+  const keysByInlineItem = new Map<InlineFeedbackItem, string[]>()
+  const unaddressedInline: InlineFeedbackItem[] = []
+  for (const item of inlineFeedback) {
+    if (item.resolvedBySuggestions) {
+      continue
+    }
+    // Only feedback without a specific key, or whose keys are all set by suggestions, may
+    // touch the PR's other changed keys
+    const targetKeys = item.targetKeys.filter(isReviewable)
+    const canFallBack = item.targetKeys.every((key) => suggestedValues.has(key))
+    const keys = targetKeys.length > 0 ? targetKeys : canFallBack ? fallbackKeys : []
+    if (keys.length === 0) {
+      unaddressedInline.push(item)
+      continue
+    }
+    keysByInlineItem.set(item, keys)
+  }
+
+  const candidateKeys = new Set<string>()
+  for (const keys of keysByInlineItem.values()) {
+    for (const key of keys) {
+      candidateKeys.add(key)
+    }
+  }
+  if (generalFeedback.length > 0) {
+    for (const key of fallbackKeys) {
+      candidateKeys.add(key)
+    }
+    const nsKeys = Object.keys(indexedResources)
+    for (const item of generalFeedback) {
+      for (const key of extractMentionedKeys(item.body, nsKeys)) {
+        if (isReviewable(key)) {
+          candidateKeys.add(key)
+        }
+      }
+    }
+  }
+
+  const keysToReview = Array.from(candidateKeys)
+  const batches: NamespaceReviewPlan['batches'] = []
+  for (let i = 0; i < keysToReview.length; i += REVIEW_BATCH_SIZE) {
+    const keys = keysToReview.slice(i, i + REVIEW_BATCH_SIZE)
+    const batchKeys = new Set(keys)
+    const inline = Array.from(keysByInlineItem)
+      .filter(([, itemKeys]) => itemKeys.some((key) => batchKeys.has(key)))
+      .map(([item]) => item)
+    batches.push({keys, inline})
+  }
+
+  return {suggestedValues, batches, unaddressedInline}
 }
 
 /**
@@ -613,13 +750,19 @@ function buildSubmitTranslationsTool(minItems: 0 | 1) {
   }
 }
 
+/**
+ * The model's output did not match the strict tool schema, so there is nothing to use.
+ */
+class SchemaEnforcementError extends Error {}
+
 async function callTranslationModel(params: {
   system: string
   userContent: string
   minItems: 0 | 1
+  effort: typeof ANTHROPIC_EFFORT | typeof ANTHROPIC_REVIEW_EFFORT
 }): Promise<Record<string, string>> {
   const anthropic = getAnthropicApi()
-  // Use `strict: true` to guarantee the response shape. Sonnet 5.5 rejects forced tool
+  // Use `strict: true` to constrain the response shape. Sonnet 5.6 rejects forced tool
   // choice (`tool` and `any`) with a 400, so we use `auto` and instruct the model to
   // call the tool in the system prompt.
   const message = await anthropic.messages.create({
@@ -627,14 +770,22 @@ async function callTranslationModel(params: {
     max_tokens: ANTHROPIC_MAX_TOKENS,
     system: params.system,
     messages: [{role: 'user', content: params.userContent}],
-    output_config: {effort: ANTHROPIC_EFFORT},
+    output_config: {effort: params.effort},
     tools: [buildSubmitTranslationsTool(params.minItems)],
     tool_choice: {type: 'auto' as const},
   })
 
+  if (isSchemaEnforcementFailure(message.stop_reason)) {
+    throw new SchemaEnforcementError(
+      `Model output did not match the tool schema (stop_reason: ${message.stop_reason})`,
+    )
+  }
+
+  // Any other stop reason can come with an unfinished tool call that still parses, which
+  // would silently drop translations.
   const toolBlock = message.content.find((block) => block.type === 'tool_use')
-  if (!toolBlock || toolBlock.type !== 'tool_use') {
-    throw new Error(`No tool_use block in response (stop_reason: ${message.stop_reason})`)
+  if (message.stop_reason !== 'tool_use' || !toolBlock) {
+    throw new Error(`No complete tool call in response (stop_reason: ${message.stop_reason})`)
   }
 
   const parsed = translationPairsSchema.safeParse(toolBlock.input)
@@ -648,7 +799,21 @@ async function callTranslationModel(params: {
   return Object.fromEntries(parsed.data.translations.map(({key, value}) => [key, value]))
 }
 
-async function translateText(
+/**
+ * Sonnet 5.6 can end a response with this stop reason when its output does not match a
+ * strict tool schema. Takes a string because older SDK versions do not type it.
+ */
+function isSchemaEnforcementFailure(stopReason: string | null): boolean {
+  return stopReason === 'schema_enforcement_failed'
+}
+
+/**
+ * Requests translations for a template of missing resources. Resolves to an empty object when
+ * the model submits nothing usable, so the caller can retry or skip the batch.
+ *
+ * @internal
+ */
+export async function translateText(
   text: string,
   targetLanguage: string,
   generalGuidance: GeneralFeedbackItem[] = [],
@@ -663,14 +828,28 @@ async function translateText(
     userContent += `\nReviewer terminology/style guidance to follow:\n${guidanceLines.join('\n')}\n`
   }
 
-  return callTranslationModel({
-    system: getSystemPrompt(),
-    userContent,
-    minItems: 1,
-  })
+  try {
+    return await callTranslationModel({
+      system: getSystemPrompt(),
+      userContent,
+      minItems: 1,
+      effort: ANTHROPIC_EFFORT,
+    })
+  } catch (err: unknown) {
+    if (err instanceof SchemaEnforcementError) {
+      return {}
+    }
+    throw err
+  }
 }
 
-async function applyReviewFeedbackText(
+/**
+ * Requests updates for a review feedback prompt. An empty result means no key needs to change,
+ * so repeated schema failures throw instead.
+ *
+ * @internal
+ */
+export async function applyReviewFeedbackText(
   prompt: string,
   targetLanguage: string,
 ): Promise<Record<string, string>> {
@@ -678,11 +857,20 @@ async function applyReviewFeedbackText(
     return {}
   }
 
-  return callTranslationModel({
-    system: getReviewSystemPrompt(),
-    userContent: `Apply the trusted review feedback for ${targetLanguage}:\n\n${prompt}`,
-    minItems: 0,
-  })
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await callTranslationModel({
+        system: getReviewSystemPrompt(),
+        userContent: `Apply the trusted review feedback for ${targetLanguage}:\n\n${prompt}`,
+        minItems: 0,
+        effort: ANTHROPIC_REVIEW_EFFORT,
+      })
+    } catch (err: unknown) {
+      if (!(err instanceof SchemaEnforcementError) || attempt >= MAX_REVIEW_SCHEMA_ATTEMPTS) {
+        throw err
+      }
+    }
+  }
 }
 
 function getSystemPrompt(): string {
@@ -701,6 +889,8 @@ function getReviewSystemPrompt(): string {
 
 Rules:
 - Apply every actionable correction, terminology change, or suggestion in the review feedback to the affected keys.
+- Punctuation-only corrections are real changes: apply them exactly, for example half-width "," or "?" to full-width "，" or "？".
+- When feedback contains a GitHub suggestion block for a key, use the suggested value exactly.
 - Copy each key exactly as given - including any dots, underscores, and plural suffixes.
 - Only include keys whose translation actually needs to change. If a key's current translation already satisfies the review feedback, omit it. If all feedback is already addressed, submit an empty translations array.
 - Preserve placeholders like {{mimeType}} or {{count}} and branded Sanity.io terms ("dataset", "webhook", "GROQ", "perspective", "Content Lake", etc.).`
@@ -794,6 +984,10 @@ const prReviewsGraphQLSchema = z.object({
                 isResolved: z.boolean(),
                 isOutdated: z.boolean(),
                 path: z.string(),
+                line: z.number().nullish(),
+                startLine: z.number().nullish(),
+                originalLine: z.number().nullish(),
+                originalStartLine: z.number().nullish(),
                 comments: z.object({
                   pageInfo: graphqlPageInfoSchema,
                   nodes: z.array(graphqlThreadCommentSchema),
@@ -882,11 +1076,12 @@ export interface GitHubGitClient {
   hasWriteAccess(username: string): Promise<boolean>
   createCommit(params: {
     parentCommitSha: string
+    parentTreeSha?: string
     additionalParentShas?: string[]
     baseTreeSha: string
     message: string
     entries: GitTreeEntry[]
-  }): Promise<{commitSha: string; treeSha: string}>
+  }): Promise<{commitSha: string; treeSha: string} | null>
   fastForwardBranchRef(branch: string, commitSha: string): Promise<'updated' | 'conflict'>
   recreateBranchRef(branch: string, commitSha: string): Promise<void>
 }
@@ -937,8 +1132,9 @@ export function createGitHubGitClient(options: {
   repository: string
   token: string
   fetchImpl?: typeof fetch
+  mergeableRetryDelayMs?: number
 }): GitHubGitClient {
-  const {repository, token, fetchImpl = fetch} = options
+  const {repository, token, fetchImpl = fetch, mergeableRetryDelayMs = 1000} = options
   const [owner = '', repoName = ''] = repository.split('/')
   const baseHeaders = {
     'Accept': 'application/vnd.github+json',
@@ -1024,7 +1220,13 @@ export function createGitHubGitClient(options: {
       if (!pr) {
         return null
       }
-      const details = await requestJson('GET', `/pulls/${pr.number}`, pullDetailsSchema)
+      let details = await requestJson('GET', `/pulls/${pr.number}`, pullDetailsSchema)
+      for (let attempt = 0; attempt < 2 && details.mergeable === null; attempt++) {
+        if (mergeableRetryDelayMs > 0) {
+          await new Promise((resolve) => setTimeout(resolve, mergeableRetryDelayMs))
+        }
+        details = await requestJson('GET', `/pulls/${pr.number}`, pullDetailsSchema)
+      }
       return {
         number: pr.number,
         headSha: pr.head.sha,
@@ -1072,6 +1274,10 @@ export function createGitHubGitClient(options: {
                       isResolved
                       isOutdated
                       path
+                      line
+                      startLine
+                      originalLine
+                      originalStartLine
                       comments(first: 50) {
                         pageInfo { hasNextPage endCursor }
                         nodes {
@@ -1178,6 +1384,10 @@ export function createGitHubGitClient(options: {
               isResolved: thread.isResolved,
               isOutdated: thread.isOutdated,
               path: thread.path,
+              line: thread.line ?? null,
+              startLine: thread.startLine ?? null,
+              originalLine: thread.originalLine ?? null,
+              originalStartLine: thread.originalStartLine ?? null,
               comments: threadComments,
             })
           }
@@ -1235,7 +1445,15 @@ export function createGitHubGitClient(options: {
       return allowed
     },
 
-    async createCommit({parentCommitSha, additionalParentShas, baseTreeSha, message, entries}) {
+    async createCommit({
+      parentCommitSha,
+      parentTreeSha,
+      additionalParentShas,
+      baseTreeSha,
+      message,
+      entries,
+    }) {
+      const effectiveParentTreeSha = parentTreeSha ?? baseTreeSha
       const treeSha =
         entries.length === 0
           ? baseTreeSha
@@ -1245,6 +1463,9 @@ export function createGitHubGitClient(options: {
                 tree: entries,
               })
             ).sha
+      if (treeSha === effectiveParentTreeSha) {
+        return null
+      }
       const parents = [parentCommitSha, ...(additionalParentShas ?? [])]
       const commit = await requestJson('POST', '/git/commits', gitCommitSchema, {
         message,
@@ -1353,9 +1574,10 @@ export async function loadOpenPRContexts(options?: {
     const comparison = await gitClient.compareCommits(baseHead.commitSha, openPR.headSha)
     const localeSrcPrefix = `locales/${locale.id}/src/`
     const changesetPath = `.changeset/auto-translate-${locale.id.toLowerCase()}.md`
-    const hasChangesetFile = comparison.files.some(
-      (file) => file.filename === changesetPath && file.status !== 'removed',
-    )
+    const hasChangesetFile =
+      comparison.files.some(
+        (file) => file.filename === changesetPath && file.status !== 'removed',
+      ) || (await gitClient.getFileContent(changesetPath, openPR.headSha)) !== null
 
     const prTranslationsByNamespace = new Map<string, Record<string, string>>()
     const baseTranslationsByNamespace = new Map<string, Record<string, string>>()
@@ -1538,14 +1760,20 @@ export async function pushChanges(options: {
     for (const {locale, changes} of changedLocales) {
       const entries = await buildTreeEntries(locale, changes)
       const commitMessage = `fix(${locale.id}): automated translation updates`
-      head = await gitClient.createCommit({
+      const commit = await gitClient.createCommit({
         parentCommitSha: head.commitSha,
+        parentTreeSha: head.treeSha,
         baseTreeSha: head.treeSha,
         message: commitMessage,
         entries,
       })
+      if (commit) {
+        head = commit
+      }
     }
-    await gitClient.recreateBranchRef(`${AUTO_TRANSLATE_BRANCH_PREFIX}/translate`, head.commitSha)
+    if (head.commitSha !== baseHead.commitSha) {
+      await gitClient.recreateBranchRef(`${AUTO_TRANSLATE_BRANCH_PREFIX}/translate`, head.commitSha)
+    }
   }
 
   for (const locale of localesToProcess.values()) {
@@ -1561,28 +1789,6 @@ export async function pushChanges(options: {
         continue
       }
 
-      if (openPR.behindBy > 0) {
-        const entries = changes.length > 0 ? await buildTreeEntries(locale, changes) : []
-        const {commitSha} = await gitClient.createCommit({
-          parentCommitSha: openPR.headSha,
-          additionalParentShas: [baseHead.commitSha],
-          baseTreeSha: baseHead.treeSha,
-          message: commitMessage,
-          entries,
-        })
-        const outcome = await gitClient.fastForwardBranchRef(branchName, commitSha)
-        if (outcome === 'conflict') {
-          logger(
-            `[${locale.id}] Fast-forward rejected for PR #${openPR.prNumber} due to concurrent update, skipping`,
-          )
-        } else {
-          logger(
-            `[${locale.id}] Updated PR #${openPR.prNumber} with merge from main (${commitSha})`,
-          )
-        }
-        continue
-      }
-
       const candidatePaths = new Set<string>(openPR.prRawFiles.keys())
       for (const change of changes) {
         candidatePaths.add(change.path)
@@ -1591,9 +1797,11 @@ export async function pushChanges(options: {
       const entriesRelativeToPR: GitTreeEntry[] = []
       for (const relPath of candidatePaths) {
         const diskContent = await readFileOrNull(relPath)
-        const prContent = openPR.prRawFiles.get(relPath)
+        const prContent = openPR.prRawFiles.has(relPath)
+          ? (openPR.prRawFiles.get(relPath) ?? null)
+          : await gitClient.getFileContent(relPath, openPR.headSha)
         if (diskContent === null) {
-          if (prContent !== undefined) {
+          if (prContent !== null) {
             entriesRelativeToPR.push({path: relPath, mode: '100644', type: 'blob', sha: null})
           }
         } else if (diskContent !== prContent) {
@@ -1606,10 +1814,45 @@ export async function pushChanges(options: {
         }
       }
 
-      if (entriesRelativeToPR.length === 0) {
+      const hasChangesRelativeToPR =
+        entriesRelativeToPR.length > 0 || (!openPR.hasChangesetFile && changes.length > 0)
+      const needsConflictResolutionMerge = openPR.behindBy > 0 && openPR.mergeable === false
+
+      if (!hasChangesRelativeToPR && !needsConflictResolutionMerge) {
         logger(
           `[${locale.id}] Existing PR #${openPR.prNumber} is already up to date, skipping push`,
         )
+        continue
+      }
+
+      const prHead = await gitClient.getCommitTree(openPR.headSha)
+
+      if (openPR.behindBy > 0) {
+        const entries = changes.length > 0 ? await buildTreeEntries(locale, changes) : []
+        const commit = await gitClient.createCommit({
+          parentCommitSha: openPR.headSha,
+          parentTreeSha: prHead.treeSha,
+          additionalParentShas: [baseHead.commitSha],
+          baseTreeSha: baseHead.treeSha,
+          message: commitMessage,
+          entries,
+        })
+        if (!commit) {
+          logger(
+            `[${locale.id}] Existing PR #${openPR.prNumber} tree unchanged after merge, skipping push`,
+          )
+          continue
+        }
+        const outcome = await gitClient.fastForwardBranchRef(branchName, commit.commitSha)
+        if (outcome === 'conflict') {
+          logger(
+            `[${locale.id}] Fast-forward rejected for PR #${openPR.prNumber} due to concurrent update, skipping`,
+          )
+        } else {
+          logger(
+            `[${locale.id}] Updated PR #${openPR.prNumber} with merge from main (${commit.commitSha})`,
+          )
+        }
         continue
       }
 
@@ -1617,20 +1860,26 @@ export async function pushChanges(options: {
         entriesRelativeToPR.push(changesetEntryFor(locale))
       }
 
-      const prHead = await gitClient.getCommitTree(openPR.headSha)
-      const {commitSha} = await gitClient.createCommit({
+      const commit = await gitClient.createCommit({
         parentCommitSha: openPR.headSha,
+        parentTreeSha: prHead.treeSha,
         baseTreeSha: prHead.treeSha,
         message: commitMessage,
         entries: entriesRelativeToPR,
       })
-      const outcome = await gitClient.fastForwardBranchRef(branchName, commitSha)
+      if (!commit) {
+        logger(`[${locale.id}] Existing PR #${openPR.prNumber} tree unchanged, skipping push`)
+        continue
+      }
+      const outcome = await gitClient.fastForwardBranchRef(branchName, commit.commitSha)
       if (outcome === 'conflict') {
         logger(
           `[${locale.id}] Fast-forward rejected for PR #${openPR.prNumber} due to concurrent update, skipping`,
         )
       } else {
-        logger(`[${locale.id}] Pushed follow-up commit to PR #${openPR.prNumber} (${commitSha})`)
+        logger(
+          `[${locale.id}] Pushed follow-up commit to PR #${openPR.prNumber} (${commit.commitSha})`,
+        )
       }
       continue
     }
@@ -1640,12 +1889,17 @@ export async function pushChanges(options: {
     }
 
     const entries = await buildTreeEntries(locale, changes)
-    const {commitSha} = await gitClient.createCommit({
+    const commit = await gitClient.createCommit({
       parentCommitSha: baseHead.commitSha,
+      parentTreeSha: baseHead.treeSha,
       baseTreeSha: baseHead.treeSha,
       message: commitMessage,
       entries,
     })
+    if (!commit) {
+      logger(`[${locale.id}] No tree changes relative to main, skipping PR creation`)
+      continue
+    }
 
     const existingPR = await gitClient.getOpenPR(branchName)
     if (existingPR) {
@@ -1655,7 +1909,7 @@ export async function pushChanges(options: {
       continue
     }
 
-    await gitClient.recreateBranchRef(branchName, commitSha)
+    await gitClient.recreateBranchRef(branchName, commit.commitSha)
 
     let body = `This PR includes AI-generated, automated translation updates for the ${locale.englishName} locale.`
 
@@ -1687,13 +1941,11 @@ export async function pushChanges(options: {
       {cwd: rootPath},
     )
 
-    if (!hasMaintainers) {
-      await execFile(
-        'gh',
-        ['pr', 'merge', branchName, '--repo', GITHUB_REPO, '--squash', '--delete-branch', '--auto'],
-        {cwd: rootPath},
-      )
-    }
+    await execFile(
+      'gh',
+      ['pr', 'merge', branchName, '--repo', GITHUB_REPO, '--squash', '--delete-branch', '--auto'],
+      {cwd: rootPath},
+    )
   }
 }
 

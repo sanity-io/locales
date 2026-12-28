@@ -24,6 +24,10 @@ interface RawReviewThread {
   isResolved: boolean
   isOutdated: boolean
   path: string
+  line?: number | null
+  startLine?: number | null
+  originalLine?: number | null
+  originalStartLine?: number | null
   comments: RawReviewThreadComment[]
 }
 
@@ -58,6 +62,25 @@ export interface InlineFeedbackItem {
   path: string
   targetKeys: string[]
   comments: Array<{author: string; body: string}>
+  /**
+   * Exact values from trusted GitHub `suggestion` blocks, in comment order
+   */
+  suggestions: InlineSuggestion[]
+  /**
+   * Every trusted comment in the thread is an applicable `suggestion`, so the thread
+   * needs no model pass
+   */
+  resolvedBySuggestions: boolean
+}
+
+/**
+ * @internal
+ */
+export interface InlineSuggestion {
+  key: string
+  value: string
+  author: string
+  createdAt: string
 }
 
 /**
@@ -85,6 +108,7 @@ export interface FilterReviewFeedbackOptions {
   hasWriteAccess: (login: string) => Promise<boolean>
   currentTranslationsByNamespace?: Map<string, Record<string, string>>
   namespaceKeysByNamespace?: Map<string, Set<string>>
+  logger?: (message: string) => void
 }
 
 /**
@@ -159,7 +183,9 @@ function isAutomationNoise(rawBody: string, cleanedBody: string, login: string):
     return true
   }
   if (login.toLowerCase() === CURSOR_BOT_LOGIN) {
+    // Bugbot review bodies only summarize (or mark stale) findings that live in inline threads
     if (
+      rawBody.includes('<!-- BUGBOT_REVIEW') ||
       rawBody.includes('<!-- CURSOR_AUTOMATION_ID:') ||
       rawBody.includes('Sent by Cursor Approval Agent')
     ) {
@@ -279,8 +305,71 @@ export function mergeTranslationValue(
   return mainVal
 }
 
-const DIFF_HUNK_ENTRY_PATTERN =
-  /^\s*(?:'([^']+)'|"([^"]+)")\s*:\s*\n?\s*('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")\s*,?\s*$/gm
+const KEY_PATTERN = String.raw`(?:'([^']+)'|"([^"]+)")`
+const STRING_LITERAL_PATTERN = String.raw`('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")`
+const ENTRY_LINE_PATTERN = new RegExp(
+  String.raw`^\s*${KEY_PATTERN}\s*:\s*${STRING_LITERAL_PATTERN}\s*,?\s*$`,
+)
+const KEY_ONLY_LINE_PATTERN = new RegExp(String.raw`^\s*${KEY_PATTERN}\s*:\s*$`)
+const VALUE_ONLY_LINE_PATTERN = new RegExp(String.raw`^\s*${STRING_LITERAL_PATTERN}\s*,?\s*$`)
+
+interface LineSpanEntry {
+  key: string
+  value: string
+  startLine: number
+  endLine: number
+}
+
+/**
+ * Lines of the new (right-hand) side of a unified diff hunk, without diff markers.
+ */
+function getRightSideLines(diffHunk: string): string[] {
+  return diffHunk
+    .split('\n')
+    .filter((line) => !line.startsWith('-') && !line.startsWith('@@') && !line.startsWith('\\'))
+    .map((line) => (line.startsWith('+') || line.startsWith(' ') ? line.slice(1) : line))
+}
+
+function parseStringLiteral(raw: string): string | null {
+  try {
+    const parsed = parseExpression(raw)
+    return parsed.type === 'StringLiteral' ? parsed.value : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Parse `'key': 'value',` entries (on one line, or wrapped onto a value line) and the
+ * line span each one occupies.
+ */
+function parseEntryLines(lines: string[]): LineSpanEntry[] {
+  const entries: LineSpanEntry[] = []
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i] ?? ''
+    const entryMatch = ENTRY_LINE_PATTERN.exec(line)
+    if (entryMatch) {
+      const key = entryMatch[1] ?? entryMatch[2]
+      const value = parseStringLiteral(entryMatch[3] ?? '')
+      if (key && value !== null) {
+        entries.push({key, value, startLine: i, endLine: i})
+      }
+      continue
+    }
+
+    const keyMatch = KEY_ONLY_LINE_PATTERN.exec(line)
+    const valueMatch = keyMatch ? VALUE_ONLY_LINE_PATTERN.exec(lines[i + 1] ?? '') : null
+    if (keyMatch && valueMatch) {
+      const key = keyMatch[1] ?? keyMatch[2]
+      const value = parseStringLiteral(valueMatch[1] ?? '')
+      if (key && value !== null) {
+        entries.push({key, value, startLine: i, endLine: i + 1})
+      }
+      i++
+    }
+  }
+  return entries
+}
 
 /**
  * Extract resource key/value entries from the added/context lines of a unified diff hunk.
@@ -288,29 +377,123 @@ const DIFF_HUNK_ENTRY_PATTERN =
  * @internal
  */
 export function extractDiffHunkEntries(diffHunk: string): Array<{key: string; value: string}> {
-  const normalized = diffHunk
-    .split('\n')
-    .filter((line) => !line.startsWith('-') && !line.startsWith('@@'))
-    .map((line) => (line.startsWith('+') || line.startsWith(' ') ? line.slice(1) : line))
-    .join('\n')
+  return parseEntryLines(getRightSideLines(diffHunk)).map(({key, value}) => ({key, value}))
+}
 
-  const entries: Array<{key: string; value: string}> = []
-  for (const match of normalized.matchAll(DIFF_HUNK_ENTRY_PATTERN)) {
-    const key = match[1] ?? match[2]
-    const rawValue = match[3]
-    if (!key || !rawValue) {
+const SUGGESTION_BLOCK_PATTERN =
+  /^[ \t]*(`{3,}|~{3,})[ \t]*suggestion[ \t]*\n([\s\S]*?)^[ \t]*\1[ \t]*$/gm
+
+/**
+ * Extract the contents of GitHub ```` ```suggestion ```` blocks from a review comment body.
+ *
+ * @internal
+ */
+export function extractSuggestionBlocks(body: string): string[] {
+  const normalized = body.replace(/\r\n?/g, '\n')
+  return Array.from(normalized.matchAll(SUGGESTION_BLOCK_PATTERN), (match) =>
+    (match[2] ?? '').replace(/\n$/, ''),
+  )
+}
+
+/**
+ * Number of file lines a review thread is anchored to; GitHub replaces exactly these
+ * lines with the contents of a `suggestion` block.
+ */
+function getThreadLineCount(thread: RawReviewThread): number {
+  if (typeof thread.line === 'number' && typeof thread.startLine === 'number') {
+    return Math.max(1, thread.line - thread.startLine + 1)
+  }
+  if (typeof thread.originalLine === 'number' && typeof thread.originalStartLine === 'number') {
+    return Math.max(1, thread.originalLine - thread.originalStartLine + 1)
+  }
+  return 1
+}
+
+function isCommentLine(line: string): boolean {
+  const trimmed = line.trim()
+  return (
+    trimmed.startsWith('/*') ||
+    trimmed.startsWith('*') ||
+    trimmed.startsWith('//') ||
+    trimmed.endsWith('*/')
+  )
+}
+
+/**
+ * Resolve a GitHub `suggestion` block to the resource entries it produces, by replacing
+ * the commented lines (the last `lineCount` lines of the thread's `diffHunk`) with the
+ * suggestion, the way GitHub's "Commit suggestion" would. Returns `null` when the result
+ * cannot be applied deterministically: a deletion, a suggestion on removed lines, any
+ * suggested line that is not part of a parseable `'key': 'value'` entry, or a result whose
+ * keys differ from the entries on the replaced lines.
+ *
+ * @internal
+ */
+export function resolveSuggestionEntries(params: {
+  diffHunk: string
+  suggestion: string
+  lineCount?: number
+}): Array<{key: string; value: string}> | null {
+  const {diffHunk, suggestion, lineCount = 1} = params
+  const hunkLines = diffHunk.split('\n')
+  while (hunkLines.length > 0 && hunkLines.at(-1) === '') {
+    hunkLines.pop()
+  }
+  if (hunkLines.length === 0 || hunkLines.at(-1)?.startsWith('-')) {
+    return null
+  }
+
+  const rightLines = getRightSideLines(hunkLines.join('\n'))
+  if (suggestion.trim() === '' || lineCount > rightLines.length) {
+    return null
+  }
+
+  const before = rightLines.slice(0, rightLines.length - lineCount)
+  const suggestedLines = suggestion.split('\n')
+  const suggestedStart = before.length
+  const suggestedEnd = suggestedStart + suggestedLines.length - 1
+  const entries = parseEntryLines([...before, ...suggestedLines])
+  const isCovered = (i: number) =>
+    entries.some((entry) => entry.startLine <= i && i <= entry.endLine)
+
+  // A wrapped key line left without its value would make the bundle unparseable
+  const precedingLine = before.at(-1)
+  if (
+    precedingLine !== undefined &&
+    KEY_ONLY_LINE_PATTERN.test(precedingLine) &&
+    !isCovered(suggestedStart - 1)
+  ) {
+    return null
+  }
+
+  for (let i = suggestedStart; i <= suggestedEnd; i++) {
+    const line = suggestedLines[i - suggestedStart] ?? ''
+    if (line.trim() === '' || isCommentLine(line)) {
       continue
     }
-    try {
-      const parsed = parseExpression(rawValue)
-      if (parsed.type === 'StringLiteral') {
-        entries.push({key, value: parsed.value})
-      }
-    } catch {
-      // Ignore malformed literal fragments in truncated hunks
+    if (!isCovered(i)) {
+      return null
     }
   }
-  return entries
+
+  const touched = entries.filter(
+    (entry) => entry.endLine >= suggestedStart && entry.startLine <= suggestedEnd,
+  )
+
+  // Only value edits are deterministic: renaming, adding or dropping keys is left to the model
+  const replacedKeys = parseEntryLines(rightLines)
+    .filter((entry) => entry.endLine >= suggestedStart)
+    .map((entry) => entry.key)
+  const touchedKeys = touched.map((entry) => entry.key)
+  if (
+    touched.length === 0 ||
+    new Set(touchedKeys).size !== touchedKeys.length ||
+    touchedKeys.length !== replacedKeys.length ||
+    touchedKeys.some((key) => !replacedKeys.includes(key))
+  ) {
+    return null
+  }
+  return touched.map(({key, value}) => ({key, value}))
 }
 
 /**
@@ -331,19 +514,12 @@ export function extractMentionedKeys(text: string, keys: Iterable<string>): stri
   return found
 }
 
-const KEY_ONLY_LINE_PATTERN = /^\s*(?:'([^']+)'|"([^"]+)")\s*:\s*$/
-
 /**
  * Determine the key (and optional value) targeted by the final line of a GitHub `diffHunk`,
  * avoiding misattributing comments placed on JSDoc lines or wrapped key lines to the previous entry.
  */
 function extractCommentedDiffTarget(diffHunk: string): {key: string; value?: string} | null {
-  const lines = diffHunk
-    .split('\n')
-    .filter((line) => !line.startsWith('-') && !line.startsWith('@@'))
-    .map((line) => (line.startsWith('+') || line.startsWith(' ') ? line.slice(1) : line))
-
-  const lastLine = lines.findLast((line) => line.trim() !== '')
+  const lastLine = getRightSideLines(diffHunk).findLast((line) => line.trim() !== '')
   if (!lastLine) {
     return null
   }
@@ -364,6 +540,24 @@ function extractCommentedDiffTarget(diffHunk: string): {key: string; value?: str
 }
 
 /**
+ * Collapse exact suggestions from several threads into one value per key, letting the
+ * most recently posted suggestion win.
+ *
+ * @internal
+ */
+export function collectInlineSuggestions(items: InlineFeedbackItem[]): Map<string, string> {
+  const ordered = items
+    .flatMap((item) => item.suggestions)
+    .map((suggestion, index) => ({suggestion, index, time: Date.parse(suggestion.createdAt)}))
+    .toSorted(
+      (a, b) =>
+        (Number.isFinite(a.time) ? a.time : 0) - (Number.isFinite(b.time) ? b.time : 0) ||
+        a.index - b.index,
+    )
+  return new Map(ordered.map(({suggestion}) => [suggestion.key, suggestion.value]))
+}
+
+/**
  * Filter raw PR review data down to actionable, unresolved, unaddressed feedback from
  * trusted authors only. Untrusted authors' reviews and comments are excluded completely.
  *
@@ -379,6 +573,7 @@ export async function filterTrustedReviewFeedback(
     hasWriteAccess,
     currentTranslationsByNamespace,
     namespaceKeysByNamespace,
+    logger = () => {},
   } = options
 
   async function checkTrusted(login: string | null): Promise<boolean> {
@@ -387,6 +582,7 @@ export async function filterTrustedReviewFeedback(
 
   const localePrefix = `locales/${localeId}/src/`
   const inline: InlineFeedbackItem[] = []
+  const inexactComments: Array<{lockKey: string; createdMs: number}> = []
 
   for (const thread of input.threads) {
     if (thread.isResolved) {
@@ -424,6 +620,7 @@ export async function filterTrustedReviewFeedback(
     const commentedTarget = extractCommentedDiffTarget(diffHunk)
     const currentTranslations = currentTranslationsByNamespace?.get(namespace)
 
+    let changedSinceComment = false
     if (
       thread.isOutdated &&
       commentedTarget?.value !== undefined &&
@@ -438,14 +635,11 @@ export async function filterTrustedReviewFeedback(
       const currentValue = currentTranslations[commentedTarget.key]
       const valueChangedSinceComment =
         currentValue !== undefined && currentValue !== commentedTarget.value
-      if (
+      changedSinceComment =
         valueChangedSinceComment &&
         Number.isFinite(headCommittedMs) &&
         Number.isFinite(latestCommentMs) &&
         latestCommentMs <= headCommittedMs
-      ) {
-        continue
-      }
     }
 
     const targetKeys = new Set<string>()
@@ -461,12 +655,91 @@ export async function filterTrustedReviewFeedback(
       }
     }
 
-    inline.push({
+    // The prose around a suggestion is its rationale; a comment without an applicable
+    // suggestion keeps the whole thread on the model path.
+    const lineCount = getThreadLineCount(thread)
+    const suggestions: InlineSuggestion[] = []
+    let resolvedBySuggestions = true
+    let latestInexactCommentMs = -Infinity
+    const markInexact = (createdAt: string) => {
+      resolvedBySuggestions = false
+      const createdMs = Date.parse(createdAt)
+      if (Number.isFinite(createdMs)) {
+        latestInexactCommentMs = Math.max(latestInexactCommentMs, createdMs)
+      }
+    }
+    for (const comment of trustedComments) {
+      const blocks = extractSuggestionBlocks(comment.body)
+      if (blocks.length === 0) {
+        markInexact(comment.createdAt)
+        continue
+      }
+      for (const block of blocks) {
+        const entries = resolveSuggestionEntries({diffHunk, suggestion: block, lineCount})
+        const unknownKeys = entries?.filter((entry) => nsKeys && !nsKeys.has(entry.key)) ?? []
+        if (!entries || unknownKeys.length > 0) {
+          markInexact(comment.createdAt)
+          logger(
+            `[${localeId}] [WARN] Could not apply a suggestion from @${comment.author} in ${thread.path} exactly` +
+              (unknownKeys.length > 0
+                ? ` (unknown key(s): ${unknownKeys.map((entry) => entry.key).join(', ')})`
+                : '') +
+              ', sending it to the model instead',
+          )
+          continue
+        }
+        for (const entry of entries) {
+          targetKeys.add(entry.key)
+          suggestions.push({...entry, author: comment.author, createdAt: comment.createdAt})
+        }
+      }
+    }
+
+    // A later commit is assumed to address prose feedback, but an unresolved thread's exact
+    // suggestion stays authoritative: an earlier run may have only partially applied it.
+    if (changedSinceComment) {
+      if (suggestions.length === 0) {
+        continue
+      }
+      resolvedBySuggestions = true
+    }
+
+    const item: InlineFeedbackItem = {
       namespace,
       path: thread.path,
       targetKeys: Array.from(targetKeys),
       comments: trustedComments.map(({author, body}) => ({author, body})),
+      suggestions,
+      resolvedBySuggestions,
+    }
+    inline.push(item)
+    if (commentedTarget && !changedSinceComment && Number.isFinite(latestInexactCommentMs)) {
+      inexactComments.push({
+        lockKey: `${namespace}\0${commentedTarget.key}`,
+        createdMs: latestInexactCommentMs,
+      })
+    }
+  }
+
+  // The latest trusted word on a line wins: a newer comment that could not be applied
+  // exactly (prose, or a suggestion that failed to resolve) unlocks older exact suggestions
+  // for that key, so the model sees both instead of the stale value being forced.
+  const latestInexactByKey = new Map<string, number>()
+  for (const {lockKey, createdMs} of inexactComments) {
+    latestInexactByKey.set(
+      lockKey,
+      Math.max(latestInexactByKey.get(lockKey) ?? -Infinity, createdMs),
+    )
+  }
+  for (const item of inline) {
+    const kept = item.suggestions.filter((suggestion) => {
+      const latestInexactMs = latestInexactByKey.get(`${item.namespace}\0${suggestion.key}`)
+      return latestInexactMs === undefined || !(latestInexactMs > Date.parse(suggestion.createdAt))
     })
+    if (kept.length !== item.suggestions.length) {
+      item.suggestions = kept
+      item.resolvedBySuggestions = false
+    }
   }
 
   const general: GeneralFeedbackItem[] = []

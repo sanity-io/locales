@@ -61,7 +61,7 @@ export default removeUndefinedLocaleResources({
     'Þú ert að aftengja <strong>“{{documentTitle}}”</strong> frá Canvas.',
 
   /** The text for the "Navigate to Canvas" error message when the host fails to open Canvas. */
-  'navigate-to-canvas-doc.error.failed': undefined, // 'Failed to open Canvas'
+  'navigate-to-canvas-doc.error.failed': 'Tókst ekki að opna Canvas',
   /** The text for the "Navigate to Canvas" dialog error message. */
   'navigate-to-canvas-doc.error.missing-permissions': 'Vantar heimildir til að fara í Canvas',
 })

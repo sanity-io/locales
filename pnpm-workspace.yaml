@@ -69,6 +69,13 @@ minimumReleaseAgeExclude:
   - '@oxlint/binding-win32-arm64-msvc@1.98.0'
   - '@oxlint/binding-win32-ia32-msvc@1.98.0'
   - '@oxlint/binding-win32-x64-msvc@1.98.0'
+  - '@oxlint-tsgolint/darwin-arm64@7.1.2000'
+  - '@oxlint-tsgolint/darwin-x64@7.1.2000'
+  - '@oxlint-tsgolint/linux-arm64@7.1.2000'
+  - '@oxlint-tsgolint/linux-x64@7.1.2000'
+  - '@oxlint-tsgolint/win32-arm64@7.1.2000'
+  - '@oxlint-tsgolint/win32-x64@7.1.2000'
+  - 'oxlint-tsgolint@7.1.2000'
 
 overrides:
   '@sanity/vision': 'catalog:'
