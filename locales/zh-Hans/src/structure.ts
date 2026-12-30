@@ -149,9 +149,11 @@ export default removeUndefinedLocaleResources({
   /** The text content for the paused scheduled draft banner */
   'banners.paused-scheduled-draft.text': '编辑时已暂停计划。点击“计划”可重新激活，或选择新日期。',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
+  /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
   'banners.permission-check-banner.missing-permission_create_other':
     '您的角色<Roles/>没有权限创建此文档。',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
+  /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
   'banners.permission-check-banner.missing-permission_update_other':
     '您的角色<Roles/>没有权限更新此文档。',
   /** The pending text for the request permission button that appears for viewer roles */
@@ -195,6 +197,7 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_other': '发布中',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
+  /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
   'banners.release.navigate-to-edit-description-multiple_other':
     '此文档属于 <VersionBadge/> 发布，以及另外 {{count}} 个发布',
   /** The text for the banner that appears when a document is not part of any release
@@ -422,6 +425,7 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': '不可用的数据集',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'confirm-delete-dialog.cdr-summary.title_other': '{{documentCount}} 在 {{count}} 个数据集中',
   /** Appears when hovering over the copy button to copy */
   'confirm-delete-dialog.cdr-table.copy-id-button.tooltip': '复制 ID 到剪贴板',
@@ -436,18 +440,21 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_delete': '仍然删除',
   /** The text in the "Delete anyway" button when the document has multiple versions */
+  /** The text in the "Delete anyway" button when the document only has a single version */
   'confirm-delete-dialog.confirm-anyway-button.text_delete_other': '仍然删除所有版本',
   /** The text in the "Unpublish anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_unpublish': '仍然取消发布',
   /** The text in the "Delete now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_delete': '现在删除',
   /** The text in the "Delete now" button when the document has multiple versions */
+  /** The text in the "Delete now" button when the document only has a single version */
   'confirm-delete-dialog.confirm-button.text_delete_other': '删除所有版本',
   /** The text in the "Unpublish now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_unpublish': '现在取消发布',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_delete': '您确定要删除“<DocumentTitle/>”吗？',
   /** The confirmation text when the document has multiple versions */
+  /** The confirmation text when the document only has a single version */
   'confirm-delete-dialog.confirmation.text_delete_other': '您确定要删除此文档的所有版本吗？',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_unpublish': '您确定要取消发布“<DocumentTitle/>”吗？',
@@ -479,6 +486,7 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     '如果您取消发布此文档，引用它的文档将无法再访问它。',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'confirm-delete-dialog.referring-document-count.text_other':
     '{{count}} 个文档引用了“<DocumentTitle/>”',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
@@ -750,6 +758,7 @@ export default removeUndefinedLocaleResources({
   'panes.document-list-pane.error.text.offline': '互联网连接似乎已断开。',
   /** The error title on the document list pane */
   'panes.document-list-pane.error.title': '无法获取列表项',
+  /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_other': '正在重试… (#{{count}})。',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': '最多显示 {{limit}} 个文档',

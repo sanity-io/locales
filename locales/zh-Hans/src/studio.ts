@@ -179,6 +179,7 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': '图片已被删除',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': '已上传图片',
+  /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_other':
     '{{count}} 个文档正在使用文件 <code>{{filename}}</code>',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
@@ -314,14 +315,21 @@ export default removeUndefinedLocaleResources({
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
   /** Revert for confirming revert (plural) label for field change action */
+  /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_other': '还原更改',
   /** Prompt for reverting changes for a field change */
+  /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description': '您确定要还原这些更改吗？',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': '已添加',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': '在位置 {{position}} 添加',
   'changes.array.item-moved_down_other': '向下移动 {{count}} 个位置',
+  /**
+   * Array diff: An item was moved within the array.
+   * Receives `{{count}}` representing number of positions it moved.
+   * Context is the direction of the move, either `up` or `down`.
+   */
   'changes.array.item-moved_up_other': '向上移动 {{count}} 个位置',
   /** Array diff: An item was removed from a given position (`{{position}}`) */
   'changes.array.item-removed-from-position': '从位置 {{position}} 移除',
@@ -520,6 +528,7 @@ export default removeUndefinedLocaleResources({
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
   /** Label for divergences in multiple nodes */
+  /** Label for divergence in a single node */
   'divergence.unresolved-divergence_other': '{{versionName}} 版本中有 {{count}} 个未解决的更改',
 
   /** --- Document inventory --- */
@@ -637,6 +646,7 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_other': '不可用的 datasets',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_other':
     '{{documentCount}} 位于 {{count}} 个 datasets 中',
   /** Appears when hovering over the copy button to copy */
@@ -664,12 +674,14 @@ export default removeUndefinedLocaleResources({
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': '预览不可用',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_other':
     '{{count}} 个文档引用了"<DocumentTitle/>"',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     '您可能无法删除"<DocumentTitle/>"，因为以下文档引用了它：',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_other': '删除 {{count}} 个{{subject}}',
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': '取消全选',
@@ -678,6 +690,7 @@ export default removeUndefinedLocaleResources({
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': '在 {{releaseTitle}} 中',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_other': '+{{count}} 个发布',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
   'document-group.flyout.audience.detail.no-date-set': '未设置日期',
@@ -700,16 +713,19 @@ export default removeUndefinedLocaleResources({
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}} 正在编辑',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_other': '{{displayName}} 和其他 {{count}} 人正在编辑',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
   /** The accessible name of that count (plural) */
+  /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_other': '还有 {{count}} 个',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
   'document-group.flyout.manage-all-versions': '管理所有版本',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': '版本',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_other': '{{count}} 个版本',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': '取消排期',
@@ -767,10 +783,13 @@ export default removeUndefinedLocaleResources({
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_other': '还有 {{count}} 个版本',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_other': '变体',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_other': '版本',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
   'document-group.version.not-published-yet': '{{status}} · 尚未发布',
@@ -782,6 +801,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': '编辑表单以创建此草稿',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_other': '{{names}} 已打开此版本',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': '已提供',
@@ -902,9 +922,12 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': '有信息',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': '有警告',
+  /** Text shown when summarizing validation information, when the field has one or more errors */
   'form.validation.summary.errors-count_other': '{{count}} 个错误',
+  /** Text shown when summarizing validation information, when the field has one or more warnings */
   'form.validation.summary.warnings-count_other': '{{count}} 个警告',
 
+  /** Tooltip for free trial navbar button indicating remaining days */
   'free-trial.tooltip.days-count_other': '试用期还剩 {{count}} 天',
   /** Tooltip for free trial navbar button, once trial has ended */
   'free-trial.tooltip.trial-finished': '升级您的项目',
@@ -1010,6 +1033,7 @@ export default removeUndefinedLocaleResources({
   'inputs.array.error.cannot-resolve-initial-value-title':
     '无法为类型解析初始值：{{schemaTypeTitle}}：{{errorMessage}}。',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_other':
     '以下项目无法上传，因为没有已知的从内容类型到数组项的转换：',
   /** Error description for the array item tooltip that explains that the current type item is not valid for the list  */
@@ -1081,13 +1105,17 @@ export default removeUndefinedLocaleResources({
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': '拖放以上传',
   /** Drop to upload `{{count}}` files */
+  /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_other': '拖放以上传{{count}}个文件',
   /** Can't upload any of these files here */
+  /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     '无法在这里上传任何文件',
   /** `{{count}}` files can't be uploaded here */
+  /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}}个文件无法在这里上传',
+  /** Cannot upload `{{count}}` files */
   'inputs.files.common.placeholder.cannot-upload-some-files_other': '无法上传{{count}}个文件',
   /** Drag or paste type here */
   'inputs.files.common.placeholder.drag-or-paste-to-upload_file': '拖拽或粘贴文件到这里',
@@ -1197,11 +1225,14 @@ export default removeUndefinedLocaleResources({
     '无法为引用“{{documentId}}”加载预览。',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': '移除字段',
+  /** Encountered `{{count}}` fields that are not defined in the schema. */
   'inputs.object.unknown-fields.warning.description_other': '遇到{{count}}个未在模式中定义的字段。',
+  /** Detailed description of unknown field warning */
   'inputs.object.unknown-fields.warning.details.description_other':
     '这些字段未在文档的模式中定义，这可能意味着字段定义已被移除，或者有人在他们自己的本地项目中添加了这些字段，但尚未部署他们的更改。',
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': '开发者信息',
+  /** Unknown field found */
   'inputs.object.unknown-fields.warning.title_other': '发现未知字段',
   /** Collapse the editor to save screen space  */
   'inputs.portable-text.action.collapse-editor': '折叠编辑器',
@@ -1718,6 +1749,7 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': '当前正在上传的图片',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_other': '{{count}} 天前',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
   'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
@@ -2164,6 +2196,7 @@ export default removeUndefinedLocaleResources({
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': '选择…',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_other': '过滤器',
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
   'search.instructions': '使用 <ControlsIcon/> 来精细化您的搜索',
@@ -2171,6 +2204,30 @@ export default removeUndefinedLocaleResources({
   'search.no-results-help-description': '尝试另一个关键词或调整您的过滤器',
   /** Title label for when no search results are found */
   'search.no-results-title': '未找到结果',
+  /**
+   * Individual search operators.
+   *
+   * The `name` variant is the form we use when the user is building a query, and selecting from a
+   * list of available operators for a field. Keep in mind that since the user knows what the field
+   * represents, we do not need to contextualize too much, and that the user may not be a developer
+   * eg prefer "quantity is" over "array has length". Additionally, (if applicable in language) use
+   * lowercased names.
+   *
+   * The `description` variant is the form shown once the filter has enough information to apply,
+   * and is shown in the list of applied filters. It is passed components that _should_ be used to
+   * compose the filter string, and to format them correctly:
+   *
+   * `<Field/>` - eg "Bird species", "Category", "Date of birth"
+   * `<Operator>operator text</Operator>` - eg "has ≤", "includes", "is"
+   * `<Value>{{value}}</Value>` - eg "Hawk", "Sparrow", "Eagle"
+   *
+   * Where applicable, a `count` is passed, allowing you to pluralize where needed, by using
+   * suffixes such as `_zero`, `_one`, `_other` etc.
+   *
+   * Prefer (reasonable) brevity since many filters may be applied. For instance:
+   * `<Field/> has ≤ <Value/>` may be better than
+   * `<Field/> has less than or equal to <Value/>`
+   **/
   'search.operator.array-count-equal.description_other':
     '<Field/> <Operator>有</Operator> <Value>{{count}} 项</Value>',
   'search.operator.array-count-equal.name': '数量是',
@@ -2495,6 +2552,7 @@ export default removeUndefinedLocaleResources({
 
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': '认领此项目',
+  /** Label for button showing the free trial days left */
   'user-menu.action.free-trial_other': '试用期还剩 {{count}} 天',
   /** Label for the button showed after trial ended */
   'user-menu.action.free-trial-finished': '从免费版升级',

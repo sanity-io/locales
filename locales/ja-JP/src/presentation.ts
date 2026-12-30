@@ -33,6 +33,7 @@ export default removeUndefinedLocaleResources({
   'error-card.title': 'エラーが発生しました',
 
   /** The text shown when the document is used in multiple locations */
+  /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_other': '{{count}} ページで使用中',
   /** The text shown when a resolver exists but the document is not used in any locations */
   'locations-banner.locations-count_zero': 'どのページでも使用されていません',

@@ -66,6 +66,7 @@ export default removeUndefinedLocaleResources({
   /** Aria label for button above fields that opens the comments for this field, when there are existing comments */
   'field-button.aria-label-open': 'コメントを開く',
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
+  /** Text shown in popover when hovering the button above fields that opens the comments panel, when there is a single comment present */
   'field-button.content_other': 'コメントを見る',
   /** Text shown in popover when hovering the button above fields to add a comment, when the field currently do not have any comments */
   'field-button.title': 'コメントを追加',

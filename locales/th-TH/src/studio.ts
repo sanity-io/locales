@@ -180,6 +180,7 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': 'รูปภาพถูกลบแล้ว',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': 'รูปภาพที่อัปโหลด',
+  /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_other':
     '{{count}} เอกสารกำลังใช้ไฟล์ <code>{{filename}}</code>',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
@@ -317,14 +318,21 @@ export default removeUndefinedLocaleResources({
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
   /** Revert for confirming revert (plural) label for field change action */
+  /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_other': 'ย้อนการเปลี่ยนแปลง',
   /** Prompt for reverting changes for a field change */
+  /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description': 'คุณแน่ใจหรือไม่ว่าต้องการย้อนการเปลี่ยนแปลง?',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': 'เพิ่ม',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': 'เพิ่มในตำแหน่ง {{position}}',
   'changes.array.item-moved_down_other': 'ย้ายลง {{count}} ตำแหน่ง',
+  /**
+   * Array diff: An item was moved within the array.
+   * Receives `{{count}}` representing number of positions it moved.
+   * Context is the direction of the move, either `up` or `down`.
+   */
   'changes.array.item-moved_up_other': 'ย้ายขึ้น {{count}} ตำแหน่ง',
   /** Array diff: An item was removed from a given position (`{{position}}`) */
   'changes.array.item-removed-from-position': 'ลบออกจากตำแหน่ง {{position}}',
@@ -528,6 +536,7 @@ export default removeUndefinedLocaleResources({
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
   /** Label for divergences in multiple nodes */
+  /** Label for divergence in a single node */
   'divergence.unresolved-divergence_other':
     '{{count}} การเปลี่ยนแปลงที่ยังไม่ได้รับการแก้ไขใน {{versionName}} เวอร์ชัน',
 
@@ -646,6 +655,7 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_other': 'dataset ที่ไม่พร้อมใช้งาน',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_other': '{{documentCount}} ใน {{count}} datasets',
   /** Appears when hovering over the copy button to copy */
   'document-group.delete.cdr-table.copy-id-button.tooltip': 'คัดลอก ID ไปยังคลิปบอร์ด',
@@ -672,12 +682,14 @@ export default removeUndefinedLocaleResources({
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': 'ไม่สามารถแสดงตัวอย่างได้',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_other':
     '{{count}} เอกสารอ้างอิงถึง "<DocumentTitle/>"',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     'คุณอาจไม่สามารถลบ "<DocumentTitle/>" ได้ เนื่องจากเอกสารต่อไปนี้อ้างอิงถึงเอกสารนั้น:',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_other': 'ลบ {{count}} {{subject}}',
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': 'ยกเลิกการเลือกทั้งหมด',
@@ -686,6 +698,7 @@ export default removeUndefinedLocaleResources({
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': 'ใน {{releaseTitle}}',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_other': '+{{count}} releases',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
   'document-group.flyout.audience.detail.no-date-set': 'ไม่ได้กำหนดวันที่',
@@ -708,16 +721,19 @@ export default removeUndefinedLocaleResources({
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}} กำลังแก้ไข',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_other': '{{displayName}} และอีก {{count}} คนกำลังแก้ไข',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
   /** The accessible name of that count (plural) */
+  /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_other': 'อีก {{count}}',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
   'document-group.flyout.manage-all-versions': 'จัดการเวอร์ชันทั้งหมด',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': 'เวอร์ชัน',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_other': '{{count}} เวอร์ชัน',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': 'ยกเลิกการตั้งเวลา',
@@ -778,10 +794,13 @@ export default removeUndefinedLocaleResources({
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_other': 'และอีก {{count}} เวอร์ชัน',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_other': 'variants',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_other': 'เวอร์ชัน',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
   'document-group.version.not-published-yet': '{{status}} · ยังไม่ได้เผยแพร่',
@@ -793,6 +812,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': 'แก้ไขฟอร์มเพื่อสร้างดราฟต์นี้',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_other': '{{names}} เปิดเวอร์ชันนี้อยู่',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'แสดงผลอยู่',
@@ -911,9 +931,12 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': 'มีข้อมูล',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': 'มีคำเตือน',
+  /** Text shown when summarizing validation information, when the field has one or more errors */
   'form.validation.summary.errors-count_other': '{{count}} ข้อผิดพลาด',
+  /** Text shown when summarizing validation information, when the field has one or more warnings */
   'form.validation.summary.warnings-count_other': '{{count}} คำเตือน',
 
+  /** Tooltip for free trial navbar button indicating remaining days */
   'free-trial.tooltip.days-count_other': 'เหลืออีก {{count}} วันในการทดลองใช้',
   /** Tooltip for free trial navbar button, once trial has ended */
   'free-trial.tooltip.trial-finished': 'อัพเกรดโปรเจคของคุณ',
@@ -1019,6 +1042,7 @@ export default removeUndefinedLocaleResources({
   'inputs.array.error.cannot-resolve-initial-value-title':
     'ไม่สามารถกำหนดค่าเริ่มต้นสำหรับประเภท: {{schemaTypeTitle}}: {{errorMessage}}',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_other':
     'รายการต่อไปนี้ไม่สามารถอัปโหลดได้เนื่องจากไม่มีการแปลงที่รู้จักจากประเภทเนื้อหาเป็นรายการอาร์เรย์:',
   /** Error description for the array item tooltip that explains that the current type item is not valid for the list  */
@@ -1091,13 +1115,17 @@ export default removeUndefinedLocaleResources({
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'วางเพื่ออัปโหลด',
   /** Drop to upload `{{count}}` files */
+  /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_other': 'วางเพื่ออัปโหลด {{count}} ไฟล์',
   /** Can't upload any of these files here */
+  /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     'ไม่สามารถอัปโหลดไฟล์เหล่านี้ที่นี่',
   /** `{{count}}` files can't be uploaded here */
+  /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}} ไฟล์ไม่สามารถอัปโหลดที่นี่',
+  /** Cannot upload `{{count}}` files */
   'inputs.files.common.placeholder.cannot-upload-some-files_other': 'ไม่สามารถอัปโหลด {{count}} ไฟล์',
   /** Drag or paste type here */
   'inputs.files.common.placeholder.drag-or-paste-to-upload_file': 'ลากหรือวางไฟล์ที่นี่',
@@ -1207,11 +1235,14 @@ export default removeUndefinedLocaleResources({
     'ไม่สามารถโหลดตัวอย่างสำหรับการอ้างอิง "{{documentId}}".',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': 'ลบฟิลด์',
+  /** Encountered `{{count}}` fields that are not defined in the schema. */
   'inputs.object.unknown-fields.warning.description_other': 'พบฟิลด์ที่ไม่ได้กำหนดไว้ในสคีมา {{count}} ฟิลด์',
+  /** Detailed description of unknown field warning */
   'inputs.object.unknown-fields.warning.details.description_other':
     'ฟิลด์เหล่านี้ไม่ได้ถูกกำหนดไว้ในสคีมาของเอกสาร ซึ่งอาจหมายความว่าการกำหนดฟิลด์ได้ถูกลบออก หรือว่ามีคนอื่นเพิ่มพวกมันเข้าไปในโปรเจคส่วนตัวของตนเองและยังไม่ได้ทำการปรับปรุงการเปลี่ยนแปลงเหล่านั้น',
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': 'ข้อมูลสำหรับนักพัฒนา',
+  /** Unknown field found */
   'inputs.object.unknown-fields.warning.title_other': 'พบฟิลด์ที่ไม่รู้จัก',
   /** Collapse the editor to save screen space  */
   'inputs.portable-text.action.collapse-editor': 'ย่อตัวแก้ไข',
@@ -1731,6 +1762,7 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': 'กำลังอัปโหลดภาพ',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_other': '{{count}} วันที่แล้ว',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
   'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
@@ -2180,6 +2212,7 @@ export default removeUndefinedLocaleResources({
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': 'เลือก...',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_other': 'ตัวกรอง',
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
   'search.instructions': 'ใช้ <ControlsIcon/> เพื่อปรับแต่งการค้นหาของคุณ',
@@ -2187,6 +2220,30 @@ export default removeUndefinedLocaleResources({
   'search.no-results-help-description': 'ลองใช้คำค้นหาอื่นหรือปรับตัวกรองของคุณ',
   /** Title label for when no search results are found */
   'search.no-results-title': 'ไม่พบผลลัพธ์',
+  /**
+   * Individual search operators.
+   *
+   * The `name` variant is the form we use when the user is building a query, and selecting from a
+   * list of available operators for a field. Keep in mind that since the user knows what the field
+   * represents, we do not need to contextualize too much, and that the user may not be a developer
+   * eg prefer "quantity is" over "array has length". Additionally, (if applicable in language) use
+   * lowercased names.
+   *
+   * The `description` variant is the form shown once the filter has enough information to apply,
+   * and is shown in the list of applied filters. It is passed components that _should_ be used to
+   * compose the filter string, and to format them correctly:
+   *
+   * `<Field/>` - eg "Bird species", "Category", "Date of birth"
+   * `<Operator>operator text</Operator>` - eg "has ≤", "includes", "is"
+   * `<Value>{{value}}</Value>` - eg "Hawk", "Sparrow", "Eagle"
+   *
+   * Where applicable, a `count` is passed, allowing you to pluralize where needed, by using
+   * suffixes such as `_zero`, `_one`, `_other` etc.
+   *
+   * Prefer (reasonable) brevity since many filters may be applied. For instance:
+   * `<Field/> has ≤ <Value/>` may be better than
+   * `<Field/> has less than or equal to <Value/>`
+   **/
   'search.operator.array-count-equal.description_other':
     '<Field/> <Operator>มี</Operator> <Value>{{count}} รายการ</Value>',
   'search.operator.array-count-equal.name': 'จำนวนเท่ากับ',
@@ -2516,6 +2573,7 @@ export default removeUndefinedLocaleResources({
 
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': 'ขอสิทธิ์เป็นเจ้าของโปรเจกต์นี้',
+  /** Label for button showing the free trial days left */
   'user-menu.action.free-trial_other': 'เหลืออีก {{count}} วันในการทดลองใช้',
   /** Label for the button showed after trial ended */
   'user-menu.action.free-trial-finished': 'อัพเกรดจากฟรี',

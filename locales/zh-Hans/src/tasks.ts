@@ -31,8 +31,10 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': '删除此任务？',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
+  /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_other': '打开任务',
   /** The label used in the button in the footer action in a document with multiple tasks */
+  /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_other': '{{count}}个未完成的任务',
 
   /** The heading in the tasks sidebar, in the assigned tab, when the user hasn't been assigned to any task*/

@@ -31,8 +31,10 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': '이 작업을 삭제하시겠습니까?',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
+  /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_other': '작업 열기',
   /** The label used in the button in the footer action in a document with multiple tasks */
+  /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_other': '{{count}}개의 열린 작업',
 
   /** The heading in the tasks sidebar, in the assigned tab, when the user hasn't been assigned to any task*/
