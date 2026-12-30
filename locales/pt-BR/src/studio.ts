@@ -1161,7 +1161,7 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Remover',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_many': 'Mostrar todos os {{count}} de itens',
+  'inputs.array.action.show-all-items_many': 'Mostrar todos os {{count}} itens',
   /** Label for expanding a collapsed array to show every item */
   'inputs.array.action.show-all-items_one': 'Mostrar 1 item',
   /** Label for expanding a collapsed array to show every item */
