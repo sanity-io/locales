@@ -47,7 +47,8 @@ export default removeUndefinedLocaleResources({
   'copy-paste.on-paste.validation.primitive-type-incompatible.description':
     'A "{{type}}" típusú érték nem megengedett ebben a mezőben',
   /** The validation message for skipped read-only fields when truncated */
-  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description': undefined, // 'Skipped read-only fields: {{fieldNames}} and {{count}} more'
+  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
+    'Kihagyott írásvédett mezők: {{fieldNames}} és még {{count}}',
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     'Kihagyott csak olvasható mezők: {{fieldNames}}',
