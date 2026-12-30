@@ -1238,7 +1238,7 @@ export default removeUndefinedLocaleResources({
     '{{total}} öğeden {{count}} tanesinde _id yok, bu nedenle Documents bunları listeleyemiyor. _id zorunludur. _type, title, subtitle ve media isteğe bağlıdır. Beklenen yapı:',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
-    'Bu sonuç bir dizi değil, bu nedenle Documents onu listeleyemiyor. _id zorunludur. _type, title, subtitle ve media isteğe bağlıdır. Beklenen yapı:',
+    'Bu sonuç bir dizi değil, bu nedenle Belgeler görünümü onu listeleyemiyor. _id zorunludur. _type, title, subtitle ve media isteğe bağlıdır. Beklenen yapı:',
   /** Button on a row of the document list opening the document in a new browser tab */
   'vision.result.documents.open-new-tab': 'Yeni sekmede aç',
   /** Tooltip and accessible label of the button after an `_id` or `_ref` in the result tree, opening that document */
@@ -1416,7 +1416,7 @@ export default removeUndefinedLocaleResources({
   'vision.settings.response.resolve-sync-tags': "Sync tag'leri çözümle",
   /** Description of the switch that lets the Sync tags row show what each tag stands for */
   'vision.settings.response.resolve-sync-tags.description':
-    "Response panelindeki her sync tag'in temsil ettiği belgeleri gösterir: tüm belgeler, bir tür, bir id veya bir slug. Tag'leri geldikleri haliyle görmek için Sync tags'e tıklayın. Belgeleri bulmak için yanıtın geldiği dataset'e birkaç ek sorgu gönderilir.",
+    "Response panelindeki her sync tag'in temsil ettiği belgeleri gösterir: tüm belgeler, bir tür, bir id veya bir slug. Tag'leri geldikleri haliyle görmek için \"Senkronizasyon etiketleri\" öğesine tıklayın. Belgeleri bulmak için yanıtın geldiği dataset'e birkaç ek sorgu gönderilir.",
   /** Title of the settings section about the Response panel */
   'vision.settings.response.title': 'Response paneli',
   /** Switch in the settings that turns the Content Source Map features on */
@@ -1430,7 +1430,7 @@ export default removeUndefinedLocaleResources({
   'vision.settings.source-map.format.default': 'Standart (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
   'vision.settings.source-map.format.description':
-    'Bir sorgu source map istediğinde gönderilen resultSourceMap değeri: "Include content source map" açıkken, Fetch source map üzerinden ve Export sorgu kod parçacıklarında.',
+    'Bir sorgu source map istediğinde gönderilen resultSourceMap değeri: "İçerik source map\'ini dahil et" açıkken, "Source map\'i getir" üzerinden ve "Dışa aktar" sorgu kod parçacıklarında.',
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
   'vision.settings.source-map.format.with-key-array-selector':
     'Dizi öğeleri _key ile (withKeyArraySelector)',

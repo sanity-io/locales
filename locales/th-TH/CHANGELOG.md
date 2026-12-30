@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.45
+
+### Patch Changes
+
+- [#2411](https://github.com/sanity-io/locales/pull/2411) [`660bf03`](https://github.com/sanity-io/locales/commit/660bf037e923c42dff655d5dd15b06becc8dec53) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - Automated translation updates
+
+- [#2385](https://github.com/sanity-io/locales/pull/2385) [`ab9e67d`](https://github.com/sanity-io/locales/commit/ab9e67d77488f7b284c8fbd6a4821798b9df5c8e) Thanks [@stipsan](https://github.com/stipsan)! - Remove duplicate comments from plural forms that already have their own
+
 ## 1.1.44
 
 ### Patch Changes

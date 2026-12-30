@@ -322,7 +322,7 @@ export default removeUndefinedLocaleResources({
     'Bu belgenin en kısa sürede yayınlanacak <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> sürümünde <VariantBadge>{{variantTitle}}</VariantBadge> varyantı için henüz bir versiyonu yok. Düzenlemeye başlamak için bir versiyon oluşturun.',
   /** The variant banner in an undecided release */
   'banners.variant.not-in-variant-release-undecided':
-    'Bu belgenin zamanı belirlenmemiş <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> sürümünde <VariantBadge>{{variantTitle}}</VariantBadge> varyantı için henüz bir versiyonu yok. Düzenlemeye başlamak için bir versiyon oluşturun.',
+    'Bu belgenin zamanı belirlenmemiş <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yayınında <VariantBadge>{{variantTitle}}</VariantBadge> varyantı için henüz bir sürümü yok. Düzenlemeye başlamak için bir sürüm oluşturun.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
@@ -639,7 +639,7 @@ export default removeUndefinedLocaleResources({
   'document-panel-navigation.releases.section.other': 'Diğer sürümler',
   /** Section header listing the releases the document has a version in, with how many */
   'document-panel-navigation.releases.section.with-document':
-    'Bu belgeyi içeren sürümler ({{count}})',
+    'Bu belgeyi içeren yayınlar ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'Zamanlanmış taslaklar',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */

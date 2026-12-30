@@ -802,7 +802,7 @@ export default removeUndefinedLocaleResources({
   'document-group.release.unschedule.title': '{{title}} için zamanlama kaldırılsın mı?',
   /** The tooltip of that action */
   'document-group.release.unschedule.tooltip':
-    'Sürümlerinin değiştirilebilmesi için yayın paketinin zamanlamasını kaldırın',
+    "Versiyonlarının değiştirilebilmesi için release'in zamanlamasını kaldırın",
   /** The action in the header of a scheduled draft's set in the inventory: opens a dialog that pauses its schedule, as Studio calls unscheduling a scheduled draft */
   'document-group.scheduled-draft.pause.action': 'Duraklat',
   /** The confirm button of that dialog */
@@ -843,7 +843,7 @@ export default removeUndefinedLocaleResources({
     'Zamanlandı · bu sürümü değiştirmek için sürümün zamanlamasını kaldırın',
   /** The tooltip on the lock of a set header whose release is scheduled, so none of its versions can be selected */
   'document-group.select.blocked.scheduled-release-group':
-    'Zamanlandı · bu sürümleri değiştirmek için sürümün zamanlamasını kaldırın',
+    "Zamanlandı · bu versiyonları değiştirmek için release'in zamanlamasını kaldırın",
   /**
    * The second line of a set header in the document group inventory when none of its versions can be selected because its release is scheduled. Short, so it fits the narrow panel; the checkbox's tooltip has the full reason
    * @deprecated no longer in use
@@ -1908,7 +1908,7 @@ export default removeUndefinedLocaleResources({
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'Yeni Yayın',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
-  'release.action.new-release.limit-reached': 'Bu çalışma alanı {{count}} sürümle sınırlıdır',
+  'release.action.new-release.limit-reached': 'Bu çalışma alanı {{count}} release ile sınırlıdır',
   'release.action.new-release.limit-reached_other':
     'Bu çalışma alanı en fazla {{count}} sürümle sınırlıdır',
   /** Action message for pausing a scheduled draft so it can be edited */
@@ -2058,9 +2058,9 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for viewing content releases */
   'release.menu.view-releases': 'İçerik Yayınlarını Görüntüle',
   /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
-  'release.menu.view-releases-variants': 'İçerik sürümlerini görüntüle',
+  'release.menu.view-releases-variants': "İçerik release'lerini görüntüle",
   /** Label above a release's title in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.release': 'Sürüm',
+  'release.navbar.chip-label.release': 'Release',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
   'release.navbar.chip-label.version': 'Versiyon',
   /** Label for draft perspective in navbar */
