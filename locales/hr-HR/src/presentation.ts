@@ -33,7 +33,7 @@ export default removeUndefinedLocaleResources({
   'error-card.title': 'Došlo je do pogreške',
 
   /** The text shown when the document is used in multiple locations */
-  'locations-banner.locations-count_few': undefined, // 'Used on {{count}} pages'
+  'locations-banner.locations-count_few': 'Koristi se na {{count}} stranice',
   /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_one': 'Koristi se na jednoj stranici',
   /** The text shown when the document is used in multiple locations */
