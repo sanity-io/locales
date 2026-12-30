@@ -917,7 +917,7 @@ export default removeUndefinedLocaleResources({
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_one': 'versiune',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  'document-group.subject.version_other': 'de versiuni',
+  'document-group.subject.version_other': 'versiuni',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
   'document-group.version.not-published-yet': '{{status}} · încă nepublicat',
   /**
