@@ -89,8 +89,12 @@ export default removeUndefinedLocaleResources({
 
   /** Label for the button to proceed with archiving a release */
   'archive-dialog.confirm-archive-button': 'Da, arhivează lansarea',
+  /** Description for the dialog confirming the archive of a release with more than one document */
+  'archive-dialog.confirm-archive-description_few': undefined, // 'This will archive {{count}} document versions.'
   /** Description for the dialog confirming the archive of a release with one document */
   'archive-dialog.confirm-archive-description_one': 'Aceasta va arhiva 1 versiune de document.',
+  /** Description for the dialog confirming the archive of a release with more than one document */
+  'archive-dialog.confirm-archive-description_other': undefined, // 'This will archive {{count}} document versions.'
   /** Header for the dialog confirming the archive of a release */
   'archive-dialog.confirm-archive-header': 'Sigur doriți să arhivați această lansare?',
   /** Title for the dialog confirming the archive of a release */
@@ -103,9 +107,13 @@ export default removeUndefinedLocaleResources({
   /** Title for information card on a archived release */
   'archive-info.title': 'Această lansare este arhivată',
 
+  /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
+  'banner.confirm-active-scheduled-drafts_few': undefined, // 'There are {{count}} Scheduled Drafts that require scheduling confirmation'
   /** Banner text showing count of active scheduled drafts requiring confirmation with one draft */
   'banner.confirm-active-scheduled-drafts_one':
     'Există {{count}} Schiță Programată care necesită confirmare de programare',
+  /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
+  'banner.confirm-active-scheduled-drafts_other': undefined, // 'There are {{count}} Scheduled Drafts that require scheduling confirmation'
   /** Button text for confirming scheduling of active drafts */
   'banner.confirm-active-scheduled-drafts.button': 'Reluați programarea',
   /** Button text when confirming schedules from paused mode */
@@ -178,8 +186,12 @@ export default removeUndefinedLocaleResources({
 
   /** Label for the button to proceed deleting a release */
   'delete-dialog.confirm-delete-button': 'Da, ștergeți lansarea',
+  /** Description for the dialog confirming the deleting of a release with more than one document */
+  'delete-dialog.confirm-delete-description_few': undefined, // 'This will delete {{count}} document versions.'
   /** Description for the dialog confirming the deleting of a release with one document */
   'delete-dialog.confirm-delete-description_one': 'Aceasta va șterge 1 versiune de document.',
+  /** Description for the dialog confirming the deleting of a release with more than one document */
+  'delete-dialog.confirm-delete-description_other': undefined, // 'This will delete {{count}} document versions.'
   /** Header for deleting a release dialog */
   'delete-dialog.confirm-delete.header': 'Sigur doriți să ștergeți această lansare?',
 
@@ -220,16 +232,24 @@ export default removeUndefinedLocaleResources({
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
   'document-preview.no-published-document': 'Niciun document publicat',
 
+  /** Label for when a document in a release has multiple validation warnings */
+  'document-validation.error_few': undefined, // '{{count}} validation errors'
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} eroare de validare',
+  /** Label for when a document in a release has multiple validation warnings */
+  'document-validation.error_other': undefined, // '{{count}} validation errors'
   /** Tooltip for the validation status when a document has no errors (the "ready" state) */
   'document-validation.valid': 'Nicio eroare de validare',
 
   /** Label for the button to proceed with duplicating a release */
   'duplicate-dialog.confirm-duplicate-button': 'Da, duplicați release-ul',
+  /** Description for the dialog confirming the duplicate of a release with more than one document */
+  'duplicate-dialog.confirm-duplicate-description_few': undefined, // 'This will duplicate the release and the {{count}} document versions.'
   /** Description for the dialog confirming the duplicate of a release with one document */
   'duplicate-dialog.confirm-duplicate-description_one':
     'Aceasta va duplica release-ul și cele 1 versiune de document.',
+  /** Description for the dialog confirming the duplicate of a release with more than one document */
+  'duplicate-dialog.confirm-duplicate-description_other': undefined, // 'This will duplicate the release and the {{count}} document versions.'
   /** Header for the dialog confirming the duplicate of a release */
   'duplicate-dialog.confirm-duplicate-header': 'Sigur doriți să duplicați acest release?',
 
@@ -335,17 +355,25 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for publish release action when there are no documents */
   'publish-action.validation.no-documents': 'Nu există documente de publicat',
 
+  /** Description for the dialog confirming the publish of a release with multiple documents */
+  'publish-dialog.confirm-publish-description_few': undefined, // 'The \'<strong>{{title}}</strong>\' release and its {{releaseDocumentsLength}} documents will be published.'
   /** Description for the dialog confirming the publish of a release with one document */
   'publish-dialog.confirm-publish-description_one':
     "Lansarea '<strong>{{title}}</strong>' și documentul său vor fi publicate.",
+  /** Description for the dialog confirming the publish of a release with multiple documents */
+  'publish-dialog.confirm-publish-description_other': undefined, // 'The \'<strong>{{title}}</strong>\' release and its {{releaseDocumentsLength}} documents will be published.'
   /** Title for the dialog confirming the publish of a release */
   'publish-dialog.confirm-publish.title':
     'Sigur doriți să publicați lansarea și toate versiunile documentelor?',
   /** Label for the checkbox in the publish confirmation dialog for also updating existing drafts to match the release */
   'publish-dialog.confirm-publish.update-drafts-checkbox': 'Actualizați ciornele existente',
+  /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
+  'publish-dialog.confirm-publish.update-drafts-description_few': undefined, // 'The existing drafts of {{draftDocumentsLength}} documents will be discarded so that drafts match the published release. Unpublished draft changes will be lost.'
   /** Description for the update existing drafts checkbox when one document has an existing draft */
   'publish-dialog.confirm-publish.update-drafts-description_one':
     'Ciorna existentă a {{draftDocumentsLength}} document va fi eliminată astfel încât ciornele să corespundă versiunii publicate. Modificările nepublicate din ciorne vor fi pierdute.',
+  /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
+  'publish-dialog.confirm-publish.update-drafts-description_other': undefined, // 'The existing drafts of {{draftDocumentsLength}} documents will be discarded so that drafts match the published release. Unpublished draft changes will be lost.'
   /** Label for when documents in release have validation errors */
   'publish-dialog.validation.error': 'Unele documente conțin erori de validare',
   /** Label for when documents are being validated */
@@ -360,26 +388,46 @@ export default removeUndefinedLocaleResources({
   'release-placeholder.title': 'Fără titlu',
 
   /** Description for the dialog confirming the revert of a release with multiple documents */
+  'revert-dialog.confirm-revert-description_few': undefined, // 'This will revert {{releaseDocumentsLength}} document versions.'
+  /** Description for the dialog confirming the revert of a release with multiple documents */
   'revert-dialog.confirm-revert-description_one':
     'Aceasta va reveni la versiunea anterioară a {{releaseDocumentsLength}} document.',
+  /** Description for the dialog confirming the revert of a release with multiple documents */
+  'revert-dialog.confirm-revert-description_other': undefined, // 'This will revert {{releaseDocumentsLength}} document versions.'
+  /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
+  'revert-dialog.confirm-revert.history-unavailable-card_few': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_one':
     'Starea anterioară a {{count}} document nu mai este disponibilă în istoricul documentului, deci versiunea nu poate fi revenită.',
+  /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
+  'revert-dialog.confirm-revert.history-unavailable-card_other': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
   /** Shown in the revert dialog while the previous state of each document is being looked up */
   'revert-dialog.confirm-revert.resolving': 'Se verifică istoricul documentului…',
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'Revenire imediată la lansare',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
+  'revert-dialog.confirm-revert.summary-restore_few': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  /** Revert dialog summary line for documents that will be restored to a previous revision */
   'revert-dialog.confirm-revert.summary-restore_one':
     '{{count}} document va fi restaurat la ultima sa revizie publicată dinaintea acestei versiuni.',
+  /** Revert dialog summary line for documents that will be restored to a previous revision */
+  'revert-dialog.confirm-revert.summary-restore_other': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
+  'revert-dialog.confirm-revert.summary-unpublish_few': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
   'revert-dialog.confirm-revert.summary-unpublish_one':
     '{{count}} document va fi depublicat deoarece nu era publicat înainte de această versiune.',
+  /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
+  'revert-dialog.confirm-revert.summary-unpublish_other': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': "Sigur doriți să reveniți la lansarea '{{title}}'?",
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
+  'revert-dialog.confirm-revert.unresolved-card_few': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
+  /** Error card in the revert dialog when the previous state of some documents could not be determined */
   'revert-dialog.confirm-revert.unresolved-card_one':
     'Starea anterioară a {{count}} document nu a putut fi determinată, deci versiunea nu poate fi revenită.',
+  /** Error card in the revert dialog when the previous state of some documents could not be determined */
+  'revert-dialog.confirm-revert.unresolved-card_other': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     'Au fost efectuate modificări asupra documentelor din această lansare după ce au fost publicate. Revenirea va suprascrie aceste modificări.',
@@ -412,9 +460,13 @@ export default removeUndefinedLocaleResources({
 
   /** Description for the confirm button for scheduling a release */
   'schedule-dialog.confirm-button': 'Da, programează',
+  /** Description for the dialog confirming the publish of a release with multiple documents */
+  'schedule-dialog.confirm-description_few': undefined, // 'The <strong>{{title}}</strong> release and its {{count}} document versions will be scheduled.'
   /** Description shown in unschedule relaease dialog */
   'schedule-dialog.confirm-description_one':
     "Lansarea '<strong>{{title}}</strong>' și documentul său vor fi publicate la data selectată.",
+  /** Description for the dialog confirming the publish of a release with multiple documents */
+  'schedule-dialog.confirm-description_other': undefined, // 'The <strong>{{title}}</strong> release and its {{count}} document versions will be scheduled.'
   /** Title for unschedule release dialog */
   'schedule-dialog.confirm-title': 'Programați lansarea',
   /** Description for warning that the published schedule time is in the past */
@@ -439,8 +491,12 @@ export default removeUndefinedLocaleResources({
   'summary.all-documents-validated': 'Toate documentele validate, nicio problemă găsită',
   /** Text for when the release was created */
   'summary.created': 'Creat <RelativeTime/>',
+  /** Text for when the release is composed of multiple documents */
+  'summary.document-count_few': undefined, // '{{count}} documents'
   /** Text for when the release is composed of one document */
   'summary.document-count_one': '{{count}} document',
+  /** Text for when the release is composed of multiple documents */
+  'summary.document-count_other': undefined, // '{{count}} documents'
   /** Text for when the release has some errors found */
   'summary.errors-found':
     'Pentru a publica sau programa lansarea, vă rugăm să rezolvați problemele găsite în documente',

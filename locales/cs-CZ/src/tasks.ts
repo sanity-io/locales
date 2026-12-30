@@ -30,10 +30,18 @@ export default removeUndefinedLocaleResources({
   /** The title for the remove task dialog */
   'dialog.remove-task.title': 'Smazat tento úkol?',
 
+  /** The text used as a placeholder for the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.placeholder_few': undefined, // 'Open tasks'
+  /** The text used as a placeholder for the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.placeholder_many': undefined, // 'Open tasks'
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Otevřít úkol',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
   'document.footer.open-tasks.placeholder_other': 'Otevřít úkoly',
+  /** The label used in the button in the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.text_few': undefined, // '{{count}} open tasks'
+  /** The label used in the button in the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.text_many': undefined, // '{{count}} open tasks'
   /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_one': '{{count}} otevřený úkol',
   /** The label used in the button in the footer action in a document with multiple tasks */

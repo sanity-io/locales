@@ -182,23 +182,31 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': 'Imaginea a fost ștearsă',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': 'Imagini încărcate',
+  'asset-source.usage-list.documents-using-file_named_few': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
   /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_one':
     'Un document folosește fișierul <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-file_named_other': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
   'asset-source.usage-list.documents-using-file_named_zero':
     'Niciun document nu folosește fișierul <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-file_unnamed_few': undefined, // '{{count}} documents are using this file'
   'asset-source.usage-list.documents-using-file_unnamed_one': 'Un document folosește acest fișier',
+  'asset-source.usage-list.documents-using-file_unnamed_other': undefined, // '{{count}} documents are using this file'
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *unnamed* file **/
   'asset-source.usage-list.documents-using-file_unnamed_zero':
     'Niciun document nu folosește acest fișier',
+  'asset-source.usage-list.documents-using-image_named_few': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
   'asset-source.usage-list.documents-using-image_named_one':
     'Un document folosește imaginea <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-image_named_other': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *named* image **/
   'asset-source.usage-list.documents-using-image_named_zero':
     'Niciun document nu folosește imaginea <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-image_unnamed_few': undefined, // '{{count}} documents are using this image'
   'asset-source.usage-list.documents-using-image_unnamed_one':
     'Un document folosește această imagine',
+  'asset-source.usage-list.documents-using-image_unnamed_other': undefined, // '{{count}} documents are using this image'
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *unnamed* image **/
   'asset-source.usage-list.documents-using-image_unnamed_zero':
     'Niciun document nu folosește această imagine',
@@ -327,11 +335,17 @@ export default removeUndefinedLocaleResources({
   'changes.action.revert-all-confirm': 'Revenire la toate',
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
+  /** Revert for confirming revert (plural) label for field change action */
+  'changes.action.revert-changes-confirm-change_few': undefined, // 'Revert changes'
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'Revenire la schimbare',
+  /** Revert for confirming revert (plural) label for field change action */
+  'changes.action.revert-changes-confirm-change_other': undefined, // 'Revert changes'
   /** Prompt for reverting changes for a field change */
   'changes.action.revert-changes-description':
     'Sunteți sigur că doriți să reveniți la schimbările efectuate?',
+  /** Prompt for reverting changes for a field change */
+  'changes.action.revert-changes-description_few': undefined, // 'Are you sure you want to revert the changes?'
   /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description_one':
     'Sunteți sigur că doriți să reveniți la schimbarea efectuată?',
@@ -339,13 +353,17 @@ export default removeUndefinedLocaleResources({
   'changes.added-label': 'Adăugat',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': 'Adăugat în poziția {{position}}',
+  'changes.array.item-moved_down_few': undefined, // 'Moved {{count}} positions down'
   'changes.array.item-moved_down_one': 'Mutat cu {{count}} poziție în jos',
+  'changes.array.item-moved_down_other': undefined, // 'Moved {{count}} positions down'
+  'changes.array.item-moved_up_few': undefined, // 'Moved {{count}} positions up'
   /**
    * Array diff: An item was moved within the array.
    * Receives `{{count}}` representing number of positions it moved.
    * Context is the direction of the move, either `up` or `down`.
    */
   'changes.array.item-moved_up_one': 'Mutat cu {{count}} poziție în sus',
+  'changes.array.item-moved_up_other': undefined, // 'Moved {{count}} positions up'
   /** Array diff: An item was removed from a given position (`{{position}}`) */
   'changes.array.item-removed-from-position': 'Eliminat din poziția {{position}}',
   /** Accessibility label for the "change bar" shown when there are edits on a field-level */
@@ -551,8 +569,12 @@ export default removeUndefinedLocaleResources({
   'divergence.effect.summary': '{{title}} {{effect}} în versiunea {{versionName}}',
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
+  /** Label for divergences in multiple nodes */
+  'divergence.unresolved-divergence_few': undefined, // '{{count}} unresolved changes in {{versionName}} version'
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one': 'Modificare nerezolvată în versiunea {{versionName}}',
+  /** Label for divergences in multiple nodes */
+  'divergence.unresolved-divergence_other': undefined, // '{{count}} unresolved changes in {{versionName}} version'
 
   /** --- Document inventory --- */
   /** The label for the button that opens the document group inventory */
@@ -576,7 +598,11 @@ export default removeUndefinedLocaleResources({
   /** The document inventory title (singular) */
   'document-group-inventory.title': undefined, // '{{count}} {{subject}}'
   /** The document inventory title (plural) */
+  'document-group-inventory.title_few': undefined, // '{{count}} {{subject}}'
+  /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
+  /** The document inventory title (plural) */
+  'document-group-inventory.title_other': undefined, // '{{count}} {{subject}}'
   /** The label text that indicates an item in the document group inventory is currently being viewed */
   'document-group-inventory.viewing-item-label': 'vizualizare',
 
@@ -671,13 +697,29 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action */
   'document-group.delete.cancel-button.text': 'Anulare',
   /** Used in `document-group.delete.cdr-summary.title` */
+  'document-group.delete.cdr-summary.document-count_few': undefined, // '{{count}} documents'
+  /** Used in `document-group.delete.cdr-summary.title` */
   'document-group.delete.cdr-summary.document-count_one': '1 document',
+  /** Used in `document-group.delete.cdr-summary.title` */
+  'document-group.delete.cdr-summary.document-count_other': undefined, // '{{count}} documents'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_few': undefined, // 'Datasets: {{datasets}}'
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_one': 'Dataset: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_other': undefined, // 'Datasets: {{datasets}}'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_unavailable_few': undefined, // 'Unavailable datasets'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_one': 'Dataset indisponibil',
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_unavailable_other': undefined, // 'Unavailable datasets'
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  'document-group.delete.cdr-summary.title_few': undefined, // '{{documentCount}} in {{count}} datasets'
   /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_one': '{{documentCount}} într-un alt dataset',
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  'document-group.delete.cdr-summary.title_other': undefined, // '{{documentCount}} in {{count}} datasets'
   /** Appears when hovering over the copy button to copy */
   'document-group.delete.cdr-table.copy-id-button.tooltip': 'Copiați ID-ul în clipboard',
   /** The header for the dataset column in the list of cross-dataset references found */
@@ -695,7 +737,11 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.error.message':
     'A apărut o eroare în timpul încercării de a șterge acest document. De obicei, aceasta înseamnă că există alte documente care fac referire la acesta.',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
+  'document-group.delete.other-reference-count.title_few': undefined, // '{{count}} other references not shown'
+  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'document-group.delete.other-reference-count.title_one': '1 altă referință neafișată',
+  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
+  'document-group.delete.other-reference-count.title_other': undefined, // '{{count}} other references not shown'
   /** Text in the tooltip of this component if hovering over the info icon */
   'document-group.delete.other-reference-count.tooltip':
     'Nu putem afișa metadate pentru aceste referințe din cauza unui token de acces lipsă pentru dataset-urile asociate.',
@@ -703,22 +749,34 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.preview-item.preview-unavailable.subtitle': 'ID: {{documentId}}',
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': 'Previzualizare indisponibilă',
+  /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  'document-group.delete.referring-document-count.text_few': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
   /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_one':
     '1 document face referire la „<DocumentTitle/>"',
+  /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  'document-group.delete.referring-document-count.text_other': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     'Este posibil să nu puteți șterge „<DocumentTitle/>" deoarece următoarele documente fac referire la acesta:',
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  'document-group.delete.title_few': undefined, // 'Delete {{count}} {{subject}}'
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_one': 'Ștergeți {{count}} {{subject}}',
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  'document-group.delete.title_other': undefined, // 'Delete {{count}} {{subject}}'
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': 'Deselectează tot',
   /** An audience row in the versions flyout, detail: when the audience was last edited, for one that was never published ("edited 2 hr ago") */
   'document-group.flyout.audience.detail.edited': 'editat {{date}}',
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': 'în {{releaseTitle}}',
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  'document-group.flyout.audience.detail.more-releases_few': undefined, // '+{{count}} releases'
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_one': '+{{count}} release',
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  'document-group.flyout.audience.detail.more-releases_other': undefined, // '+{{count}} releases'
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
   'document-group.flyout.audience.detail.no-date-set': 'fără dată setată',
   /** An audience row in the versions flyout, detail: the audience also has a draft, which does not go out with the scheduled release */
@@ -741,18 +799,30 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.audience.lead.updated': 'Actualizat {{date}}',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}} editează',
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  'document-group.flyout.avatars.other_few': undefined, // '{{displayName}} and {{count}} others are editing'
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_one': '{{displayName}} și încă {{count}} persoană editează',
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  'document-group.flyout.avatars.other_other': undefined, // '{{displayName}} and {{count}} others are editing'
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
+  /** The accessible name of that count (plural) */
+  'document-group.flyout.footer.hidden-count.aria-label_few': undefined, // '{{count}} more'
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': 'încă {{count}}',
+  /** The accessible name of that count (plural) */
+  'document-group.flyout.footer.hidden-count.aria-label_other': undefined, // '{{count}} more'
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
   'document-group.flyout.manage-all-versions': 'Gestionează toate versiunile',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': 'Versiuni',
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  'document-group.marks.label_few': undefined, // '{{count}} versions'
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_one': '{{count}} versiune',
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  'document-group.marks.label_other': undefined, // '{{count}} versions'
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': 'Anulează programarea',
   /** The confirm button of that dialog */
@@ -815,12 +885,24 @@ export default removeUndefinedLocaleResources({
   'document-group.select.blocked.scheduled-release-note': 'Programat, deci nu poate fi modificat',
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
+  /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  'document-group.status.more_few': undefined, // 'and {{count}} more versions'
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'și încă {{count}} versiune',
+  /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  'document-group.status.more_other': undefined, // 'and {{count}} more versions'
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.variant_few': undefined, // 'variants'
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_one': 'variantă',
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.variant_other': undefined, // 'variants'
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.version_few': undefined, // 'versions'
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_one': 'versiune',
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.version_other': undefined, // 'versions'
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
   'document-group.version.not-published-yet': '{{status}} · încă nepublicat',
   /**
@@ -830,8 +912,12 @@ export default removeUndefinedLocaleResources({
   'document-group.version.pending-draft': 'Încă necreat',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': 'Editați formularul pentru a crea această ciornă',
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  'document-group.version.presence_few': undefined, // '{{names}} have this version open'
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_one': '{{names}} are această versiune deschisă',
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  'document-group.version.presence_other': undefined, // '{{names}} have this version open'
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'Servit',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
@@ -953,13 +1039,19 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': 'Conține informații',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': 'Conține avertisment',
+  'form.validation.summary.errors-count_few': undefined, // '{{count}} errors'
   /** Text shown when summarizing validation information, when the field has one or more errors */
   'form.validation.summary.errors-count_one': '{{count}} eroare',
+  'form.validation.summary.errors-count_other': undefined, // '{{count}} errors'
+  'form.validation.summary.warnings-count_few': undefined, // '{{count}} warnings'
   /** Text shown when summarizing validation information, when the field has one or more warnings */
   'form.validation.summary.warnings-count_one': '{{count}} avertisment',
+  'form.validation.summary.warnings-count_other': undefined, // '{{count}} warnings'
 
+  'free-trial.tooltip.days-count_few': undefined, // '{{count}} days left in trial'
   /** Tooltip for free trial navbar button indicating remaining days */
   'free-trial.tooltip.days-count_one': '{{count}} zi rămasă în perioada de probă',
+  'free-trial.tooltip.days-count_other': undefined, // '{{count}} days left in trial'
   /** Tooltip for free trial navbar button, once trial has ended */
   'free-trial.tooltip.trial-finished': 'Actualizați proiectul',
 
@@ -1049,7 +1141,11 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Elimină',
   /** Label for expanding a collapsed array to show every item */
+  'inputs.array.action.show-all-items_few': undefined, // 'Show all {{count}} items'
+  /** Label for expanding a collapsed array to show every item */
   'inputs.array.action.show-all-items_one': 'Afișează 1 element',
+  /** Label for expanding a collapsed array to show every item */
+  'inputs.array.action.show-all-items_other': undefined, // 'Show all {{count}} items'
   /** Label for collapsing an expanded array back to a limited number of items */
   'inputs.array.action.show-fewer-items': 'Afișează mai puține elemente',
   /** Label for viewing the item of a specific type, eg "View Person" */
@@ -1063,9 +1159,13 @@ export default removeUndefinedLocaleResources({
   /** Error label for toast when array could not resolve the initial value */
   'inputs.array.error.cannot-resolve-initial-value-title':
     'Imposibil de rezolvat valoarea inițială pentru tipul: {{schemaTypeTitle}}: {{errorMessage}}.',
+  /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  'inputs.array.error.cannot-upload-unable-to-convert_few': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
   /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_one':
     'Următorul element nu poate fi încărcat deoarece nu există o conversie cunoscută de la tipul de conținut la elementul de listă:',
+  /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  'inputs.array.error.cannot-upload-unable-to-convert_other': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
   /** Error description for the array item tooltip that explains that the current type item is not valid for the list  */
   'inputs.array.error.current-schema-not-declare-description':
     'Schema actuală nu declară elemente de tip <code>{{typeName}}</code> ca fiind valide pentru această listă. Acest lucru ar putea însemna că tipul a fost eliminat ca un tip de element valid, sau că cineva altcineva l-a adăugat la propria schemă locală care încă nu este implementată.',
@@ -1135,17 +1235,31 @@ export default removeUndefinedLocaleResources({
   'inputs.files.common.actions-menu.upload.label': 'Încarcă',
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'Trageți pentru a încărca',
+  /** Drop to upload `{{count}}` files */
+  'inputs.files.common.drop-message.drop-to-upload-multi_few': undefined, // 'Drop to upload {{count}} files'
   /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_one':
     'Trageți pentru a încărca {{count}} fișier',
+  /** Drop to upload `{{count}}` files */
+  'inputs.files.common.drop-message.drop-to-upload-multi_other': undefined, // 'Drop to upload {{count}} files'
+  /** Can't upload any of these files here */
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_few': undefined, // 'Can\'t upload any of these files here'
   /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_one':
     'Nu se poate încărca acest fișier aici',
+  /** Can't upload any of these files here */
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other': undefined, // 'Can\'t upload any of these files here'
+  /** `{{count}}` files can't be uploaded here */
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_few': undefined, // '{{count}} files can\'t be uploaded here'
   /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_one':
     '{{count}} fișier nu poate fi încărcat aici',
+  /** `{{count}}` files can't be uploaded here */
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other': undefined, // '{{count}} files can\'t be uploaded here'
+  'inputs.files.common.placeholder.cannot-upload-some-files_few': undefined, // 'Cannot upload {{count}} files'
   /** Cannot upload `{{count}}` files */
   'inputs.files.common.placeholder.cannot-upload-some-files_one': 'Nu se poate încărca fișierul',
+  'inputs.files.common.placeholder.cannot-upload-some-files_other': undefined, // 'Cannot upload {{count}} files'
   /** Drag or paste type here */
   'inputs.files.common.placeholder.drag-or-paste-to-upload_file':
     'Trageți sau lipiți fișierul aici',
@@ -1262,16 +1376,22 @@ export default removeUndefinedLocaleResources({
     'Imposibil de încărcat previzualizarea pentru referința „{{documentId}}".',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': 'Elimină câmpul',
+  'inputs.object.unknown-fields.warning.description_few': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
   /** Encountered `{{count}}` fields that are not defined in the schema. */
   'inputs.object.unknown-fields.warning.description_one':
     'A fost întâlnit un câmp care nu este definit în schema.',
+  'inputs.object.unknown-fields.warning.description_other': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
+  'inputs.object.unknown-fields.warning.details.description_few': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
   /** Detailed description of unknown field warning */
   'inputs.object.unknown-fields.warning.details.description_one':
     'Acest câmp nu este definit în schema, ceea ce ar putea însemna că definiția câmpului a fost eliminată sau că cineva a adăugat-o în propriul proiect local și nu și-a implementat încă modificările.',
+  'inputs.object.unknown-fields.warning.details.description_other': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': 'Informații pentru dezvoltatori',
+  'inputs.object.unknown-fields.warning.title_few': undefined, // 'Unknown fields found'
   /** Unknown field found */
   'inputs.object.unknown-fields.warning.title_one': 'Câmp necunoscut găsit',
+  'inputs.object.unknown-fields.warning.title_other': undefined, // 'Unknown fields found'
   /** Collapse the editor to save screen space  */
   'inputs.portable-text.action.collapse-editor': 'Restrânge editorul',
   /** Aria label for action to edit an existing annotation */
@@ -1802,8 +1922,12 @@ export default removeUndefinedLocaleResources({
   /** Alternative text for image being shown while image is being uploaded, in previews */
   'preview.image.file-is-being-uploaded.alt-text': 'Imaginea este în curs de încărcare',
 
+  /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  'relative-time.compact.days-ago_few': undefined, // '{{count}} days ago'
   /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_one': 'acum {{count}} zi',
+  /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  'relative-time.compact.days-ago_other': undefined, // '{{count}} days ago'
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
   'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
   /** Compact relative time in the past, in minutes, eg "5 min ago" */
@@ -1844,6 +1968,8 @@ export default removeUndefinedLocaleResources({
   'release.action.new-release': 'Lansare Nouă',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
   'release.action.new-release.limit-reached': undefined, // 'This workspace is limited to {{count}} release'
+  'release.action.new-release.limit-reached_few': undefined, // 'This workspace is limited to {{count}} releases'
+  'release.action.new-release.limit-reached_other': undefined, // 'This workspace is limited to {{count}} releases'
   /** Action message for pausing a scheduled draft so it can be edited */
   'release.action.pause-to-edit': 'Pune pe pauză pentru a edita',
   /** Tooltip message for not having permissions for creating new releases */
@@ -1877,9 +2003,17 @@ export default removeUndefinedLocaleResources({
   /** Label for banner when release is scheduled */
   'release.banner.scheduled-for-publishing-on': 'Programată pentru publicare pe {{date}}',
   /** Label for button to show other variants in the document perspective list */
+  'release.chip.button.other-variants_few': undefined, // '+{{count}} variants'
+  /** Label for button to show other variants in the document perspective list */
   'release.chip.button.other-variants_one': '+{{count}} variantă',
+  /** Label for button to show other variants in the document perspective list */
+  'release.chip.button.other-variants_other': undefined, // '+{{count}} variants'
+  /** Label for button to show other versions in the document perspective list */
+  'release.chip.button.other-versions_few': undefined, // '+{{count}} versions'
   /** Label for button to show other versions in the document perspective list*/
   'release.chip.button.other-versions_one': '+{{count}} versiune',
+  /** Label for button to show other versions in the document perspective list */
+  'release.chip.button.other-versions_other': undefined, // '+{{count}} versions'
   /** Label for Draft chip in document header */
   'release.chip.draft': 'Ciornă',
   /** Label for Draft chip in global header */
@@ -1901,8 +2035,12 @@ export default removeUndefinedLocaleResources({
   'release.chip.tooltip.no-edits': 'Fără modificări',
   /** Label for tooltip in chip when document isn't published */
   'release.chip.tooltip.not-published': 'Nepublicat',
+  'release.chip.tooltip.other-variants_few': undefined, // '{{count}} variants'
   'release.chip.tooltip.other-variants_one': 'O variantă',
+  'release.chip.tooltip.other-variants_other': undefined, // '{{count}} variants'
+  'release.chip.tooltip.other-versions_few': undefined, // '{{count}} additional versions outside of releases'
   'release.chip.tooltip.other-versions_one': 'O versiune suplimentară în afara lansărilor',
+  'release.chip.tooltip.other-versions_other': undefined, // '{{count}} additional versions outside of releases'
   /** Label for tooltip in chip with the published date */
   'release.chip.tooltip.published-date': 'Publicată {{date}}',
   /** Label for tooltip in chip when document is in a release that has been scheduled */
@@ -2260,14 +2398,19 @@ export default removeUndefinedLocaleResources({
   'search.filter-string-value-placeholder': 'Valoare',
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': 'Selectați…',
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  'search.filters-aria-label_few': undefined, // 'Filters'
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_one': 'Filtru',
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  'search.filters-aria-label_other': undefined, // 'Filters'
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
   'search.instructions': 'Utilizați <ControlsIcon/> pentru a rafina căutarea',
   /** Helpful description for when no search results are found */
   'search.no-results-help-description': 'Încercați un alt cuvânt cheie sau ajustați-vă filtrele',
   /** Title label for when no search results are found */
   'search.no-results-title': 'Nu s-au găsit rezultate',
+  'search.operator.array-count-equal.description_few': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
   /**
    * Individual search operators.
    *
@@ -2294,21 +2437,32 @@ export default removeUndefinedLocaleResources({
    **/
   'search.operator.array-count-equal.description_one':
     '<Field/> <Operator>are</Operator> <Value>{{count}} element</Value>',
+  'search.operator.array-count-equal.description_other': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-equal.name': 'cantitatea este',
+  'search.operator.array-count-gt.description_few': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gt.description_one':
     '<Field/> <Operator>are ></Operator> <Value>{{count}} element</Value>',
+  'search.operator.array-count-gt.description_other': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gt.name': 'cantitatea mai mare decât',
+  'search.operator.array-count-gte.description_few': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gte.description_one':
     '<Field/> <Operator>are ≥</Operator> <Value>{{count}} element</Value>',
+  'search.operator.array-count-gte.description_other': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gte.name': 'cantitatea mai mare sau egală cu',
+  'search.operator.array-count-lt.description_few': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lt.description_one':
     '<Field/> <Operator>are <</Operator> <Value>{{count}} element</Value>',
+  'search.operator.array-count-lt.description_other': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lt.name': 'cantitatea mai mică decât',
+  'search.operator.array-count-lte.description_few': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lte.description_one':
     '<Field/> <Operator>are ≤</Operator> <Value>{{count}} element</Value>',
+  'search.operator.array-count-lte.description_other': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lte.name': 'cantitatea mai mică sau egală cu',
+  'search.operator.array-count-not-equal.description_few': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-not-equal.description_one':
     '<Field/> <Operator>nu are</Operator> <Value>{{count}} element</Value>',
+  'search.operator.array-count-not-equal.description_other': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-not-equal.name': 'cantitatea nu este',
   /**
    * Array should have a count within the range of given filter values.
@@ -2629,8 +2783,10 @@ export default removeUndefinedLocaleResources({
 
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': 'Revendică acest proiect',
+  'user-menu.action.free-trial_few': undefined, // '{{count}} days left in trial'
   /** Label for button showing the free trial days left */
   'user-menu.action.free-trial_one': '{{count}} zi rămasă în perioada de încercare',
+  'user-menu.action.free-trial_other': undefined, // '{{count}} days left in trial'
   /** Label for the button showed after trial ended */
   'user-menu.action.free-trial-finished': 'Treci de la gratuit la abonament',
   /** Label for action to invite members to the current sanity project */

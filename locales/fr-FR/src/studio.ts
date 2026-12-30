@@ -184,6 +184,7 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': 'L’image a été supprimée',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': 'Images téléchargées',
+  'asset-source.usage-list.documents-using-file_named_many': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
   /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_one':
     'Un document utilise le fichier <code>{{filename}}</code>',
@@ -192,12 +193,14 @@ export default removeUndefinedLocaleResources({
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
   'asset-source.usage-list.documents-using-file_named_zero':
     "Aucun document n'utilise le fichier <code>{{filename}}</code>",
+  'asset-source.usage-list.documents-using-file_unnamed_many': undefined, // '{{count}} documents are using this file'
   'asset-source.usage-list.documents-using-file_unnamed_one': 'Un document utilise ce fichier',
   'asset-source.usage-list.documents-using-file_unnamed_other':
     '{{count}} documents utilisent ce fichier',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *unnamed* file **/
   'asset-source.usage-list.documents-using-file_unnamed_zero':
     'Aucun document n’utilise ce fichier',
+  'asset-source.usage-list.documents-using-image_named_many': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
   'asset-source.usage-list.documents-using-image_named_one':
     "Un document utilise l'image <code>{{filename}}</code>",
   'asset-source.usage-list.documents-using-image_named_other':
@@ -205,6 +208,7 @@ export default removeUndefinedLocaleResources({
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *named* image **/
   'asset-source.usage-list.documents-using-image_named_zero':
     "Aucun document n'utilise l'image <code>{{filename}}</code>",
+  'asset-source.usage-list.documents-using-image_unnamed_many': undefined, // '{{count}} documents are using this image'
   'asset-source.usage-list.documents-using-image_unnamed_one': 'Un document utilise cette image',
   'asset-source.usage-list.documents-using-image_unnamed_other':
     '{{count}} documents utilisent cette image',
@@ -340,6 +344,8 @@ export default removeUndefinedLocaleResources({
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description':
     'Êtes-vous sûr de vouloir annuler les {{count}} modifications ?',
+  /** Revert for confirming revert (plural) label for field change action */
+  'changes.action.revert-changes-confirm-change_many': undefined, // 'Revert changes'
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'Annuler la modification',
   /** Revert for confirming revert (plural) label for field change action */
@@ -347,6 +353,8 @@ export default removeUndefinedLocaleResources({
   /** Prompt for reverting changes for a field change */
   'changes.action.revert-changes-description':
     'Êtes-vous sûr de vouloir annuler les modifications ?',
+  /** Prompt for reverting changes for a field change */
+  'changes.action.revert-changes-description_many': undefined, // 'Are you sure you want to revert the changes?'
   /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description_one':
     'Êtes-vous sûr de vouloir annuler la modification ?',
@@ -354,8 +362,10 @@ export default removeUndefinedLocaleResources({
   'changes.added-label': 'Ajouté',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': 'Ajouté à la position {{position}}',
+  'changes.array.item-moved_down_many': undefined, // 'Moved {{count}} positions down'
   'changes.array.item-moved_down_one': 'Déplacé d’une position vers le bas',
   'changes.array.item-moved_down_other': 'Déplacé de {{count}} positions vers le bas',
+  'changes.array.item-moved_up_many': undefined, // 'Moved {{count}} positions up'
   /**
    * Array diff: An item was moved within the array.
    * Receives `{{count}}` representing number of positions it moved.
@@ -570,6 +580,8 @@ export default removeUndefinedLocaleResources({
   'divergence.effect.summary': '{{title}} {{effect}} dans la version {{versionName}}',
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
+  /** Label for divergences in multiple nodes */
+  'divergence.unresolved-divergence_many': undefined, // '{{count}} unresolved changes in {{versionName}} version'
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one':
     'Modification non résolue dans la version {{versionName}}',
@@ -598,6 +610,8 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.panel-title': 'Inventaire des documents',
   /** The document inventory title (singular) */
   'document-group-inventory.title': undefined, // '{{count}} {{subject}}'
+  /** The document inventory title (plural) */
+  'document-group-inventory.title_many': undefined, // '{{count}} {{subject}}'
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -696,17 +710,25 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action */
   'document-group.delete.cancel-button.text': 'Annuler',
   /** Used in `document-group.delete.cdr-summary.title` */
+  'document-group.delete.cdr-summary.document-count_many': undefined, // '{{count}} documents'
+  /** Used in `document-group.delete.cdr-summary.title` */
   'document-group.delete.cdr-summary.document-count_one': '1 document',
   /** Used in `document-group.delete.cdr-summary.title` */
   'document-group.delete.cdr-summary.document-count_other': '{{count}} documents',
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_many': undefined, // 'Datasets: {{datasets}}'
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_one': 'Dataset : {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_other': 'Datasets : {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_unavailable_many': undefined, // 'Unavailable datasets'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_one': 'Dataset indisponible',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_other': 'Datasets indisponibles',
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  'document-group.delete.cdr-summary.title_many': undefined, // '{{documentCount}} in {{count}} datasets'
   /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_one': '{{documentCount}} dans un autre dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
@@ -728,6 +750,8 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.error.message':
     "Une erreur s'est produite lors de la tentative de suppression de ce document. Cela signifie généralement que d'autres documents y font référence.",
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
+  'document-group.delete.other-reference-count.title_many': undefined, // '{{count}} other references not shown'
+  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'document-group.delete.other-reference-count.title_one': '1 autre référence non affichée',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'document-group.delete.other-reference-count.title_other':
@@ -739,6 +763,8 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.preview-item.preview-unavailable.subtitle': 'ID : {{documentId}}',
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': 'Aperçu indisponible',
+  /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  'document-group.delete.referring-document-count.text_many': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
   /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_one':
     '1 document fait référence à « <DocumentTitle/> »',
@@ -748,6 +774,8 @@ export default removeUndefinedLocaleResources({
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     'Vous ne pourrez peut-être pas supprimer « <DocumentTitle/> » car les documents suivants y font référence :',
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  'document-group.delete.title_many': undefined, // 'Delete {{count}} {{subject}}'
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_one': 'Supprimer {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
@@ -758,6 +786,8 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.audience.detail.edited': 'modifié {{date}}',
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': 'dans {{releaseTitle}}',
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  'document-group.flyout.audience.detail.more-releases_many': undefined, // '+{{count}} releases'
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_one': '+{{count}} release',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
@@ -784,6 +814,8 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.audience.lead.updated': 'Mis à jour {{date}}',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}} est en train de modifier',
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  'document-group.flyout.avatars.other_many': undefined, // '{{displayName}} and {{count}} others are editing'
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_one':
     '{{displayName}} et {{count}} autre personne sont en train de modifier',
@@ -792,6 +824,8 @@ export default removeUndefinedLocaleResources({
     '{{displayName}} et {{count}} autres personnes sont en train de modifier',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
+  /** The accessible name of that count (plural) */
+  'document-group.flyout.footer.hidden-count.aria-label_many': undefined, // '{{count}} more'
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': '{{count}} de plus',
   /** The accessible name of that count (plural) */
@@ -800,6 +834,8 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.manage-all-versions': 'Gérer toutes les versions',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': 'Versions',
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  'document-group.marks.label_many': undefined, // '{{count}} versions'
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_one': '{{count}} version',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
@@ -866,14 +902,20 @@ export default removeUndefinedLocaleResources({
   'document-group.select.blocked.scheduled-release-note': 'Planifiée, donc non modifiable',
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
+  /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  'document-group.status.more_many': undefined, // 'and {{count}} more versions'
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'et {{count}} autre version',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
   'document-group.status.more_other': 'et {{count}} autres versions',
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.variant_many': undefined, // 'variants'
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_one': 'variante',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.variant_other': 'variantes',
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.version_many': undefined, // 'versions'
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_one': 'version',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
@@ -887,6 +929,8 @@ export default removeUndefinedLocaleResources({
   'document-group.version.pending-draft': 'Pas encore créé',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': 'Modifiez le formulaire pour créer ce brouillon',
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  'document-group.version.presence_many': undefined, // '{{names}} have this version open'
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_one': '{{names}} a cette version ouverte',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
@@ -1014,13 +1058,16 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': 'Contient une information',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': 'Contient un avertissement',
+  'form.validation.summary.errors-count_many': undefined, // '{{count}} errors'
   /** Text shown when summarizing validation information, when the field has one or more errors */
   'form.validation.summary.errors-count_one': '{{count}} erreur',
   'form.validation.summary.errors-count_other': '{{count}} erreurs',
+  'form.validation.summary.warnings-count_many': undefined, // '{{count}} warnings'
   /** Text shown when summarizing validation information, when the field has one or more warnings */
   'form.validation.summary.warnings-count_one': '{{count}} avertissement',
   'form.validation.summary.warnings-count_other': '{{count}} avertissements',
 
+  'free-trial.tooltip.days-count_many': undefined, // '{{count}} days left in trial'
   /** Tooltip for free trial navbar button indicating remaining days */
   'free-trial.tooltip.days-count_one': "{{count}} jour restant d'essai",
   'free-trial.tooltip.days-count_other': "{{count}} jours restants d'essai",
@@ -1114,6 +1161,8 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Supprimer',
   /** Label for expanding a collapsed array to show every item */
+  'inputs.array.action.show-all-items_many': undefined, // 'Show all {{count}} items'
+  /** Label for expanding a collapsed array to show every item */
   'inputs.array.action.show-all-items_one': 'Afficher 1 élément',
   /** Label for expanding a collapsed array to show every item */
   'inputs.array.action.show-all-items_other': 'Afficher les {{count}} éléments',
@@ -1130,6 +1179,8 @@ export default removeUndefinedLocaleResources({
   /** Error label for toast when array could not resolve the initial value */
   'inputs.array.error.cannot-resolve-initial-value-title':
     'Impossible de résoudre la valeur initiale pour le type : {{schemaTypeTitle}} : {{errorMessage}}.',
+  /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  'inputs.array.error.cannot-upload-unable-to-convert_many': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
   /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_one':
     "L'élément suivant ne peut pas être téléchargé car aucune conversion connue du type de contenu en élément de tableau n'est possible :",
@@ -1207,24 +1258,31 @@ export default removeUndefinedLocaleResources({
   'inputs.files.common.actions-menu.upload.label': 'Téléverser',
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'Déposez pour téléverser',
+  /** Drop to upload `{{count}}` files */
+  'inputs.files.common.drop-message.drop-to-upload-multi_many': undefined, // 'Drop to upload {{count}} files'
   /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_one':
     'Déposez pour télécharger {{count}} fichier',
   /** Drop to upload `{{count}}` files */
   'inputs.files.common.drop-message.drop-to-upload-multi_other':
     'Déposez pour télécharger {{count}} fichiers',
+  /** Can't upload any of these files here */
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_many': undefined, // 'Can\'t upload any of these files here'
   /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_one':
     'Impossible de télécharger ce fichier ici',
   /** Can't upload any of these files here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     'Impossible de télécharger ces fichiers ici',
+  /** `{{count}}` files can't be uploaded here */
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_many': undefined, // '{{count}} files can\'t be uploaded here'
   /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_one':
     '{{count}} fichier ne peut pas être téléchargé ici',
   /** `{{count}}` files can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}} fichiers ne peuvent pas être téléchargés ici',
+  'inputs.files.common.placeholder.cannot-upload-some-files_many': undefined, // 'Cannot upload {{count}} files'
   /** Cannot upload `{{count}}` files */
   'inputs.files.common.placeholder.cannot-upload-some-files_one':
     'Impossible de téléverser le fichier',
@@ -1349,11 +1407,13 @@ export default removeUndefinedLocaleResources({
     "Impossible de charger l'aperçu pour la référence « {{documentId}} ».",
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': 'Supprimer le champ',
+  'inputs.object.unknown-fields.warning.description_many': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
   /** Encountered `{{count}}` fields that are not defined in the schema. */
   'inputs.object.unknown-fields.warning.description_one':
     'Rencontré un champ qui n’est pas défini dans le schéma.',
   'inputs.object.unknown-fields.warning.description_other':
     'Rencontré {{count}} champs qui ne sont pas définis dans le schéma.',
+  'inputs.object.unknown-fields.warning.details.description_many': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
   /** Detailed description of unknown field warning */
   'inputs.object.unknown-fields.warning.details.description_one':
     'Ce champ n’est pas défini dans le schéma, ce qui pourrait signifier que la définition du champ a été supprimée ou que quelqu’un d’autre l’a ajouté à son propre projet local et n’a pas encore déployé ses modifications.',
@@ -1361,6 +1421,7 @@ export default removeUndefinedLocaleResources({
     'Ces champs ne sont pas définis dans le schéma du document, ce qui pourrait signifier que les définitions des champs ont été supprimées ou que quelqu’un d’autre les a ajoutés à son propre projet local et n’a pas encore déployé ses modifications.',
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': 'Infos développeur',
+  'inputs.object.unknown-fields.warning.title_many': undefined, // 'Unknown fields found'
   /** Unknown field found */
   'inputs.object.unknown-fields.warning.title_one': 'Champ inconnu trouvé',
   'inputs.object.unknown-fields.warning.title_other': 'Champs inconnus trouvés',
@@ -1895,6 +1956,8 @@ export default removeUndefinedLocaleResources({
   /** Alternative text for image being shown while image is being uploaded, in previews */
   'preview.image.file-is-being-uploaded.alt-text': 'L’image en cours de téléchargement',
 
+  /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  'relative-time.compact.days-ago_many': undefined, // '{{count}} days ago'
   /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_one': 'il y a {{count}} jour',
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
@@ -1939,6 +2002,7 @@ export default removeUndefinedLocaleResources({
   'release.action.new-release': 'Nouvelle Publication',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
   'release.action.new-release.limit-reached': undefined, // 'This workspace is limited to {{count}} release'
+  'release.action.new-release.limit-reached_many': undefined, // 'This workspace is limited to {{count}} releases'
   'release.action.new-release.limit-reached_other':
     'Cet espace de travail est limité à {{count}} publications',
   /** Action message for pausing a scheduled draft so it can be edited */
@@ -1974,9 +2038,13 @@ export default removeUndefinedLocaleResources({
   /** Label for banner when release is scheduled */
   'release.banner.scheduled-for-publishing-on': 'Programmé pour la publication le {{date}}',
   /** Label for button to show other variants in the document perspective list */
+  'release.chip.button.other-variants_many': undefined, // '+{{count}} variants'
+  /** Label for button to show other variants in the document perspective list */
   'release.chip.button.other-variants_one': '+{{count}} variante',
   /** Label for button to show other variants in the document perspective list */
   'release.chip.button.other-variants_other': '+{{count}} variantes',
+  /** Label for button to show other versions in the document perspective list */
+  'release.chip.button.other-versions_many': undefined, // '+{{count}} versions'
   /** Label for button to show other versions in the document perspective list*/
   'release.chip.button.other-versions_one': '+{{count}} version',
   /** Label for button to show other versions in the document perspective list */
@@ -2002,8 +2070,10 @@ export default removeUndefinedLocaleResources({
   'release.chip.tooltip.no-edits': 'Pas de modifications',
   /** Label for tooltip in chip when document isn't published */
   'release.chip.tooltip.not-published': 'Non publié',
+  'release.chip.tooltip.other-variants_many': undefined, // '{{count}} variants'
   'release.chip.tooltip.other-variants_one': 'Une variante',
   'release.chip.tooltip.other-variants_other': '{{count}} variantes',
+  'release.chip.tooltip.other-versions_many': undefined, // '{{count}} additional versions outside of releases'
   'release.chip.tooltip.other-versions_one':
     'Une version supplémentaire en dehors des publications',
   'release.chip.tooltip.other-versions_other':
@@ -2368,6 +2438,8 @@ export default removeUndefinedLocaleResources({
   'search.filter-string-value-placeholder': 'Valeur',
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': 'Sélectionner…',
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  'search.filters-aria-label_many': undefined, // 'Filters'
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_one': 'Filtre',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
@@ -2378,6 +2450,7 @@ export default removeUndefinedLocaleResources({
   'search.no-results-help-description': 'Essayez un autre mot-clé ou ajustez vos filtres',
   /** Title label for when no search results are found */
   'search.no-results-title': 'Aucun résultat trouvé',
+  'search.operator.array-count-equal.description_many': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
   /**
    * Individual search operators.
    *
@@ -2407,26 +2480,31 @@ export default removeUndefinedLocaleResources({
   'search.operator.array-count-equal.description_other':
     '<Field/> <Operator>a</Operator> <Value>{{count}} éléments</Value>',
   'search.operator.array-count-equal.name': 'quantité est',
+  'search.operator.array-count-gt.description_many': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gt.description_one':
     '<Field/> <Operator>a ></Operator> <Value>{{count}} élément</Value>',
   'search.operator.array-count-gt.description_other':
     '<Field/> <Operator>a ></Operator> <Value>{{count}} éléments</Value>',
   'search.operator.array-count-gt.name': 'quantité supérieure à',
+  'search.operator.array-count-gte.description_many': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gte.description_one':
     '<Field/> <Operator>a ≥</Operator> <Value>{{count}} élément</Value>',
   'search.operator.array-count-gte.description_other':
     '<Field/> <Operator>a ≥</Operator> <Value>{{count}} éléments</Value>',
   'search.operator.array-count-gte.name': 'quantité supérieure ou égale à',
+  'search.operator.array-count-lt.description_many': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lt.description_one':
     '<Field/> <Operator>a <</Operator> <Value>{{count}} élément</Value>',
   'search.operator.array-count-lt.description_other':
     '<Field/> <Operator>a <</Operator> <Value>{{count}} éléments</Value>',
   'search.operator.array-count-lt.name': 'quantité inférieure à',
+  'search.operator.array-count-lte.description_many': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lte.description_one':
     '<Field/> <Operator>a ≤</Operator> <Value>{{count}} élément</Value>',
   'search.operator.array-count-lte.description_other':
     '<Field/> <Operator>a ≤</Operator> <Value>{{count}} éléments</Value>',
   'search.operator.array-count-lte.name': 'quantité inférieure ou égale à',
+  'search.operator.array-count-not-equal.description_many': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-not-equal.description_one':
     '<Field/> <Operator>n’a pas</Operator> <Value>{{count}} élément</Value>',
   'search.operator.array-count-not-equal.description_other':
@@ -2750,6 +2828,7 @@ export default removeUndefinedLocaleResources({
 
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': 'Revendiquer ce projet',
+  'user-menu.action.free-trial_many': undefined, // '{{count}} days left in trial'
   /** Label for button showing the free trial days left */
   'user-menu.action.free-trial_one': "{{count}} jour restant dans l'essai",
   'user-menu.action.free-trial_other': "{{count}} jours restants dans l'essai",

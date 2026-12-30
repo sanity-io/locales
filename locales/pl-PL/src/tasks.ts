@@ -30,10 +30,22 @@ export default removeUndefinedLocaleResources({
   /** The title for the remove task dialog */
   'dialog.remove-task.title': 'Usunąć to zadanie?',
 
+  /** The text used as a placeholder for the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.placeholder_few': undefined, // 'Open tasks'
+  /** The text used as a placeholder for the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.placeholder_many': undefined, // 'Open tasks'
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Otwórz zadanie',
+  /** The text used as a placeholder for the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.placeholder_other': undefined, // 'Open tasks'
+  /** The label used in the button in the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.text_few': undefined, // '{{count}} open tasks'
+  /** The label used in the button in the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.text_many': undefined, // '{{count}} open tasks'
   /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_one': '{{count}} otwarte zadanie',
+  /** The label used in the button in the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.text_other': undefined, // '{{count}} open tasks'
 
   /** The heading in the tasks sidebar, in the assigned tab, when the user hasn't been assigned to any task*/
   'empty-state.list.assigned.heading': 'Nie masz przypisanych żadnych zadań',

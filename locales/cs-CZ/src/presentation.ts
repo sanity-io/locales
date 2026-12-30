@@ -32,6 +32,10 @@ export default removeUndefinedLocaleResources({
   /** The title on the card shown after a connection has failed */
   'error-card.title': 'Došlo k chybě',
 
+  /** The text shown when the document is used in multiple locations */
+  'locations-banner.locations-count_few': undefined, // 'Used on {{count}} pages'
+  /** The text shown when the document is used in multiple locations */
+  'locations-banner.locations-count_many': undefined, // 'Used on {{count}} pages'
   /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_one': 'Použito na jedné stránce',
   /** The text shown when the document is used in multiple locations */

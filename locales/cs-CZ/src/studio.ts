@@ -182,6 +182,8 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': 'Obrázek byl smazán',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': 'Nahrané obrázky',
+  'asset-source.usage-list.documents-using-file_named_few': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
+  'asset-source.usage-list.documents-using-file_named_many': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
   /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_one':
     'Jeden dokument používá soubor <code>{{filename}}</code>',
@@ -190,12 +192,16 @@ export default removeUndefinedLocaleResources({
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
   'asset-source.usage-list.documents-using-file_named_zero':
     'Žádný dokument nepoužívá soubor <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-file_unnamed_few': undefined, // '{{count}} documents are using this file'
+  'asset-source.usage-list.documents-using-file_unnamed_many': undefined, // '{{count}} documents are using this file'
   'asset-source.usage-list.documents-using-file_unnamed_one': 'Jeden dokument používá tento soubor',
   'asset-source.usage-list.documents-using-file_unnamed_other':
     '{{count}} dokumentů používá tento soubor',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *unnamed* file **/
   'asset-source.usage-list.documents-using-file_unnamed_zero':
     'Žádný dokument nepoužívá tento soubor',
+  'asset-source.usage-list.documents-using-image_named_few': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
+  'asset-source.usage-list.documents-using-image_named_many': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
   'asset-source.usage-list.documents-using-image_named_one':
     'Jeden dokument používá obrázek <code>{{filename}}</code>',
   'asset-source.usage-list.documents-using-image_named_other':
@@ -203,6 +209,8 @@ export default removeUndefinedLocaleResources({
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *named* image **/
   'asset-source.usage-list.documents-using-image_named_zero':
     'Žádný dokument nepoužívá obrázek <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-image_unnamed_few': undefined, // '{{count}} documents are using this image'
+  'asset-source.usage-list.documents-using-image_unnamed_many': undefined, // '{{count}} documents are using this image'
   'asset-source.usage-list.documents-using-image_unnamed_one':
     'Jeden dokument používá tento obrázek',
   'asset-source.usage-list.documents-using-image_unnamed_other':
@@ -331,20 +339,32 @@ export default removeUndefinedLocaleResources({
   'changes.action.revert-all-confirm': 'Vrátit vše',
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
+  /** Revert for confirming revert (plural) label for field change action */
+  'changes.action.revert-changes-confirm-change_few': undefined, // 'Revert changes'
+  /** Revert for confirming revert (plural) label for field change action */
+  'changes.action.revert-changes-confirm-change_many': undefined, // 'Revert changes'
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'Vrátit změnu',
   /** Revert for confirming revert (plural) label for field change action */
   'changes.action.revert-changes-confirm-change_other': 'Vrátit změny',
   /** Prompt for reverting changes for a field change */
   'changes.action.revert-changes-description': 'Jste si jisti, že chcete vrátit změny?',
+  /** Prompt for reverting changes for a field change */
+  'changes.action.revert-changes-description_few': undefined, // 'Are you sure you want to revert the changes?'
+  /** Prompt for reverting changes for a field change */
+  'changes.action.revert-changes-description_many': undefined, // 'Are you sure you want to revert the changes?'
   /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description_one': 'Jste si jisti, že chcete vrátit změnu?',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': 'Přidáno',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': 'Přidáno na pozici {{position}}',
+  'changes.array.item-moved_down_few': undefined, // 'Moved {{count}} positions down'
+  'changes.array.item-moved_down_many': undefined, // 'Moved {{count}} positions down'
   'changes.array.item-moved_down_one': 'Posunuto o {{count}} pozici dolů',
   'changes.array.item-moved_down_other': 'Posunuto o {{count}} pozic dolů',
+  'changes.array.item-moved_up_few': undefined, // 'Moved {{count}} positions up'
+  'changes.array.item-moved_up_many': undefined, // 'Moved {{count}} positions up'
   /**
    * Array diff: An item was moved within the array.
    * Receives `{{count}}` representing number of positions it moved.
@@ -555,6 +575,10 @@ export default removeUndefinedLocaleResources({
   'divergence.effect.summary': '{{title}} {{effect}} ve verzi {{versionName}}',
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
+  /** Label for divergences in multiple nodes */
+  'divergence.unresolved-divergence_few': undefined, // '{{count}} unresolved changes in {{versionName}} version'
+  /** Label for divergences in multiple nodes */
+  'divergence.unresolved-divergence_many': undefined, // '{{count}} unresolved changes in {{versionName}} version'
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one': 'Nevyřešená změna ve verzi {{versionName}}',
   /** Label for divergences in multiple nodes */
@@ -580,6 +604,10 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.panel-title': 'Přehled dokumentů',
   /** The document inventory title (singular) */
   'document-group-inventory.title': undefined, // '{{count}} {{subject}}'
+  /** The document inventory title (plural) */
+  'document-group-inventory.title_few': undefined, // '{{count}} {{subject}}'
+  /** The document inventory title (plural) */
+  'document-group-inventory.title_many': undefined, // '{{count}} {{subject}}'
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -677,17 +705,33 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action */
   'document-group.delete.cancel-button.text': 'Zrušit',
   /** Used in `document-group.delete.cdr-summary.title` */
+  'document-group.delete.cdr-summary.document-count_few': undefined, // '{{count}} documents'
+  /** Used in `document-group.delete.cdr-summary.title` */
+  'document-group.delete.cdr-summary.document-count_many': undefined, // '{{count}} documents'
+  /** Used in `document-group.delete.cdr-summary.title` */
   'document-group.delete.cdr-summary.document-count_one': '1 dokument',
   /** Used in `document-group.delete.cdr-summary.title` */
   'document-group.delete.cdr-summary.document-count_other': '{{count}} dokumentů',
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_few': undefined, // 'Datasets: {{datasets}}'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_many': undefined, // 'Datasets: {{datasets}}'
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_one': 'Dataset: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_other': 'Datasety: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_unavailable_few': undefined, // 'Unavailable datasets'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_unavailable_many': undefined, // 'Unavailable datasets'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_one': 'Nedostupný dataset',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_other': 'Nedostupné datasety',
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  'document-group.delete.cdr-summary.title_few': undefined, // '{{documentCount}} in {{count}} datasets'
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  'document-group.delete.cdr-summary.title_many': undefined, // '{{documentCount}} in {{count}} datasets'
   /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_one': '{{documentCount}} v jiném datasetu',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
@@ -709,6 +753,10 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.error.message':
     'Při pokusu o smazání tohoto dokumentu došlo k chybě. To obvykle znamená, že existují jiné dokumenty, které na něj odkazují.',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
+  'document-group.delete.other-reference-count.title_few': undefined, // '{{count}} other references not shown'
+  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
+  'document-group.delete.other-reference-count.title_many': undefined, // '{{count}} other references not shown'
+  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'document-group.delete.other-reference-count.title_one': '1 další odkaz není zobrazen',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'document-group.delete.other-reference-count.title_other':
@@ -720,6 +768,10 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.preview-item.preview-unavailable.subtitle': 'ID: {{documentId}}',
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': 'Náhled není dostupný',
+  /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  'document-group.delete.referring-document-count.text_few': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  'document-group.delete.referring-document-count.text_many': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
   /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_one':
     '1 dokument odkazuje na „<DocumentTitle/>"',
@@ -729,6 +781,10 @@ export default removeUndefinedLocaleResources({
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     'Možná nebude možné smazat „<DocumentTitle/>", protože na něj odkazují následující dokumenty:',
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  'document-group.delete.title_few': undefined, // 'Delete {{count}} {{subject}}'
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  'document-group.delete.title_many': undefined, // 'Delete {{count}} {{subject}}'
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_one': 'Smazat {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
@@ -739,6 +795,10 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.audience.detail.edited': 'upraveno {{date}}',
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': 'v {{releaseTitle}}',
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  'document-group.flyout.audience.detail.more-releases_few': undefined, // '+{{count}} releases'
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  'document-group.flyout.audience.detail.more-releases_many': undefined, // '+{{count}} releases'
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_one': '+{{count}} release',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
@@ -764,12 +824,20 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.audience.lead.updated': 'Aktualizováno {{date}}',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}} upravuje',
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  'document-group.flyout.avatars.other_few': undefined, // '{{displayName}} and {{count}} others are editing'
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  'document-group.flyout.avatars.other_many': undefined, // '{{displayName}} and {{count}} others are editing'
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_one': '{{displayName}} a {{count}} další upravují',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
   'document-group.flyout.avatars.other_other': '{{displayName}} a {{count}} dalších upravují',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
+  /** The accessible name of that count (plural) */
+  'document-group.flyout.footer.hidden-count.aria-label_few': undefined, // '{{count}} more'
+  /** The accessible name of that count (plural) */
+  'document-group.flyout.footer.hidden-count.aria-label_many': undefined, // '{{count}} more'
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': '{{count}} další',
   /** The accessible name of that count (plural) */
@@ -778,6 +846,10 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.manage-all-versions': 'Spravovat všechny verze',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': 'Verze',
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  'document-group.marks.label_few': undefined, // '{{count}} versions'
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  'document-group.marks.label_many': undefined, // '{{count}} versions'
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_one': '{{count}} verze',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
@@ -844,14 +916,26 @@ export default removeUndefinedLocaleResources({
   'document-group.select.blocked.scheduled-release-note': 'Naplánováno, nelze změnit',
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
+  /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  'document-group.status.more_few': undefined, // 'and {{count}} more versions'
+  /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  'document-group.status.more_many': undefined, // 'and {{count}} more versions'
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'a {{count}} další verze',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
   'document-group.status.more_other': 'a {{count}} dalších verzí',
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.variant_few': undefined, // 'variants'
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.variant_many': undefined, // 'variants'
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_one': 'variantu',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.variant_other': 'variant',
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.version_few': undefined, // 'versions'
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.version_many': undefined, // 'versions'
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_one': 'verzi',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
@@ -865,6 +949,10 @@ export default removeUndefinedLocaleResources({
   'document-group.version.pending-draft': 'Zatím nevytvořeno',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': 'Úpravou formuláře vytvoříte tento koncept',
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  'document-group.version.presence_few': undefined, // '{{names}} have this version open'
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  'document-group.version.presence_many': undefined, // '{{names}} have this version open'
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_one': '{{names}} má otevřenou tuto verzi',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
@@ -990,13 +1078,19 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': 'Obsahuje informace',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': 'Obsahuje varování',
+  'form.validation.summary.errors-count_few': undefined, // '{{count}} errors'
+  'form.validation.summary.errors-count_many': undefined, // '{{count}} errors'
   /** Text shown when summarizing validation information, when the field has one or more errors */
   'form.validation.summary.errors-count_one': '{{count}} chyba',
   'form.validation.summary.errors-count_other': '{{count}} chyb',
+  'form.validation.summary.warnings-count_few': undefined, // '{{count}} warnings'
+  'form.validation.summary.warnings-count_many': undefined, // '{{count}} warnings'
   /** Text shown when summarizing validation information, when the field has one or more warnings */
   'form.validation.summary.warnings-count_one': '{{count}} varování',
   'form.validation.summary.warnings-count_other': '{{count}} varování',
 
+  'free-trial.tooltip.days-count_few': undefined, // '{{count}} days left in trial'
+  'free-trial.tooltip.days-count_many': undefined, // '{{count}} days left in trial'
   /** Tooltip for free trial navbar button indicating remaining days */
   'free-trial.tooltip.days-count_one': '{{count}} den zbývá do konce zkušební doby',
   'free-trial.tooltip.days-count_other': '{{count}} dní zbývá do konce zkušební doby',
@@ -1089,6 +1183,10 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Odstranit',
   /** Label for expanding a collapsed array to show every item */
+  'inputs.array.action.show-all-items_few': undefined, // 'Show all {{count}} items'
+  /** Label for expanding a collapsed array to show every item */
+  'inputs.array.action.show-all-items_many': undefined, // 'Show all {{count}} items'
+  /** Label for expanding a collapsed array to show every item */
   'inputs.array.action.show-all-items_one': 'Zobrazit 1 položku',
   /** Label for expanding a collapsed array to show every item */
   'inputs.array.action.show-all-items_other': 'Zobrazit všechny položky ({{count}})',
@@ -1105,6 +1203,10 @@ export default removeUndefinedLocaleResources({
   /** Error label for toast when array could not resolve the initial value */
   'inputs.array.error.cannot-resolve-initial-value-title':
     'Nelze vyřešit počáteční hodnotu pro typ: {{schemaTypeTitle}}: {{errorMessage}}.',
+  /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  'inputs.array.error.cannot-upload-unable-to-convert_few': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
+  /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  'inputs.array.error.cannot-upload-unable-to-convert_many': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
   /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_one':
     'Následující položku nelze nahrát, protože neexistuje známá konverze z typu obsahu na položku pole:',
@@ -1180,24 +1282,38 @@ export default removeUndefinedLocaleResources({
   'inputs.files.common.actions-menu.upload.label': 'Nahrát',
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'Přetáhněte pro nahrání',
+  /** Drop to upload `{{count}}` files */
+  'inputs.files.common.drop-message.drop-to-upload-multi_few': undefined, // 'Drop to upload {{count}} files'
+  /** Drop to upload `{{count}}` files */
+  'inputs.files.common.drop-message.drop-to-upload-multi_many': undefined, // 'Drop to upload {{count}} files'
   /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_one':
     'Přetáhněte pro nahrání {{count}} souboru',
   /** Drop to upload `{{count}}` files */
   'inputs.files.common.drop-message.drop-to-upload-multi_other':
     'Přetáhněte pro nahrání {{count}} souborů',
+  /** Can't upload any of these files here */
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_few': undefined, // 'Can\'t upload any of these files here'
+  /** Can't upload any of these files here */
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_many': undefined, // 'Can\'t upload any of these files here'
   /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_one':
     'Tento soubor zde nelze nahrát',
   /** Can't upload any of these files here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     'Žádný z těchto souborů zde nelze nahrát',
+  /** `{{count}}` files can't be uploaded here */
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_few': undefined, // '{{count}} files can\'t be uploaded here'
+  /** `{{count}}` files can't be uploaded here */
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_many': undefined, // '{{count}} files can\'t be uploaded here'
   /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_one':
     '{{count}} soubor nelze zde nahrát',
   /** `{{count}}` files can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}} souborů nelze zde nahrát',
+  'inputs.files.common.placeholder.cannot-upload-some-files_few': undefined, // 'Cannot upload {{count}} files'
+  'inputs.files.common.placeholder.cannot-upload-some-files_many': undefined, // 'Cannot upload {{count}} files'
   /** Cannot upload `{{count}}` files */
   'inputs.files.common.placeholder.cannot-upload-some-files_one': 'Nelze nahrát soubor',
   'inputs.files.common.placeholder.cannot-upload-some-files_other':
@@ -1317,11 +1433,15 @@ export default removeUndefinedLocaleResources({
     'Nelze načíst náhled pro referenci "{{documentId}}".',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': 'Odstranit pole',
+  'inputs.object.unknown-fields.warning.description_few': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
+  'inputs.object.unknown-fields.warning.description_many': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
   /** Encountered `{{count}}` fields that are not defined in the schema. */
   'inputs.object.unknown-fields.warning.description_one':
     'Bylo nalezeno pole, které není definováno v schématu.',
   'inputs.object.unknown-fields.warning.description_other':
     'Bylo nalezeno {{count}} polí, které nejsou definovány v schématu.',
+  'inputs.object.unknown-fields.warning.details.description_few': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
+  'inputs.object.unknown-fields.warning.details.description_many': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
   /** Detailed description of unknown field warning */
   'inputs.object.unknown-fields.warning.details.description_one':
     'Toto pole není definováno ve schématu, což by mohlo znamenat, že byla definice pole odstraněna nebo že ji někdo přidal do svého vlastního lokálního projektu a dosud neimplementoval své změny.',
@@ -1329,6 +1449,8 @@ export default removeUndefinedLocaleResources({
     'Tato pole nejsou definována ve schématu dokumentu, což by mohlo znamenat, že byly definice polí odstraněny nebo že je někdo přidal do svého vlastního lokálního projektu a dosud neimplementoval své změny.',
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': 'Informace pro vývojáře',
+  'inputs.object.unknown-fields.warning.title_few': undefined, // 'Unknown fields found'
+  'inputs.object.unknown-fields.warning.title_many': undefined, // 'Unknown fields found'
   /** Unknown field found */
   'inputs.object.unknown-fields.warning.title_one': 'Nalezeno neznámé pole',
   'inputs.object.unknown-fields.warning.title_other': 'Nalezena neznámá pole',
@@ -1860,6 +1982,10 @@ export default removeUndefinedLocaleResources({
   /** Alternative text for image being shown while image is being uploaded, in previews */
   'preview.image.file-is-being-uploaded.alt-text': 'Obrázek, který se právě nahrává',
 
+  /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  'relative-time.compact.days-ago_few': undefined, // '{{count}} days ago'
+  /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  'relative-time.compact.days-ago_many': undefined, // '{{count}} days ago'
   /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_one': 'před {{count}} dnem',
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
@@ -1904,6 +2030,8 @@ export default removeUndefinedLocaleResources({
   'release.action.new-release': 'Nové vydání',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
   'release.action.new-release.limit-reached': undefined, // 'This workspace is limited to {{count}} release'
+  'release.action.new-release.limit-reached_few': undefined, // 'This workspace is limited to {{count}} releases'
+  'release.action.new-release.limit-reached_many': undefined, // 'This workspace is limited to {{count}} releases'
   'release.action.new-release.limit-reached_other':
     'Tento pracovní prostor je omezen na {{count}} vydání',
   /** Action message for pausing a scheduled draft so it can be edited */
@@ -1939,9 +2067,17 @@ export default removeUndefinedLocaleResources({
   /** Label for banner when release is scheduled */
   'release.banner.scheduled-for-publishing-on': 'Naplánováno k publikování dne {{date}}',
   /** Label for button to show other variants in the document perspective list */
+  'release.chip.button.other-variants_few': undefined, // '+{{count}} variants'
+  /** Label for button to show other variants in the document perspective list */
+  'release.chip.button.other-variants_many': undefined, // '+{{count}} variants'
+  /** Label for button to show other variants in the document perspective list */
   'release.chip.button.other-variants_one': '+{{count}} varianta',
   /** Label for button to show other variants in the document perspective list */
   'release.chip.button.other-variants_other': '+{{count}} variant',
+  /** Label for button to show other versions in the document perspective list */
+  'release.chip.button.other-versions_few': undefined, // '+{{count}} versions'
+  /** Label for button to show other versions in the document perspective list */
+  'release.chip.button.other-versions_many': undefined, // '+{{count}} versions'
   /** Label for button to show other versions in the document perspective list*/
   'release.chip.button.other-versions_one': '+{{count}} verze',
   /** Label for button to show other versions in the document perspective list */
@@ -1967,8 +2103,12 @@ export default removeUndefinedLocaleResources({
   'release.chip.tooltip.no-edits': 'Žádné úpravy',
   /** Label for tooltip in chip when document isn't published */
   'release.chip.tooltip.not-published': 'Nepublikováno',
+  'release.chip.tooltip.other-variants_few': undefined, // '{{count}} variants'
+  'release.chip.tooltip.other-variants_many': undefined, // '{{count}} variants'
   'release.chip.tooltip.other-variants_one': 'Jedna varianta',
   'release.chip.tooltip.other-variants_other': '{{count}} variant',
+  'release.chip.tooltip.other-versions_few': undefined, // '{{count}} additional versions outside of releases'
+  'release.chip.tooltip.other-versions_many': undefined, // '{{count}} additional versions outside of releases'
   'release.chip.tooltip.other-versions_one': 'Jedna další verze mimo vydání',
   'release.chip.tooltip.other-versions_other': '{{count}} dalších verzí mimo vydání',
   /** Label for tooltip in chip with the published date */
@@ -2327,6 +2467,10 @@ export default removeUndefinedLocaleResources({
   'search.filter-string-value-placeholder': 'Hodnota',
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': 'Vyberte…',
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  'search.filters-aria-label_few': undefined, // 'Filters'
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  'search.filters-aria-label_many': undefined, // 'Filters'
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_one': 'Filtr',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
@@ -2337,6 +2481,8 @@ export default removeUndefinedLocaleResources({
   'search.no-results-help-description': 'Zkuste jiné klíčové slovo nebo upravte vaše filtry',
   /** Title label for when no search results are found */
   'search.no-results-title': 'Nebyly nalezeny žádné výsledky',
+  'search.operator.array-count-equal.description_few': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-equal.description_many': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
   /**
    * Individual search operators.
    *
@@ -2366,26 +2512,36 @@ export default removeUndefinedLocaleResources({
   'search.operator.array-count-equal.description_other':
     '<Field/> <Operator>má</Operator> <Value>{{count}} položek</Value>',
   'search.operator.array-count-equal.name': 'množství je',
+  'search.operator.array-count-gt.description_few': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-gt.description_many': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gt.description_one':
     '<Field/> <Operator>má ></Operator> <Value>{{count}} položku</Value>',
   'search.operator.array-count-gt.description_other':
     '<Field/> <Operator>má ></Operator> <Value>{{count}} položek</Value>',
   'search.operator.array-count-gt.name': 'množství větší než',
+  'search.operator.array-count-gte.description_few': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-gte.description_many': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gte.description_one':
     '<Field/> <Operator>má ≥</Operator> <Value>{{count}} položku</Value>',
   'search.operator.array-count-gte.description_other':
     '<Field/> <Operator>má ≥</Operator> <Value>{{count}} položek</Value>',
   'search.operator.array-count-gte.name': 'množství větší než nebo rovno',
+  'search.operator.array-count-lt.description_few': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-lt.description_many': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lt.description_one':
     '<Field/> <Operator>má <</Operator> <Value>{{count}} položku</Value>',
   'search.operator.array-count-lt.description_other':
     '<Field/> <Operator>má <</Operator> <Value>{{count}} položek</Value>',
   'search.operator.array-count-lt.name': 'množství menší než',
+  'search.operator.array-count-lte.description_few': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-lte.description_many': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lte.description_one':
     '<Field/> <Operator>má ≤</Operator> <Value>{{count}} položku</Value>',
   'search.operator.array-count-lte.description_other':
     '<Field/> <Operator>má ≤</Operator> <Value>{{count}} položek</Value>',
   'search.operator.array-count-lte.name': 'množství menší než nebo rovno',
+  'search.operator.array-count-not-equal.description_few': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-not-equal.description_many': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-not-equal.description_one':
     '<Field/> <Operator>nemá</Operator> <Value>{{count}} položku</Value>',
   'search.operator.array-count-not-equal.description_other':
@@ -2708,6 +2864,8 @@ export default removeUndefinedLocaleResources({
 
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': 'Nárokovat tento projekt',
+  'user-menu.action.free-trial_few': undefined, // '{{count}} days left in trial'
+  'user-menu.action.free-trial_many': undefined, // '{{count}} days left in trial'
   /** Label for button showing the free trial days left */
   'user-menu.action.free-trial_one': '{{count}} den zbývá do konce zkušební doby',
   'user-menu.action.free-trial_other': '{{count}} dní zbývá do konce zkušební doby',

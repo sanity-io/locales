@@ -65,6 +65,10 @@ export default removeUndefinedLocaleResources({
   'field-button.aria-label-add': 'Přidat komentář',
   /** Aria label for button above fields that opens the comments for this field, when there are existing comments */
   'field-button.aria-label-open': 'Otevřít komentáře',
+  /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
+  'field-button.content_few': undefined, // 'View comments'
+  /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
+  'field-button.content_many': undefined, // 'View comments'
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there is a single comment present */
   'field-button.content_one': 'Zobrazit komentář',
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */

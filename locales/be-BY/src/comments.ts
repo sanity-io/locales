@@ -67,8 +67,14 @@ export default removeUndefinedLocaleResources({
   'field-button.aria-label-add': 'Дадаць каментарый',
   /** Aria label for button above fields that opens the comments for this field, when there are existing comments */
   'field-button.aria-label-open': 'Адкрыць каментарыі',
+  /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
+  'field-button.content_few': undefined, // 'View comments'
+  /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
+  'field-button.content_many': undefined, // 'View comments'
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there is a single comment present */
   'field-button.content_one': 'Праглядзець каментарый',
+  /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
+  'field-button.content_other': undefined, // 'View comments'
   /** Text shown in popover when hovering the button above fields to add a comment, when the field currently do not have any comments */
   'field-button.title': 'Дадаць каментарый',
 

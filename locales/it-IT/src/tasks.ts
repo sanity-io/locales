@@ -30,10 +30,14 @@ export default removeUndefinedLocaleResources({
   /** The title for the remove task dialog */
   'dialog.remove-task.title': 'Eliminare questo compito?',
 
+  /** The text used as a placeholder for the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.placeholder_many': undefined, // 'Open tasks'
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Apri compito',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
   'document.footer.open-tasks.placeholder_other': 'Apri compiti',
+  /** The label used in the button in the footer action in a document with multiple tasks */
+  'document.footer.open-tasks.text_many': undefined, // '{{count}} open tasks'
   /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_one': '{{count}} compito aperto',
   /** The label used in the button in the footer action in a document with multiple tasks */

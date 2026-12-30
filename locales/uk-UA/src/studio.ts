@@ -182,23 +182,35 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': 'Зображення було видалено',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': 'Завантажені зображення',
+  'asset-source.usage-list.documents-using-file_named_few': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
+  'asset-source.usage-list.documents-using-file_named_many': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
   /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_one':
     'Один документ використовує файл <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-file_named_other': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
   'asset-source.usage-list.documents-using-file_named_zero':
     'Жоден документ не використовує файл <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-file_unnamed_few': undefined, // '{{count}} documents are using this file'
+  'asset-source.usage-list.documents-using-file_unnamed_many': undefined, // '{{count}} documents are using this file'
   'asset-source.usage-list.documents-using-file_unnamed_one': 'Один документ використовує цей файл',
+  'asset-source.usage-list.documents-using-file_unnamed_other': undefined, // '{{count}} documents are using this file'
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *unnamed* file **/
   'asset-source.usage-list.documents-using-file_unnamed_zero':
     'Жоден документ не використовує цей файл',
+  'asset-source.usage-list.documents-using-image_named_few': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
+  'asset-source.usage-list.documents-using-image_named_many': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
   'asset-source.usage-list.documents-using-image_named_one':
     'Один документ використовує зображення <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-image_named_other': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *named* image **/
   'asset-source.usage-list.documents-using-image_named_zero':
     'Жоден документ не використовує зображення <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-image_unnamed_few': undefined, // '{{count}} documents are using this image'
+  'asset-source.usage-list.documents-using-image_unnamed_many': undefined, // '{{count}} documents are using this image'
   'asset-source.usage-list.documents-using-image_unnamed_one':
     'Один документ використовує це зображення',
+  'asset-source.usage-list.documents-using-image_unnamed_other': undefined, // '{{count}} documents are using this image'
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *unnamed* image **/
   'asset-source.usage-list.documents-using-image_unnamed_zero':
     'Жоден документ не використовує це зображення',
@@ -324,23 +336,39 @@ export default removeUndefinedLocaleResources({
   'changes.action.revert-all-confirm': 'Відмінити всі',
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
+  /** Revert for confirming revert (plural) label for field change action */
+  'changes.action.revert-changes-confirm-change_few': undefined, // 'Revert changes'
+  /** Revert for confirming revert (plural) label for field change action */
+  'changes.action.revert-changes-confirm-change_many': undefined, // 'Revert changes'
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'Відмінити зміну',
+  /** Revert for confirming revert (plural) label for field change action */
+  'changes.action.revert-changes-confirm-change_other': undefined, // 'Revert changes'
   /** Prompt for reverting changes for a field change */
   'changes.action.revert-changes-description': 'Ви впевнені, що хочете відмінити зміни?',
+  /** Prompt for reverting changes for a field change */
+  'changes.action.revert-changes-description_few': undefined, // 'Are you sure you want to revert the changes?'
+  /** Prompt for reverting changes for a field change */
+  'changes.action.revert-changes-description_many': undefined, // 'Are you sure you want to revert the changes?'
   /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description_one': 'Ви впевнені, що хочете відмінити зміну?',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': 'Додано',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': 'Додано на позицію {{position}}',
+  'changes.array.item-moved_down_few': undefined, // 'Moved {{count}} positions down'
+  'changes.array.item-moved_down_many': undefined, // 'Moved {{count}} positions down'
   'changes.array.item-moved_down_one': 'Переміщено на {{count}} позицію вниз',
+  'changes.array.item-moved_down_other': undefined, // 'Moved {{count}} positions down'
+  'changes.array.item-moved_up_few': undefined, // 'Moved {{count}} positions up'
+  'changes.array.item-moved_up_many': undefined, // 'Moved {{count}} positions up'
   /**
    * Array diff: An item was moved within the array.
    * Receives `{{count}}` representing number of positions it moved.
    * Context is the direction of the move, either `up` or `down`.
    */
   'changes.array.item-moved_up_one': 'Переміщено на {{count}} позицію вгору',
+  'changes.array.item-moved_up_other': undefined, // 'Moved {{count}} positions up'
   /** Array diff: An item was removed from a given position (`{{position}}`) */
   'changes.array.item-removed-from-position': 'Видалено з позиції {{position}}',
   /** Accessibility label for the "change bar" shown when there are edits on a field-level */
@@ -547,8 +575,14 @@ export default removeUndefinedLocaleResources({
   'divergence.effect.summary': '{{title}} {{effect}} у версії {{versionName}}',
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
+  /** Label for divergences in multiple nodes */
+  'divergence.unresolved-divergence_few': undefined, // '{{count}} unresolved changes in {{versionName}} version'
+  /** Label for divergences in multiple nodes */
+  'divergence.unresolved-divergence_many': undefined, // '{{count}} unresolved changes in {{versionName}} version'
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one': 'Невирішена зміна у версії {{versionName}}',
+  /** Label for divergences in multiple nodes */
+  'divergence.unresolved-divergence_other': undefined, // '{{count}} unresolved changes in {{versionName}} version'
 
   /** --- Document inventory --- */
   /** The label for the button that opens the document group inventory */
@@ -571,7 +605,13 @@ export default removeUndefinedLocaleResources({
   /** The document inventory title (singular) */
   'document-group-inventory.title': undefined, // '{{count}} {{subject}}'
   /** The document inventory title (plural) */
+  'document-group-inventory.title_few': undefined, // '{{count}} {{subject}}'
+  /** The document inventory title (plural) */
+  'document-group-inventory.title_many': undefined, // '{{count}} {{subject}}'
+  /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
+  /** The document inventory title (plural) */
+  'document-group-inventory.title_other': undefined, // '{{count}} {{subject}}'
   /** The label text that indicates an item in the document group inventory is currently being viewed */
   'document-group-inventory.viewing-item-label': 'перегляд',
 
@@ -664,13 +704,37 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action */
   'document-group.delete.cancel-button.text': 'Скасувати',
   /** Used in `document-group.delete.cdr-summary.title` */
+  'document-group.delete.cdr-summary.document-count_few': undefined, // '{{count}} documents'
+  /** Used in `document-group.delete.cdr-summary.title` */
+  'document-group.delete.cdr-summary.document-count_many': undefined, // '{{count}} documents'
+  /** Used in `document-group.delete.cdr-summary.title` */
   'document-group.delete.cdr-summary.document-count_one': '1 документ',
+  /** Used in `document-group.delete.cdr-summary.title` */
+  'document-group.delete.cdr-summary.document-count_other': undefined, // '{{count}} documents'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_few': undefined, // 'Datasets: {{datasets}}'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_many': undefined, // 'Datasets: {{datasets}}'
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_one': 'Dataset: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_other': undefined, // 'Datasets: {{datasets}}'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_unavailable_few': undefined, // 'Unavailable datasets'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_unavailable_many': undefined, // 'Unavailable datasets'
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_one': 'Недоступний dataset',
+  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
+  'document-group.delete.cdr-summary.subtitle_unavailable_other': undefined, // 'Unavailable datasets'
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  'document-group.delete.cdr-summary.title_few': undefined, // '{{documentCount}} in {{count}} datasets'
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  'document-group.delete.cdr-summary.title_many': undefined, // '{{documentCount}} in {{count}} datasets'
   /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_one': '{{documentCount}} в іншому dataset',
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  'document-group.delete.cdr-summary.title_other': undefined, // '{{documentCount}} in {{count}} datasets'
   /** Appears when hovering over the copy button to copy */
   'document-group.delete.cdr-table.copy-id-button.tooltip': 'Копіювати ID до буфера обміну',
   /** The header for the dataset column in the list of cross-dataset references found */
@@ -688,7 +752,13 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.error.message':
     'Під час спроби видалити цей документ сталася помилка. Зазвичай це означає, що є інші документи, які посилаються на нього.',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
+  'document-group.delete.other-reference-count.title_few': undefined, // '{{count}} other references not shown'
+  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
+  'document-group.delete.other-reference-count.title_many': undefined, // '{{count}} other references not shown'
+  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'document-group.delete.other-reference-count.title_one': '1 інше посилання не відображається',
+  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
+  'document-group.delete.other-reference-count.title_other': undefined, // '{{count}} other references not shown'
   /** Text in the tooltip of this component if hovering over the info icon */
   'document-group.delete.other-reference-count.tooltip':
     "Ми не можемо відобразити метадані для цих посилань через відсутній токен доступу до пов'язаних datasets.",
@@ -696,22 +766,40 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.preview-item.preview-unavailable.subtitle': 'ID: {{documentId}}',
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': 'Попередній перегляд недоступний',
+  /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  'document-group.delete.referring-document-count.text_few': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  'document-group.delete.referring-document-count.text_many': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
   /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_one':
     '1 документ посилається на «<DocumentTitle/>»',
+  /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  'document-group.delete.referring-document-count.text_other': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     'Можливо, вам не вдасться видалити «<DocumentTitle/>», оскільки на нього посилаються такі документи:',
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  'document-group.delete.title_few': undefined, // 'Delete {{count}} {{subject}}'
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  'document-group.delete.title_many': undefined, // 'Delete {{count}} {{subject}}'
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_one': 'Видалити {{count}} {{subject}}',
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  'document-group.delete.title_other': undefined, // 'Delete {{count}} {{subject}}'
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': 'Скасувати вибір усіх',
   /** An audience row in the versions flyout, detail: when the audience was last edited, for one that was never published ("edited 2 hr ago") */
   'document-group.flyout.audience.detail.edited': 'відредаговано {{date}}',
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': 'у {{releaseTitle}}',
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  'document-group.flyout.audience.detail.more-releases_few': undefined, // '+{{count}} releases'
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  'document-group.flyout.audience.detail.more-releases_many': undefined, // '+{{count}} releases'
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_one': '+{{count}} реліз',
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  'document-group.flyout.audience.detail.more-releases_other': undefined, // '+{{count}} releases'
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
   'document-group.flyout.audience.detail.no-date-set': 'дату не вказано',
   /** An audience row in the versions flyout, detail: the audience also has a draft, which does not go out with the scheduled release */
@@ -733,18 +821,36 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.audience.lead.updated': 'Оновлено {{date}}',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}} редагує',
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  'document-group.flyout.avatars.other_few': undefined, // '{{displayName}} and {{count}} others are editing'
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  'document-group.flyout.avatars.other_many': undefined, // '{{displayName}} and {{count}} others are editing'
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_one': '{{displayName}} та ще {{count}} особа редагують',
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  'document-group.flyout.avatars.other_other': undefined, // '{{displayName}} and {{count}} others are editing'
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
+  /** The accessible name of that count (plural) */
+  'document-group.flyout.footer.hidden-count.aria-label_few': undefined, // '{{count}} more'
+  /** The accessible name of that count (plural) */
+  'document-group.flyout.footer.hidden-count.aria-label_many': undefined, // '{{count}} more'
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': 'ще {{count}}',
+  /** The accessible name of that count (plural) */
+  'document-group.flyout.footer.hidden-count.aria-label_other': undefined, // '{{count}} more'
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
   'document-group.flyout.manage-all-versions': 'Керувати всіма версіями',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': 'Версії',
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  'document-group.marks.label_few': undefined, // '{{count}} versions'
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  'document-group.marks.label_many': undefined, // '{{count}} versions'
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_one': '{{count}} версія',
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  'document-group.marks.label_other': undefined, // '{{count}} versions'
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': 'Скасувати планування',
   /** The confirm button of that dialog */
@@ -807,12 +913,30 @@ export default removeUndefinedLocaleResources({
   'document-group.select.blocked.scheduled-release-note': 'Заплановано, тому змінити не можна',
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
+  /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  'document-group.status.more_few': undefined, // 'and {{count}} more versions'
+  /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  'document-group.status.more_many': undefined, // 'and {{count}} more versions'
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'і ще {{count}} версія',
+  /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  'document-group.status.more_other': undefined, // 'and {{count}} more versions'
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.variant_few': undefined, // 'variants'
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.variant_many': undefined, // 'variants'
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_one': 'варіант',
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.variant_other': undefined, // 'variants'
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.version_few': undefined, // 'versions'
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.version_many': undefined, // 'versions'
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_one': 'версія',
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  'document-group.subject.version_other': undefined, // 'versions'
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
   'document-group.version.not-published-yet': '{{status}} · ще не опубліковано',
   /**
@@ -822,8 +946,14 @@ export default removeUndefinedLocaleResources({
   'document-group.version.pending-draft': 'Ще не створено',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': 'Відредагуйте форму, щоб створити цю чернетку',
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  'document-group.version.presence_few': undefined, // '{{names}} have this version open'
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  'document-group.version.presence_many': undefined, // '{{names}} have this version open'
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_one': 'Ця версія відкрита в: {{names}}',
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  'document-group.version.presence_other': undefined, // '{{names}} have this version open'
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'Віддається',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
@@ -945,13 +1075,22 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': 'Має інформацію',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': 'Має попередження',
+  'form.validation.summary.errors-count_few': undefined, // '{{count}} errors'
+  'form.validation.summary.errors-count_many': undefined, // '{{count}} errors'
   /** Text shown when summarizing validation information, when the field has one or more errors */
   'form.validation.summary.errors-count_one': '{{count}} помилка',
+  'form.validation.summary.errors-count_other': undefined, // '{{count}} errors'
+  'form.validation.summary.warnings-count_few': undefined, // '{{count}} warnings'
+  'form.validation.summary.warnings-count_many': undefined, // '{{count}} warnings'
   /** Text shown when summarizing validation information, when the field has one or more warnings */
   'form.validation.summary.warnings-count_one': '{{count}} попередження',
+  'form.validation.summary.warnings-count_other': undefined, // '{{count}} warnings'
 
+  'free-trial.tooltip.days-count_few': undefined, // '{{count}} days left in trial'
+  'free-trial.tooltip.days-count_many': undefined, // '{{count}} days left in trial'
   /** Tooltip for free trial navbar button indicating remaining days */
   'free-trial.tooltip.days-count_one': '{{count}} день залишився в пробному періоді',
+  'free-trial.tooltip.days-count_other': undefined, // '{{count}} days left in trial'
   /** Tooltip for free trial navbar button, once trial has ended */
   'free-trial.tooltip.trial-finished': 'Оновіть ваш проект',
 
@@ -1042,7 +1181,13 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Видалити',
   /** Label for expanding a collapsed array to show every item */
+  'inputs.array.action.show-all-items_few': undefined, // 'Show all {{count}} items'
+  /** Label for expanding a collapsed array to show every item */
+  'inputs.array.action.show-all-items_many': undefined, // 'Show all {{count}} items'
+  /** Label for expanding a collapsed array to show every item */
   'inputs.array.action.show-all-items_one': 'Показати 1 елемент',
+  /** Label for expanding a collapsed array to show every item */
+  'inputs.array.action.show-all-items_other': undefined, // 'Show all {{count}} items'
   /** Label for collapsing an expanded array back to a limited number of items */
   'inputs.array.action.show-fewer-items': 'Показати менше елементів',
   /** Label for viewing the item of a specific type, eg "View Person" */
@@ -1056,9 +1201,15 @@ export default removeUndefinedLocaleResources({
   /** Error label for toast when array could not resolve the initial value */
   'inputs.array.error.cannot-resolve-initial-value-title':
     'Не вдається вирішити початкове значення для типу: {{schemaTypeTitle}}: {{errorMessage}}.',
+  /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  'inputs.array.error.cannot-upload-unable-to-convert_few': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
+  /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  'inputs.array.error.cannot-upload-unable-to-convert_many': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
   /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_one':
     'Наступний елемент не можна завантажити, оскільки немає відомого перетворення з типу вмісту в елемент масиву:',
+  /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  'inputs.array.error.cannot-upload-unable-to-convert_other': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
   /** Error description for the array item tooltip that explains that the current type item is not valid for the list  */
   'inputs.array.error.current-schema-not-declare-description':
     'Поточна схема не оголошує елементи типу <code>{{typeName}}</code> як дійсні для цього списку. Це може означати, що тип було вилучено як дійсний тип елемента, або хтось інший додав його до своєї локальної схеми, яка ще не розгорнута.',
@@ -1128,17 +1279,38 @@ export default removeUndefinedLocaleResources({
   'inputs.files.common.actions-menu.upload.label': 'Завантажити',
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'Перетягніть, щоб завантажити',
+  /** Drop to upload `{{count}}` files */
+  'inputs.files.common.drop-message.drop-to-upload-multi_few': undefined, // 'Drop to upload {{count}} files'
+  /** Drop to upload `{{count}}` files */
+  'inputs.files.common.drop-message.drop-to-upload-multi_many': undefined, // 'Drop to upload {{count}} files'
   /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_one':
     'Перетягніть, щоб завантажити {{count}} файл',
+  /** Drop to upload `{{count}}` files */
+  'inputs.files.common.drop-message.drop-to-upload-multi_other': undefined, // 'Drop to upload {{count}} files'
+  /** Can't upload any of these files here */
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_few': undefined, // 'Can\'t upload any of these files here'
+  /** Can't upload any of these files here */
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_many': undefined, // 'Can\'t upload any of these files here'
   /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_one':
     'Не можна завантажити цей файл тут',
+  /** Can't upload any of these files here */
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other': undefined, // 'Can\'t upload any of these files here'
+  /** `{{count}}` files can't be uploaded here */
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_few': undefined, // '{{count}} files can\'t be uploaded here'
+  /** `{{count}}` files can't be uploaded here */
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_many': undefined, // '{{count}} files can\'t be uploaded here'
   /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_one':
     '{{count}} файл не можна завантажити тут',
+  /** `{{count}}` files can't be uploaded here */
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other': undefined, // '{{count}} files can\'t be uploaded here'
+  'inputs.files.common.placeholder.cannot-upload-some-files_few': undefined, // 'Cannot upload {{count}} files'
+  'inputs.files.common.placeholder.cannot-upload-some-files_many': undefined, // 'Cannot upload {{count}} files'
   /** Cannot upload `{{count}}` files */
   'inputs.files.common.placeholder.cannot-upload-some-files_one': 'Не можна завантажити файл',
+  'inputs.files.common.placeholder.cannot-upload-some-files_other': undefined, // 'Cannot upload {{count}} files'
   /** Drag or paste type here */
   'inputs.files.common.placeholder.drag-or-paste-to-upload_file':
     'Перетягніть або вставте файл сюди',
@@ -1254,16 +1426,25 @@ export default removeUndefinedLocaleResources({
     'Неможливо завантажити попередній перегляд для посилання "{{documentId}}".',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': 'Видалити поле',
+  'inputs.object.unknown-fields.warning.description_few': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
+  'inputs.object.unknown-fields.warning.description_many': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
   /** Encountered `{{count}}` fields that are not defined in the schema. */
   'inputs.object.unknown-fields.warning.description_one':
     'Зустрічено поле, яке не визначено в схемі.',
+  'inputs.object.unknown-fields.warning.description_other': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
+  'inputs.object.unknown-fields.warning.details.description_few': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
+  'inputs.object.unknown-fields.warning.details.description_many': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
   /** Detailed description of unknown field warning */
   'inputs.object.unknown-fields.warning.details.description_one':
     'Це поле не визначено в схемі, що може означати, що визначення поля було видалено або хтось інший додав його до свого локального проекту і ще не розгорнув свої зміни.',
+  'inputs.object.unknown-fields.warning.details.description_other': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': 'Інформація для розробників',
+  'inputs.object.unknown-fields.warning.title_few': undefined, // 'Unknown fields found'
+  'inputs.object.unknown-fields.warning.title_many': undefined, // 'Unknown fields found'
   /** Unknown field found */
   'inputs.object.unknown-fields.warning.title_one': 'Знайдено невідоме поле',
+  'inputs.object.unknown-fields.warning.title_other': undefined, // 'Unknown fields found'
   /** Collapse the editor to save screen space  */
   'inputs.portable-text.action.collapse-editor': 'Згорнути редактор',
   /** Aria label for action to edit an existing annotation */
@@ -1793,8 +1974,14 @@ export default removeUndefinedLocaleResources({
   /** Alternative text for image being shown while image is being uploaded, in previews */
   'preview.image.file-is-being-uploaded.alt-text': 'Зображення, яке зараз завантажується',
 
+  /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  'relative-time.compact.days-ago_few': undefined, // '{{count}} days ago'
+  /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  'relative-time.compact.days-ago_many': undefined, // '{{count}} days ago'
   /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_one': '{{count}} дн. тому',
+  /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  'relative-time.compact.days-ago_other': undefined, // '{{count}} days ago'
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
   'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
   /** Compact relative time in the past, in minutes, eg "5 min ago" */
@@ -1835,6 +2022,9 @@ export default removeUndefinedLocaleResources({
   'release.action.new-release': 'Новий Реліз',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
   'release.action.new-release.limit-reached': undefined, // 'This workspace is limited to {{count}} release'
+  'release.action.new-release.limit-reached_few': undefined, // 'This workspace is limited to {{count}} releases'
+  'release.action.new-release.limit-reached_many': undefined, // 'This workspace is limited to {{count}} releases'
+  'release.action.new-release.limit-reached_other': undefined, // 'This workspace is limited to {{count}} releases'
   /** Action message for pausing a scheduled draft so it can be edited */
   'release.action.pause-to-edit': 'Призупинити для редагування',
   /** Tooltip message for not having permissions for creating new releases */
@@ -1868,9 +2058,21 @@ export default removeUndefinedLocaleResources({
   /** Label for banner when release is scheduled */
   'release.banner.scheduled-for-publishing-on': 'Заплановано до публікації на {{date}}',
   /** Label for button to show other variants in the document perspective list */
+  'release.chip.button.other-variants_few': undefined, // '+{{count}} variants'
+  /** Label for button to show other variants in the document perspective list */
+  'release.chip.button.other-variants_many': undefined, // '+{{count}} variants'
+  /** Label for button to show other variants in the document perspective list */
   'release.chip.button.other-variants_one': '+{{count}} варіант',
+  /** Label for button to show other variants in the document perspective list */
+  'release.chip.button.other-variants_other': undefined, // '+{{count}} variants'
+  /** Label for button to show other versions in the document perspective list */
+  'release.chip.button.other-versions_few': undefined, // '+{{count}} versions'
+  /** Label for button to show other versions in the document perspective list */
+  'release.chip.button.other-versions_many': undefined, // '+{{count}} versions'
   /** Label for button to show other versions in the document perspective list*/
   'release.chip.button.other-versions_one': '+{{count}} версія',
+  /** Label for button to show other versions in the document perspective list */
+  'release.chip.button.other-versions_other': undefined, // '+{{count}} versions'
   /** Label for Draft chip in document header */
   'release.chip.draft': 'Чернетка',
   /** Label for Draft chip in global header */
@@ -1892,8 +2094,14 @@ export default removeUndefinedLocaleResources({
   'release.chip.tooltip.no-edits': 'Без редагувань',
   /** Label for tooltip in chip when document isn't published */
   'release.chip.tooltip.not-published': 'Не опубліковано',
+  'release.chip.tooltip.other-variants_few': undefined, // '{{count}} variants'
+  'release.chip.tooltip.other-variants_many': undefined, // '{{count}} variants'
   'release.chip.tooltip.other-variants_one': 'Один варіант',
+  'release.chip.tooltip.other-variants_other': undefined, // '{{count}} variants'
+  'release.chip.tooltip.other-versions_few': undefined, // '{{count}} additional versions outside of releases'
+  'release.chip.tooltip.other-versions_many': undefined, // '{{count}} additional versions outside of releases'
   'release.chip.tooltip.other-versions_one': 'Одна додаткова версія поза релізами',
+  'release.chip.tooltip.other-versions_other': undefined, // '{{count}} additional versions outside of releases'
   /** Label for tooltip in chip with the published date */
   'release.chip.tooltip.published-date': 'Опубліковано {{date}}',
   /** Label for tooltip in chip when document is in a release that has been scheduled */
@@ -2249,14 +2457,22 @@ export default removeUndefinedLocaleResources({
   'search.filter-string-value-placeholder': 'Значення',
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': 'Вибрати…',
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  'search.filters-aria-label_few': undefined, // 'Filters'
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  'search.filters-aria-label_many': undefined, // 'Filters'
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_one': 'Фільтр',
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  'search.filters-aria-label_other': undefined, // 'Filters'
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
   'search.instructions': 'Використовуйте <ControlsIcon/>, щоб уточнити ваш пошук',
   /** Helpful description for when no search results are found */
   'search.no-results-help-description': 'Спробуйте інше ключове слово або налаштуйте ваші фільтри',
   /** Title label for when no search results are found */
   'search.no-results-title': 'Результатів не знайдено',
+  'search.operator.array-count-equal.description_few': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-equal.description_many': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
   /**
    * Individual search operators.
    *
@@ -2283,21 +2499,37 @@ export default removeUndefinedLocaleResources({
    **/
   'search.operator.array-count-equal.description_one':
     '<Field/> <Operator>має</Operator> <Value>{{count}} елемент</Value>',
+  'search.operator.array-count-equal.description_other': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-equal.name': 'кількість є',
+  'search.operator.array-count-gt.description_few': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-gt.description_many': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gt.description_one':
     '<Field/> <Operator>має ></Operator> <Value>{{count}} елемент</Value>',
+  'search.operator.array-count-gt.description_other': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gt.name': 'кількість більша ніж',
+  'search.operator.array-count-gte.description_few': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-gte.description_many': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gte.description_one':
     '<Field/> <Operator>має ≥</Operator> <Value>{{count}} елемент</Value>',
+  'search.operator.array-count-gte.description_other': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-gte.name': 'кількість більша або дорівнює',
+  'search.operator.array-count-lt.description_few': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-lt.description_many': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lt.description_one':
     '<Field/> <Operator>має <</Operator> <Value>{{count}} елемент</Value>',
+  'search.operator.array-count-lt.description_other': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lt.name': 'кількість менша ніж',
+  'search.operator.array-count-lte.description_few': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-lte.description_many': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lte.description_one':
     '<Field/> <Operator>має ≤</Operator> <Value>{{count}} елемент</Value>',
+  'search.operator.array-count-lte.description_other': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-lte.name': 'кількість менша або дорівнює',
+  'search.operator.array-count-not-equal.description_few': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-not-equal.description_many': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-not-equal.description_one':
     '<Field/> <Operator>не має</Operator> <Value>{{count}} елемент</Value>',
+  'search.operator.array-count-not-equal.description_other': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
   'search.operator.array-count-not-equal.name': 'кількість не є',
   /**
    * Array should have a count within the range of given filter values.
@@ -2616,8 +2848,11 @@ export default removeUndefinedLocaleResources({
 
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': 'Заявити права на цей проєкт',
+  'user-menu.action.free-trial_few': undefined, // '{{count}} days left in trial'
+  'user-menu.action.free-trial_many': undefined, // '{{count}} days left in trial'
   /** Label for button showing the free trial days left */
   'user-menu.action.free-trial_one': '{{count}} день залишився у пробному періоді',
+  'user-menu.action.free-trial_other': undefined, // '{{count}} days left in trial'
   /** Label for the button showed after trial ended */
   'user-menu.action.free-trial-finished': 'Перехід з безкоштовної версії',
   /** Label for action to invite members to the current sanity project */

@@ -67,6 +67,8 @@ export default removeUndefinedLocaleResources({
   'field-button.aria-label-add': 'Afegeix un comentari',
   /** Aria label for button above fields that opens the comments for this field, when there are existing comments */
   'field-button.aria-label-open': 'Obre els comentaris',
+  /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
+  'field-button.content_many': undefined, // 'View comments'
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there is a single comment present */
   'field-button.content_one': 'Veure comentari',
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
