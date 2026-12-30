@@ -721,7 +721,8 @@ export default removeUndefinedLocaleResources({
   /** Adds a mutation patching the documents of the shown result */
   'vision.mutate.add.patch-result': 'Zmodyfikuj dokumenty z wyniku',
   /** Shown once the mutations were applied */
-  'vision.mutate.applied': undefined, // 'Applied to {{dataset}} in transaction {{transactionId}}. Documents changed: {{count}}.'
+  'vision.mutate.applied':
+    'Zastosowano w dataset {{dataset}} w transakcji {{transactionId}}. Liczba zmienionych dokumentów: {{count}}.',
   /** Button applying the mutations a dry run showed */
   'vision.mutate.apply': 'Zastosuj w {{dataset}}',
   /** Heading of the error shown when applying the mutations failed */
@@ -775,7 +776,7 @@ export default removeUndefinedLocaleResources({
   'vision.mutate.not-a-list':
     'Wpisz listę mutacji, pojedynczą mutację lub treść żądania z listą mutacji.',
   /** Under the dry run when it touched more documents than it compares */
-  'vision.mutate.not-shown': undefined, // 'Documents also touched, not compared here: {{count}}'
+  'vision.mutate.not-shown': 'Pozostałe zmienione dokumenty, których tu nie porównano: {{count}}',
   /** A document the mutations create */
   'vision.mutate.operation.create': 'Utwórz',
   /** A document the mutations delete */
@@ -975,7 +976,7 @@ export default removeUndefinedLocaleResources({
   /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
   'vision.panel.lint': 'Lint',
   /** Label of the Lint tab when the query has findings. `count` is how many */
-  'vision.panel.lint-count': undefined, // 'Lint ({{count}})'
+  'vision.panel.lint-count': 'Lint ({{count}})',
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
   'vision.panel.mutate': 'Mutate',
   /** Label of the "Options" panel in the request column */
@@ -1026,7 +1027,8 @@ export default removeUndefinedLocaleResources({
    * Shown under a list param in the Form view when it has more items than the form renders.
    * Switch to the JSON view to edit the rest.
    */
-  'vision.params-form.list-truncated': undefined, // 'Showing the first {{shown}} of {{count}} items. Switch to JSON to edit the rest.'
+  'vision.params-form.list-truncated':
+    'Wyświetlane elementy: pierwsze {{shown}} z {{count}}. Przełącz na JSON, aby edytować pozostałe.',
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema':
     'Typy pochodzą wyłącznie z zapytania: nie udało się odczytać schematu workspace.',
@@ -1078,7 +1080,7 @@ export default removeUndefinedLocaleResources({
   /** Type hint of a params form field: an object whose keys the query reads */
   'vision.params-form.type.object': 'obiekt',
   /** Type hint of a params form field: one of the values the schema allows */
-  'vision.params-form.type.options': undefined, // '{{type}}, one of {{count}} values'
+  'vision.params-form.type.options': '{{type}}, jedna z dozwolonych wartości (liczba: {{count}})',
   /** Type hint of a params form field: a number between a smallest and a largest value */
   'vision.params-form.type.range': '{{type}}, od {{min}} do {{max}}',
   /** Type hint of a params form field: text */
@@ -1183,7 +1185,8 @@ export default removeUndefinedLocaleResources({
   'vision.response.sync-tags.other-dataset':
     'Ten tag obejmuje cały dataset „{{dataset}}”, odczytywany przez referencję między datasetami. W przypadku Sanity Live lub pobierania na żywo każda zmiana w tym datasecie powoduje ponowne pobranie.',
   /** Under the sync tags when some of them stand for nothing the lookup could find */
-  'vision.response.sync-tags.partly-resolved': undefined, // '{{count}} of {{total}} sync tags could not be resolved and are shown as they came.'
+  'vision.response.sync-tags.partly-resolved':
+    'Nierozpoznane tagi synchronizacji: {{count}} z {{total}}. Są wyświetlane w otrzymanej postaci.',
   /** Under the sync tags when looking up what they stand for failed */
   'vision.response.sync-tags.resolve-failed':
     'Nie udało się rozpoznać tagów synchronizacji: {{message}}',
@@ -1232,7 +1235,8 @@ export default removeUndefinedLocaleResources({
   /** Shown while the first attempt at the query for the document list is written */
   'vision.result.documents.fit.progress': 'Aktualizowanie zapytania dla listy…',
   /** Shown when some items of the result have no _id, with how many and how many items there are */
-  'vision.result.documents.invalid.missing-id': undefined, // '{{count}} of {{total}} items have no _id, so Documents cannot list them. _id is required. _type, title, subtitle and media are optional. Expected shape:'
+  'vision.result.documents.invalid.missing-id':
+    'Elementy bez _id: {{count}} z {{total}}, dlatego widok Documents nie może ich wyświetlić. Pole _id jest wymagane. Pola _type, title, subtitle i media są opcjonalne. Oczekiwana struktura:',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
     'Ten wynik nie jest tablicą, więc Documents nie może go wyświetlić. Wymagane jest _id. Pola _type, title, subtitle i media są opcjonalne. Oczekiwany kształt:',
@@ -1255,7 +1259,7 @@ export default removeUndefinedLocaleResources({
   /** Button on a graph node hiding the objects and arrays it holds */
   'vision.result.graph.collapse': 'Ukryj zawartość',
   /** Button on a collapsed graph node showing the objects and arrays it holds again */
-  'vision.result.graph.expand': undefined, // 'Show the {{count}} objects and arrays it holds'
+  'vision.result.graph.expand': 'Pokaż zawarte obiekty i tablice ({{count}})',
   /** Button fitting the whole graph in view */
   'vision.result.graph.fit': 'Dopasuj do widoku',
   /** Accessible label of the graph, saying how to move around in it */
@@ -1264,7 +1268,7 @@ export default removeUndefinedLocaleResources({
   /** Ends the note on a graph that leaves part of this result out */
   'vision.result.graph.left-out-hint': 'Widoki drzewa i JSON pokazują całość.',
   /** The last row of a graph node with more entries than it lists */
-  'vision.result.graph.more': undefined, // '… {{count}} more'
+  'vision.result.graph.more': '… jeszcze {{count}}',
   /** Note on a graph of a result with more objects and arrays than it draws */
   'vision.result.graph.node-limit': 'Narysowano tylko pierwsze {{nodes}} obiektów i tablic.',
   /**
@@ -1273,7 +1277,7 @@ export default removeUndefinedLocaleResources({
    */
   'vision.result.graph.partial': 'Wyświetlono tylko pierwsze {{rows}} wpisów dla: {{nodes}}.',
   /** After the objects and arrays the note names, how many more list only their first entries */
-  'vision.result.graph.partial.more': undefined, // 'and {{count}} more'
+  'vision.result.graph.partial.more': 'i jeszcze {{count}}',
   /** An object or array in the note, with how many entries it has (always more than listed) */
   'vision.result.graph.partial.node': '{{name}} (liczba wpisów: {{entries}})',
   /** Title of the graph node of the result itself */
@@ -1315,7 +1319,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item opening a shared tab in a new tab */
   'vision.saved.open-in-new-tab': 'Otwórz w nowej karcie',
   /** Toast shown when saved queries were opened as tabs, which happens once in each browser */
-  'vision.saved.opened-as-tabs': undefined, // 'Saved queries opened as tabs: {{count}}'
+  'vision.saved.opened-as-tabs': 'Zapisane zapytania otwarte w kartach: {{count}}',
   /** Menu item renaming a shared tab */
   'vision.saved.rename': 'Zmień nazwę',
   /** Toast shown when an opened shared tab used a content variant the tab does not send */
