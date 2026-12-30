@@ -182,30 +182,21 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': '画像が削除されました',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': 'アップロードされた画像',
-  /** Built in asset source usage texts */
-  'asset-source.usage-list.documents-using-file_named_one':
-    'ファイル<code>{{filename}}</code>を使用しているドキュメントが1つあります',
   'asset-source.usage-list.documents-using-file_named_other':
     'ファイル<code>{{filename}}</code>を使用しているドキュメントが{{count}}件あります',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
   'asset-source.usage-list.documents-using-file_named_zero':
     'ファイル<code>{{filename}}</code>を使用しているドキュメントはありません',
-  'asset-source.usage-list.documents-using-file_unnamed_one':
-    '1つのドキュメントがこのファイルを使用しています',
   'asset-source.usage-list.documents-using-file_unnamed_other':
     '{{count}}つのドキュメントがこのファイルを使用しています',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *unnamed* file **/
   'asset-source.usage-list.documents-using-file_unnamed_zero':
     'このファイルを使用しているドキュメントはありません',
-  'asset-source.usage-list.documents-using-image_named_one':
-    '画像<code>{{filename}}</code>を使用しているドキュメントが1つあります',
   'asset-source.usage-list.documents-using-image_named_other':
     '画像<code>{{filename}}</code>を使用しているドキュメントが{{count}}件あります',
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *named* image **/
   'asset-source.usage-list.documents-using-image_named_zero':
     '画像<code>{{filename}}</code>を使用しているドキュメントはありません',
-  'asset-source.usage-list.documents-using-image_unnamed_one':
-    'この画像を使用しているドキュメントが1つあります',
   'asset-source.usage-list.documents-using-image_unnamed_other':
     'この画像を使用しているドキュメントが{{count}}件あります',
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *unnamed* image **/
@@ -335,26 +326,15 @@ export default removeUndefinedLocaleResources({
   'changes.action.revert-all-confirm': 'すべてを元に戻す',
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': 'すべての{{count}}変更を元に戻してもよろしいですか？',
-  /** Prompt for confirming revert change (singular) label for field change action */
-  'changes.action.revert-changes-confirm-change_one': '変更を元に戻す',
   /** Revert for confirming revert (plural) label for field change action */
   'changes.action.revert-changes-confirm-change_other': '変更を元に戻す',
   /** Prompt for reverting changes for a field change */
   'changes.action.revert-changes-description': '変更を元に戻してもよろしいですか？',
-  /** Prompt for reverting changes for a group change, eg multiple changes */
-  'changes.action.revert-changes-description_one': '変更を元に戻してもよろしいですか？',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': '追加されました',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': '位置{{position}}に追加されました',
-  'changes.array.item-moved_down_one': '位置を{{count}}つ下に移動しました',
   'changes.array.item-moved_down_other': '位置を{{count}}つ下に移動しました',
-  /**
-   * Array diff: An item was moved within the array.
-   * Receives `{{count}}` representing number of positions it moved.
-   * Context is the direction of the move, either `up` or `down`.
-   */
-  'changes.array.item-moved_up_one': '位置を{{count}}つ上に移動しました',
   'changes.array.item-moved_up_other': '位置を{{count}}つ上に移動しました',
   /** Array diff: An item was removed from a given position (`{{position}}`) */
   'changes.array.item-removed-from-position': '位置{{position}}から削除されました',
@@ -959,11 +939,7 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': '情報があります',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': '警告があります',
-  /** Text shown when summarizing validation information, when the field has one or more errors */
-  'form.validation.summary.errors-count_one': '{{count}}つのエラー',
   'form.validation.summary.errors-count_other': '{{count}}つのエラー',
-  /** Text shown when summarizing validation information, when the field has one or more warnings */
-  'form.validation.summary.warnings-count_one': '{{count}}件の警告',
   'form.validation.summary.warnings-count_other': '{{count}}件の警告',
 
   'free-trial.tooltip.days-count_other': '{{count}}日間のトライアルが残っています',
@@ -1070,9 +1046,6 @@ export default removeUndefinedLocaleResources({
   /** Error label for toast when array could not resolve the initial value */
   'inputs.array.error.cannot-resolve-initial-value-title':
     'タイプの初期値を解決できません: {{schemaTypeTitle}}: {{errorMessage}}。',
-  /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
-  'inputs.array.error.cannot-upload-unable-to-convert_one':
-    '次のアイテムはアップロードできません。コンテンツタイプから配列アイテムへの変換方法がわかりません。:',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_other':
     '次のアイテムはアップロードできません。コンテンツタイプから配列アイテムへの変換方法がわかりません。:',
@@ -1146,27 +1119,15 @@ export default removeUndefinedLocaleResources({
   'inputs.files.common.actions-menu.upload.label': 'アップロード',
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'ドロップしてアップロード',
-  /** Drop to upload `{{count}}` file */
-  'inputs.files.common.drop-message.drop-to-upload-multi_one':
-    '{{count}}ファイルをアップロードするためにドロップ',
   /** Drop to upload `{{count}}` files */
   'inputs.files.common.drop-message.drop-to-upload-multi_other':
     '{{count}}ファイルをアップロードするためにドロップ',
-  /** Can't upload this file here */
-  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_one':
-    'このファイルはここにアップロードできません',
   /** Can't upload any of these files here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     'これらのファイルはどれもここにアップロードできません',
-  /** `{{count}}` file can't be uploaded here */
-  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_one':
-    '{{count}}ファイルはここにアップロードできません',
   /** `{{count}}` files can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}}ファイルはここにアップロードできません',
-  /** Cannot upload `{{count}}` files */
-  'inputs.files.common.placeholder.cannot-upload-some-files_one':
-    'ファイルをアップロードできません',
   'inputs.files.common.placeholder.cannot-upload-some-files_other':
     '{{count}}個のファイルをアップロードできません',
   /** Drag or paste type here */
@@ -1286,20 +1247,12 @@ export default removeUndefinedLocaleResources({
     '参照「{{documentId}}」のプレビューを読み込めません。',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': 'フィールドを削除',
-  /** Encountered `{{count}}` fields that are not defined in the schema. */
-  'inputs.object.unknown-fields.warning.description_one':
-    'スキーマに定義されていないフィールドが見つかりました。',
   'inputs.object.unknown-fields.warning.description_other':
     'スキーマに定義されていない{{count}}個のフィールドが見つかりました。',
-  /** Detailed description of unknown field warning */
-  'inputs.object.unknown-fields.warning.details.description_one':
-    'このフィールドはスキーマに定義されていません。これはフィールド定義が削除されたか、または他の誰かが自分のローカルプロジェクトに追加してまだ変更をデプロイしていないことを意味する可能性があります。',
   'inputs.object.unknown-fields.warning.details.description_other':
     'これらのフィールドはドキュメントのスキーマに定義されていません。これはフィールド定義が削除されたか、または他の誰かが自分のローカルプロジェクトに追加してまだ変更をデプロイしていないことを意味する可能性があります。',
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': '開発者情報',
-  /** Unknown field found */
-  'inputs.object.unknown-fields.warning.title_one': '未知のフィールドが見つかりました',
   'inputs.object.unknown-fields.warning.title_other': '未知のフィールドが見つかりました',
   /** Collapse the editor to save screen space  */
   'inputs.portable-text.action.collapse-editor': 'エディターを折りたたむ',
@@ -2293,8 +2246,6 @@ export default removeUndefinedLocaleResources({
   'search.filter-string-value-placeholder': '値',
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': '選択…',
-  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
-  'search.filters-aria-label_one': 'フィルター',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
   'search.filters-aria-label_other': 'フィルター',
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
@@ -2303,57 +2254,21 @@ export default removeUndefinedLocaleResources({
   'search.no-results-help-description': '別のキーワードを試すか、フィルターを調整してください',
   /** Title label for when no search results are found */
   'search.no-results-title': '結果が見つかりませんでした',
-  /**
-   * Individual search operators.
-   *
-   * The `name` variant is the form we use when the user is building a query, and selecting from a
-   * list of available operators for a field. Keep in mind that since the user knows what the field
-   * represents, we do not need to contextualize too much, and that the user may not be a developer
-   * eg prefer "quantity is" over "array has length". Additionally, (if applicable in language) use
-   * lowercased names.
-   *
-   * The `description` variant is the form shown once the filter has enough information to apply,
-   * and is shown in the list of applied filters. It is passed components that _should_ be used to
-   * compose the filter string, and to format them correctly:
-   *
-   * `<Field/>` - eg "Bird species", "Category", "Date of birth"
-   * `<Operator>operator text</Operator>` - eg "has ≤", "includes", "is"
-   * `<Value>{{value}}</Value>` - eg "Hawk", "Sparrow", "Eagle"
-   *
-   * Where applicable, a `count` is passed, allowing you to pluralize where needed, by using
-   * suffixes such as `_zero`, `_one`, `_other` etc.
-   *
-   * Prefer (reasonable) brevity since many filters may be applied. For instance:
-   * `<Field/> has ≤ <Value/>` may be better than
-   * `<Field/> has less than or equal to <Value/>`
-   **/
-  'search.operator.array-count-equal.description_one':
-    '<Field/> <Operator>は</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-equal.description_other':
     '<Field/> <Operator>は</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-equal.name': '数量が等しい',
-  'search.operator.array-count-gt.description_one':
-    '<Field/> <Operator>は ></Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-gt.description_other':
     '<Field/> <Operator>は ></Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-gt.name': '数量がより大きい',
-  'search.operator.array-count-gte.description_one':
-    '<Field/> <Operator>は ≥</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-gte.description_other':
     '<Field/> <Operator>は ≥</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-gte.name': '数量が以上',
-  'search.operator.array-count-lt.description_one':
-    '<Field/> <Operator>は <</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-lt.description_other':
     '<Field/> <Operator>は <</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-lt.name': '数量がより少ない',
-  'search.operator.array-count-lte.description_one':
-    '<Field/> <Operator>は ≤</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-lte.description_other':
     '<Field/> <Operator>は ≤</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-lte.name': '数量が以下',
-  'search.operator.array-count-not-equal.description_one':
-    '<Field/> <Operator>は持っていない</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-not-equal.description_other':
     '<Field/> <Operator>は持っていない</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-not-equal.name': '数量が等しくない',
