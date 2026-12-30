@@ -648,7 +648,7 @@ export default removeUndefinedLocaleResources({
   'document-group.create-variant.form.target-info':
     'Bu sürümün ekleneceği taslak veya Content Release',
   /** The accessible name of the info button after the "Add to" title in the variant creation form */
-  'document-group.create-variant.form.target-info-label': '"Şuraya ekle" hakkında',
+  'document-group.create-variant.form.target-info-label': '"Ekleneceği yer" hakkında',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
   'document-group.create-variant.form.target-info-no-releases': 'Bu sürümün ekleneceği taslak',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
@@ -840,7 +840,7 @@ export default removeUndefinedLocaleResources({
     'Yayınlanmak üzere zamanlandı · bu sürümleri değiştirmek için zamanlamayı duraklatın',
   /** Why a version in a scheduled release cannot be selected for deletion in the document group inventory */
   'document-group.select.blocked.scheduled-release':
-    'Zamanlandı · bu sürümü değiştirmek için sürümün zamanlamasını kaldırın',
+    "Zamanlandı · bu sürümü değiştirmek için Release'in zamanlamasını kaldırın",
   /** The tooltip on the lock of a set header whose release is scheduled, so none of its versions can be selected */
   'document-group.select.blocked.scheduled-release-group':
     "Zamanlandı · bu versiyonları değiştirmek için release'in zamanlamasını kaldırın",
