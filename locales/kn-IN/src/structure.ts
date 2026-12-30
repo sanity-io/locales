@@ -619,7 +619,8 @@ export default removeUndefinedLocaleResources({
    */
   'document-panel-navigation.releases.section.other': 'ಇತರ ರಿಲೀಸ್‌ಗಳು',
   /** Section header listing the releases the document has a version in, with how many */
-  'document-panel-navigation.releases.section.with-document': undefined, // 'Releases with this document ({{count}})'
+  'document-panel-navigation.releases.section.with-document':
+    'ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಹೊಂದಿರುವ ಬಿಡುಗಡೆಗಳು ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'ನಿಗದಿತ ಡ್ರಾಫ್ಟ್‌ಗಳು',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
@@ -647,7 +648,7 @@ export default removeUndefinedLocaleResources({
   'document-panel-navigation.variants.section.no-variants-tooltip':
     'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ ಇನ್ನೂ ಯಾವುದೇ ವೇರಿಯಂಟ್‌ಗಳಿಲ್ಲ. ವೇರಿಯಂಟ್ ರಚಿಸಲು ಕೆಳಗಿನಿಂದ ಒಂದನ್ನು ಆರಿಸಿ',
   /** Section header listing the variants the document has versions in, with how many */
-  'document-panel-navigation.variants.section.of-document': undefined, // 'Variants of this document ({{count}})'
+  'document-panel-navigation.variants.section.of-document': 'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ನ ರೂಪಾಂತರಗಳು ({{count}})',
   /** Section header listing the variants the document has no version in */
   'document-panel-navigation.variants.section.other': 'ಇತರ ವೇರಿಯಂಟ್‌ಗಳು',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
@@ -797,7 +798,8 @@ export default removeUndefinedLocaleResources({
   /** The text used in the document header title if no other title can be determined */
   'panes.document-header-title.untitled.text': 'ಶೀರ್ಷಿಕೆ ಇಲ್ಲದ',
   /** The help text saying that we have given up on automatic retry */
-  'panes.document-list-pane.error.max-retries-attempted': undefined, // 'Not automatically retrying after {{count}} unsuccessful attempts.'
+  'panes.document-list-pane.error.max-retries-attempted':
+    '{{count}} ವಿಫಲ ಪ್ರಯತ್ನಗಳ ನಂತರ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಪ್ರಯತ್ನಿಸುತ್ತಿಲ್ಲ.',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': 'ಮರುಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದೇನೆ…',
   /** The error text on the document list pane */
