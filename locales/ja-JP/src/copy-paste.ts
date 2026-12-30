@@ -47,7 +47,8 @@ export default removeUndefinedLocaleResources({
   'copy-paste.on-paste.validation.primitive-type-incompatible.description':
     'タイプ "{{type}}" の値はこのフィールドでは許可されていません',
   /** The validation message for skipped read-only fields when truncated */
-  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description': undefined, // 'Skipped read-only fields: {{fieldNames}} and {{count}} more'
+  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
+    '読み取り専用フィールドをスキップしました：{{fieldNames}}、他{{count}}件',
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     '読み取り専用フィールドをスキップしました: {{fieldNames}}',
