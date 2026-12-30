@@ -703,7 +703,8 @@ export default removeUndefinedLocaleResources({
   /** Adds a mutation patching the documents of the shown result */
   'vision.mutate.add.patch-result': '修补结果中的文档',
   /** Shown once the mutations were applied */
-  'vision.mutate.applied': undefined, // 'Applied to {{dataset}} in transaction {{transactionId}}. Documents changed: {{count}}.'
+  'vision.mutate.applied':
+    '已在事务 {{transactionId}} 中应用到 {{dataset}}。已更改的文档数：{{count}}。',
   /** Button applying the mutations a dry run showed */
   'vision.mutate.apply': '应用到 {{dataset}}',
   /** Heading of the error shown when applying the mutations failed */
@@ -755,7 +756,7 @@ export default removeUndefinedLocaleResources({
   'vision.mutate.not-a-list':
     '请编写一个 mutation 列表、单个 mutation,或包含 mutation 列表的请求体。',
   /** Under the dry run when it touched more documents than it compares */
-  'vision.mutate.not-shown': undefined, // 'Documents also touched, not compared here: {{count}}'
+  'vision.mutate.not-shown': '同样受影响但未在此比较的文档数：{{count}}',
   /** A document the mutations create */
   'vision.mutate.operation.create': '创建',
   /** A document the mutations delete */
@@ -953,7 +954,7 @@ export default removeUndefinedLocaleResources({
   /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
   'vision.panel.lint': 'Lint',
   /** Label of the Lint tab when the query has findings. `count` is how many */
-  'vision.panel.lint-count': undefined, // 'Lint ({{count}})'
+  'vision.panel.lint-count': 'Lint（{{count}}）',
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
   'vision.panel.mutate': '变更',
   /** Label of the "Options" panel in the request column */
@@ -1000,7 +1001,8 @@ export default removeUndefinedLocaleResources({
    * Shown under a list param in the Form view when it has more items than the form renders.
    * Switch to the JSON view to edit the rest.
    */
-  'vision.params-form.list-truncated': undefined, // 'Showing the first {{shown}} of {{count}} items. Switch to JSON to edit the rest.'
+  'vision.params-form.list-truncated':
+    '显示前 {{shown}} 项，共 {{count}} 项。切换到 JSON 视图以编辑其余项。',
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema': '类型仅来自查询:无法读取工作区 schema。',
   /** Shown in the params form while the params JSON is valid but not an object, such as a list; fields would replace it */
@@ -1049,7 +1051,7 @@ export default removeUndefinedLocaleResources({
   /** Type hint of a params form field: an object whose keys the query reads */
   'vision.params-form.type.object': '对象',
   /** Type hint of a params form field: one of the values the schema allows */
-  'vision.params-form.type.options': undefined, // '{{type}}, one of {{count}} values'
+  'vision.params-form.type.options': '{{type}}，可选值共 {{count}} 个',
   /** Type hint of a params form field: a number between a smallest and a largest value */
   'vision.params-form.type.range': '{{type}},范围从 {{min}} 到 {{max}}',
   /** Type hint of a params form field: text */
@@ -1150,7 +1152,8 @@ export default removeUndefinedLocaleResources({
   'vision.response.sync-tags.other-dataset':
     '此标签涵盖整个 dataset“{{dataset}}”，通过跨 dataset 引用读取。使用 Sanity Live 或实时获取时，该 dataset 中的任何更改都会触发重新获取。',
   /** Under the sync tags when some of them stand for nothing the lookup could find */
-  'vision.response.sync-tags.partly-resolved': undefined, // '{{count}} of {{total}} sync tags could not be resolved and are shown as they came.'
+  'vision.response.sync-tags.partly-resolved':
+    '共 {{total}} 个同步标签，其中 {{count}} 个无法解析，按原样显示。',
   /** Under the sync tags when looking up what they stand for failed */
   'vision.response.sync-tags.resolve-failed': '无法解析同步标签：{{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */
@@ -1198,7 +1201,8 @@ export default removeUndefinedLocaleResources({
   /** Shown while the first attempt at the query for the document list is written */
   'vision.result.documents.fit.progress': '正在更新列表的查询…',
   /** Shown when some items of the result have no _id, with how many and how many items there are */
-  'vision.result.documents.invalid.missing-id': undefined, // '{{count}} of {{total}} items have no _id, so Documents cannot list them. _id is required. _type, title, subtitle and media are optional. Expected shape:'
+  'vision.result.documents.invalid.missing-id':
+    '共 {{total}} 项，其中 {{count}} 项没有 _id，因此“文档”无法列出它们。_id 为必填项。_type、title、subtitle 和 media 为可选项。预期结构：',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
     '此结果不是数组，因此无法在“文档”视图中列出。_id 为必填项；_type、title、subtitle 和 media 为可选项。预期结构：',
@@ -1221,7 +1225,7 @@ export default removeUndefinedLocaleResources({
   /** Button on a graph node hiding the objects and arrays it holds */
   'vision.result.graph.collapse': '隐藏其包含的内容',
   /** Button on a collapsed graph node showing the objects and arrays it holds again */
-  'vision.result.graph.expand': undefined, // 'Show the {{count}} objects and arrays it holds'
+  'vision.result.graph.expand': '显示其中包含的 {{count}} 个对象和数组',
   /** Button fitting the whole graph in view */
   'vision.result.graph.fit': '适应视图',
   /** Accessible label of the graph, saying how to move around in it */
@@ -1230,7 +1234,7 @@ export default removeUndefinedLocaleResources({
   /** Ends the note on a graph that leaves part of this result out */
   'vision.result.graph.left-out-hint': '树视图和 JSON 视图会显示全部内容。',
   /** The last row of a graph node with more entries than it lists */
-  'vision.result.graph.more': undefined, // '… {{count}} more'
+  'vision.result.graph.more': '… 还有 {{count}} 项',
   /** Note on a graph of a result with more objects and arrays than it draws */
   'vision.result.graph.node-limit': '仅绘制前 {{nodes}} 个对象和数组。',
   /**
@@ -1239,7 +1243,7 @@ export default removeUndefinedLocaleResources({
    */
   'vision.result.graph.partial': '{{nodes}} 仅列出前 {{rows}} 个条目。',
   /** After the objects and arrays the note names, how many more list only their first entries */
-  'vision.result.graph.partial.more': undefined, // 'and {{count}} more'
+  'vision.result.graph.partial.more': '以及另外 {{count}} 个',
   /** An object or array in the note, with how many entries it has (always more than listed) */
   'vision.result.graph.partial.node': '{{name}}（{{entries}} 个条目）',
   /** Title of the graph node of the result itself */
@@ -1278,7 +1282,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item opening a shared tab in a new tab */
   'vision.saved.open-in-new-tab': '在新标签页中打开',
   /** Toast shown when saved queries were opened as tabs, which happens once in each browser */
-  'vision.saved.opened-as-tabs': undefined, // 'Saved queries opened as tabs: {{count}}'
+  'vision.saved.opened-as-tabs': '已在标签页中打开的已保存查询数：{{count}}',
   /** Menu item renaming a shared tab */
   'vision.saved.rename': '重命名',
   /** Toast shown when an opened shared tab used a content variant the tab does not send */
