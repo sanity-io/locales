@@ -45,7 +45,8 @@ export default removeUndefinedLocaleResources({
   'copy-paste.on-paste.validation.primitive-type-incompatible.description':
     'ค่าประเภท "{{type}}" ไม่ได้รับอนุญาตในฟิลด์นี้',
   /** The validation message for skipped read-only fields when truncated */
-  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description': undefined, // 'Skipped read-only fields: {{fieldNames}} and {{count}} more'
+  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
+    'ข้ามฟิลด์แบบอ่านอย่างเดียว: {{fieldNames}} และอีก {{count}} รายการ',
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     'ข้ามฟิลด์ที่อ่านได้อย่างเดียว: {{fieldNames}}',
