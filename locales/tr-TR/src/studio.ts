@@ -662,7 +662,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
   'document-group.create-variant.form.variant-info': 'Bu sürümün hedeflediği kitle',
   /** The accessible name of the info button after the "Variant" title in the variant creation form */
-  'document-group.create-variant.form.variant-info-label': 'Variant hakkında',
+  'document-group.create-variant.form.variant-info-label': 'Varyant hakkında',
   /**
    * Describes the variant creation form's picker for the draft or release to create the variant in
    * @deprecated no longer in use
@@ -1906,7 +1906,7 @@ export default removeUndefinedLocaleResources({
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'Yeni Yayın',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
-  'release.action.new-release.limit-reached': 'Bu çalışma alanı {{count}} sürümle sınırlıdır',
+  'release.action.new-release.limit-reached': 'Bu çalışma alanı {{count}} release ile sınırlıdır',
   'release.action.new-release.limit-reached_other':
     'Bu çalışma alanı en fazla {{count}} sürümle sınırlıdır',
   /** Action message for pausing a scheduled draft so it can be edited */

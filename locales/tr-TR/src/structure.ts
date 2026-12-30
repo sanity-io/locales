@@ -639,7 +639,7 @@ export default removeUndefinedLocaleResources({
   'document-panel-navigation.releases.section.other': 'Diğer sürümler',
   /** Section header listing the releases the document has a version in, with how many */
   'document-panel-navigation.releases.section.with-document':
-    'Bu belgeyi içeren sürümler ({{count}})',
+    "Bu belgeyi içeren release'ler ({{count}})",
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'Zamanlanmış taslaklar',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */

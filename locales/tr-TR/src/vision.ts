@@ -1263,7 +1263,7 @@ export default removeUndefinedLocaleResources({
   'vision.result.graph.fit': 'Görünüme sığdır',
   /** Accessible label of the graph, saying how to move around in it */
   'vision.result.graph.label':
-    'Sonuç grafiği: taşımak için sürükleyin, yakınlaştırmak için kaydırın; odaktayken ok tuşları hareket ettirir, + ve - yakınlaştırır, 0 sığdırır',
+    'Sonuç grafiği: taşımak için sürükleyin, yakınlaştırmak veya uzaklaştırmak için kaydırın; odaktayken ok tuşları hareket ettirir, + yakınlaştırır, - uzaklaştırır, 0 sığdırır',
   /** Ends the note on a graph that leaves part of this result out */
   'vision.result.graph.left-out-hint': 'Ağaç ve JSON görünümleri hepsini gösterir.',
   /** The last row of a graph node with more entries than it lists */
