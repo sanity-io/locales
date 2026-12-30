@@ -1180,7 +1180,7 @@ export default removeUndefinedLocaleResources({
     'Tento tag pokrývá celý dataset „{{dataset}}“, čtený přes odkaz mezi datasety. U Sanity Live nebo živého načítání vyvolá jakákoli změna v tomto datasetu opětovné načtení.',
   /** Under the sync tags when some of them stand for nothing the lookup could find */
   'vision.response.sync-tags.partly-resolved':
-    'Počet synchronizačních značek, které se nepodařilo přeložit a jsou zobrazeny tak, jak přišly: {{count}} z {{total}}.',
+    'Počet sync tagů, u kterých se nepodařilo zjistit, co označují, a jsou zobrazeny tak, jak přišly: {{count}} z {{total}}.',
   /** Under the sync tags when looking up what they stand for failed */
   'vision.response.sync-tags.resolve-failed': 'Sync tagy se nepodařilo vyřešit: {{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */

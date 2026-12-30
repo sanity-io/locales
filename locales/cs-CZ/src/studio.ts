@@ -2208,7 +2208,7 @@ export default removeUndefinedLocaleResources({
    * searching, but cannot list them all within the space assigned by the design, so we need an
    * additional "and X more" suffix. Allows using pluralization suffixes, eg `_one`, `_other` etc.
    */
-  'search.action.search-specific-types-truncated': 'Hledat {{types, list}} +{{count}} dalších',
+  'search.action.search-specific-types-truncated': 'Hledat {{types, list}} a další (+{{count}})',
   /** Dialog title for action to select an asset of unknown type */
   'search.action.select-asset': 'Vybrat prostředek',
   /** Dialog title for action to select a file asset */
