@@ -166,7 +166,8 @@ export default removeUndefinedLocaleResources({
   'banners.paused-scheduled-draft.text':
     'Programación pausada mientras se edita. Presione Programar para reactivar o elija una nueva fecha.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  'banners.permission-check-banner.missing-permission_create_many': undefined, // 'Your roles <Roles/> do not have permission to publish this document.'
+  'banners.permission-check-banner.missing-permission_create_many':
+    'Tus roles <Roles/> no tienen permiso para publicar este documento.',
   /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
   'banners.permission-check-banner.missing-permission_create_one':
     'Tu rol <Roles/> no tiene permisos para publicar este documento.',
@@ -174,7 +175,8 @@ export default removeUndefinedLocaleResources({
   'banners.permission-check-banner.missing-permission_create_other':
     'Tus roles <Roles/> no tienen permisos para publicar este documento.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  'banners.permission-check-banner.missing-permission_update_many': undefined, // 'Your roles <Roles/> do not have permission to edit this document.'
+  'banners.permission-check-banner.missing-permission_update_many':
+    'Tus roles <Roles/> no tienen permiso para editar este documento.',
   /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
   'banners.permission-check-banner.missing-permission_update_one':
     'Tu rol <Roles/> no tiene permisos para actualizar este documento.',
@@ -224,13 +226,14 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'El documento solo existe en el',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_many': undefined, // 'releases'
+  'banners.release.navigate-to-edit-description-end_many': 'lanzamientos',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_one': 'lanzamiento',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_other': 'lanzamientos',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  'banners.release.navigate-to-edit-description-multiple_many': undefined, // 'This document is part of the <VersionBadge/> release and {{count}} more releases'
+  'banners.release.navigate-to-edit-description-multiple_many':
+    'Este documento forma parte del lanzamiento <VersionBadge/> y de {{count}} lanzamientos más',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
   'banners.release.navigate-to-edit-description-multiple_one':
     'Este documento es parte del lanzamiento <VersionBadge/> y {{count}} lanzamiento más.',
@@ -471,25 +474,25 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action and closes the dialog */
   'confirm-delete-dialog.cancel-button.text': 'Cancelar',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_many': undefined, // '{{count}} documents'
+  'confirm-delete-dialog.cdr-summary.document-count_many': '{{count}} documentos',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
   'confirm-delete-dialog.cdr-summary.document-count_one': '1 documento',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
   'confirm-delete-dialog.cdr-summary.document-count_other': '{{count}} documentos',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_many': undefined, // 'Datasets: {{datasets}}'
+  'confirm-delete-dialog.cdr-summary.subtitle_many': 'Datasets: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_one': 'Dataset: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_other': 'Datasets: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_many': undefined, // 'Unavailable datasets'
+  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_many': 'Datasets no disponibles',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_one': 'Dataset no disponible',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': 'Datasets no disponibles',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'confirm-delete-dialog.cdr-summary.title_many': undefined, // '{{documentCount}} in {{count}} datasets'
+  'confirm-delete-dialog.cdr-summary.title_many': '{{documentCount}} en {{count}} datasets',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'confirm-delete-dialog.cdr-summary.title_one': '{{documentCount}} en otro dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
@@ -508,7 +511,8 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_delete': 'Eliminar de todos modos',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-anyway-button.text_delete_many': undefined, // 'Delete all versions anyway'
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_many':
+    'Eliminar todas las versiones de todos modos',
   /** The text in the "Delete anyway" button when the document only has a single version */
   'confirm-delete-dialog.confirm-anyway-button.text_delete_one': 'Eliminar de todas formas',
   /** The text in the "Delete anyway" button when the document has multiple versions */
@@ -519,7 +523,7 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_delete': 'Eliminar ahora',
   /** The text in the "Delete now" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-button.text_delete_many': undefined, // 'Delete all versions'
+  'confirm-delete-dialog.confirm-button.text_delete_many': 'Eliminar todas las versiones',
   /** The text in the "Delete now" button when the document only has a single version */
   'confirm-delete-dialog.confirm-button.text_delete_one': 'Eliminar documento',
   /** The text in the "Delete now" button when the document has multiple versions */
@@ -530,7 +534,8 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.confirmation.text_delete':
     '¿Estás seguro de que quieres eliminar “<DocumentTitle/>”?',
   /** The confirmation text when the document has multiple versions */
-  'confirm-delete-dialog.confirmation.text_delete_many': undefined, // 'Are you sure you want to delete all the versions of this document?'
+  'confirm-delete-dialog.confirmation.text_delete_many':
+    '¿Seguro que quieres eliminar todas las versiones de este documento?',
   /** The confirmation text when the document only has a single version */
   'confirm-delete-dialog.confirmation.text_delete_one':
     '¿Estás seguro de que quieres eliminar este documento?',
@@ -554,7 +559,8 @@ export default removeUndefinedLocaleResources({
   /** The text that appears while the referring documents are queried */
   'confirm-delete-dialog.loading.text': 'Buscando documentos relacionados…',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_many': undefined, // '{{count}} other references not shown'
+  'confirm-delete-dialog.other-reference-count.title_many':
+    '{{count}} otras referencias no mostradas',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'confirm-delete-dialog.other-reference-count.title_one': '1 otra referencia no mostrada',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
@@ -574,7 +580,8 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     'Si despublicas este documento, los documentos que lo referencian ya no podrán acceder a él.',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'confirm-delete-dialog.referring-document-count.text_many': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'confirm-delete-dialog.referring-document-count.text_many':
+    '{{count}} documentos hacen referencia a “<DocumentTitle/>”',
   /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'confirm-delete-dialog.referring-document-count.text_one':
     '1 documento hace referencia a “<DocumentTitle/>”',
@@ -658,7 +665,7 @@ export default removeUndefinedLocaleResources({
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_many': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_many': 'En {{count}} lanzamientos',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
@@ -681,7 +688,8 @@ export default removeUndefinedLocaleResources({
    */
   'document-panel-navigation.releases.section.other': 'Otros releases',
   /** Section header listing the releases the document has a version in, with how many */
-  'document-panel-navigation.releases.section.with-document': undefined, // 'Releases with this document ({{count}})'
+  'document-panel-navigation.releases.section.with-document':
+    'Lanzamientos con este documento ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'Borradores programados',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
@@ -696,7 +704,7 @@ export default removeUndefinedLocaleResources({
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_many': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_many': 'Tiene {{count}} variantes',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
@@ -714,11 +722,12 @@ export default removeUndefinedLocaleResources({
   'document-panel-navigation.variants.section.no-variants-tooltip':
     'Este documento aún no tiene variantes. Elige una a continuación para crear una variante',
   /** Section header listing the variants the document has versions in, with how many */
-  'document-panel-navigation.variants.section.of-document': undefined, // 'Variants of this document ({{count}})'
+  'document-panel-navigation.variants.section.of-document':
+    'Variantes de este documento ({{count}})',
   /** Section header listing the variants the document has no version in */
   'document-panel-navigation.variants.section.other': 'Otras variantes',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_many': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_many': '{{count}} versiones: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
   'document-panel-navigation.variants.versions-tooltip_one': '{{count}} versión: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
@@ -868,7 +877,8 @@ export default removeUndefinedLocaleResources({
   /** The text used in the document header title if no other title can be determined */
   'panes.document-header-title.untitled.text': 'Sin título',
   /** The help text saying that we have given up on automatic retry */
-  'panes.document-list-pane.error.max-retries-attempted': undefined, // 'Not automatically retrying after {{count}} unsuccessful attempts.'
+  'panes.document-list-pane.error.max-retries-attempted':
+    'No se volverá a intentar automáticamente tras {{count}} intentos fallidos.',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': 'Reintentando…',
   /** The error text on the document list pane */
@@ -880,7 +890,7 @@ export default removeUndefinedLocaleResources({
     'La conexión a Internet parece estar desconectada.',
   /** The error title on the document list pane */
   'panes.document-list-pane.error.title': 'No se pudieron obtener los elementos de la lista',
-  'panes.document-list-pane.error.will-retry-automatically_many': undefined, // 'Retrying… (#{{count}}).'
+  'panes.document-list-pane.error.will-retry-automatically_many': 'Reintentando… (n.º {{count}}).',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Reintentando…',
   'panes.document-list-pane.error.will-retry-automatically_other': 'Reintentando… (#{{count}}).',
