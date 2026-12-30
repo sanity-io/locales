@@ -31,17 +31,17 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Șterge această sarcină?',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_few': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_few': 'Sarcini deschise',
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Deschide sarcina',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_other': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_other': 'Sarcini deschise',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_few': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_few': '{{count}} sarcini deschise',
   /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_one': '{{count}} sarcină deschisă',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_other': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_other': '{{count}} de sarcini deschise',
 
   /** The heading in the tasks sidebar, in the assigned tab, when the user hasn't been assigned to any task*/
   'empty-state.list.assigned.heading': 'Nu ți-au fost atribuite sarcini',
