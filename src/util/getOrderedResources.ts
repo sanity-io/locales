@@ -15,6 +15,7 @@ import type {
 import {getBaseBundles} from './getBaseBundles'
 import {getNamespacePath} from './getLocalesPath'
 import {
+  addLocalePluralForms,
   getCanonicalResourceKey,
   hasUnsupportedPluralSuffix,
   isPluralizableEnglishResource,
@@ -68,7 +69,7 @@ export async function getOrderedResources(): Promise<OrderedResources> {
       const bundle =
         locale.bundles.find((candidate) => candidate.namespace === namespace)?.resources || {}
 
-      for (const baseResource of resources) {
+      for (const baseResource of addLocalePluralForms(resources, locale.cardinalSuffixes)) {
         const resource: Resource = {
           key: baseResource.key,
           value: bundle[baseResource.key] || null,

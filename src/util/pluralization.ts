@@ -1,15 +1,12 @@
 import type {BaseResource, Resource} from '../types'
 
-const pluralSuffixes = ['zero', 'one', 'two', 'few', 'many', 'other']
+const pluralSuffixes = ['zero', 'one', 'two', 'few', 'many', 'other'] as const
 const pluralSuffixRegex = new RegExp(`_(${pluralSuffixes.join('|')})$`)
 
-const enPluralSuffixes = ['zero', 'one', 'other']
-const enPluralSuffixRegex = new RegExp(`_(${enPluralSuffixes.join('|')})$`)
-
 /**
- * Checks whether or not the given resource is a pluralizable English resource.
- * Determined by the key ending with suffixes recognized in English pluralization rules,
- * in other words `_zero`, `_one` or `_other` - OR - that the value contains `{{count}}`.
+ * Checks whether or not the given resource is pluralizable.
+ * Determined by the key ending with a plural suffix, eg `_zero`, `_one` or `_other` - OR - that
+ * the value contains `{{count}}`.
  *
  * While not a fool-proof solution, this should be good enough to cover most cases.
  *
@@ -18,7 +15,7 @@ const enPluralSuffixRegex = new RegExp(`_(${enPluralSuffixes.join('|')})$`)
  * @internal
  */
 export function isPluralizableEnglishResource(resource: BaseResource): boolean {
-  return enPluralSuffixRegex.test(resource.key) || resource.value.includes('{{count}}')
+  return pluralSuffixRegex.test(resource.key) || resource.value.includes('{{count}}')
 }
 
 /**
@@ -34,11 +31,32 @@ function getPluralSuffix(resource: BaseResource | Resource | string): string {
 }
 
 /**
+ * Get the CLDR plural categories a locale uses for cardinal numbers, eg `one`, `few`, `many` and
+ * `other` for Polish. i18next picks the plural suffix of a key with `Intl.PluralRules`, so every
+ * plural key needs one form per category.
+ *
+ * Some categories are only used for fractions (eg `other` in Polish) or for millions (eg `many` in
+ * French), so they can not be found by sampling small integers.
+ *
+ * @param localeId - The locale to get the plural categories for
+ * @returns The plural categories, in CLDR order (`zero`, `one`, `two`, `few`, `many`, `other`)
+ * @internal
+ */
+export function getCardinalPluralCategories(localeId: string): string[] {
+  const {pluralCategories} = new Intl.PluralRules(localeId).resolvedOptions()
+  return pluralSuffixes.filter((suffix) => pluralCategories.includes(suffix))
+}
+
+const englishCardinalSuffixes = getCardinalPluralCategories('en-US')
+
+/**
  * Checks whether the resource key ends with a plural suffix that the locale does not use,
  * eg `_one` for Japanese.
  *
  * Keys without a suffix are never unsupported, even when their value contains `{{count}}`:
  * i18next falls back to them for any count, so every locale needs a translation.
+ *
+ * `_zero` is never unsupported either: i18next looks it up for a count of 0 in every locale.
  *
  * @param key - The resource key to check
  * @param cardinalSuffixes - The plural suffixes the locale uses
@@ -47,7 +65,7 @@ function getPluralSuffix(resource: BaseResource | Resource | string): string {
  */
 export function hasUnsupportedPluralSuffix(key: string, cardinalSuffixes: string[]): boolean {
   const suffix = getPluralSuffix(key)
-  return suffix !== '' && !cardinalSuffixes.includes(suffix)
+  return suffix !== '' && suffix !== 'zero' && !cardinalSuffixes.includes(suffix)
 }
 
 /**
@@ -62,4 +80,152 @@ export function hasUnsupportedPluralSuffix(key: string, cardinalSuffixes: string
  */
 export function getCanonicalResourceKey(key: string): string {
   return key.replace(pluralSuffixRegex, '')
+}
+
+/**
+ * Get the keys that have plural forms, eg `items` when `items_one` and `items_other` exist.
+ * Context suffixes stay part of the key, eg `items_named` for `items_named_one`.
+ *
+ * @param keys - The resource keys to look through
+ * @returns The keys without their plural suffix, in the order they first appear
+ * @internal
+ */
+export function getPluralBaseKeys(keys: Iterable<string>): string[] {
+  const bases = new Set<string>()
+  for (const key of keys) {
+    if (getPluralSuffix(key) !== '') {
+      bases.add(getCanonicalResourceKey(key))
+    }
+  }
+  return Array.from(bases)
+}
+
+/**
+ * Get the plural form keys a locale needs, for every plural key in English: one per plural
+ * category the locale uses, eg `items_one`, `items_few`, `items_many` and `items_other` for Polish.
+ *
+ * English sometimes leaves out one of its own forms and lets i18next fall back to the key without
+ * a suffix, eg `items` and `items_one` without `items_other`. The locale falls back to its
+ * translation of that key the same way, so it does not need that form either.
+ *
+ * @param englishKeys - The English resource keys of a namespace
+ * @param cardinalSuffixes - The plural suffixes the locale uses
+ * @returns The required plural form keys, by key without plural suffix
+ * @internal
+ */
+export function getRequiredPluralForms(
+  englishKeys: Iterable<string>,
+  cardinalSuffixes: string[],
+): Map<string, string[]> {
+  const keys = new Set(englishKeys)
+  const required = new Map<string, string[]>()
+  for (const base of getPluralBaseKeys(keys)) {
+    const forms = cardinalSuffixes
+      .filter(
+        (suffix) =>
+          keys.has(`${base}_${suffix}`) ||
+          !keys.has(base) ||
+          !englishCardinalSuffixes.includes(suffix),
+      )
+      .map((suffix) => `${base}_${suffix}`)
+    required.set(base, forms)
+  }
+  return required
+}
+
+/**
+ * Adds the plural forms a locale needs that English does not define, eg `_few` and `_many` for
+ * Polish, to the given English resources. Without them, i18next would show the locale's `_other`
+ * form (or English) for those counts.
+ *
+ * An added form gets the English text i18next would show for it: the English form with the same
+ * suffix, or the English plural for categories English does not have.
+ *
+ * @param resources - The English resources of a namespace, sorted by key
+ * @param cardinalSuffixes - The plural suffixes the locale uses
+ * @returns The English resources plus the added plural forms, sorted by key
+ * @internal
+ */
+export function addLocalePluralForms(
+  resources: BaseResource[],
+  cardinalSuffixes: string[],
+): BaseResource[] {
+  const byKey = new Map(resources.map((resource) => [resource.key, resource]))
+  const added: BaseResource[] = []
+
+  for (const [base, forms] of getRequiredPluralForms(byKey.keys(), cardinalSuffixes)) {
+    for (const key of forms) {
+      if (byKey.has(key)) {
+        continue
+      }
+
+      const english = getEnglishPluralForm(byKey, base, getPluralSuffix(key))
+      added.push({key, value: english.value, comments: english.comments})
+    }
+  }
+
+  if (added.length === 0) {
+    return resources
+  }
+
+  return [...resources, ...added].toSorted((a, b) => a.key.localeCompare(b.key))
+}
+
+/**
+ * Get the English resource i18next would use for the given plural suffix: `_one` tries the key
+ * without a suffix before `_other`, every other count tries `_other` first.
+ */
+function getEnglishPluralForm(
+  byKey: Map<string, BaseResource>,
+  base: string,
+  suffix: string,
+): BaseResource {
+  const candidates =
+    suffix === 'one'
+      ? [`${base}_one`, base, `${base}_other`, `${base}_zero`]
+      : [`${base}_${suffix}`, `${base}_other`, base, `${base}_one`, `${base}_zero`]
+
+  for (const candidate of candidates) {
+    const resource = byKey.get(candidate)
+    if (resource) {
+      return resource
+    }
+  }
+
+  throw new Error(`No English plural form found for ${base}`)
+}
+
+/**
+ * Describes which counts select the plural form of a key in the given locale, eg
+ * `Plural form "few", used when count is 2, 3, 4, 22` for `items_few` in Polish.
+ *
+ * @param key - The resource key
+ * @param localeId - The locale the key is translated to
+ * @returns The description, or blank string if the key has no plural suffix
+ * @internal
+ */
+export function describePluralForm(key: string, localeId: string): string {
+  const suffix = getPluralSuffix(key)
+  if (suffix === '') {
+    return ''
+  }
+
+  const rules = new Intl.PluralRules(localeId)
+  // i18next looks up `_zero` for a count of 0 in every locale, on top of the CLDR rules
+  const examples = suffix === 'zero' ? [0] : []
+  const candidates = [...Array.from({length: 1001}, (_, i) => i), 1_000_000, 0.5, 1.5, 2.5]
+  for (const count of candidates) {
+    if (examples.length >= 4) {
+      break
+    }
+    if (!examples.includes(count) && rules.select(count) === suffix) {
+      examples.push(count)
+    }
+  }
+
+  if (examples.length === 0) {
+    return ''
+  }
+
+  return `Plural form "${suffix}", used when count is ${examples.join(', ')}`
 }
