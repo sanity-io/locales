@@ -237,7 +237,7 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_few': 'релізи',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_many': 'релізів',
+  'banners.release.navigate-to-edit-description-end_many': 'релізах',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_one': 'релізі',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */

@@ -4,6 +4,16 @@ on:
   schedule:
     - cron: '0 5 * * 1-5' # Weekday mornings, Oslo time
   workflow_dispatch:
+    inputs:
+      allow-immature-versions:
+        description: >-
+          Let the update PR add minimumReleaseAgeExclude entries for required
+          versions that are too new, instead of failing. These entries need
+          human review: the minimum release age gate protects against
+          supply-chain worm attacks.
+        type: boolean
+        default: false
+        required: false
 
 concurrency:
   group: ${{ github.workflow }}
@@ -34,10 +44,11 @@ jobs:
           runtime: node@lts
           cache: true
 
+      - name: Allow immature versions (manual opt-in only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true }}
+        run: echo 'PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT=false' >> "$GITHUB_ENV"
+
       - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
-        env:
-          # Record required immature versions as explicit exclusions in the update PR.
-          PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: 'false'
         with:
           token: ${{ steps.app-token.outputs.token }}
           update-deps: ranges
