@@ -571,7 +571,7 @@ export default removeUndefinedLocaleResources({
    */
   'document-panel-navigation.releases.section.other': '其他发行版',
   /** Section header listing the releases the document has a version in, with how many */
-  'document-panel-navigation.releases.section.with-document': '包含此文档的发布版本（{{count}}）',
+  'document-panel-navigation.releases.section.with-document': '包含此文档的发行版（{{count}}）',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': '计划草稿',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
