@@ -31,21 +31,21 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Usunąć to zadanie?',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_few': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_few': 'Otwarte zadania',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_many': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_many': 'Otwarte zadania',
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Otwórz zadanie',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_other': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_other': 'Otwarte zadania',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_few': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_few': '{{count}} otwarte zadania',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_many': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_many': '{{count}} otwartych zadań',
   /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_one': '{{count}} otwarte zadanie',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_other': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_other': '{{count}} otwartego zadania',
 
   /** The heading in the tasks sidebar, in the assigned tab, when the user hasn't been assigned to any task*/
   'empty-state.list.assigned.heading': 'Nie masz przypisanych żadnych zadań',
