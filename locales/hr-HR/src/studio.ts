@@ -329,6 +329,8 @@ export default removeUndefinedLocaleResources({
   'changes.action.revert-all-cancel': 'Odustani',
   /** Revert all confirm label for revert button action - used on prompt button + review changes pane */
   'changes.action.revert-all-confirm': 'Vrati sve promjene',
+  /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
+  'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'Vrati promjenu',
   /** Revert for confirming revert (plural) label for field change action */
@@ -555,6 +557,8 @@ export default removeUndefinedLocaleResources({
   'divergence.effect.changed': 'promijenjeno',
   /** Summary of the change that occurred */
   'divergence.effect.summary': '{{title}} {{effect}} u verziji {{versionName}}',
+  /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
+  'divergence.pagination': undefined, // '{{position}} of {{count}}'
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one': 'Neriješena promjena u verziji {{versionName}}',
   /** Label for divergences in multiple nodes */
@@ -580,6 +584,8 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.filter-string.label': 'Filtriraj {{subject}}',
   /** The title of the document group inventory panel, in its header */
   'document-group-inventory.panel-title': 'Inventar dokumenata',
+  /** The document inventory title (singular) */
+  'document-group-inventory.title': undefined, // '{{count}} {{subject}}'
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -767,6 +773,8 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.avatars.other_one': '{{displayName}} i još {{count}} osoba uređuju',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
   'document-group.flyout.avatars.other_other': '{{displayName}} i još {{count}} osoba uređuju',
+  /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
+  'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': 'još {{count}}',
   /** The accessible name of that count (plural) */
@@ -839,6 +847,8 @@ export default removeUndefinedLocaleResources({
    * @deprecated no longer in use
    */
   'document-group.select.blocked.scheduled-release-note': 'Zakazano, pa se ne može mijenjati',
+  /** The number of variants currently selected in the document group inventory */
+  'document-group.selected-count': undefined, // '{{count}} selected'
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'i još {{count}} verzija',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
@@ -1842,6 +1852,8 @@ export default removeUndefinedLocaleResources({
     '{{displayName}} trenutačno uređuje ovaj dokument u izdanju "{{releaseTitle}}"',
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release': '{{displayName}} trenutačno uređuje ovaj dokument',
+  /** Tooltip text for document previews when multiple users are editing the document */
+  'presence.tooltip.other': undefined, // '{{count}} people are editing this document right now'
   /** Release title used in the document preview presence tooltip when the release has no title */
   'presence.tooltip.untitled-release': 'Bez naslova',
 
@@ -1856,6 +1868,16 @@ export default removeUndefinedLocaleResources({
   'relative-time.compact.days-ago_one': 'prije {{count}} dana',
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
   'relative-time.compact.days-ago_other': 'prije {{count}} dana',
+  /** Compact relative time in the past, in hours, eg "3 hr ago" */
+  'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
+  /** Compact relative time in the past, in minutes, eg "5 min ago" */
+  'relative-time.compact.minutes-ago': undefined, // '{{count}} min ago'
+  /** Compact relative time in the past, in months, eg "2 mo ago" */
+  'relative-time.compact.months-ago': undefined, // '{{count}} mo ago'
+  /** Compact relative time in the past, in weeks, eg "2 wk ago" */
+  'relative-time.compact.weeks-ago': undefined, // '{{count}} wk ago'
+  /** Compact relative time in the past, in years, eg "1 yr ago" */
+  'relative-time.compact.years-ago': undefined, // '{{count}} yr ago'
   'relative-time.just-now': 'upravo sada',
 
   /** Action message to add document to new release */
@@ -1884,6 +1906,8 @@ export default removeUndefinedLocaleResources({
   'release.action.edit-schedule': 'Uredi raspored',
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'Novo Izdanje',
+  /** Explanation provided when releases can't be created because the workspace release limit has been reached */
+  'release.action.new-release.limit-reached': undefined, // 'This workspace is limited to {{count}} release'
   'release.action.new-release.limit-reached_other':
     'Ovaj radni prostor je ograničen na {{count}} izdanja',
   /** Action message for pausing a scheduled draft so it can be edited */
@@ -2180,6 +2204,12 @@ export default removeUndefinedLocaleResources({
    * searching, and can fit within the space assigned by the design.
    */
   'search.action.search-specific-types': 'Pretraži za {{types, list}}',
+  /**
+   * Text displayed when we are able to determine one or more document types that will be used for
+   * searching, but cannot list them all within the space assigned by the design, so we need an
+   * additional "and X more" suffix. Allows using pluralization suffixes, eg `_one`, `_other` etc.
+   */
+  'search.action.search-specific-types-truncated': undefined, // 'Search for {{types, list}} +{{count}} more'
   /** Dialog title for action to select an asset of unknown type */
   'search.action.select-asset': 'Odaberi datoteku',
   /** Dialog title for action to select a file asset */
@@ -2205,6 +2235,12 @@ export default removeUndefinedLocaleResources({
    * thus the default is "all types".
    */
   'search.document-type-list-all-types': 'Svi tipovi',
+  /**
+   * A list of provided types that has been truncated - more types are included but not displayed,
+   * thus we need to indicate that there are more. Allows using pluralization suffixes,
+   * eg `_one`, `_other` etc.
+   */
+  'search.document-type-list-truncated': undefined, // '{{types, list}} +{{count}} more'
   /** Accessibility label for list displaying the available document types */
   'search.document-types-aria-label': 'Tipovi dokumenata',
   /** Label for when no document types matching the filter are found */
@@ -2723,6 +2759,8 @@ export default removeUndefinedLocaleResources({
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
   'variants.definitions.search.placeholder': 'Pretraži definicije varijanti…',
+  /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
+  'variants.definitions.section.of-document': undefined, // 'Variants of this document ({{count}})'
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
   'variants.definitions.section.other': 'Ostale varijante',
 
