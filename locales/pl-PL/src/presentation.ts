@@ -33,13 +33,13 @@ export default removeUndefinedLocaleResources({
   'error-card.title': 'Wystąpił błąd',
 
   /** The text shown when the document is used in multiple locations */
-  'locations-banner.locations-count_few': undefined, // 'Used on {{count}} pages'
+  'locations-banner.locations-count_few': 'Używane na {{count}} stronach',
   /** The text shown when the document is used in multiple locations */
-  'locations-banner.locations-count_many': undefined, // 'Used on {{count}} pages'
+  'locations-banner.locations-count_many': 'Używane na {{count}} stronach',
   /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_one': 'Używany na jednej stronie',
   /** The text shown when the document is used in multiple locations */
-  'locations-banner.locations-count_other': undefined, // 'Used on {{count}} pages'
+  'locations-banner.locations-count_other': 'Używane na {{count}} strony',
   /** The text shown when a resolver exists but the document is not used in any locations */
   'locations-banner.locations-count_zero': 'Nieużywany na żadnej stronie',
   /** The text shown whilst the locations resolver is executing */
