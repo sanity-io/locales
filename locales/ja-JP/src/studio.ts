@@ -557,6 +557,8 @@ export default removeUndefinedLocaleResources({
   'divergence.effect.changed': '変更されました',
   /** Summary of the change that occurred */
   'divergence.effect.summary': '{{versionName}}バージョンで{{title}}が{{effect}}',
+  /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
+  'divergence.pagination': undefined, // '{{position}} of {{count}}'
   /** Label for divergences in multiple nodes */
   'divergence.unresolved-divergence_other':
     '{{versionName}}バージョンに{{count}}件の未解決の変更があります',
@@ -580,6 +582,8 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.filter-string.label': '{{subject}}をフィルター',
   /** The title of the document group inventory panel, in its header */
   'document-group-inventory.panel-title': 'ドキュメントインベントリ',
+  /** The document inventory title (singular) */
+  'document-group-inventory.title': undefined, // '{{count}} {{subject}}'
   /** The document inventory title (plural) */
   'document-group-inventory.title_other': '{{count}} {{subject}}',
   /** The label text that indicates an item in the document group inventory is currently being viewed */
@@ -744,6 +748,8 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.avatars.one': '{{displayName}}が編集中',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
   'document-group.flyout.avatars.other_other': '{{displayName}}ほか{{count}}人が編集中',
+  /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
+  'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
   /** The accessible name of that count (plural) */
   'document-group.flyout.footer.hidden-count.aria-label_other': '他{{count}}件',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
@@ -812,6 +818,8 @@ export default removeUndefinedLocaleResources({
    * @deprecated no longer in use
    */
   'document-group.select.blocked.scheduled-release-note': 'スケジュール済みのため変更できません',
+  /** The number of variants currently selected in the document group inventory */
+  'document-group.selected-count': undefined, // '{{count}} selected'
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
   'document-group.status.more_other': 'ほか {{count}} 件のバージョン',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
@@ -1813,6 +1821,8 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release':
     '{{displayName}} さんが現在このドキュメントを編集しています',
+  /** Tooltip text for document previews when multiple users are editing the document */
+  'presence.tooltip.other': undefined, // '{{count}} people are editing this document right now'
   /** Release title used in the document preview presence tooltip when the release has no title */
   'presence.tooltip.untitled-release': '無題',
 
@@ -1825,6 +1835,16 @@ export default removeUndefinedLocaleResources({
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
   'relative-time.compact.days-ago_other': '{{count}}日前',
+  /** Compact relative time in the past, in hours, eg "3 hr ago" */
+  'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
+  /** Compact relative time in the past, in minutes, eg "5 min ago" */
+  'relative-time.compact.minutes-ago': undefined, // '{{count}} min ago'
+  /** Compact relative time in the past, in months, eg "2 mo ago" */
+  'relative-time.compact.months-ago': undefined, // '{{count}} mo ago'
+  /** Compact relative time in the past, in weeks, eg "2 wk ago" */
+  'relative-time.compact.weeks-ago': undefined, // '{{count}} wk ago'
+  /** Compact relative time in the past, in years, eg "1 yr ago" */
+  'relative-time.compact.years-ago': undefined, // '{{count}} yr ago'
   'relative-time.just-now': 'たった今',
 
   /** Action message to add document to new release */
@@ -1853,6 +1873,8 @@ export default removeUndefinedLocaleResources({
   'release.action.edit-schedule': 'スケジュールを編集',
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': '新規リリース',
+  /** Explanation provided when releases can't be created because the workspace release limit has been reached */
+  'release.action.new-release.limit-reached': undefined, // 'This workspace is limited to {{count}} release'
   'release.action.new-release.limit-reached_other':
     'このワークスペースは{{count}}リリースに制限されています',
   /** Action message for pausing a scheduled draft so it can be edited */
@@ -2695,6 +2717,8 @@ export default removeUndefinedLocaleResources({
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
   'variants.definitions.search.placeholder': 'バリアント定義を検索…',
+  /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
+  'variants.definitions.section.of-document': undefined, // 'Variants of this document ({{count}})'
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
   'variants.definitions.section.other': 'その他のバリアント',
 
