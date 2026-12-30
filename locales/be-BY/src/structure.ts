@@ -237,7 +237,7 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_one': 'выпуску',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_other': 'рэліза',
+  'banners.release.navigate-to-edit-description-end_other': 'выпусках',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
   'banners.release.navigate-to-edit-description-multiple_few':
     'Гэты дакумент уваходзіць у рэліз <VersionBadge/> і яшчэ ў {{count}} рэлізы',

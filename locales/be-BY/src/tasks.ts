@@ -31,13 +31,13 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Выдаліць заданне',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_few': 'Адкрытыя задачы',
+  'document.footer.open-tasks.placeholder_few': 'Адкрыць заданні',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
   'document.footer.open-tasks.placeholder_many': 'Адкрытыя задачы',
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Адкрыць заданне',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_other': 'Адкрытыя задачы',
+  'document.footer.open-tasks.placeholder_other': 'Адкрыць заданні',
   /** The label used in the button in the footer action in a document with multiple tasks */
   'document.footer.open-tasks.text_few': '{{count}} адкрытыя задачы',
   /** The label used in the button in the footer action in a document with multiple tasks */
