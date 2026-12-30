@@ -883,7 +883,7 @@ export default removeUndefinedLocaleResources({
   'panes.document-header-title.untitled.text': 'Sense títol',
   /** The help text saying that we have given up on automatic retry */
   'panes.document-list-pane.error.max-retries-attempted':
-    "No es tornarà a provar automàticament després d'{{count}} intents fallits.",
+    'No es tornarà a provar automàticament després de {{count}} intents fallits.',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': 'Tornant a intentar…',
   /** The error text on the document list pane */

@@ -901,7 +901,7 @@ export default removeUndefinedLocaleResources({
    */
   'document-group.select.blocked.scheduled-release-note': 'Programat, així que no es pot canviar',
   /** The number of variants currently selected in the document group inventory */
-  'document-group.selected-count': '{{count}} seleccionades',
+  'document-group.selected-count': 'Seleccionades: {{count}}',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
   'document-group.status.more_many': 'i {{count}} de versions més',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
@@ -1998,7 +1998,7 @@ export default removeUndefinedLocaleResources({
   'release.action.new-release': 'Nova Versió',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
   'release.action.new-release.limit-reached':
-    'Aquest espai de treball està limitat a {{count}} llançament',
+    'Aquest espai de treball està limitat a {{count}} release',
   'release.action.new-release.limit-reached_many':
     'Aquest espai de treball està limitat a {{count}} de releases',
   'release.action.new-release.limit-reached_other':
