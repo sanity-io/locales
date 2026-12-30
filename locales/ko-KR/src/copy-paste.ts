@@ -44,7 +44,8 @@ export default removeUndefinedLocaleResources({
   'copy-paste.on-paste.validation.primitive-type-incompatible.description':
     '"{{type}}" 유형의 값은 이 필드에 허용되지 않습니다',
   /** The validation message for skipped read-only fields when truncated */
-  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description': undefined, // 'Skipped read-only fields: {{fieldNames}} and {{count}} more'
+  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
+    '건너뛴 읽기 전용 필드: {{fieldNames}} 외 {{count}}개',
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     '건너뛴 읽기 전용 필드: {{fieldNames}}',
