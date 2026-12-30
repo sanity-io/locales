@@ -665,7 +665,7 @@ export default removeUndefinedLocaleResources({
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_many': 'En {{count}} de lanzamientos',
+  'document-panel-navigation.releases.section.in-releases_many': 'En {{count}} releases',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use

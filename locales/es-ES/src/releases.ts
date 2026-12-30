@@ -112,7 +112,7 @@ export default removeUndefinedLocaleResources({
 
   /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
   'banner.confirm-active-scheduled-drafts_many':
-    'Hay {{count}} de Scheduled Drafts que requieren confirmación de programación',
+    'Hay {{count}} de Borradores Programados que requieren confirmación de programación',
   /** Banner text showing count of active scheduled drafts requiring confirmation with one draft */
   'banner.confirm-active-scheduled-drafts_one':
     'Hay {{count}} Borrador Programado que requiere confirmación de programación',
@@ -252,7 +252,7 @@ export default removeUndefinedLocaleResources({
   'duplicate-dialog.confirm-duplicate-button': 'Sí, duplicar release',
   /** Description for the dialog confirming the duplicate of a release with more than one document */
   'duplicate-dialog.confirm-duplicate-description_many':
-    'Esto duplicará el release y los {{count}} de versiones de documentos.',
+    'Esto duplicará el release y las {{count}} de versiones de documentos.',
   /** Description for the dialog confirming the duplicate of a release with one document */
   'duplicate-dialog.confirm-duplicate-description_one':
     'Esto duplicará el release y la 1 versión del documento.',

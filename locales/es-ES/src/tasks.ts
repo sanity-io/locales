@@ -31,7 +31,7 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Eliminar tarea',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_many': 'Tareas abiertas',
+  'document.footer.open-tasks.placeholder_many': 'Abrir tareas',
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Abrir tarea',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
