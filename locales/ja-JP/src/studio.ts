@@ -182,6 +182,7 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': '画像が削除されました',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': 'アップロードされた画像',
+  /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_other':
     'ファイル<code>{{filename}}</code>を使用しているドキュメントが{{count}}件あります',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
@@ -327,14 +328,21 @@ export default removeUndefinedLocaleResources({
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': 'すべての{{count}}変更を元に戻してもよろしいですか？',
   /** Revert for confirming revert (plural) label for field change action */
+  /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_other': '変更を元に戻す',
   /** Prompt for reverting changes for a field change */
+  /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description': '変更を元に戻してもよろしいですか？',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': '追加されました',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': '位置{{position}}に追加されました',
   'changes.array.item-moved_down_other': '位置を{{count}}つ下に移動しました',
+  /**
+   * Array diff: An item was moved within the array.
+   * Receives `{{count}}` representing number of positions it moved.
+   * Context is the direction of the move, either `up` or `down`.
+   */
   'changes.array.item-moved_up_other': '位置を{{count}}つ上に移動しました',
   /** Array diff: An item was removed from a given position (`{{position}}`) */
   'changes.array.item-removed-from-position': '位置{{position}}から削除されました',
@@ -540,6 +548,7 @@ export default removeUndefinedLocaleResources({
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
   /** Label for divergences in multiple nodes */
+  /** Label for divergence in a single node */
   'divergence.unresolved-divergence_other':
     '{{versionName}}バージョンに{{count}}件の未解決の変更があります',
 
@@ -663,6 +672,7 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_other': '利用不可のdataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_other': '{{count}}個のdatasetに{{documentCount}}件',
   /** Appears when hovering over the copy button to copy */
   'document-group.delete.cdr-table.copy-id-button.tooltip': 'IDをクリップボードにコピー',
@@ -691,12 +701,14 @@ export default removeUndefinedLocaleResources({
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': 'プレビューを利用できません',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_other':
     '{{count}} 件のドキュメントが「<DocumentTitle/>」を参照しています',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     '以下のドキュメントが「<DocumentTitle/>」を参照しているため、削除できない場合があります：',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_other': '{{count}} 件の{{subject}}を削除',
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': 'すべて選択解除',
@@ -705,6 +717,7 @@ export default removeUndefinedLocaleResources({
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': '{{releaseTitle}}内',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_other': '+{{count}}件のリリース',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
   'document-group.flyout.audience.detail.no-date-set': '日付未設定',
@@ -727,16 +740,19 @@ export default removeUndefinedLocaleResources({
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}}が編集中',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_other': '{{displayName}}ほか{{count}}人が編集中',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
   /** The accessible name of that count (plural) */
+  /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_other': '他{{count}}件',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
   'document-group.flyout.manage-all-versions': 'すべてのバージョンを管理',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': 'バージョン',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_other': '{{count}}件のバージョン',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': 'スケジュール解除',
@@ -801,10 +817,13 @@ export default removeUndefinedLocaleResources({
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_other': 'ほか {{count}} 件のバージョン',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_other': 'バリアント',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_other': 'バージョン',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
   'document-group.version.not-published-yet': '{{status}} · 未公開',
@@ -817,6 +836,7 @@ export default removeUndefinedLocaleResources({
   'document-group.version.pending-draft.tooltip':
     'フォームを編集すると、このドラフトが作成されます',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_other': '{{names}} がこのバージョンを開いています',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': '配信中',
@@ -939,9 +959,12 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': '情報があります',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': '警告があります',
+  /** Text shown when summarizing validation information, when the field has one or more errors */
   'form.validation.summary.errors-count_other': '{{count}}つのエラー',
+  /** Text shown when summarizing validation information, when the field has one or more warnings */
   'form.validation.summary.warnings-count_other': '{{count}}件の警告',
 
+  /** Tooltip for free trial navbar button indicating remaining days */
   'free-trial.tooltip.days-count_other': '{{count}}日間のトライアルが残っています',
   /** Tooltip for free trial navbar button, once trial has ended */
   'free-trial.tooltip.trial-finished': 'プロジェクトをアップグレードしてください',
@@ -1047,6 +1070,7 @@ export default removeUndefinedLocaleResources({
   'inputs.array.error.cannot-resolve-initial-value-title':
     'タイプの初期値を解決できません: {{schemaTypeTitle}}: {{errorMessage}}。',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_other':
     '次のアイテムはアップロードできません。コンテンツタイプから配列アイテムへの変換方法がわかりません。:',
   /** Error description for the array item tooltip that explains that the current type item is not valid for the list  */
@@ -1120,14 +1144,18 @@ export default removeUndefinedLocaleResources({
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'ドロップしてアップロード',
   /** Drop to upload `{{count}}` files */
+  /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_other':
     '{{count}}ファイルをアップロードするためにドロップ',
   /** Can't upload any of these files here */
+  /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     'これらのファイルはどれもここにアップロードできません',
   /** `{{count}}` files can't be uploaded here */
+  /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}}ファイルはここにアップロードできません',
+  /** Cannot upload `{{count}}` files */
   'inputs.files.common.placeholder.cannot-upload-some-files_other':
     '{{count}}個のファイルをアップロードできません',
   /** Drag or paste type here */
@@ -1247,12 +1275,15 @@ export default removeUndefinedLocaleResources({
     '参照「{{documentId}}」のプレビューを読み込めません。',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': 'フィールドを削除',
+  /** Encountered `{{count}}` fields that are not defined in the schema. */
   'inputs.object.unknown-fields.warning.description_other':
     'スキーマに定義されていない{{count}}個のフィールドが見つかりました。',
+  /** Detailed description of unknown field warning */
   'inputs.object.unknown-fields.warning.details.description_other':
     'これらのフィールドはドキュメントのスキーマに定義されていません。これはフィールド定義が削除されたか、または他の誰かが自分のローカルプロジェクトに追加してまだ変更をデプロイしていないことを意味する可能性があります。',
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': '開発者情報',
+  /** Unknown field found */
   'inputs.object.unknown-fields.warning.title_other': '未知のフィールドが見つかりました',
   /** Collapse the editor to save screen space  */
   'inputs.portable-text.action.collapse-editor': 'エディターを折りたたむ',
@@ -1787,6 +1818,7 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': '現在アップロード中の画像',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_other': '{{count}}日前',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
   'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
@@ -2247,6 +2279,7 @@ export default removeUndefinedLocaleResources({
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': '選択…',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_other': 'フィルター',
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
   'search.instructions': '<ControlsIcon/>を使用して検索を絞り込む',
@@ -2254,6 +2287,30 @@ export default removeUndefinedLocaleResources({
   'search.no-results-help-description': '別のキーワードを試すか、フィルターを調整してください',
   /** Title label for when no search results are found */
   'search.no-results-title': '結果が見つかりませんでした',
+  /**
+   * Individual search operators.
+   *
+   * The `name` variant is the form we use when the user is building a query, and selecting from a
+   * list of available operators for a field. Keep in mind that since the user knows what the field
+   * represents, we do not need to contextualize too much, and that the user may not be a developer
+   * eg prefer "quantity is" over "array has length". Additionally, (if applicable in language) use
+   * lowercased names.
+   *
+   * The `description` variant is the form shown once the filter has enough information to apply,
+   * and is shown in the list of applied filters. It is passed components that _should_ be used to
+   * compose the filter string, and to format them correctly:
+   *
+   * `<Field/>` - eg "Bird species", "Category", "Date of birth"
+   * `<Operator>operator text</Operator>` - eg "has ≤", "includes", "is"
+   * `<Value>{{value}}</Value>` - eg "Hawk", "Sparrow", "Eagle"
+   *
+   * Where applicable, a `count` is passed, allowing you to pluralize where needed, by using
+   * suffixes such as `_zero`, `_one`, `_other` etc.
+   *
+   * Prefer (reasonable) brevity since many filters may be applied. For instance:
+   * `<Field/> has ≤ <Value/>` may be better than
+   * `<Field/> has less than or equal to <Value/>`
+   **/
   'search.operator.array-count-equal.description_other':
     '<Field/> <Operator>は</Operator> <Value>{{count}} アイテム</Value>',
   'search.operator.array-count-equal.name': '数量が等しい',
@@ -2588,6 +2645,7 @@ export default removeUndefinedLocaleResources({
 
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': 'このプロジェクトを引き継ぐ',
+  /** Label for button showing the free trial days left */
   'user-menu.action.free-trial_other': 'トライアル期間があと{{count}}日',
   /** Label for the button showed after trial ended */
   'user-menu.action.free-trial-finished': '無料からアップグレード',

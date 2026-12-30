@@ -205,6 +205,71 @@ export function addLocalePluralForms(
 }
 
 /**
+ * Leaves out the plural forms a locale does not use, eg `_one` for Korean. English puts the
+ * comment of a plural group on whichever form comes first, usually `_one`, so the comments of a
+ * left out form move to the first form of the same key that the locale keeps, merged without
+ * duplicates. That is a plural form if the locale keeps any, otherwise the key without a suffix.
+ *
+ * @param resources - The resources of a namespace, sorted by key
+ * @param cardinalSuffixes - The plural suffixes the locale uses
+ * @returns The resources the locale uses, sorted by key
+ * @internal
+ */
+export function dropUnusedPluralForms<T extends BaseResource>(
+  resources: T[],
+  cardinalSuffixes: string[],
+): T[] {
+  const kept = resources.filter(
+    (resource) => !hasUnsupportedPluralSuffix(resource.key, cardinalSuffixes),
+  )
+  if (kept.length === resources.length) {
+    return resources
+  }
+
+  const carried = new Map<string, string[]>()
+  for (const resource of resources) {
+    if (!hasUnsupportedPluralSuffix(resource.key, cardinalSuffixes) || !resource.comments?.length) {
+      continue
+    }
+    const base = getCanonicalResourceKey(resource.key)
+    carried.set(base, [...(carried.get(base) ?? []), ...resource.comments])
+  }
+
+  const heirs = new Map<string, T>()
+  for (const resource of kept) {
+    const base = getCanonicalResourceKey(resource.key)
+    const heir = heirs.get(base)
+    if (
+      carried.has(base) &&
+      (!heir || (getPluralSuffix(heir) === '' && getPluralSuffix(resource) !== ''))
+    ) {
+      heirs.set(base, resource)
+    }
+  }
+
+  return kept.map((resource) => {
+    const base = getCanonicalResourceKey(resource.key)
+    if (heirs.get(base) !== resource) {
+      return resource
+    }
+
+    const comments = [...(resource.comments ?? [])]
+    const seen = new Set(comments.map(normalizeComment))
+    for (const comment of carried.get(base) ?? []) {
+      if (!seen.has(normalizeComment(comment))) {
+        seen.add(normalizeComment(comment))
+        comments.push(comment)
+      }
+    }
+    return Object.assign({}, resource, {comments})
+  })
+}
+
+function normalizeComment(comment: string): string {
+  return comment.replace(/\s+/g, ' ').trim()
+}
+
+/**
  * Get the English resource i18next would use for the given plural suffix: `_one` tries the key
  * without a suffix before `_other`, every other count tries `_other` first.
  */

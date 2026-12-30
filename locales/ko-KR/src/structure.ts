@@ -165,9 +165,11 @@ export default removeUndefinedLocaleResources({
   'banners.paused-scheduled-draft.text':
     '편집 중에 일정이 일시 중지되었습니다. 일정을 다시 활성화하거나 새 날짜를 선택하려면 일정을 누르세요.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
+  /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
   'banners.permission-check-banner.missing-permission_create_other':
     '귀하의 역할 <Roles/>에는 이 문서를 게시할 권한이 없습니다.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
+  /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
   'banners.permission-check-banner.missing-permission_update_other':
     '귀하의 역할 <Roles/>에는 이 문서를 편집할 권한이 없습니다.',
   /** The pending text for the request permission button that appears for viewer roles */
@@ -214,6 +216,7 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_other': '릴리스에만 존재합니다',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
+  /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
   'banners.release.navigate-to-edit-description-multiple_other':
     '이 문서는 <VersionBadge/> 릴리스의 일부이며 {{count}}개의 릴리스가 더 있습니다',
   /** The text for the banner that appears when a document is not part of any release
@@ -450,6 +453,7 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': '사용할 수 없는 데이터셋들',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'confirm-delete-dialog.cdr-summary.title_other':
     '{{count}}개의 데이터셋에 있는 {{documentCount}}',
   /** Appears when hovering over the copy button to copy */
@@ -465,12 +469,14 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_delete': '그래도 삭제하기',
   /** The text in the "Delete anyway" button when the document has multiple versions */
+  /** The text in the "Delete anyway" button when the document only has a single version */
   'confirm-delete-dialog.confirm-anyway-button.text_delete_other': '어쨌든 모든 버전 삭제',
   /** The text in the "Unpublish anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_unpublish': '그래도 발행 취소하기',
   /** The text in the "Delete now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_delete': '지금 삭제하기',
   /** The text in the "Delete now" button when the document has multiple versions */
+  /** The text in the "Delete now" button when the document only has a single version */
   'confirm-delete-dialog.confirm-button.text_delete_other': '모든 버전 삭제',
   /** The text in the "Unpublish now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_unpublish': '지금 발행 취소하기',
@@ -478,6 +484,7 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.confirmation.text_delete':
     '“<DocumentTitle/>”을(를) 정말로 삭제하시겠습니까?',
   /** The confirmation text when the document has multiple versions */
+  /** The confirmation text when the document only has a single version */
   'confirm-delete-dialog.confirmation.text_delete_other': '이 문서의 모든 버전을 삭제하시겠습니까?',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_unpublish':
@@ -511,6 +518,7 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     '이 문서의 발행을 취소하면, 이 문서를 참조하는 다른 문서들은 더 이상 접근할 수 없게 됩니다.',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'confirm-delete-dialog.referring-document-count.text_other':
     '{{count}}개의 문서가 “<DocumentTitle/>”을(를) 참조하고 있습니다',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
@@ -785,6 +793,7 @@ export default removeUndefinedLocaleResources({
   'panes.document-list-pane.error.text.offline': '인터넷 연결이 오프라인 상태인 것 같습니다.',
   /** The error title on the document list pane */
   'panes.document-list-pane.error.title': '목록 항목을 가져오지 못했습니다',
+  /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_other': '재시도 중... (#{{count}}).',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': '최대 {{limit}}개의 문서를 표시합니다',
