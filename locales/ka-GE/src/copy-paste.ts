@@ -45,7 +45,8 @@ export default removeUndefinedLocaleResources({
   'copy-paste.on-paste.validation.primitive-type-incompatible.description':
     'ტიპის "{{type}}" მნიშვნელობა არ არის ნებადართული ამ ველში',
   /** The validation message for skipped read-only fields when truncated */
-  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description': undefined, // 'Skipped read-only fields: {{fieldNames}} and {{count}} more'
+  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
+    'გამოტოვებულია მხოლოდ წასაკითხი ველები: {{fieldNames}} და კიდევ {{count}}',
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     'გამოტოვებული მხოლოდ წასაკითხი ველები: {{fieldNames}}',
