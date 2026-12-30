@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.45
+
+### Patch Changes
+
+- [#2385](https://github.com/sanity-io/locales/pull/2385) [`ab9e67d`](https://github.com/sanity-io/locales/commit/ab9e67d77488f7b284c8fbd6a4821798b9df5c8e) Thanks [@stipsan](https://github.com/stipsan)! - Remove duplicate comments from plural forms that already have their own
+
 ## 2.1.44
 
 ### Patch Changes

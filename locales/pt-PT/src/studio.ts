@@ -2000,9 +2000,9 @@ export default removeUndefinedLocaleResources({
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'Novo release',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
-  'release.action.new-release.limit-reached': 'Este workspace está limitado a {{count}} lançamento',
+  'release.action.new-release.limit-reached': 'Este workspace está limitado a {{count}} release',
   'release.action.new-release.limit-reached_many':
-    'Este workspace está limitado a {{count}} lançamentos',
+    'Este workspace está limitado a {{count}} releases',
   'release.action.new-release.limit-reached_other':
     'Este espaço de trabalho está limitado a {{count}} releases',
   /** Action message for pausing a scheduled draft so it can be edited */
