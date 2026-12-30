@@ -31,13 +31,13 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Eliminar tarea',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_many': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_many': 'Abrir tareas',
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Abrir tarea',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
   'document.footer.open-tasks.placeholder_other': 'Abrir tareas',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_many': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_many': '{{count}} de tareas abiertas',
   /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_one': '{{count}} tarea pendiente',
   /** The label used in the button in the footer action in a document with multiple tasks */
