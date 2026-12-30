@@ -31,21 +31,21 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Видалити завдання',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_few': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_few': 'Відкриті завдання',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_many': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_many': 'Відкриті завдання',
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Відкрити завдання',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_other': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_other': 'Відкриті завдання',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_few': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_few': '{{count}} відкриті завдання',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_many': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_many': '{{count}} відкритих завдань',
   /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_one': '{{count}} відкрите завдання',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_other': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_other': '{{count}} відкритого завдання',
 
   /** The heading in the tasks sidebar, in the assigned tab, when the user hasn't been assigned to any task*/
   'empty-state.list.assigned.heading': 'Вам ще не призначено жодного завдання',
