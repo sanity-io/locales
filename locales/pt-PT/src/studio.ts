@@ -1966,11 +1966,11 @@ export default removeUndefinedLocaleResources({
   /** Compact relative time in the past, in minutes, eg "5 min ago" */
   'relative-time.compact.minutes-ago': 'há {{count}} min',
   /** Compact relative time in the past, in months, eg "2 mo ago" */
-  'relative-time.compact.months-ago': 'há {{count}} m.',
+  'relative-time.compact.months-ago': 'há {{count}} mês(es)',
   /** Compact relative time in the past, in weeks, eg "2 wk ago" */
   'relative-time.compact.weeks-ago': 'há {{count}} sem.',
   /** Compact relative time in the past, in years, eg "1 yr ago" */
-  'relative-time.compact.years-ago': 'há {{count}} a.',
+  'relative-time.compact.years-ago': 'há {{count}} ano(s)',
   'relative-time.just-now': 'agora mesmo',
 
   /** Action message to add document to new release */
