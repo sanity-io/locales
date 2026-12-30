@@ -167,9 +167,11 @@ export default removeUndefinedLocaleResources({
   'banners.paused-scheduled-draft.text':
     '編集中にスケジュールが一時停止されました。スケジュールを再開するか、新しい日付を選択してください。',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
+  /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
   'banners.permission-check-banner.missing-permission_create_other':
     'あなたのロール<Roles/>にはこのドキュメントを公開する権限がありません。',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
+  /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
   'banners.permission-check-banner.missing-permission_update_other':
     'あなたのロール<Roles/>にはこのドキュメントを編集する権限がありません。',
   /** The pending text for the request permission button that appears for viewer roles */
@@ -218,6 +220,7 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_other': 'リリースにのみ存在します',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
+  /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
   'banners.release.navigate-to-edit-description-multiple_other':
     'このドキュメントは<VersionBadge/>リリースの一部であり、さらに{{count}}つのリリースにも含まれています',
   /** The text for the banner that appears when a document is not part of any release
@@ -458,6 +461,7 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': '利用不可のデータセット',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'confirm-delete-dialog.cdr-summary.title_other': '{{count}}のデータセットに{{documentCount}}',
   /** Appears when hovering over the copy button to copy */
   'confirm-delete-dialog.cdr-table.copy-id-button.tooltip': 'クリップボードにIDをコピー',
@@ -473,6 +477,7 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_delete': 'それでも削除',
   /** The text in the "Delete anyway" button when the document has multiple versions */
+  /** The text in the "Delete anyway" button when the document only has a single version */
   'confirm-delete-dialog.confirm-anyway-button.text_delete_other':
     'それでもすべてのバージョンを削除',
   /** The text in the "Unpublish anyway" button in the confirm delete dialog that confirms the action */
@@ -480,12 +485,14 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_delete': '今すぐ削除',
   /** The text in the "Delete now" button when the document has multiple versions */
+  /** The text in the "Delete now" button when the document only has a single version */
   'confirm-delete-dialog.confirm-button.text_delete_other': 'すべてのバージョンを削除',
   /** The text in the "Unpublish now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_unpublish': '今すぐ公開を取り消す',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_delete': '本当に“<DocumentTitle/>”を削除しますか？',
   /** The confirmation text when the document has multiple versions */
+  /** The confirmation text when the document only has a single version */
   'confirm-delete-dialog.confirmation.text_delete_other':
     'このドキュメントのすべてのバージョンを削除してもよろしいですか?',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
@@ -520,6 +527,7 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     'このドキュメントの公開を取り消すと、それを参照しているドキュメントはアクセスできなくなります。',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'confirm-delete-dialog.referring-document-count.text_other':
     '{{count}}つのドキュメントが“<DocumentTitle/>”を参照しています',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
@@ -797,6 +805,7 @@ export default removeUndefinedLocaleResources({
   'panes.document-list-pane.error.text.offline': 'インターネット接続がオフラインのようです。',
   /** The error title on the document list pane */
   'panes.document-list-pane.error.title': 'リストアイテムを取得できませんでした',
+  /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_other': '再試行中… (#{{count}})。',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': '{{limit}}ドキュメントまで表示します',

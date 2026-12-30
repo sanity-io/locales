@@ -67,6 +67,7 @@ export default removeUndefinedLocaleResources({
   /** Aria label for button above fields that opens the comments for this field, when there are existing comments */
   'field-button.aria-label-open': 'Mở bình luận',
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
+  /** Text shown in popover when hovering the button above fields that opens the comments panel, when there is a single comment present */
   'field-button.content_other': 'Xem bình luận',
   /** Text shown in popover when hovering the button above fields to add a comment, when the field currently do not have any comments */
   'field-button.title': 'Thêm bình luận',

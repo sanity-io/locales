@@ -91,6 +91,7 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with archiving a release */
   'archive-dialog.confirm-archive-button': 'はい、リリースをアーカイブします',
   /** Description for the dialog confirming the archive of a release with more than one document */
+  /** Description for the dialog confirming the archive of a release with one document */
   'archive-dialog.confirm-archive-description_other':
     '{{count}} 件のドキュメントバージョンがアーカイブされます。',
   /** Header for the dialog confirming the archive of a release */
@@ -106,6 +107,7 @@ export default removeUndefinedLocaleResources({
   'archive-info.title': 'このリリースはアーカイブされています',
 
   /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
+  /** Banner text showing count of active scheduled drafts requiring confirmation with one draft */
   'banner.confirm-active-scheduled-drafts_other':
     'スケジュール確認が必要なスケジュール済みドラフトが {{count}} 件あります',
   /** Button text for confirming scheduling of active drafts */
@@ -181,6 +183,7 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed deleting a release */
   'delete-dialog.confirm-delete-button': 'はい、releaseを削除します',
   /** Description for the dialog confirming the deleting of a release with more than one document */
+  /** Description for the dialog confirming the deleting of a release with one document */
   'delete-dialog.confirm-delete-description_other':
     '{{count}}件のドキュメントバージョンが削除されます。',
   /** Header for deleting a release dialog */
@@ -224,6 +227,7 @@ export default removeUndefinedLocaleResources({
   'document-preview.no-published-document': '公開済みドキュメントはありません',
 
   /** Label for when a document in a release has multiple validation warnings */
+  /** Label for when a document in a release has a single validation warning */
   'document-validation.error_other': '{{count}} 件のバリデーションエラー',
   /** Tooltip for the validation status when a document has no errors (the "ready" state) */
   'document-validation.valid': '検証エラーなし',
@@ -231,6 +235,7 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with duplicating a release */
   'duplicate-dialog.confirm-duplicate-button': 'はい、リリースを複製します',
   /** Description for the dialog confirming the duplicate of a release with more than one document */
+  /** Description for the dialog confirming the duplicate of a release with one document */
   'duplicate-dialog.confirm-duplicate-description_other':
     'これにより、リリースと {{count}} 件のドキュメントバージョンが複製されます。',
   /** Header for the dialog confirming the duplicate of a release */
@@ -339,6 +344,7 @@ export default removeUndefinedLocaleResources({
   'publish-action.validation.no-documents': '公開するドキュメントがありません',
 
   /** Description for the dialog confirming the publish of a release with multiple documents */
+  /** Description for the dialog confirming the publish of a release with one document */
   'publish-dialog.confirm-publish-description_other':
     "'<strong>{{title}}</strong>' リリースとその {{releaseDocumentsLength}} 件のドキュメントが公開されます。",
   /** Title for the dialog confirming the publish of a release */
@@ -347,6 +353,7 @@ export default removeUndefinedLocaleResources({
   /** Label for the checkbox in the publish confirmation dialog for also updating existing drafts to match the release */
   'publish-dialog.confirm-publish.update-drafts-checkbox': '既存の下書きを更新',
   /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
+  /** Description for the update existing drafts checkbox when one document has an existing draft */
   'publish-dialog.confirm-publish.update-drafts-description_other':
     '{{draftDocumentsLength}}件のドキュメントの既存の下書きは破棄され、下書きが公開済みのリリースと一致するようになります。未公開の下書きの変更は失われます。',
   /** Label for when documents in release have validation errors */
@@ -415,6 +422,7 @@ export default removeUndefinedLocaleResources({
   /** Description for the confirm button for scheduling a release */
   'schedule-dialog.confirm-button': 'はい、スケジュールする',
   /** Description for the dialog confirming the publish of a release with multiple documents */
+  /** Description shown in unschedule relaease dialog */
   'schedule-dialog.confirm-description_other':
     '<strong>{{title}}</strong> リリースとその {{count}} 件のドキュメントバージョンがスケジュールされます。',
   /** Title for unschedule release dialog */
@@ -442,6 +450,7 @@ export default removeUndefinedLocaleResources({
   /** Text for when the release was created */
   'summary.created': '<RelativeTime/>に作成されました',
   /** Text for when the release is composed of multiple documents */
+  /** Text for when the release is composed of one document */
   'summary.document-count_other': '{{count}} 件のドキュメント',
   /** Text for when the release has some errors found */
   'summary.errors-found':

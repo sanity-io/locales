@@ -181,6 +181,7 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': '이미지가 삭제되었습니다',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': '업로드된 이미지들',
+  /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_other':
     '{{count}}개의 문서들이 파일 <code>{{filename}}</code>을 사용하고 있습니다',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
@@ -323,14 +324,21 @@ export default removeUndefinedLocaleResources({
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': '모든 {{count}} 변경사항을 되돌리시겠습니까?',
   /** Revert for confirming revert (plural) label for field change action */
+  /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_other': '변경 사항들 되돌리기',
   /** Prompt for reverting changes for a field change */
+  /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description': '변경 사항을 되돌리시겠습니까?',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': '추가됨',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': '{{position}} 위치에 추가됨',
   'changes.array.item-moved_down_other': '{{count}} 위치 아래로 이동함',
+  /**
+   * Array diff: An item was moved within the array.
+   * Receives `{{count}}` representing number of positions it moved.
+   * Context is the direction of the move, either `up` or `down`.
+   */
   'changes.array.item-moved_up_other': '{{count}} 위치 위로 이동함',
   /** Array diff: An item was removed from a given position (`{{position}}`) */
   'changes.array.item-removed-from-position': '{{position}} 위치에서 제거됨',
@@ -536,6 +544,7 @@ export default removeUndefinedLocaleResources({
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
   /** Label for divergences in multiple nodes */
+  /** Label for divergence in a single node */
   'divergence.unresolved-divergence_other':
     '{{versionName}} 버전에서 {{count}}개의 미해결 변경 사항',
 
@@ -656,6 +665,7 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_other': '사용할 수 없는 데이터셋',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
+  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_other':
     '{{count}}개의 데이터셋에 있는 {{documentCount}}',
   /** Appears when hovering over the copy button to copy */
@@ -684,12 +694,14 @@ export default removeUndefinedLocaleResources({
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': '미리보기를 사용할 수 없음',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
+  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_other':
     '{{count}}개의 문서가 "<DocumentTitle/>"을(를) 참조합니다',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     '다음 문서들이 "<DocumentTitle/>"을(를) 참조하고 있으므로 삭제하지 못할 수 있습니다:',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
+  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_other': '{{count}}개의 {{subject}} 삭제',
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': '모두 선택 해제',
@@ -698,6 +710,7 @@ export default removeUndefinedLocaleResources({
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': '{{releaseTitle}}에 포함',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
+  /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_other': '+릴리스 {{count}}개',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
   'document-group.flyout.audience.detail.no-date-set': '날짜 미설정',
@@ -720,16 +733,19 @@ export default removeUndefinedLocaleResources({
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}} 님이 편집 중',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
+  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_other': '{{displayName}} 님 외 {{count}}명이 편집 중',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
   /** The accessible name of that count (plural) */
+  /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_other': '{{count}}개 더 있음',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
   'document-group.flyout.manage-all-versions': '모든 버전 관리',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': '버전',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
+  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_other': '버전 {{count}}개',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': '예약 취소',
@@ -793,10 +809,13 @@ export default removeUndefinedLocaleResources({
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
+  /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_other': '그 외 버전 {{count}}개',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_other': '변형',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
+  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_other': '버전',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
   'document-group.version.not-published-yet': '{{status}} · 아직 게시되지 않음',
@@ -808,6 +827,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': '양식을 편집하여 이 초안을 생성하세요',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
+  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_other': '{{names}}님이 이 버전을 열어 두었습니다',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': '제공됨',
@@ -929,9 +949,12 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': '정보가 있음',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': '경고가 있음',
+  /** Text shown when summarizing validation information, when the field has one or more errors */
   'form.validation.summary.errors-count_other': '{{count}}개의 오류',
+  /** Text shown when summarizing validation information, when the field has one or more warnings */
   'form.validation.summary.warnings-count_other': '{{count}}개의 경고들',
 
+  /** Tooltip for free trial navbar button indicating remaining days */
   'free-trial.tooltip.days-count_other': '{{count}}일의 시험 사용 기간이 남았습니다',
   /** Tooltip for free trial navbar button, once trial has ended */
   'free-trial.tooltip.trial-finished': '프로젝트를 업그레이드하세요',
@@ -1037,6 +1060,7 @@ export default removeUndefinedLocaleResources({
   'inputs.array.error.cannot-resolve-initial-value-title':
     '유형에 대한 초기 값을 해결할 수 없습니다: {{schemaTypeTitle}}: {{errorMessage}}.',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
+  /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_other':
     '다음 항목들은 내용 유형에서 배열 항목으로 알려진 변환이 없어 업로드할 수 없습니다:',
   /** Error description for the array item tooltip that explains that the current type item is not valid for the list  */
@@ -1109,14 +1133,18 @@ export default removeUndefinedLocaleResources({
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': '업로드를 위해 놓기',
   /** Drop to upload `{{count}}` files */
+  /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_other':
     '{{count}}개 파일을 업로드하려면 놓으세요',
   /** Can't upload any of these files here */
+  /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     '이 파일들 중 어떤 것도 여기에 업로드할 수 없습니다',
   /** `{{count}}` files can't be uploaded here */
+  /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}}개 파일은 여기에 업로드할 수 없습니다',
+  /** Cannot upload `{{count}}` files */
   'inputs.files.common.placeholder.cannot-upload-some-files_other':
     '{{count}}개의 파일을 업로드할 수 없습니다',
   /** Drag or paste type here */
@@ -1234,12 +1262,15 @@ export default removeUndefinedLocaleResources({
     '"{{documentId}}"에 대한 미리보기를 불러올 수 없습니다.',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': '필드 제거',
+  /** Encountered `{{count}}` fields that are not defined in the schema. */
   'inputs.object.unknown-fields.warning.description_other':
     '스키마에 정의되지 않은 {{count}}개의 필드를 발견했습니다.',
+  /** Detailed description of unknown field warning */
   'inputs.object.unknown-fields.warning.details.description_other':
     '이 필드들은 문서의 스키마에 정의되어 있지 않아, 필드 정의가 제거되었거나 누군가가 자신의 로컬 프로젝트에 추가하고 아직 변경 사항을 배포하지 않았을 수 있습니다.',
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': '개발자 정보',
+  /** Unknown field found */
   'inputs.object.unknown-fields.warning.title_other': '알 수 없는 필드들 발견',
   /** Collapse the editor to save screen space  */
   'inputs.portable-text.action.collapse-editor': '에디터 접기',
@@ -1767,6 +1798,7 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': '현재 업로드 중인 이미지',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
+  /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_other': '{{count}}일 전',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
   'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
@@ -2223,6 +2255,7 @@ export default removeUndefinedLocaleResources({
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': '선택…',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
+  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_other': '필터들',
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
   'search.instructions': '<ControlsIcon/>을 사용하여 검색을 세분화하세요',
@@ -2230,6 +2263,30 @@ export default removeUndefinedLocaleResources({
   'search.no-results-help-description': '다른 키워드를 시도하거나 필터를 조정해보세요',
   /** Title label for when no search results are found */
   'search.no-results-title': '검색 결과가 없습니다',
+  /**
+   * Individual search operators.
+   *
+   * The `name` variant is the form we use when the user is building a query, and selecting from a
+   * list of available operators for a field. Keep in mind that since the user knows what the field
+   * represents, we do not need to contextualize too much, and that the user may not be a developer
+   * eg prefer "quantity is" over "array has length". Additionally, (if applicable in language) use
+   * lowercased names.
+   *
+   * The `description` variant is the form shown once the filter has enough information to apply,
+   * and is shown in the list of applied filters. It is passed components that _should_ be used to
+   * compose the filter string, and to format them correctly:
+   *
+   * `<Field/>` - eg "Bird species", "Category", "Date of birth"
+   * `<Operator>operator text</Operator>` - eg "has ≤", "includes", "is"
+   * `<Value>{{value}}</Value>` - eg "Hawk", "Sparrow", "Eagle"
+   *
+   * Where applicable, a `count` is passed, allowing you to pluralize where needed, by using
+   * suffixes such as `_zero`, `_one`, `_other` etc.
+   *
+   * Prefer (reasonable) brevity since many filters may be applied. For instance:
+   * `<Field/> has ≤ <Value/>` may be better than
+   * `<Field/> has less than or equal to <Value/>`
+   **/
   'search.operator.array-count-equal.description_other':
     '<Field/> <Operator>는</Operator> <Value>{{count}}개 항목들</Value>',
   'search.operator.array-count-equal.name': '수량이',
@@ -2566,6 +2623,7 @@ export default removeUndefinedLocaleResources({
 
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': '이 프로젝트 소유권 주장하기',
+  /** Label for button showing the free trial days left */
   'user-menu.action.free-trial_other': '시험 사용 기간이 {{count}}일 남았습니다',
   /** Label for the button showed after trial ended */
   'user-menu.action.free-trial-finished': '무료에서 업그레이드',

@@ -6,6 +6,7 @@ import type {BaseResource} from '../src/types'
 import {
   addLocalePluralForms,
   describePluralForm,
+  dropUnusedPluralForms,
   getCardinalPluralCategories,
   getRequiredPluralForms,
   getUnusedPluralForms,
@@ -139,5 +140,54 @@ void describe('describePluralForm', () => {
 
   void test('describes nothing for keys without a plural suffix', () => {
     expect(describePluralForm('presence.tooltip.other', 'pl-PL')).toBe('')
+  })
+})
+
+void describe('dropUnusedPluralForms', () => {
+  const english: BaseResource[] = [
+    {key: 'items_one', value: '{{count}} item', comments: ['* Group comment ']},
+    {key: 'items_other', value: '{{count}} items', comments: []},
+    {key: 'items_zero', value: 'No items', comments: ['* Zero comment ']},
+    {key: 'title', value: 'Title', comments: ['* Title comment ']},
+  ]
+
+  void test('moves the comments of a left out form to the first form the locale keeps', () => {
+    expect(dropUnusedPluralForms(english, ['other'])).toEqual([
+      {key: 'items_other', value: '{{count}} items', comments: ['* Group comment ']},
+      english[2],
+      english[3],
+    ])
+  })
+
+  void test('does not depend on which form carried the comment, and merges without duplicates', () => {
+    const reordered: BaseResource[] = [
+      {key: 'items_one', value: 'one', comments: []},
+      {key: 'items_other', value: 'other', comments: ['*  Group   comment', '* Other comment ']},
+      {key: 'items_two', value: 'two', comments: ['* Group comment ', '* Two comment']},
+    ]
+    expect(dropUnusedPluralForms(reordered, ['other'])).toEqual([
+      {
+        key: 'items_other',
+        value: 'other',
+        comments: ['*  Group   comment', '* Other comment ', '* Two comment'],
+      },
+    ])
+  })
+
+  void test('falls back to the key without a suffix when the locale keeps no plural form', () => {
+    const resources: BaseResource[] = [
+      {key: 'revert', value: 'Revert?', comments: ['* Field change ']},
+      {key: 'revert_one', value: 'Revert?', comments: ['* Group change ']},
+    ]
+    expect(dropUnusedPluralForms(resources, ['other'])).toEqual([
+      {key: 'revert', value: 'Revert?', comments: ['* Field change ', '* Group change ']},
+    ])
+  })
+
+  void test('does not touch the English resources', () => {
+    const before = structuredClone(english)
+    dropUnusedPluralForms(english, ['other'])
+    expect(english).toEqual(before)
+    expect(dropUnusedPluralForms(english, ['one', 'other', 'zero'])).toBe(english)
   })
 })
