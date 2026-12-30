@@ -7,7 +7,11 @@ import {expect} from 'expect'
 import {getLocaleRegistry} from '../src/api/registry'
 import {getBaseBundles} from '../src/util/getBaseBundles'
 import {getNamespacePath} from '../src/util/getLocalesPath'
-import {getPluralBaseKeys, getRequiredPluralForms} from '../src/util/pluralization'
+import {
+  getPluralBaseKeys,
+  getRequiredPluralForms,
+  getUnusedPluralForms,
+} from '../src/util/pluralization'
 
 /**
  * Reads the keys of a namespace file, including untranslated ones (`undefined` values), which
@@ -50,11 +54,12 @@ void describe('plural forms', async () => {
   const [locales, base] = await Promise.all([getLocaleRegistry(), getBaseBundles()])
 
   for (const locale of locales) {
-    await test(`${locale.id} has every plural form the language uses`, async () => {
+    await test(`${locale.id} has exactly the plural forms the language uses`, async () => {
       const categories = new Intl.PluralRules(locale.id).resolvedOptions().pluralCategories
       expect(locale.cardinalSuffixes.toSorted()).toEqual(categories.toSorted())
 
       const missing: string[] = []
+      const unused: string[] = []
       for (const {namespace, resources} of base) {
         const keys = await readResourceKeys(await getNamespacePath(locale, namespace))
         // A plural key the file has no key of yet, with or without a suffix, is new in English,
@@ -64,6 +69,7 @@ void describe('plural forms', async () => {
           resources.map(({key}) => key),
           locale.cardinalSuffixes,
         )
+        unused.push(...getUnusedPluralForms(keys, required).map((key) => `${namespace}: ${key}`))
         for (const [baseKey, forms] of required) {
           if (!localeBases.has(baseKey) && !keys.has(baseKey)) {
             continue
@@ -76,12 +82,23 @@ void describe('plural forms', async () => {
         }
       }
 
+      const problems: string[] = []
       if (missing.length > 0) {
-        throw new Error(
+        problems.push(
           `${locale.id} is missing ${missing.length} plural form(s) that ${locale.englishName} ` +
-            `uses (${categories.join(', ')}). Run \`pnpm reconcile\` to add them:\n` +
+            `uses (${categories.join(', ')}):\n` +
             missing.map((key) => `  ${key}`).join('\n'),
         )
+      }
+      if (unused.length > 0) {
+        problems.push(
+          `${locale.id} has ${unused.length} plural form(s) that ${locale.englishName} does not ` +
+            `use, which only add to the bundle size:\n` +
+            unused.map((key) => `  ${key}`).join('\n'),
+        )
+      }
+      if (problems.length > 0) {
+        throw new Error(`${problems.join('\n')}\nRun \`pnpm reconcile\` to fix them`)
       }
     })
   }

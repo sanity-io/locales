@@ -108,9 +108,12 @@ export function getPluralBaseKeys(keys: Iterable<string>): string[] {
  * a suffix, eg `items` and `items_one` without `items_other`. The locale falls back to its
  * translation of that key the same way, so it does not need that form either.
  *
+ * `_zero` is used for a count of 0 in every locale, so it is part of the result when English
+ * defines it. These are the only plural forms a locale uses: any other is dead weight in the bundle.
+ *
  * @param englishKeys - The English resource keys of a namespace
  * @param cardinalSuffixes - The plural suffixes the locale uses
- * @returns The required plural form keys, by key without plural suffix
+ * @returns The plural form keys the locale uses, by key without plural suffix
  * @internal
  */
 export function getRequiredPluralForms(
@@ -120,17 +123,47 @@ export function getRequiredPluralForms(
   const keys = new Set(englishKeys)
   const required = new Map<string, string[]>()
   for (const base of getPluralBaseKeys(keys)) {
-    const forms = cardinalSuffixes
-      .filter(
-        (suffix) =>
-          keys.has(`${base}_${suffix}`) ||
-          !keys.has(base) ||
-          !englishCardinalSuffixes.includes(suffix),
-      )
-      .map((suffix) => `${base}_${suffix}`)
-    required.set(base, forms)
+    const suffixes = cardinalSuffixes.filter(
+      (suffix) =>
+        keys.has(`${base}_${suffix}`) ||
+        !keys.has(base) ||
+        !englishCardinalSuffixes.includes(suffix),
+    )
+    if (keys.has(`${base}_zero`) && !suffixes.includes('zero')) {
+      suffixes.push('zero')
+    }
+    required.set(
+      base,
+      suffixes.map((suffix) => `${base}_${suffix}`),
+    )
   }
   return required
+}
+
+/**
+ * Get the plural form keys that a locale has, but does not use. They are never looked up by
+ * i18next, so they only add to the bundle size.
+ *
+ * Keys of plural keys that English no longer has are not reported, reconcile removes those.
+ *
+ * @param localeKeys - The resource keys of the locale's namespace file
+ * @param required - The plural forms the locale uses, from `getRequiredPluralForms`
+ * @returns The keys that should not be there
+ * @internal
+ */
+export function getUnusedPluralForms(
+  localeKeys: Iterable<string>,
+  required: Map<string, string[]>,
+): string[] {
+  const unused: string[] = []
+  for (const key of localeKeys) {
+    const forms =
+      getPluralSuffix(key) === '' ? undefined : required.get(getCanonicalResourceKey(key))
+    if (forms && !forms.includes(key)) {
+      unused.push(key)
+    }
+  }
+  return unused
 }
 
 /**

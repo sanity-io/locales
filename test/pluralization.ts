@@ -8,6 +8,7 @@ import {
   describePluralForm,
   getCardinalPluralCategories,
   getRequiredPluralForms,
+  getUnusedPluralForms,
   hasUnsupportedPluralSuffix,
 } from '../src/util/pluralization'
 
@@ -48,13 +49,46 @@ void describe('getRequiredPluralForms', () => {
       ['one', 'few', 'many', 'other'],
     )
     expect(Object.fromEntries(required)).toEqual({
-      items_named: ['items_named_one', 'items_named_few', 'items_named_many', 'items_named_other'],
+      items_named: [
+        'items_named_one',
+        'items_named_few',
+        'items_named_many',
+        'items_named_other',
+        'items_named_zero',
+      ],
     })
+  })
+
+  void test('keeps the `_zero` form English defines, which every locale uses for a count of 0', () => {
+    const required = getRequiredPluralForms(['items_zero', 'items_one', 'items_other'], ['other'])
+    expect(required.get('items')).toEqual(['items_other', 'items_zero'])
   })
 
   void test('lets the key without a suffix stand in for the English forms it stands in for', () => {
     const required = getRequiredPluralForms(['limit', 'limit_other'], ['one', 'few', 'other'])
     expect(required.get('limit')).toEqual(['limit_few', 'limit_other'])
+  })
+})
+
+void describe('getUnusedPluralForms', () => {
+  const required = getRequiredPluralForms(
+    ['items_zero', 'items_one', 'items_other', 'title'],
+    ['other'],
+  )
+
+  void test('reports plural forms the locale does not use', () => {
+    expect(getUnusedPluralForms(['items_one', 'items_other', 'items_few'], required)).toEqual([
+      'items_one',
+      'items_few',
+    ])
+  })
+
+  void test('keeps the forms the locale uses, `_zero` included', () => {
+    expect(getUnusedPluralForms(['items_zero', 'items_other', 'title'], required)).toEqual([])
+  })
+
+  void test('ignores plural keys English no longer has', () => {
+    expect(getUnusedPluralForms(['removed_one'], required)).toEqual([])
   })
 })
 
