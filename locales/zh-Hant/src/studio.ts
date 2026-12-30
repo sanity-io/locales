@@ -1772,7 +1772,7 @@ export default removeUndefinedLocaleResources({
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': '新發布',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
-  'release.action.new-release.limit-reached': '此工作區最多只能有 {{count}} 個發行版本',
+  'release.action.new-release.limit-reached': '此工作區最多只能有 {{count}} 個發布',
   'release.action.new-release.limit-reached_other': '此工作區最多只能有 {{count}} 個發布',
   /** Action message for pausing a scheduled draft so it can be edited */
   'release.action.pause-to-edit': '暫停以進行編輯',
