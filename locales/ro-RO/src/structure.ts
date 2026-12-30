@@ -167,19 +167,23 @@ export default removeUndefinedLocaleResources({
   'banners.paused-scheduled-draft.text':
     'Programarea este pusă pe pauză în timpul editării. Apăsați Programare pentru a reactiva sau alegeți o nouă dată.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  'banners.permission-check-banner.missing-permission_create_few': undefined, // 'Your roles <Roles/> do not have permission to publish this document.'
+  'banners.permission-check-banner.missing-permission_create_few':
+    'Rolurile tale <Roles/> nu au permisiunea de a publica acest document.',
   /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
   'banners.permission-check-banner.missing-permission_create_one':
     'Rolul dumneavoastră <Roles/> nu are permisiunea de a publica acest document.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  'banners.permission-check-banner.missing-permission_create_other': undefined, // 'Your roles <Roles/> do not have permission to publish this document.'
+  'banners.permission-check-banner.missing-permission_create_other':
+    'Rolurile tale <Roles/> nu au permisiunea de a publica acest document.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  'banners.permission-check-banner.missing-permission_update_few': undefined, // 'Your roles <Roles/> do not have permission to edit this document.'
+  'banners.permission-check-banner.missing-permission_update_few':
+    'Rolurile tale <Roles/> nu au permisiunea de a edita acest document.',
   /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
   'banners.permission-check-banner.missing-permission_update_one':
     'Rolul dumneavoastră <Roles/> nu are permisiunea de a edita acest document.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  'banners.permission-check-banner.missing-permission_update_other': undefined, // 'Your roles <Roles/> do not have permission to edit this document.'
+  'banners.permission-check-banner.missing-permission_update_other':
+    'Rolurile tale <Roles/> nu au permisiunea de a edita acest document.',
   /** The pending text for the request permission button that appears for viewer roles */
   'banners.permission-check-banner.request-permission-button.sent':
     'Cererea de editor a fost trimisă',
@@ -224,18 +228,20 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Documentul există doar în',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_few': undefined, // 'releases'
+  'banners.release.navigate-to-edit-description-end_few': 'lansări',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_one': 'lansare',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_other': undefined, // 'releases'
+  'banners.release.navigate-to-edit-description-end_other': 'de lansări',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  'banners.release.navigate-to-edit-description-multiple_few': undefined, // 'This document is part of the <VersionBadge/> release and {{count}} more releases'
+  'banners.release.navigate-to-edit-description-multiple_few':
+    'Acest document face parte din lansarea <VersionBadge/> și din încă {{count}} lansări',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
   'banners.release.navigate-to-edit-description-multiple_one':
     'Acest document face parte din lansarea <VersionBadge/> și încă {{count}} lansare.',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  'banners.release.navigate-to-edit-description-multiple_other': undefined, // 'This document is part of the <VersionBadge/> release and {{count}} more releases'
+  'banners.release.navigate-to-edit-description-multiple_other':
+    'Acest document face parte din lansarea <VersionBadge/> și din încă {{count}} de lansări',
   /** The text for the banner that appears when a document is not part of any release
    * @deprecated – no longer in use
    * */
@@ -468,29 +474,29 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action and closes the dialog */
   'confirm-delete-dialog.cancel-button.text': 'Anulează',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_few': undefined, // '{{count}} documents'
+  'confirm-delete-dialog.cdr-summary.document-count_few': '{{count}} documente',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
   'confirm-delete-dialog.cdr-summary.document-count_one': '1 document',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_other': undefined, // '{{count}} documents'
+  'confirm-delete-dialog.cdr-summary.document-count_other': '{{count}} de documente',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_few': undefined, // 'Datasets: {{datasets}}'
+  'confirm-delete-dialog.cdr-summary.subtitle_few': 'Dataset-uri: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_one': 'Set de date: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_other': undefined, // 'Datasets: {{datasets}}'
+  'confirm-delete-dialog.cdr-summary.subtitle_other': 'Dataset-uri: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_few': undefined, // 'Unavailable datasets'
+  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_few': 'Dataset-uri indisponibile',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_one': 'Set de date indisponibil',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': undefined, // 'Unavailable datasets'
+  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': 'Dataset-uri indisponibile',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'confirm-delete-dialog.cdr-summary.title_few': undefined, // '{{documentCount}} in {{count}} datasets'
+  'confirm-delete-dialog.cdr-summary.title_few': '{{documentCount}} în {{count}} dataset-uri',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'confirm-delete-dialog.cdr-summary.title_one': '{{documentCount}} într-un alt set de date',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'confirm-delete-dialog.cdr-summary.title_other': undefined, // '{{documentCount}} in {{count}} datasets'
+  'confirm-delete-dialog.cdr-summary.title_other': '{{documentCount}} în {{count}} de dataset-uri',
   /** Appears when hovering over the copy button to copy */
   'confirm-delete-dialog.cdr-table.copy-id-button.tooltip': 'Copiază ID-ul în clipboard',
   /** The header for the dataset column in the list of cross-dataset references found */
@@ -505,32 +511,34 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_delete': 'Șterge oricum',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-anyway-button.text_delete_few': undefined, // 'Delete all versions anyway'
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_few': 'Șterge oricum toate versiunile',
   /** The text in the "Delete anyway" button when the document only has a single version */
   'confirm-delete-dialog.confirm-anyway-button.text_delete_one': 'Șterge oricum',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-anyway-button.text_delete_other': undefined, // 'Delete all versions anyway'
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_other': 'Șterge oricum toate versiunile',
   /** The text in the "Unpublish anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_unpublish': 'Retrage oricum',
   /** The text in the "Delete now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_delete': 'Șterge acum',
   /** The text in the "Delete now" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-button.text_delete_few': undefined, // 'Delete all versions'
+  'confirm-delete-dialog.confirm-button.text_delete_few': 'Șterge toate versiunile',
   /** The text in the "Delete now" button when the document only has a single version */
   'confirm-delete-dialog.confirm-button.text_delete_one': 'Șterge documentul',
   /** The text in the "Delete now" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-button.text_delete_other': undefined, // 'Delete all versions'
+  'confirm-delete-dialog.confirm-button.text_delete_other': 'Șterge toate versiunile',
   /** The text in the "Unpublish now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_unpublish': 'Retrage acum',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_delete':
     'Sunteți sigur că doriți să ștergeți „<DocumentTitle/>”?',
   /** The confirmation text when the document has multiple versions */
-  'confirm-delete-dialog.confirmation.text_delete_few': undefined, // 'Are you sure you want to delete all the versions of this document?'
+  'confirm-delete-dialog.confirmation.text_delete_few':
+    'Sigur vrei să ștergi toate versiunile acestui document?',
   /** The confirmation text when the document only has a single version */
   'confirm-delete-dialog.confirmation.text_delete_one': 'Sigur doriți să ștergeți acest document?',
   /** The confirmation text when the document has multiple versions */
-  'confirm-delete-dialog.confirmation.text_delete_other': undefined, // 'Are you sure you want to delete all the versions of this document?'
+  'confirm-delete-dialog.confirmation.text_delete_other':
+    'Sigur vrei să ștergi toate versiunile acestui document?',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_unpublish':
     'Sunteți sigur că doriți să retrageți „<DocumentTitle/>”?',
@@ -548,11 +556,13 @@ export default removeUndefinedLocaleResources({
   /** The text that appears while the referring documents are queried */
   'confirm-delete-dialog.loading.text': 'Se caută documente referitoare…',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_few': undefined, // '{{count}} other references not shown'
+  'confirm-delete-dialog.other-reference-count.title_few':
+    'Alte {{count}} referințe nu sunt afișate',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'confirm-delete-dialog.other-reference-count.title_one': '1 altă referință nu este afișată',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_other': undefined, // '{{count}} other references not shown'
+  'confirm-delete-dialog.other-reference-count.title_other':
+    'Alte {{count}} de referințe nu sunt afișate',
   /** Text in the tooltip of this component if hovering over the info icon */
   'confirm-delete-dialog.other-reference-count.tooltip':
     'Nu putem afișa metadatele pentru aceste referințe din cauza lipsei unui token de acces pentru seturile de date relevante.',
@@ -567,12 +577,14 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     'Dacă retrageți acest document, documentele care se referă la el nu vor mai putea să îl acceseze.',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'confirm-delete-dialog.referring-document-count.text_few': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'confirm-delete-dialog.referring-document-count.text_few':
+    '{{count}} documente fac referire la „<DocumentTitle/>”',
   /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'confirm-delete-dialog.referring-document-count.text_one':
     '1 document se referă la „<DocumentTitle/>”',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'confirm-delete-dialog.referring-document-count.text_other': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'confirm-delete-dialog.referring-document-count.text_other':
+    '{{count}} de documente fac referire la „<DocumentTitle/>”',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'confirm-delete-dialog.referring-documents-descriptor.text_delete':
     'Este posibil să nu puteți șterge „<DocumentTitle/>” deoarece următoarele documente se referă la el:',
@@ -650,7 +662,7 @@ export default removeUndefinedLocaleResources({
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_few': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_few': 'În {{count}} lansări',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
@@ -660,7 +672,7 @@ export default removeUndefinedLocaleResources({
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_other': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_other': 'În {{count}} de lansări',
   /**
    * Tooltip on the "In 0 releases" section header of the releases menu in the document header
    * @deprecated no longer in use
@@ -673,7 +685,8 @@ export default removeUndefinedLocaleResources({
    */
   'document-panel-navigation.releases.section.other': 'Alte release-uri',
   /** Section header listing the releases the document has a version in, with how many */
-  'document-panel-navigation.releases.section.with-document': undefined, // 'Releases with this document ({{count}})'
+  'document-panel-navigation.releases.section.with-document':
+    'Lansări cu acest document ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'Ciorne programate',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
@@ -688,7 +701,7 @@ export default removeUndefinedLocaleResources({
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_few': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_few': 'Are {{count}} variante',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
@@ -698,7 +711,7 @@ export default removeUndefinedLocaleResources({
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_other': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_other': 'Are {{count}} de variante',
   /**
    * Tooltip on the "Has no variants" section header of the variants menu in the document header
    * @deprecated no longer in use
@@ -706,15 +719,16 @@ export default removeUndefinedLocaleResources({
   'document-panel-navigation.variants.section.no-variants-tooltip':
     'Acest document nu are încă nicio variantă. Alege una de mai jos pentru a crea o variantă',
   /** Section header listing the variants the document has versions in, with how many */
-  'document-panel-navigation.variants.section.of-document': undefined, // 'Variants of this document ({{count}})'
+  'document-panel-navigation.variants.section.of-document':
+    'Variante ale acestui document ({{count}})',
   /** Section header listing the variants the document has no version in */
   'document-panel-navigation.variants.section.other': 'Alte variante',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_few': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_few': '{{count}} versiuni: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
   'document-panel-navigation.variants.versions-tooltip_one': '{{count}} versiune: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_other': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_other': '{{count}} de versiuni: {{bundles}}',
 
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'Acest formular este ascuns',
@@ -861,7 +875,8 @@ export default removeUndefinedLocaleResources({
   /** The text used in the document header title if no other title can be determined */
   'panes.document-header-title.untitled.text': 'Fără titlu',
   /** The help text saying that we have given up on automatic retry */
-  'panes.document-list-pane.error.max-retries-attempted': undefined, // 'Not automatically retrying after {{count}} unsuccessful attempts.'
+  'panes.document-list-pane.error.max-retries-attempted':
+    'Nu se mai reîncearcă automat după {{count}} încercări nereușite.',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': 'Se reîncearcă…',
   /** The error text on the document list pane */
@@ -872,10 +887,10 @@ export default removeUndefinedLocaleResources({
   'panes.document-list-pane.error.text.offline': 'Conexiunea la Internet pare să fie offline.',
   /** The error title on the document list pane */
   'panes.document-list-pane.error.title': 'Nu s-au putut prelua elementele listei',
-  'panes.document-list-pane.error.will-retry-automatically_few': undefined, // 'Retrying… (#{{count}}).'
+  'panes.document-list-pane.error.will-retry-automatically_few': 'Se reîncearcă… (#{{count}}).',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Se reîncearcă…',
-  'panes.document-list-pane.error.will-retry-automatically_other': undefined, // 'Retrying… (#{{count}}).'
+  'panes.document-list-pane.error.will-retry-automatically_other': 'Se reîncearcă… (#{{count}}).',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': 'Se afișează un număr maxim de {{limit}} documente',
   /** The text of the document list pane if no documents are found for a specified type */
