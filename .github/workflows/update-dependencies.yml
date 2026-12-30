@@ -1,0 +1,47 @@
+name: Update dependencies
+
+on:
+  schedule:
+    - cron: '0 5 * * 1-5' # Weekday mornings, Oslo time
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    if: github.repository == 'sanity-io/locales'
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.ECOSPARK_CLIENT_ID }}
+          private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/setup@v2
+        with:
+          runtime: node@lts
+          cache: true
+
+      - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          update-deps: ranges
+          refresh-lockfile: false
+          changesets: true
+          post-update: |
+            pnpm dedupe --config.ignore-scripts=true || echo "::warning::pnpm dedupe failed"
+            pnpm reconcile || echo "::warning::pnpm reconcile failed"
+            pnpm format || echo "::warning::pnpm format failed"
+            git restore .cursor .github/workflows
