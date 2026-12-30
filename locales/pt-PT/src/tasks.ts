@@ -31,13 +31,13 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Excluir esta tarefa?',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_many': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_many': 'Tarefas abertas',
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Abrir tarefa',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
   'document.footer.open-tasks.placeholder_other': 'Abrir tarefas',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_many': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_many': '{{count}} de tarefas abertas',
   /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_one': '{{count}} tarefa aberta',
   /** The label used in the button in the footer action in a document with multiple tasks */
