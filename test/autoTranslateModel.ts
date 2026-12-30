@@ -1,8 +1,15 @@
+import {mkdtemp, rm, writeFile} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 import {after, before, describe, mock, test} from 'node:test'
 
 import {expect} from 'expect'
 
-import {applyReviewFeedbackText, translateText} from '../src/api/autoTranslate'
+import {
+  applyReviewFeedbackText,
+  loadLocaleGuidelines,
+  translateText,
+} from '../src/api/autoTranslate'
 
 const schemaFailure = {stopReason: 'schema_enforcement_failed', input: {translations: []}}
 const completeInput = {translations: [{key: 'greeting', value: 'Hei'}]}
@@ -72,6 +79,59 @@ void describe('translation requests', () => {
 
     await expect(translateText('template', 'Norwegian')).rejects.toThrow('max_tokens')
     expect(requests).toHaveLength(1)
+  })
+
+  void test('includes per-locale guidelines in new translation prompts when present and omits when absent', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'locale-guidelines-'))
+    try {
+      const missingGuidelines = await loadLocaleGuidelines(dir)
+      expect(missingGuidelines).toBeUndefined()
+
+      mockResponses([{stopReason: 'tool_use', input: completeInput}])
+      await translateText('template', 'Chinese (Simplified)', [], missingGuidelines)
+      expect((requests[0] as {system: string}).system).not.toContain(
+        'Locale-specific translation guidelines',
+      )
+
+      const guidelinesText = '## Glossary\n\n- Variant → 变体\n'
+      await writeFile(join(dir, 'TRANSLATION_GUIDELINES.md'), guidelinesText, 'utf8')
+      const loaded = await loadLocaleGuidelines(dir)
+      expect(loaded).toBe(guidelinesText.trim())
+
+      mockResponses([{stopReason: 'tool_use', input: completeInput}])
+      await translateText('template', 'Chinese (Simplified)', [], loaded)
+      const system = (requests[0] as {system: string}).system
+      expect(system).toContain('Locale-specific translation guidelines')
+      expect(system).toContain('Variant → 变体')
+    } finally {
+      await rm(dir, {recursive: true, force: true})
+    }
+  })
+
+  void test('includes per-locale guidelines in review feedback prompts when present and omits when absent', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'locale-guidelines-review-'))
+    try {
+      const missingGuidelines = await loadLocaleGuidelines(dir)
+      expect(missingGuidelines).toBeUndefined()
+
+      mockResponses([{stopReason: 'tool_use', input: completeInput}])
+      await applyReviewFeedbackText('feedback', 'Chinese (Simplified)', missingGuidelines)
+      expect((requests[0] as {system: string}).system).not.toContain(
+        'Locale-specific translation guidelines',
+      )
+
+      const guidelinesText = '## Style\n\n- Use full-width Chinese punctuation.\n'
+      await writeFile(join(dir, 'TRANSLATION_GUIDELINES.md'), guidelinesText, 'utf8')
+      const loaded = await loadLocaleGuidelines(dir)
+
+      mockResponses([{stopReason: 'tool_use', input: completeInput}])
+      await applyReviewFeedbackText('feedback', 'Chinese (Simplified)', loaded)
+      const system = (requests[0] as {system: string}).system
+      expect(system).toContain('Locale-specific translation guidelines')
+      expect(system).toContain('Use full-width Chinese punctuation.')
+    } finally {
+      await rm(dir, {recursive: true, force: true})
+    }
   })
 })
 

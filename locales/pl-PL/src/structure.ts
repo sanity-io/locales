@@ -240,7 +240,7 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_one': 'wydaniu',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_other': 'wydania',
+  'banners.release.navigate-to-edit-description-end_other': 'wydaniach',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
   'banners.release.navigate-to-edit-description-multiple_few':
     'Ten dokument jest częścią wydania <VersionBadge/> i {{count}} innych wydań',
