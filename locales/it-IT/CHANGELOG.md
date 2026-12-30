@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.40
+
+### Patch Changes
+
+- [#2318](https://github.com/sanity-io/locales/pull/2318) [`2dfe437`](https://github.com/sanity-io/locales/commit/2dfe4377fbfeac6da680c0bda140558ec6bb0874) Thanks [@namecoder1](https://github.com/namecoder1)! - Add missing Italian translations for strings with a count, such as compact relative times, document presence and Vision results
+
 ## 1.1.39
 
 ### Patch Changes
