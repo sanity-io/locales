@@ -655,7 +655,8 @@ export default removeUndefinedLocaleResources({
    */
   'document-panel-navigation.releases.section.other': 'Autres releases',
   /** Section header listing the releases the document has a version in, with how many */
-  'document-panel-navigation.releases.section.with-document': undefined, // 'Releases with this document ({{count}})'
+  'document-panel-navigation.releases.section.with-document':
+    'Releases contenant ce document ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'Brouillons planifiés',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
@@ -685,7 +686,7 @@ export default removeUndefinedLocaleResources({
   'document-panel-navigation.variants.section.no-variants-tooltip':
     "Ce document n'a pas encore de variantes. Choisissez-en une ci-dessous pour créer une variante",
   /** Section header listing the variants the document has versions in, with how many */
-  'document-panel-navigation.variants.section.of-document': undefined, // 'Variants of this document ({{count}})'
+  'document-panel-navigation.variants.section.of-document': 'Variantes de ce document ({{count}})',
   /** Section header listing the variants the document has no version in */
   'document-panel-navigation.variants.section.other': 'Autres variantes',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
@@ -839,7 +840,8 @@ export default removeUndefinedLocaleResources({
   /** The text used in the document header title if no other title can be determined */
   'panes.document-header-title.untitled.text': 'Sans titre',
   /** The help text saying that we have given up on automatic retry */
-  'panes.document-list-pane.error.max-retries-attempted': undefined, // 'Not automatically retrying after {{count}} unsuccessful attempts.'
+  'panes.document-list-pane.error.max-retries-attempted':
+    'Aucune nouvelle tentative automatique après {{count}} essais infructueux.',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': 'Nouvelle tentative…',
   /** The error text on the document list pane */

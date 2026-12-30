@@ -45,7 +45,8 @@ export default removeUndefinedLocaleResources({
   'copy-paste.on-paste.validation.primitive-type-incompatible.description':
     'La valeur de type "{{type}}" n\'est pas autorisée dans ce champ',
   /** The validation message for skipped read-only fields when truncated */
-  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description': undefined, // 'Skipped read-only fields: {{fieldNames}} and {{count}} more'
+  'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
+    'Champs en lecture seule ignorés : {{fieldNames}} et {{count}} de plus',
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     'Champs en lecture seule ignorés : {{fieldNames}}',
