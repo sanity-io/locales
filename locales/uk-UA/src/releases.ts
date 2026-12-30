@@ -432,7 +432,7 @@ export default removeUndefinedLocaleResources({
     'Попередній стан {{count}} документів більше недоступний в історії документів, тому реліз неможливо відкотити.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_many':
-    'Попередній стан {{count}} документів більше недоступний в історії документів, тому реліз не можна скасувати.',
+    'Попередній стан {{count}} документів більше недоступний в історії документів, тому реліз не можна відкотити.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_one':
     'Попередній стан {{count}} документа більше недоступний в історії документа, тому реліз не можна відкотити.',
