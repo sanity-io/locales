@@ -63,6 +63,10 @@ Want to help maintain a plugin? Awesome! We appreciate your help! To get started
 
 5. Send a pull request!
 
+### Per-locale translation guidelines
+
+Maintainers can optionally add a `locales/<locale-id>/TRANSLATION_GUIDELINES.md` file with style rules and a glossary for their locale (see `locales/zh-Hans/TRANSLATION_GUIDELINES.md` for an example). When present, its contents are included in the AI translation prompts for both new translations and review-feedback revisions, on top of the global rules.
+
 ## Troubleshooting
 
 If you run into build issues, you might want to try deleting `node_modules` folders and reinstalling dependencies with `pnpm install`.
