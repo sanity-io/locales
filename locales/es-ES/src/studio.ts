@@ -183,7 +183,7 @@ export default removeUndefinedLocaleResources({
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': 'Imágenes subidas',
   'asset-source.usage-list.documents-using-file_named_many':
-    '{{count}} de documentos están usando el archivo <code>{{filename}}</code>',
+    '{{count}} documentos están usando el archivo <code>{{filename}}</code>',
   /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_one':
     'Un documento está utilizando el archivo <code>{{filename}}</code>',
