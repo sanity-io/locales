@@ -35,6 +35,9 @@ jobs:
           cache: true
 
       - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
+        env:
+          # Record required immature versions as explicit exclusions in the update PR.
+          PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: 'false'
         with:
           token: ${{ steps.app-token.outputs.token }}
           update-deps: ranges
