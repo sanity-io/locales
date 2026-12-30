@@ -31,21 +31,21 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Выдаліць заданне',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_few': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_few': 'Адкрытыя задачы',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_many': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_many': 'Адкрытыя задачы',
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Адкрыць заданне',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_other': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_other': 'Адкрытыя задачы',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_few': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_few': '{{count}} адкрытыя задачы',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_many': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_many': '{{count}} адкрытых задач',
   /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_one': '{{count}} адкрытае заданне',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_other': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_other': '{{count}} адкрытай задачы',
 
   /** The heading in the tasks sidebar, in the assigned tab, when the user hasn't been assigned to any task*/
   'empty-state.list.assigned.heading': 'Вам не прызначана ніякіх заданняў',
@@ -94,7 +94,7 @@ export default removeUndefinedLocaleResources({
     'Задачы, на якія вы падпісаны, будуць паказаны тут',
 
   /** Text used in the assignee menu for the option that removes the assignee */
-  'form.input.assignee.no-assignee.text': undefined, // 'No assignee'
+  'form.input.assignee.no-assignee.text': 'Без выканаўцы',
   /** Text used in the assignee input when there is no user assigned */
   'form.input.assignee.no-user-assigned.text': 'Не прызначана',
   /** Text used in the assignee input tooltip when there is no user assigned */
@@ -122,9 +122,9 @@ export default removeUndefinedLocaleResources({
   /**  Text used in the tooltip in the status change button  */
   'form.input.status.button.tooltip': 'Змяніць статус',
   /** The label for the closed status in the status menu */
-  'form.input.status.closed.text': undefined, // 'Done'
+  'form.input.status.closed.text': 'Зроблена',
   /** The label for the open status in the status menu */
-  'form.input.status.open.text': undefined, // 'To Do'
+  'form.input.status.open.text': 'Зрабіць',
   /** The label used in the target input to remove the current value */
   'form.input.target.buttons.remove.text': 'Выдаліць мэтавы кантэнт',
   /** The text used in the target input when encountering a schema error */
@@ -134,7 +134,7 @@ export default removeUndefinedLocaleResources({
   /** The placeholder text for the title input */
   'form.input.title.placeholder': 'Назва задачы',
   /** The status error message presented when creating a task did not complete in time */
-  'form.status.error.creation-failed': undefined, // 'Failed to create task, please try again'
+  'form.status.error.creation-failed': 'Не ўдалося стварыць задачу, паспрабуйце яшчэ раз',
   /** The status error message presented when the user does not supply a title */
   'form.status.error.title-required': 'Патрабуецца назва',
   /** The status message upon successful creation of a task */
@@ -171,13 +171,13 @@ export default removeUndefinedLocaleResources({
   /** The title used in the drafts pulldown */
   'panel.drafts.title': 'Чарнавікі',
   /** The title used in the drafts pulldown for a draft task that has no title */
-  'panel.drafts.untitled': undefined, // 'Untitled'
+  'panel.drafts.untitled': 'Без назвы',
   /** The tooltip for the task navigation component */
   'panel.navigation.tooltip': 'Адкрыць заданні',
   /** Title of the Tasks panel   */
   'panel.title': 'Заданні',
   /** Shown in the panel when the tasks feature check failed, so tasks cannot be used right now */
-  'panel.unavailable.text': undefined, // 'Tasks are unavailable right now. Try again later.'
+  'panel.unavailable.text': 'Задачы зараз недаступныя. Паспрабуйце пазней.',
 
   /** Label for the Assigned Tab */
   'tab.assigned.label': 'Прызначаны',
