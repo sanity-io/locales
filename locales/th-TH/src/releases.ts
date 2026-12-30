@@ -90,7 +90,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with archiving a release */
   'archive-dialog.confirm-archive-button': 'ใช่ เก็บถาวร release',
   /** Description for the dialog confirming the archive of a release with more than one document */
-  /** Description for the dialog confirming the archive of a release with one document */
   'archive-dialog.confirm-archive-description_other':
     'การดำเนินการนี้จะเก็บถาวรเวอร์ชันเอกสาร {{count}} รายการ',
   /** Header for the dialog confirming the archive of a release */
@@ -106,7 +105,6 @@ export default removeUndefinedLocaleResources({
   'archive-info.title': 'release นี้ถูกเก็บถาวรแล้ว',
 
   /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
-  /** Banner text showing count of active scheduled drafts requiring confirmation with one draft */
   'banner.confirm-active-scheduled-drafts_other':
     'มี Scheduled Drafts จำนวน {{count}} รายการที่ต้องการการยืนยันการกำหนดเวลา',
   /** Button text for confirming scheduling of active drafts */
@@ -181,7 +179,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed deleting a release */
   'delete-dialog.confirm-delete-button': 'ใช่ ลบ release',
   /** Description for the dialog confirming the deleting of a release with more than one document */
-  /** Description for the dialog confirming the deleting of a release with one document */
   'delete-dialog.confirm-delete-description_other': 'การดำเนินการนี้จะลบเอกสาร {{count}} เวอร์ชัน',
   /** Header for deleting a release dialog */
   'delete-dialog.confirm-delete.header': 'คุณแน่ใจหรือไม่ว่าต้องการลบ release นี้?',
@@ -224,7 +221,6 @@ export default removeUndefinedLocaleResources({
   'document-preview.no-published-document': 'ไม่มีเอกสารที่เผยแพร่แล้ว',
 
   /** Label for when a document in a release has multiple validation warnings */
-  /** Label for when a document in a release has a single validation warning */
   'document-validation.error_other': 'ข้อผิดพลาดการตรวจสอบ {{count}} รายการ',
   /** Tooltip for the validation status when a document has no errors (the "ready" state) */
   'document-validation.valid': 'ไม่มีข้อผิดพลาดในการตรวจสอบ',
@@ -232,7 +228,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with duplicating a release */
   'duplicate-dialog.confirm-duplicate-button': 'ใช่ ทำซ้ำ release',
   /** Description for the dialog confirming the duplicate of a release with more than one document */
-  /** Description for the dialog confirming the duplicate of a release with one document */
   'duplicate-dialog.confirm-duplicate-description_other':
     'การดำเนินการนี้จะทำซ้ำ release และเวอร์ชันเอกสาร {{count}} รายการ',
   /** Header for the dialog confirming the duplicate of a release */
@@ -341,7 +336,6 @@ export default removeUndefinedLocaleResources({
   'publish-action.validation.no-documents': 'ไม่มีเอกสารที่จะเผยแพร่',
 
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  /** Description for the dialog confirming the publish of a release with one document */
   'publish-dialog.confirm-publish-description_other':
     "release '<strong>{{title}}</strong>' และเอกสาร {{releaseDocumentsLength}} รายการจะถูกเผยแพร่",
   /** Title for the dialog confirming the publish of a release */
@@ -349,7 +343,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the checkbox in the publish confirmation dialog for also updating existing drafts to match the release */
   'publish-dialog.confirm-publish.update-drafts-checkbox': 'อัปเดตแบบร่างที่มีอยู่',
   /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
-  /** Description for the update existing drafts checkbox when one document has an existing draft */
   'publish-dialog.confirm-publish.update-drafts-description_other':
     'แบบร่างที่มีอยู่ของเอกสาร {{draftDocumentsLength}} รายการจะถูกลบทิ้ง เพื่อให้แบบร่างตรงกับ release ที่เผยแพร่แล้ว การเปลี่ยนแปลงแบบร่างที่ยังไม่ได้เผยแพร่จะสูญหาย',
   /** Label for when documents in release have validation errors */
@@ -418,7 +411,6 @@ export default removeUndefinedLocaleResources({
   /** Description for the confirm button for scheduling a release */
   'schedule-dialog.confirm-button': 'ใช่, กำหนดเวลา',
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  /** Description shown in unschedule relaease dialog */
   'schedule-dialog.confirm-description_other':
     'release <strong>{{title}}</strong> และเอกสาร {{count}} เวอร์ชันจะถูกกำหนดเวลา',
   /** Title for unschedule release dialog */
@@ -445,7 +437,6 @@ export default removeUndefinedLocaleResources({
   /** Text for when the release was created */
   'summary.created': 'สร้างแล้ว <RelativeTime/>',
   /** Text for when the release is composed of multiple documents */
-  /** Text for when the release is composed of one document */
   'summary.document-count_other': '{{count}} เอกสาร',
   /** Text for when the release has some errors found */
   'summary.errors-found': 'เพื่อเผยแพร่หรือกำหนดเวลา release กรุณาแก้ไขปัญหาที่พบในเอกสาร',

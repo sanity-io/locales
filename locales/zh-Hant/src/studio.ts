@@ -314,10 +314,8 @@ export default removeUndefinedLocaleResources({
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
   /** Revert for confirming revert (plural) label for field change action */
-  /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_other': '還原更改',
   /** Prompt for reverting changes for a field change */
-  /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description': '確定要還原這些更改嗎？',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': '已新增',
@@ -528,7 +526,6 @@ export default removeUndefinedLocaleResources({
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
   /** Label for divergences in multiple nodes */
-  /** Label for divergence in a single node */
   'divergence.unresolved-divergence_other': '{{versionName}} 版本中有 {{count}} 個未解決的變更',
 
   /** --- Document inventory --- */
@@ -646,7 +643,6 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_other': '無法使用的 datasets',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_other':
     '{{documentCount}} 位於 {{count}} 個 datasets 中',
   /** Appears when hovering over the copy button to copy */
@@ -673,14 +669,12 @@ export default removeUndefinedLocaleResources({
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': '預覽無法使用',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_other':
     '{{count}} 份文件參照了「<DocumentTitle/>」',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     '您可能無法刪除「<DocumentTitle/>」，因為以下文件參照了它：',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
-  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_other': '刪除 {{count}} 個{{subject}}',
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': '取消全選',
@@ -689,7 +683,6 @@ export default removeUndefinedLocaleResources({
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': '在 {{releaseTitle}} 中',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_other': '+{{count}} 個發布版本',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
   'document-group.flyout.audience.detail.no-date-set': '未設定日期',
@@ -712,19 +705,16 @@ export default removeUndefinedLocaleResources({
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}} 正在編輯',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_other': '{{displayName}} 和其他 {{count}} 人正在編輯',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
   /** The accessible name of that count (plural) */
-  /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_other': '還有 {{count}} 個',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
   'document-group.flyout.manage-all-versions': '管理所有版本',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': '版本',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_other': '{{count}} 個版本',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': '取消排程',
@@ -783,13 +773,10 @@ export default removeUndefinedLocaleResources({
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
-  /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_other': '以及另外 {{count}} 個版本',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_other': '變體',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_other': '版本',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
   'document-group.version.not-published-yet': '{{status}} · 尚未發佈',
@@ -801,7 +788,6 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': '編輯表單以建立此草稿',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_other': '{{names}} 正開啟此版本',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': '已提供',
@@ -1033,7 +1019,6 @@ export default removeUndefinedLocaleResources({
   'inputs.array.error.cannot-resolve-initial-value-title':
     '無法為類型解析初始值：{{schemaTypeTitle}}：{{errorMessage}}。',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
-  /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_other':
     '以下項目無法上傳，因為沒有已知的從內容類型到陣列項目的轉換：',
   /** Error description for the array item tooltip that explains that the current type item is not valid for the list  */
@@ -1106,14 +1091,11 @@ export default removeUndefinedLocaleResources({
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': '拖放以上傳',
   /** Drop to upload `{{count}}` files */
-  /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_other': '拖放以上傳 {{count}} 個檔案',
   /** Can't upload any of these files here */
-  /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     '無法在此上傳任何檔案',
   /** `{{count}}` files can't be uploaded here */
-  /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}} 個檔案無法在此上傳',
   /** Cannot upload `{{count}}` files */
@@ -1750,7 +1732,6 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': '當前正在上傳的圖片',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
-  /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_other': '{{count}} 天前',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
   'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
@@ -2197,7 +2178,6 @@ export default removeUndefinedLocaleResources({
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': '選擇…',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
-  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_other': '篩選器',
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
   'search.instructions': '使用 <ControlsIcon/> 來精煉您的搜索',

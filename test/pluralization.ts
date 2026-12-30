@@ -159,28 +159,39 @@ void describe('dropUnusedPluralForms', () => {
     ])
   })
 
-  void test('does not depend on which form carried the comment, and merges without duplicates', () => {
-    const reordered: BaseResource[] = [
-      {key: 'items_one', value: 'one', comments: []},
-      {key: 'items_other', value: 'other', comments: ['*  Group   comment', '* Other comment ']},
+  void test('keeps only the comments of a kept form that has some, they would contradict', () => {
+    const resources: BaseResource[] = [
+      {key: 'where_one', value: 'single', comments: ['* Used in a single location ']},
+      {key: 'where_other', value: 'multiple', comments: ['* Used in multiple locations ']},
+    ]
+    expect(dropUnusedPluralForms(resources, ['other'])).toEqual([resources[1]])
+  })
+
+  void test('merges the comments of several left out forms without duplicates', () => {
+    const resources: BaseResource[] = [
+      {key: 'items_one', value: 'one', comments: ['*  Group   comment', '* One comment']},
+      {key: 'items_other', value: 'other', comments: []},
       {key: 'items_two', value: 'two', comments: ['* Group comment ', '* Two comment']},
     ]
-    expect(dropUnusedPluralForms(reordered, ['other'])).toEqual([
+    expect(dropUnusedPluralForms(resources, ['other'])).toEqual([
       {
         key: 'items_other',
         value: 'other',
-        comments: ['*  Group   comment', '* Other comment ', '* Two comment'],
+        comments: ['*  Group   comment', '* One comment', '* Two comment'],
       },
     ])
   })
 
   void test('falls back to the key without a suffix when the locale keeps no plural form', () => {
     const resources: BaseResource[] = [
-      {key: 'revert', value: 'Revert?', comments: ['* Field change ']},
+      {key: 'revert', value: 'Revert?', comments: []},
       {key: 'revert_one', value: 'Revert?', comments: ['* Group change ']},
+      {key: 'field', value: 'Revert?', comments: ['* Field change ']},
+      {key: 'field_one', value: 'Revert?', comments: ['* Group change ']},
     ]
     expect(dropUnusedPluralForms(resources, ['other'])).toEqual([
-      {key: 'revert', value: 'Revert?', comments: ['* Field change ', '* Group change ']},
+      {key: 'revert', value: 'Revert?', comments: ['* Group change ']},
+      resources[2],
     ])
   })
 

@@ -89,7 +89,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with archiving a release */
   'archive-dialog.confirm-archive-button': '是，封存版本',
   /** Description for the dialog confirming the archive of a release with more than one document */
-  /** Description for the dialog confirming the archive of a release with one document */
   'archive-dialog.confirm-archive-description_other': '這將封存 {{count}} 個文件版本。',
   /** Header for the dialog confirming the archive of a release */
   'archive-dialog.confirm-archive-header': '您確定要封存此版本嗎？',
@@ -103,7 +102,6 @@ export default removeUndefinedLocaleResources({
   'archive-info.title': '此版本已封存',
 
   /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
-  /** Banner text showing count of active scheduled drafts requiring confirmation with one draft */
   'banner.confirm-active-scheduled-drafts_other': '有 {{count}} 個排程草稿需要確認排程',
   /** Button text for confirming scheduling of active drafts */
   'banner.confirm-active-scheduled-drafts.button': '恢復排程',
@@ -176,7 +174,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed deleting a release */
   'delete-dialog.confirm-delete-button': '是，刪除 release',
   /** Description for the dialog confirming the deleting of a release with more than one document */
-  /** Description for the dialog confirming the deleting of a release with one document */
   'delete-dialog.confirm-delete-description_other': '這將刪除 {{count}} 個文件版本。',
   /** Header for deleting a release dialog */
   'delete-dialog.confirm-delete.header': '您確定要刪除此 release 嗎？',
@@ -219,7 +216,6 @@ export default removeUndefinedLocaleResources({
   'document-preview.no-published-document': '沒有已發佈的文件',
 
   /** Label for when a document in a release has multiple validation warnings */
-  /** Label for when a document in a release has a single validation warning */
   'document-validation.error_other': '{{count}} 個驗證錯誤',
   /** Tooltip for the validation status when a document has no errors (the "ready" state) */
   'document-validation.valid': '無驗證錯誤',
@@ -227,7 +223,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with duplicating a release */
   'duplicate-dialog.confirm-duplicate-button': '是，複製 release',
   /** Description for the dialog confirming the duplicate of a release with more than one document */
-  /** Description for the dialog confirming the duplicate of a release with one document */
   'duplicate-dialog.confirm-duplicate-description_other':
     '這將複製此 release 及其 {{count}} 個文件版本。',
   /** Header for the dialog confirming the duplicate of a release */
@@ -334,7 +329,6 @@ export default removeUndefinedLocaleResources({
   'publish-action.validation.no-documents': '沒有可發布的文件',
 
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  /** Description for the dialog confirming the publish of a release with one document */
   'publish-dialog.confirm-publish-description_other':
     '「<strong>{{title}}</strong>」版本及其 {{releaseDocumentsLength}} 份文件將會發布。',
   /** Title for the dialog confirming the publish of a release */
@@ -342,7 +336,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the checkbox in the publish confirmation dialog for also updating existing drafts to match the release */
   'publish-dialog.confirm-publish.update-drafts-checkbox': '更新現有草稿',
   /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
-  /** Description for the update existing drafts checkbox when one document has an existing draft */
   'publish-dialog.confirm-publish.update-drafts-description_other':
     '{{draftDocumentsLength}} 份文件的現有草稿將被捨棄，以使草稿與已發布的 release 保持一致。未發布的草稿變更將會遺失。',
   /** Label for when documents in release have validation errors */
@@ -411,7 +404,6 @@ export default removeUndefinedLocaleResources({
   /** Description for the confirm button for scheduling a release */
   'schedule-dialog.confirm-button': '是，排程',
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  /** Description shown in unschedule relaease dialog */
   'schedule-dialog.confirm-description_other':
     '<strong>{{title}}</strong> 版本及其 {{count}} 個文件版本將會被排程。',
   /** Title for unschedule release dialog */
@@ -438,7 +430,6 @@ export default removeUndefinedLocaleResources({
   /** Text for when the release was created */
   'summary.created': '建立於 <RelativeTime/>',
   /** Text for when the release is composed of multiple documents */
-  /** Text for when the release is composed of one document */
   'summary.document-count_other': '{{count}} 份文件',
   /** Text for when the release has some errors found */
   'summary.errors-found': '若要發佈或排程此版本，請解決文件中發現的問題',

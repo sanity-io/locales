@@ -33,7 +33,6 @@ export default removeUndefinedLocaleResources({
   'error-card.title': 'เกิดข้อผิดพลาด',
 
   /** The text shown when the document is used in multiple locations */
-  /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_other': 'ใช้งานใน {{count}} หน้า',
   /** The text shown when a resolver exists but the document is not used in any locations */
   'locations-banner.locations-count_zero': 'ไม่ได้ใช้งานในหน้าใดเลย',

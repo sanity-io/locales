@@ -326,10 +326,8 @@ export default removeUndefinedLocaleResources({
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
   /** Revert for confirming revert (plural) label for field change action */
-  /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_other': 'Hoàn tác thay đổi',
   /** Prompt for reverting changes for a field change */
-  /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description':
     'Bạn có chắc chắn muốn hoàn tác những thay đổi không?',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
@@ -550,7 +548,6 @@ export default removeUndefinedLocaleResources({
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
   /** Label for divergences in multiple nodes */
-  /** Label for divergence in a single node */
   'divergence.unresolved-divergence_other':
     '{{count}} thay đổi chưa được giải quyết trong phiên bản {{versionName}}',
 
@@ -674,7 +671,6 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_other': 'Datasets không khả dụng',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_other': '{{documentCount}} trong {{count}} datasets',
   /** Appears when hovering over the copy button to copy */
   'document-group.delete.cdr-table.copy-id-button.tooltip': 'Sao chép ID vào clipboard',
@@ -702,14 +698,12 @@ export default removeUndefinedLocaleResources({
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': 'Không có bản xem trước',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_other':
     '{{count}} tài liệu tham chiếu đến "<DocumentTitle/>"',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     'Bạn có thể không thể xóa "<DocumentTitle/>" vì các tài liệu sau đây tham chiếu đến nó:',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
-  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_other': 'Xóa {{count}} {{subject}}',
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': 'Bỏ chọn tất cả',
@@ -718,7 +712,6 @@ export default removeUndefinedLocaleResources({
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': 'trong {{releaseTitle}}',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_other': '+{{count}} bản phát hành',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
   'document-group.flyout.audience.detail.no-date-set': 'chưa đặt ngày',
@@ -743,20 +736,17 @@ export default removeUndefinedLocaleResources({
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}} đang chỉnh sửa',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_other':
     '{{displayName}} và {{count}} người khác đang chỉnh sửa',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
   /** The accessible name of that count (plural) */
-  /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_other': '{{count}} nữa',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
   'document-group.flyout.manage-all-versions': 'Quản lý tất cả phiên bản',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': 'Các phiên bản',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_other': '{{count}} phiên bản',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': 'Hủy lên lịch',
@@ -819,13 +809,10 @@ export default removeUndefinedLocaleResources({
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
-  /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_other': 'và {{count}} phiên bản khác',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_other': 'biến thể',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_other': 'phiên bản',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
   'document-group.version.not-published-yet': '{{status}} · chưa được xuất bản',
@@ -837,7 +824,6 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': 'Chỉnh sửa biểu mẫu để tạo bản nháp này',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_other': '{{names}} đang mở phiên bản này',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'Đang phục vụ',
@@ -1072,7 +1058,6 @@ export default removeUndefinedLocaleResources({
   'inputs.array.error.cannot-resolve-initial-value-title':
     'Không thể xác định giá trị ban đầu cho loại: {{schemaTypeTitle}}: {{errorMessage}}.',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
-  /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_other':
     'Các mục sau không thể tải lên vì không có phương thức chuyển đổi nào từ loại nội dung sang mục mảng:',
   /** Error description for the array item tooltip that explains that the current type item is not valid for the list  */
@@ -1145,14 +1130,11 @@ export default removeUndefinedLocaleResources({
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'Thả để tải lên',
   /** Drop to upload `{{count}}` files */
-  /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_other': 'Thả để tải lên {{count}} tệp',
   /** Can't upload any of these files here */
-  /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     'Không thể tải lên bất kỳ tệp nào ở đây',
   /** `{{count}}` files can't be uploaded here */
-  /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}} tệp không thể được tải lên ở đây',
   /** Cannot upload `{{count}}` files */
@@ -1812,7 +1794,6 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': 'Hình ảnh đang được tải lên',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
-  /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_other': '{{count}} ngày trước',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
   'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
@@ -2272,7 +2253,6 @@ export default removeUndefinedLocaleResources({
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': 'Chọn…',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
-  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_other': 'Bộ lọc',
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
   'search.instructions': 'Sử dụng <ControlsIcon/> để tinh chỉnh tìm kiếm của bạn',

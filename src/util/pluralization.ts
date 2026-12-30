@@ -206,9 +206,13 @@ export function addLocalePluralForms(
 
 /**
  * Leaves out the plural forms a locale does not use, eg `_one` for Korean. English puts the
- * comment of a plural group on whichever form comes first, usually `_one`, so the comments of a
- * left out form move to the first form of the same key that the locale keeps, merged without
- * duplicates. That is a plural form if the locale keeps any, otherwise the key without a suffix.
+ * comment of a plural group on whichever form comes first, usually `_one`, so the form the locale
+ * keeps would end up without one. The comments of the left out forms move to the first form of
+ * the same key that the locale keeps, merged without duplicates. That is a plural form if the
+ * locale keeps any, otherwise the key without a suffix.
+ *
+ * A kept form that has comments of its own keeps just those: the comment of a left out form is
+ * usually written for that form (eg "a single location"), and would contradict the kept one.
  *
  * @param resources - The resources of a namespace, sorted by key
  * @param cardinalSuffixes - The plural suffixes the locale uses
@@ -253,8 +257,12 @@ export function dropUnusedPluralForms<T extends BaseResource>(
       return resource
     }
 
-    const comments = [...(resource.comments ?? [])]
-    const seen = new Set(comments.map(normalizeComment))
+    if (resource.comments?.length) {
+      return resource
+    }
+
+    const comments: string[] = []
+    const seen = new Set<string>()
     for (const comment of carried.get(base) ?? []) {
       if (!seen.has(normalizeComment(comment))) {
         seen.add(normalizeComment(comment))

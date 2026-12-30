@@ -33,7 +33,6 @@ export default removeUndefinedLocaleResources({
   'error-card.title': 'Đã xảy ra lỗi',
 
   /** The text shown when the document is used in multiple locations */
-  /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_other': 'Được sử dụng trên {{count}} trang',
   /** The text shown when a resolver exists but the document is not used in any locations */
   'locations-banner.locations-count_zero': 'Không được sử dụng trên bất kỳ trang nào',

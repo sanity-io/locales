@@ -328,10 +328,8 @@ export default removeUndefinedLocaleResources({
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': 'すべての{{count}}変更を元に戻してもよろしいですか？',
   /** Revert for confirming revert (plural) label for field change action */
-  /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_other': '変更を元に戻す',
   /** Prompt for reverting changes for a field change */
-  /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description': '変更を元に戻してもよろしいですか？',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': '追加されました',
@@ -548,7 +546,6 @@ export default removeUndefinedLocaleResources({
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
   'divergence.pagination': undefined, // '{{position}} of {{count}}'
   /** Label for divergences in multiple nodes */
-  /** Label for divergence in a single node */
   'divergence.unresolved-divergence_other':
     '{{versionName}}バージョンに{{count}}件の未解決の変更があります',
 
@@ -672,7 +669,6 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_other': '利用不可のdataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_other': '{{count}}個のdatasetに{{documentCount}}件',
   /** Appears when hovering over the copy button to copy */
   'document-group.delete.cdr-table.copy-id-button.tooltip': 'IDをクリップボードにコピー',
@@ -701,14 +697,12 @@ export default removeUndefinedLocaleResources({
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': 'プレビューを利用できません',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_other':
     '{{count}} 件のドキュメントが「<DocumentTitle/>」を参照しています',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     '以下のドキュメントが「<DocumentTitle/>」を参照しているため、削除できない場合があります：',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
-  /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_other': '{{count}} 件の{{subject}}を削除',
   /** The label for the action that clears every selected variant in the document group inventory */
   'document-group.deselect-all': 'すべて選択解除',
@@ -717,7 +711,6 @@ export default removeUndefinedLocaleResources({
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': '{{releaseTitle}}内',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_other': '+{{count}}件のリリース',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
   'document-group.flyout.audience.detail.no-date-set': '日付未設定',
@@ -740,19 +733,16 @@ export default removeUndefinedLocaleResources({
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}}が編集中',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_other': '{{displayName}}ほか{{count}}人が編集中',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
   'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
   /** The accessible name of that count (plural) */
-  /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_other': '他{{count}}件',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
   'document-group.flyout.manage-all-versions': 'すべてのバージョンを管理',
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': 'バージョン',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_other': '{{count}}件のバージョン',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
   'document-group.release.unschedule.action': 'スケジュール解除',
@@ -817,13 +807,10 @@ export default removeUndefinedLocaleResources({
   /** The number of variants currently selected in the document group inventory */
   'document-group.selected-count': undefined, // '{{count}} selected'
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
-  /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_other': 'ほか {{count}} 件のバージョン',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_other': 'バリアント',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_other': 'バージョン',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
   'document-group.version.not-published-yet': '{{status}} · 未公開',
@@ -836,7 +823,6 @@ export default removeUndefinedLocaleResources({
   'document-group.version.pending-draft.tooltip':
     'フォームを編集すると、このドラフトが作成されます',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_other': '{{names}} がこのバージョンを開いています',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': '配信中',
@@ -1070,7 +1056,6 @@ export default removeUndefinedLocaleResources({
   'inputs.array.error.cannot-resolve-initial-value-title':
     'タイプの初期値を解決できません: {{schemaTypeTitle}}: {{errorMessage}}。',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
-  /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_other':
     '次のアイテムはアップロードできません。コンテンツタイプから配列アイテムへの変換方法がわかりません。:',
   /** Error description for the array item tooltip that explains that the current type item is not valid for the list  */
@@ -1144,15 +1129,12 @@ export default removeUndefinedLocaleResources({
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'ドロップしてアップロード',
   /** Drop to upload `{{count}}` files */
-  /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_other':
     '{{count}}ファイルをアップロードするためにドロップ',
   /** Can't upload any of these files here */
-  /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     'これらのファイルはどれもここにアップロードできません',
   /** `{{count}}` files can't be uploaded here */
-  /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}}ファイルはここにアップロードできません',
   /** Cannot upload `{{count}}` files */
@@ -1818,7 +1800,6 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': '現在アップロード中の画像',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
-  /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_other': '{{count}}日前',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
   'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
@@ -2279,7 +2260,6 @@ export default removeUndefinedLocaleResources({
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': '選択…',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
-  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_other': 'フィルター',
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
   'search.instructions': '<ControlsIcon/>を使用して検索を絞り込む',

@@ -90,7 +90,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with archiving a release */
   'archive-dialog.confirm-archive-button': '예, 릴리스를 보관합니다',
   /** Description for the dialog confirming the archive of a release with more than one document */
-  /** Description for the dialog confirming the archive of a release with one document */
   'archive-dialog.confirm-archive-description_other': '{{count}}개의 문서 버전이 보관됩니다.',
   /** Header for the dialog confirming the archive of a release */
   'archive-dialog.confirm-archive-header': '이 릴리스를 보관하시겠습니까?',
@@ -104,7 +103,6 @@ export default removeUndefinedLocaleResources({
   'archive-info.title': '이 릴리스는 보관되었습니다',
 
   /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
-  /** Banner text showing count of active scheduled drafts requiring confirmation with one draft */
   'banner.confirm-active-scheduled-drafts_other':
     '예약 확인이 필요한 예약된 초안이 {{count}}개 있습니다',
   /** Button text for confirming scheduling of active drafts */
@@ -180,7 +178,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed deleting a release */
   'delete-dialog.confirm-delete-button': '예, 릴리스를 삭제합니다',
   /** Description for the dialog confirming the deleting of a release with more than one document */
-  /** Description for the dialog confirming the deleting of a release with one document */
   'delete-dialog.confirm-delete-description_other': '{{count}}개의 문서 버전이 삭제됩니다.',
   /** Header for deleting a release dialog */
   'delete-dialog.confirm-delete.header': '이 릴리스를 삭제하시겠습니까?',
@@ -223,7 +220,6 @@ export default removeUndefinedLocaleResources({
   'document-preview.no-published-document': '게시된 문서 없음',
 
   /** Label for when a document in a release has multiple validation warnings */
-  /** Label for when a document in a release has a single validation warning */
   'document-validation.error_other': '유효성 검사 오류 {{count}}개',
   /** Tooltip for the validation status when a document has no errors (the "ready" state) */
   'document-validation.valid': '유효성 검사 오류 없음',
@@ -231,7 +227,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with duplicating a release */
   'duplicate-dialog.confirm-duplicate-button': '예, 릴리스 복제',
   /** Description for the dialog confirming the duplicate of a release with more than one document */
-  /** Description for the dialog confirming the duplicate of a release with one document */
   'duplicate-dialog.confirm-duplicate-description_other':
     '이 작업은 릴리스와 {{count}}개의 문서 버전을 복제합니다.',
   /** Header for the dialog confirming the duplicate of a release */
@@ -339,7 +334,6 @@ export default removeUndefinedLocaleResources({
   'publish-action.validation.no-documents': '게시할 문서가 없습니다',
 
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  /** Description for the dialog confirming the publish of a release with one document */
   'publish-dialog.confirm-publish-description_other':
     "'<strong>{{title}}</strong>' 릴리스와 {{releaseDocumentsLength}}개의 문서가 게시됩니다.",
   /** Title for the dialog confirming the publish of a release */
@@ -347,7 +341,6 @@ export default removeUndefinedLocaleResources({
   /** Label for the checkbox in the publish confirmation dialog for also updating existing drafts to match the release */
   'publish-dialog.confirm-publish.update-drafts-checkbox': '기존 초안 업데이트',
   /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
-  /** Description for the update existing drafts checkbox when one document has an existing draft */
   'publish-dialog.confirm-publish.update-drafts-description_other':
     '{{draftDocumentsLength}}개 문서의 기존 초안이 삭제되어 초안이 게시된 릴리스와 일치하게 됩니다. 게시되지 않은 초안 변경 사항은 손실됩니다.',
   /** Label for when documents in release have validation errors */
@@ -416,7 +409,6 @@ export default removeUndefinedLocaleResources({
   /** Description for the confirm button for scheduling a release */
   'schedule-dialog.confirm-button': '예, 예약하기',
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  /** Description shown in unschedule relaease dialog */
   'schedule-dialog.confirm-description_other':
     '<strong>{{title}}</strong> 릴리스와 {{count}}개의 문서 버전이 예약됩니다.',
   /** Title for unschedule release dialog */
@@ -443,7 +435,6 @@ export default removeUndefinedLocaleResources({
   /** Text for when the release was created */
   'summary.created': '<RelativeTime/>에 생성됨',
   /** Text for when the release is composed of multiple documents */
-  /** Text for when the release is composed of one document */
   'summary.document-count_other': '{{count}}개의 문서',
   /** Text for when the release has some errors found */
   'summary.errors-found': '릴리스를 게시하거나 예약하려면 문서에서 발견된 문제를 해결하세요',

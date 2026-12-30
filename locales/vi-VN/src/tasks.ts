@@ -31,10 +31,8 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Xóa nhiệm vụ này?',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_other': 'Mở nhiệm vụ',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_other': '{{count}} nhiệm vụ đang mở',
 
   /** The heading in the tasks sidebar, in the assigned tab, when the user hasn't been assigned to any task*/
