@@ -33,7 +33,6 @@ export default removeUndefinedLocaleResources({
   'error-card.title': '發生錯誤',
 
   /** The text shown when the document is used in multiple locations */
-  /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_other': '已在 {{count}} 個頁面上使用',
   /** The text shown when a resolver exists but the document is not used in any locations */
   'locations-banner.locations-count_zero': '未在任何頁面上使用',

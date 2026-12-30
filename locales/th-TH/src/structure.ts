@@ -154,11 +154,9 @@ export default removeUndefinedLocaleResources({
   'banners.paused-scheduled-draft.text':
     'หยุดกำหนดเวลาชั่วคราวระหว่างแก้ไข กด "กำหนดเวลา" เพื่อเปิดใช้งานอีกครั้ง หรือเลือกวันที่ใหม่',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
   'banners.permission-check-banner.missing-permission_create_other':
     'บทบาท <Roles/> ของคุณไม่มีสิทธิ์ในการสร้างเอกสารนี้',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
   'banners.permission-check-banner.missing-permission_update_other':
     'บทบาท <Roles/> ของคุณไม่มีสิทธิ์ในการอัปเดตเอกสารนี้',
   /** The pending text for the request permission button that appears for viewer roles */
@@ -202,7 +200,6 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_other': 'release',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
   'banners.release.navigate-to-edit-description-multiple_other':
     'เอกสารนี้เป็นส่วนหนึ่งของ release <VersionBadge/> และ release อื่นอีก {{count}} รายการ',
   /** The text for the banner that appears when a document is not part of any release
@@ -434,7 +431,6 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': 'ชุดข้อมูลที่ไม่สามารถใช้งานได้',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'confirm-delete-dialog.cdr-summary.title_other': '{{documentCount}} ใน {{count}} datasets',
   /** Appears when hovering over the copy button to copy */
   'confirm-delete-dialog.cdr-table.copy-id-button.tooltip': 'คัดลอก ID ไปยังคลิปบอร์ด',
@@ -449,21 +445,18 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_delete': 'ลบทิ้งไปเลย',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  /** The text in the "Delete anyway" button when the document only has a single version */
   'confirm-delete-dialog.confirm-anyway-button.text_delete_other': 'ลบทุกเวอร์ชันอยู่ดี',
   /** The text in the "Unpublish anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_unpublish': 'ยกเลิกการเผยแพร่ทิ้งไปเลย',
   /** The text in the "Delete now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_delete': 'ลบทันที',
   /** The text in the "Delete now" button when the document has multiple versions */
-  /** The text in the "Delete now" button when the document only has a single version */
   'confirm-delete-dialog.confirm-button.text_delete_other': 'ลบทุกเวอร์ชัน',
   /** The text in the "Unpublish now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_unpublish': 'ยกเลิกการเผยแพร่ทันที',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_delete': 'คุณแน่ใจหรือไม่ว่าต้องการลบ “<DocumentTitle/>”?',
   /** The confirmation text when the document has multiple versions */
-  /** The confirmation text when the document only has a single version */
   'confirm-delete-dialog.confirmation.text_delete_other':
     'คุณแน่ใจหรือไม่ว่าต้องการลบทุกเวอร์ชันของเอกสารนี้?',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
@@ -497,7 +490,6 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     'หากคุณยกเลิกการเผยแพร่เอกสารนี้ เอกสารที่อ้างถึงจะไม่สามารถเข้าถึงได้อีกต่อไป',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'confirm-delete-dialog.referring-document-count.text_other':
     '{{count}} เอกสารอ้างถึง “<DocumentTitle/>”',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */

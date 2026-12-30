@@ -166,11 +166,9 @@ export default removeUndefinedLocaleResources({
   'banners.paused-scheduled-draft.text':
     'Lịch trình đã tạm dừng khi đang chỉnh sửa. Nhấn Lên lịch để kích hoạt lại hoặc chọn ngày mới.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
   'banners.permission-check-banner.missing-permission_create_other':
     'Các vai trò <Roles/> của bạn không có quyền tạo tài liệu này.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
   'banners.permission-check-banner.missing-permission_update_other':
     'Các vai trò <Roles/> của bạn không có quyền cập nhật tài liệu này.',
   /** The pending text for the request permission button that appears for viewer roles */
@@ -218,7 +216,6 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_other': 'các release',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
   'banners.release.navigate-to-edit-description-multiple_other':
     'Tài liệu này là một phần của release <VersionBadge/> và {{count}} release khác',
   /** The text for the banner that appears when a document is not part of any release
@@ -458,7 +455,6 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': 'Datasets không khả dụng',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'confirm-delete-dialog.cdr-summary.title_other': '{{documentCount}} trong {{count}} bộ dữ liệu',
   /** Appears when hovering over the copy button to copy */
   'confirm-delete-dialog.cdr-table.copy-id-button.tooltip': 'Sao chép ID vào bảng tạm',
@@ -473,14 +469,12 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_delete': 'Xóa bất kỳ',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  /** The text in the "Delete anyway" button when the document only has a single version */
   'confirm-delete-dialog.confirm-anyway-button.text_delete_other': 'Vẫn xóa tất cả các phiên bản',
   /** The text in the "Unpublish anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_unpublish': 'Gỡ xuất bản bất kỳ',
   /** The text in the "Delete now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_delete': 'Xóa ngay',
   /** The text in the "Delete now" button when the document has multiple versions */
-  /** The text in the "Delete now" button when the document only has a single version */
   'confirm-delete-dialog.confirm-button.text_delete_other': 'Xóa tất cả các phiên bản',
   /** The text in the "Unpublish now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_unpublish': 'Gỡ xuất bản ngay',
@@ -488,7 +482,6 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.confirmation.text_delete':
     'Bạn có chắc chắn muốn xóa “<DocumentTitle/>” không?',
   /** The confirmation text when the document has multiple versions */
-  /** The confirmation text when the document only has a single version */
   'confirm-delete-dialog.confirmation.text_delete_other':
     'Bạn có chắc chắn muốn xóa tất cả các phiên bản của tài liệu này không?',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
@@ -524,7 +517,6 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     'Nếu bạn gỡ xuất bản tài liệu này, các tài liệu tham chiếu đến nó sẽ không thể truy cập được nữa.',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'confirm-delete-dialog.referring-document-count.text_other':
     '{{count}} tài liệu tham chiếu đến “<DocumentTitle/>”',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
