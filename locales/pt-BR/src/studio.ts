@@ -1968,7 +1968,7 @@ export default removeUndefinedLocaleResources({
   /** Compact relative time in the past, in minutes, eg "5 min ago" */
   'relative-time.compact.minutes-ago': 'há {{count}} min',
   /** Compact relative time in the past, in months, eg "2 mo ago" */
-  'relative-time.compact.months-ago': 'há {{count}} m.',
+  'relative-time.compact.months-ago': 'há {{count}} mes.',
   /** Compact relative time in the past, in weeks, eg "2 wk ago" */
   'relative-time.compact.weeks-ago': 'há {{count}} sem.',
   /** Compact relative time in the past, in years, eg "1 yr ago" */

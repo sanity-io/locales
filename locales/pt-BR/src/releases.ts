@@ -251,7 +251,7 @@ export default removeUndefinedLocaleResources({
   'duplicate-dialog.confirm-duplicate-button': 'Sim, duplicar release',
   /** Description for the dialog confirming the duplicate of a release with more than one document */
   'duplicate-dialog.confirm-duplicate-description_many':
-    'Isso duplicará o lançamento e as {{count}} de versões de documentos.',
+    'Isso duplicará o release e as {{count}} de versões de documentos.',
   /** Description for the dialog confirming the duplicate of a release with one document */
   'duplicate-dialog.confirm-duplicate-description_one':
     'Isso duplicará o release e a 1 versão do documento.',
