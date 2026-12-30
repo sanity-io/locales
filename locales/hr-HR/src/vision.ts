@@ -722,7 +722,8 @@ export default removeUndefinedLocaleResources({
   /** Adds a mutation patching the documents of the shown result */
   'vision.mutate.add.patch-result': 'Izmijeni dokumente u rezultatu pomoću patcha',
   /** Shown once the mutations were applied */
-  'vision.mutate.applied': undefined, // 'Applied to {{dataset}} in transaction {{transactionId}}. Documents changed: {{count}}.'
+  'vision.mutate.applied':
+    'Primijenjeno na {{dataset}} u transakciji {{transactionId}}. Broj promijenjenih dokumenata: {{count}}.',
   /** Button applying the mutations a dry run showed */
   'vision.mutate.apply': 'Primijeni na {{dataset}}',
   /** Heading of the error shown when applying the mutations failed */
@@ -776,7 +777,8 @@ export default removeUndefinedLocaleResources({
   'vision.mutate.not-a-list':
     'Napišite popis mutacija, jednu mutaciju ili tijelo zahtjeva s popisom mutacija.',
   /** Under the dry run when it touched more documents than it compares */
-  'vision.mutate.not-shown': undefined, // 'Documents also touched, not compared here: {{count}}'
+  'vision.mutate.not-shown':
+    'Broj ostalih zahvaćenih dokumenata koji se ovdje ne uspoređuju: {{count}}',
   /** A document the mutations create */
   'vision.mutate.operation.create': 'Stvori',
   /** A document the mutations delete */
@@ -976,7 +978,7 @@ export default removeUndefinedLocaleResources({
   /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
   'vision.panel.lint': 'Lint',
   /** Label of the Lint tab when the query has findings. `count` is how many */
-  'vision.panel.lint-count': undefined, // 'Lint ({{count}})'
+  'vision.panel.lint-count': 'Lint ({{count}})',
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
   'vision.panel.mutate': 'Mutiraj',
   /** Label of the "Options" panel in the request column */
@@ -1026,7 +1028,8 @@ export default removeUndefinedLocaleResources({
    * Shown under a list param in the Form view when it has more items than the form renders.
    * Switch to the JSON view to edit the rest.
    */
-  'vision.params-form.list-truncated': undefined, // 'Showing the first {{shown}} of {{count}} items. Switch to JSON to edit the rest.'
+  'vision.params-form.list-truncated':
+    'Prikaz prvih stavki: {{shown}} od {{count}}. Prebacite na JSON za uređivanje ostalih.',
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema':
     'Tipovi dolaze samo iz upita: shema radnog prostora nije se mogla pročitati.',
@@ -1078,7 +1081,8 @@ export default removeUndefinedLocaleResources({
   /** Type hint of a params form field: an object whose keys the query reads */
   'vision.params-form.type.object': 'objekt',
   /** Type hint of a params form field: one of the values the schema allows */
-  'vision.params-form.type.options': undefined, // '{{type}}, one of {{count}} values'
+  'vision.params-form.type.options':
+    '{{type}}, jedna od dopuštenih vrijednosti (ukupno: {{count}})',
   /** Type hint of a params form field: a number between a smallest and a largest value */
   'vision.params-form.type.range': '{{type}}, od {{min}} do {{max}}',
   /** Type hint of a params form field: text */
@@ -1183,7 +1187,8 @@ export default removeUndefinedLocaleResources({
   'vision.response.sync-tags.other-dataset':
     'Ovaj tag obuhvaća cijeli dataset „{{dataset}}“, čitan putem reference između dataseta. Uz Sanity Live ili live fetch, svaka promjena u tom datasetu pokreće ponovno dohvaćanje.',
   /** Under the sync tags when some of them stand for nothing the lookup could find */
-  'vision.response.sync-tags.partly-resolved': undefined, // '{{count}} of {{total}} sync tags could not be resolved and are shown as they came.'
+  'vision.response.sync-tags.partly-resolved':
+    'Broj sync oznaka koje nije bilo moguće razriješiti: {{count}} od {{total}}. Prikazane su onako kako su primljene.',
   /** Under the sync tags when looking up what they stand for failed */
   'vision.response.sync-tags.resolve-failed': 'Nije moguće razriješiti sync tagove: {{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */
@@ -1231,7 +1236,8 @@ export default removeUndefinedLocaleResources({
   /** Shown while the first attempt at the query for the document list is written */
   'vision.result.documents.fit.progress': 'Ažuriranje upita za popis…',
   /** Shown when some items of the result have no _id, with how many and how many items there are */
-  'vision.result.documents.invalid.missing-id': undefined, // '{{count}} of {{total}} items have no _id, so Documents cannot list them. _id is required. _type, title, subtitle and media are optional. Expected shape:'
+  'vision.result.documents.invalid.missing-id':
+    'Broj stavki bez _id: {{count}} od {{total}}, pa ih Documents ne može navesti. _id je obavezan. _type, title, subtitle i media nisu obavezni. Očekivani oblik:',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
     'Ovaj rezultat nije niz pa ga Documents ne može prikazati. Polje _id je obavezno. Polja _type, title, subtitle i media nisu obavezna. Očekivani oblik:',
@@ -1254,7 +1260,7 @@ export default removeUndefinedLocaleResources({
   /** Button on a graph node hiding the objects and arrays it holds */
   'vision.result.graph.collapse': 'Sakrij sadržano',
   /** Button on a collapsed graph node showing the objects and arrays it holds again */
-  'vision.result.graph.expand': undefined, // 'Show the {{count}} objects and arrays it holds'
+  'vision.result.graph.expand': 'Prikaži objekte i nizove koje sadrži ({{count}})',
   /** Button fitting the whole graph in view */
   'vision.result.graph.fit': 'Prilagodi prikazu',
   /** Accessible label of the graph, saying how to move around in it */
@@ -1263,7 +1269,7 @@ export default removeUndefinedLocaleResources({
   /** Ends the note on a graph that leaves part of this result out */
   'vision.result.graph.left-out-hint': 'Prikazi stabla i JSON-a prikazuju sve.',
   /** The last row of a graph node with more entries than it lists */
-  'vision.result.graph.more': undefined, // '… {{count}} more'
+  'vision.result.graph.more': '… još {{count}}',
   /** Note on a graph of a result with more objects and arrays than it draws */
   'vision.result.graph.node-limit': 'Prikazano je samo prvih {{nodes}} objekata i nizova.',
   /**
@@ -1272,7 +1278,7 @@ export default removeUndefinedLocaleResources({
    */
   'vision.result.graph.partial': 'Navedeno je samo prvih {{rows}} unosa za {{nodes}}.',
   /** After the objects and arrays the note names, how many more list only their first entries */
-  'vision.result.graph.partial.more': undefined, // 'and {{count}} more'
+  'vision.result.graph.partial.more': 'i još {{count}}',
   /** An object or array in the note, with how many entries it has (always more than listed) */
   'vision.result.graph.partial.node': '{{name}} ({{entries}} unosa)',
   /** Title of the graph node of the result itself */
@@ -1313,7 +1319,7 @@ export default removeUndefinedLocaleResources({
   /** Menu item opening a shared tab in a new tab */
   'vision.saved.open-in-new-tab': 'Otvori u novoj kartici',
   /** Toast shown when saved queries were opened as tabs, which happens once in each browser */
-  'vision.saved.opened-as-tabs': undefined, // 'Saved queries opened as tabs: {{count}}'
+  'vision.saved.opened-as-tabs': 'Broj spremljenih upita otvorenih u karticama: {{count}}',
   /** Menu item renaming a shared tab */
   'vision.saved.rename': 'Preimenuj',
   /** Toast shown when an opened shared tab used a content variant the tab does not send */
