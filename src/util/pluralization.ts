@@ -27,7 +27,7 @@ export function isPluralizableEnglishResource(resource: BaseResource): boolean {
  * @param resource - The resource to get the plural suffix of
  * @returns Suffix, or blank string if no pluralization suffix is found
  */
-export function getPluralSuffix(resource: BaseResource | Resource | string): string {
+function getPluralSuffix(resource: BaseResource | Resource | string): string {
   const key = typeof resource === 'string' ? resource : resource.key
   const [, suffix] = key.match(pluralSuffixRegex) || []
   return suffix || ''

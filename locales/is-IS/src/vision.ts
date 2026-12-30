@@ -719,6 +719,8 @@ export default removeUndefinedLocaleResources({
   'vision.mutate.add.patch': 'Uppfæra skjal (patch)',
   /** Adds a mutation patching the documents of the shown result */
   'vision.mutate.add.patch-result': 'Uppfæra skjölin í niðurstöðunni (patch)',
+  /** Shown once the mutations were applied */
+  'vision.mutate.applied': undefined, // 'Applied to {{dataset}} in transaction {{transactionId}}. Documents changed: {{count}}.'
   /** Button applying the mutations a dry run showed */
   'vision.mutate.apply': 'Beita á {{dataset}}',
   /** Heading of the error shown when applying the mutations failed */
@@ -771,6 +773,8 @@ export default removeUndefinedLocaleResources({
   /** Shown when the JSON is not a list of mutations */
   'vision.mutate.not-a-list':
     'Skrifaðu lista af mutations, stakt mutation eða beiðnibol með lista af mutations.',
+  /** Under the dry run when it touched more documents than it compares */
+  'vision.mutate.not-shown': undefined, // 'Documents also touched, not compared here: {{count}}'
   /** A document the mutations create */
   'vision.mutate.operation.create': 'Búa til',
   /** A document the mutations delete */
@@ -969,6 +973,8 @@ export default removeUndefinedLocaleResources({
   'vision.panel.history': 'Saga',
   /** Label of the "Lint" tab in the request panel, listing the query's lint findings */
   'vision.panel.lint': 'Lint',
+  /** Label of the Lint tab when the query has findings. `count` is how many */
+  'vision.panel.lint-count': undefined, // 'Lint ({{count}})'
   /** Label of the Mutate tab in the response panel, which runs and applies mutations */
   'vision.panel.mutate': 'Breyta',
   /** Label of the "Options" panel in the request column */
@@ -1013,6 +1019,11 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.item-label': '${{name}}, atriði {{index}}',
   /** Placeholder of an item input of a list param in the params form */
   'vision.params-form.item-placeholder': 'Atriði',
+  /**
+   * Shown under a list param in the Form view when it has more items than the form renders.
+   * Switch to the JSON view to edit the rest.
+   */
+  'vision.params-form.list-truncated': undefined, // 'Showing the first {{shown}} of {{count}} items. Switch to JSON to edit the rest.'
   /** Shown in the params form when the workspace schema could not be read */
   'vision.params-form.no-schema':
     'Tegundir koma eingöngu úr fyrirspurninni: ekki var hægt að lesa skema vinnusvæðisins.',
@@ -1063,6 +1074,8 @@ export default removeUndefinedLocaleResources({
   'vision.params-form.type.number': 'tala',
   /** Type hint of a params form field: an object whose keys the query reads */
   'vision.params-form.type.object': 'hlutur',
+  /** Type hint of a params form field: one of the values the schema allows */
+  'vision.params-form.type.options': undefined, // '{{type}}, one of {{count}} values'
   /** Type hint of a params form field: a number between a smallest and a largest value */
   'vision.params-form.type.range': '{{type}}, frá {{min}} til {{max}}',
   /** Type hint of a params form field: text */
@@ -1166,6 +1179,8 @@ export default removeUndefinedLocaleResources({
   /** Tooltip of a sync tag that stands for the whole of another dataset, read through a cross-dataset reference */
   'vision.response.sync-tags.other-dataset':
     'Þetta tag nær yfir allt dataset „{{dataset}}“, lesið í gegnum tilvísun milli datasets. Með Sanity Live eða live fetch veldur hver breyting í því dataset nýrri sókn.',
+  /** Under the sync tags when some of them stand for nothing the lookup could find */
+  'vision.response.sync-tags.partly-resolved': undefined, // '{{count}} of {{total}} sync tags could not be resolved and are shown as they came.'
   /** Under the sync tags when looking up what they stand for failed */
   'vision.response.sync-tags.resolve-failed': 'Ekki tókst að leysa sync tags: {{message}}',
   /** Under the sync tags while the lookup of what they stand for is running */
@@ -1212,6 +1227,8 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.fit.failed': 'Ekki tókst að uppfæra fyrirspurnina',
   /** Shown while the first attempt at the query for the document list is written */
   'vision.result.documents.fit.progress': 'Uppfæri fyrirspurnina fyrir listann…',
+  /** Shown when some items of the result have no _id, with how many and how many items there are */
+  'vision.result.documents.invalid.missing-id': undefined, // '{{count}} of {{total}} items have no _id, so Documents cannot list them. _id is required. _type, title, subtitle and media are optional. Expected shape:'
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
     'Þessi niðurstaða er ekki fylki, því getur Documents ekki birt hana. _id er áskilið. _type, title, subtitle og media eru valfrjáls. Væntanlegt snið:',
@@ -1233,6 +1250,8 @@ export default removeUndefinedLocaleResources({
   'vision.result.export-zod': 'Flytja út Zod…',
   /** Button on a graph node hiding the objects and arrays it holds */
   'vision.result.graph.collapse': 'Fela það sem hann geymir',
+  /** Button on a collapsed graph node showing the objects and arrays it holds again */
+  'vision.result.graph.expand': undefined, // 'Show the {{count}} objects and arrays it holds'
   /** Button fitting the whole graph in view */
   'vision.result.graph.fit': 'Laga að sýn',
   /** Accessible label of the graph, saying how to move around in it */
@@ -1240,6 +1259,8 @@ export default removeUndefinedLocaleResources({
     'Niðurstöðurit: dragðu til að færa, skrunaðu til að þysja; í fókus færa örvalyklar, + og - þysja, 0 aðlagar',
   /** Ends the note on a graph that leaves part of this result out */
   'vision.result.graph.left-out-hint': 'Trjá- og JSON-sýnin sýna allt saman.',
+  /** The last row of a graph node with more entries than it lists */
+  'vision.result.graph.more': undefined, // '… {{count}} more'
   /** Note on a graph of a result with more objects and arrays than it draws */
   'vision.result.graph.node-limit': 'Aðeins fyrstu {{nodes}} hlutirnir og fylkin eru teiknuð.',
   /**
@@ -1247,6 +1268,8 @@ export default removeUndefinedLocaleResources({
    * ones in this result, each with its number of entries
    */
   'vision.result.graph.partial': 'Aðeins fyrstu {{rows}} færslurnar eru sýndar fyrir {{nodes}}.',
+  /** After the objects and arrays the note names, how many more list only their first entries */
+  'vision.result.graph.partial.more': undefined, // 'and {{count}} more'
   /** An object or array in the note, with how many entries it has (always more than listed) */
   'vision.result.graph.partial.node': '{{name}} ({{entries}} færslur)',
   /** Title of the graph node of the result itself */
@@ -1287,6 +1310,8 @@ export default removeUndefinedLocaleResources({
   'vision.saved.load-in-current-tab': 'Hlaða í núverandi flipa',
   /** Menu item opening a shared tab in a new tab */
   'vision.saved.open-in-new-tab': 'Opna í nýjum flipa',
+  /** Toast shown when saved queries were opened as tabs, which happens once in each browser */
+  'vision.saved.opened-as-tabs': undefined, // 'Saved queries opened as tabs: {{count}}'
   /** Menu item renaming a shared tab */
   'vision.saved.rename': 'Endurnefna',
   /** Toast shown when an opened shared tab used a content variant the tab does not send */
