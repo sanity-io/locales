@@ -646,14 +646,14 @@ export default removeUndefinedLocaleResources({
   'document-group.create-variant.form.target-hint': 'Nereye ekleneceğini seçin',
   /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */
   'document-group.create-variant.form.target-info':
-    'Bu sürümün ekleneceği taslak veya yayın paketi',
+    'Bu sürümün ekleneceği taslak veya Content Release',
   /** The accessible name of the info button after the "Add to" title in the variant creation form */
   'document-group.create-variant.form.target-info-label': '"Şuraya ekle" hakkında',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
   'document-group.create-variant.form.target-info-no-releases': 'Bu sürümün ekleneceği taslak',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
   'document-group.create-variant.form.target-info-published':
-    'Yayınlanan veya bu sürümün katılacağı yayın paketi',
+    'Yayınlanan veya bu sürümün katılacağı Content Release',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
   'document-group.create-variant.form.target-info-published-no-releases': 'Bu sürüm yayınlanır',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
@@ -795,7 +795,7 @@ export default removeUndefinedLocaleResources({
   'document-group.release.unschedule.confirm': 'Yayın paketinin zamanlamasını kaldır',
   /** The text of that dialog: unscheduling acts on every document in the release */
   'document-group.release.unschedule.description':
-    'Yalnızca bu belgenin değil, bu yayın paketindeki tüm belgelerin zamanlaması kaldırılır. Yayın paketini Yayın Paketleri bölümünden yeniden zamanlayabilirsiniz.',
+    "Yalnızca bu belgenin değil, bu Content Release'teki tüm belgelerin zamanlaması kaldırılır. Content Release'i Releases bölümünden yeniden zamanlayabilirsiniz.",
   /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
   'document-group.release.unschedule.error': '{{title}} için zamanlama kaldırılamadı',
   /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
@@ -2070,7 +2070,7 @@ export default removeUndefinedLocaleResources({
   /** Placeholder for the perspective filter in a studio with content releases off, where the menu lists no releases. */
   'release.navbar.filter-placeholder-no-releases': 'Sürümlerde ara…',
   /** Placeholder for the releases perspective filter in a studio with the variants beta. */
-  'release.navbar.filter-placeholder-variants': 'Sürüm ve yayınlarda ara…',
+  'release.navbar.filter-placeholder-variants': "Sürümlerde ve Content Release'lerde ara…",
   /** Accessible name for the chevron that opens the releases menu */
   'release.navbar.open-releases': "Release'leri aç",
   /** Label for published releases in navbar */

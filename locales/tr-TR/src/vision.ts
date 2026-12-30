@@ -474,7 +474,7 @@ export default removeUndefinedLocaleResources({
   'vision.export-query.title': 'Sorguyu dışa aktar',
   /** Note under a snippet that reads an API token, because its perspective includes drafts or releases */
   'vision.export-query.token-env-note':
-    '{{perspective}} perspective, taslakları veya sürüm (release) versiyonlarını döndürür; bunları yalnızca kimliği doğrulanmış bir istek okuyabilir. SANITY_API_TOKEN değişkenini yalnızca sunucuda, okuma erişimi olan bir token olarak ayarlayın.',
+    '{{perspective}} perspective, taslakları veya release versiyonlarını döndürür; bunları yalnızca kimliği doğrulanmış bir istek okuyabilir. SANITY_API_TOKEN değişkenini yalnızca sunucuda, okuma erişimi olan bir token olarak ayarlayın.',
   /** Toast shown after the generated code was copied */
   'vision.export-types.copied': 'Kod panoya kopyalandı',
   /** Label for the button that copies the generated code */
@@ -903,7 +903,7 @@ export default removeUndefinedLocaleResources({
    * the first one that takes releases in a perspective.
    */
   'vision.options.perspective.not-sent-release':
-    "{{perspective}} perspective'i gönderilmiyor: API sürümü {{apiVersion}} sürüm perspective'lerini desteklemediğinden sorgular perspective olmadan çalışır. Uygulamak için {{requiredApiVersion}} veya sonraki bir API sürümünü kullanın.",
+    "{{perspective}} perspective'i gönderilmiyor: API sürümü {{apiVersion}} release perspective'lerini desteklemediğinden sorgular perspective olmadan çalışır. Uygulamak için {{requiredApiVersion}} veya sonraki bir API sürümünü kullanın.",
   /** Under the perspective menu's raw option */
   'vision.options.perspective.raw.subtitle':
     'Taslaklar ve versiyonlar dahil, saklandığı haliyle tüm dokümanlar',
@@ -919,12 +919,12 @@ export default removeUndefinedLocaleResources({
    * select shows, such as "Global (drafts)"
    */
   'vision.options.use-cdn.blocked':
-    "API CDN taslakları veya sürümleri sunmaz, bu nedenle {{perspective}} perspective'ini kullanan sorgular API'ye gider. Yayımlanmış veya ham perspective ile CDN kullanılır.",
+    "API CDN taslakları veya release'leri sunmaz, bu nedenle {{perspective}} perspective'ini kullanan sorgular API'ye gider. Yayımlanmış veya ham perspective ile CDN kullanılır.",
   /** Heading of the notice shown while the perspective keeps queries off the API CDN */
   'vision.options.use-cdn.blocked.title': "Sorgular CDN'e değil, API'ye gidiyor",
   /** Description of the API CDN switch, in its info tooltip */
   'vision.options.use-cdn.description':
-    "@sanity/client içindeki useCdn: true gibi, yayımlanmış ve ham perspective'lerde sorguyu API CDN'e gönderir: taslaklar ve sürümler her zaman API'ye gider. Yanıtları bir dakikaya kadar önbellekte tutulur; bir yanıt önbellekten geldiğinde Yanıt paneli bunu gösterir.",
+    "@sanity/client içindeki useCdn: true gibi, yayımlanmış ve ham perspective'lerde sorguyu API CDN'e gönderir: taslaklar ve release'ler her zaman API'ye gider. Yanıtları bir dakikaya kadar önbellekte tutulur; bir yanıt önbellekten geldiğinde Yanıt paneli bunu gösterir.",
   /** The short line under the API CDN switch; the rest is in its tooltip */
   'vision.options.use-cdn.summary': 'Yayımlanmış ve ham için önbellekli yanıtlar',
   /** Button in the API CDN notice switching the tab to the published perspective */
@@ -1235,7 +1235,7 @@ export default removeUndefinedLocaleResources({
   'vision.result.documents.fit.progress': 'Sorgu liste için güncelleniyor…',
   /** Shown when some items of the result have no _id, with how many and how many items there are */
   'vision.result.documents.invalid.missing-id':
-    '{{total}} öğeden {{count}} tanesinde _id yok, bu nedenle Documents bunları listeleyemiyor. _id zorunludur. _type, title, subtitle ve media isteğe bağlıdır. Beklenen yapı:',
+    '{{total}} öğeden {{count}} tanesinde _id yok, bu nedenle Belgeler görünümü bunları listeleyemiyor. _id zorunludur. _type, title, subtitle ve media isteğe bağlıdır. Beklenen yapı:',
   /** Shown when the result is not an array, so Documents cannot list it */
   'vision.result.documents.invalid.not-array':
     'Bu sonuç bir dizi değil, bu nedenle Belgeler görünümü onu listeleyemiyor. _id zorunludur. _type, title, subtitle ve media isteğe bağlıdır. Beklenen yapı:',
@@ -1366,12 +1366,12 @@ export default removeUndefinedLocaleResources({
   'vision.settings.ai.generate-mutations': 'Mutation oluştur',
   /** Description of the switch for generating mutations with Agent Actions */
   'vision.settings.ai.generate-mutations.description':
-    'Mutate panelindeki Generate, bir açıklamadan yola çıkarak mutation yazar.',
+    'Mutasyon panelindeki Oluştur, bir açıklamadan yola çıkarak mutation yazar.',
   /** Switch in the settings for generating queries with Agent Actions */
   'vision.settings.ai.generate-query': 'Sorgu oluşturma',
   /** Description of the switch for generating queries with Agent Actions */
   'vision.settings.ai.generate-query.description':
-    'Generate, bir açıklamadan yola çıkarak sorguyu yazar.',
+    'Oluştur, bir açıklamadan yola çıkarak sorguyu yazar.',
   /** Title of the settings that switch Vision's AI features off */
   'vision.settings.ai.title': 'Yapay zeka özellikleri',
   /** Button in the settings dialog that clears the stored state */
@@ -1423,14 +1423,14 @@ export default removeUndefinedLocaleResources({
   'vision.settings.source-map.enabled': 'Content Source Map özellikleri',
   /** Description of the switch in the settings that turns the Content Source Map features on */
   'vision.settings.source-map.enabled.description':
-    '"Include content source map" seçeneğini ve Content Source Map sekmesini gösterir. Kapalıyken sorgular ve sorgu dışa aktarma parçacıkları hiçbir zaman source map istemez.',
+    '"Content Source Map\'i dahil et" seçeneğini ve Content Source Map sekmesini gösterir. Kapalıyken sorgular ve sorgu dışa aktarma parçacıkları hiçbir zaman source map istemez.',
   /** Label of the setting picking the `resultSourceMap` value queries send */
   'vision.settings.source-map.format': 'Source map biçimi',
   /** Option of the content source map format setting: `resultSourceMap: true` */
   'vision.settings.source-map.format.default': 'Standart (true)',
   /** Description of the setting picking the `resultSourceMap` value queries send */
   'vision.settings.source-map.format.description':
-    'Bir sorgu source map istediğinde gönderilen resultSourceMap değeri: "İçerik source map\'ini dahil et" açıkken, "Source map\'i getir" üzerinden ve "Dışa aktar" sorgu kod parçacıklarında.',
+    'Bir sorgu source map istediğinde gönderilen resultSourceMap değeri: "Content Source Map\'i dahil et" açıkken, "Source map\'i getir" üzerinden ve "Sorguyu dışa aktar" kod parçacıklarında.',
   /** Option of the content source map format setting: `resultSourceMap: 'withKeyArraySelector'` */
   'vision.settings.source-map.format.with-key-array-selector':
     'Dizi öğeleri _key ile (withKeyArraySelector)',
