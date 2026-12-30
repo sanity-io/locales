@@ -41,8 +41,8 @@ void describe('templateMissingResources', () => {
 
   void test('says which counts use each plural form in the target locale', () => {
     const resources = {
-      'items_few': resource('items_few', '{{count}} items', ['* Number of items ']),
-      'items_one': resource('items_one', '{{count}} item', []),
+      items_few: resource('items_few', '{{count}} items', ['* Number of items ']),
+      items_one: resource('items_one', '{{count}} item', []),
     }
 
     const tpl = templateMissingResources(
