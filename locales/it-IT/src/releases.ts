@@ -92,7 +92,8 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with archiving a release */
   'archive-dialog.confirm-archive-button': 'Sì, archivia la release',
   /** Description for the dialog confirming the archive of a release with more than one document */
-  'archive-dialog.confirm-archive-description_many': undefined, // 'This will archive {{count}} document versions.'
+  'archive-dialog.confirm-archive-description_many':
+    'Verranno archiviate {{count}} di versioni di documenti.',
   /** Description for the dialog confirming the archive of a release with one document */
   'archive-dialog.confirm-archive-description_one': 'Verrà archiviata 1 versione del documento.',
   /** Description for the dialog confirming the archive of a release with more than one document */
@@ -111,7 +112,8 @@ export default removeUndefinedLocaleResources({
   'archive-info.title': 'Questa release è archiviata',
 
   /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
-  'banner.confirm-active-scheduled-drafts_many': undefined, // 'There are {{count}} Scheduled Drafts that require scheduling confirmation'
+  'banner.confirm-active-scheduled-drafts_many':
+    'Ci sono {{count}} di bozze programmate che richiedono la conferma della programmazione',
   /** Banner text showing count of active scheduled drafts requiring confirmation with one draft */
   'banner.confirm-active-scheduled-drafts_one':
     "C'è {{count}} Scheduled Draft che richiede la conferma della pianificazione",
@@ -191,7 +193,8 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed deleting a release */
   'delete-dialog.confirm-delete-button': 'Sì, elimina la release',
   /** Description for the dialog confirming the deleting of a release with more than one document */
-  'delete-dialog.confirm-delete-description_many': undefined, // 'This will delete {{count}} document versions.'
+  'delete-dialog.confirm-delete-description_many':
+    'Verranno eliminate {{count}} di versioni di documenti.',
   /** Description for the dialog confirming the deleting of a release with one document */
   'delete-dialog.confirm-delete-description_one': 'Verrà eliminata 1 versione del documento.',
   /** Description for the dialog confirming the deleting of a release with more than one document */
@@ -238,7 +241,7 @@ export default removeUndefinedLocaleResources({
   'document-preview.no-published-document': 'Nessun documento pubblicato',
 
   /** Label for when a document in a release has multiple validation warnings */
-  'document-validation.error_many': undefined, // '{{count}} validation errors'
+  'document-validation.error_many': '{{count}} di errori di convalida',
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} errore di validazione',
   /** Label for when a document in a release has multiple validation warnings */
@@ -249,7 +252,8 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with duplicating a release */
   'duplicate-dialog.confirm-duplicate-button': 'Sì, duplica la release',
   /** Description for the dialog confirming the duplicate of a release with more than one document */
-  'duplicate-dialog.confirm-duplicate-description_many': undefined, // 'This will duplicate the release and the {{count}} document versions.'
+  'duplicate-dialog.confirm-duplicate-description_many':
+    'Verranno duplicate la release e le {{count}} di versioni di documenti.',
   /** Description for the dialog confirming the duplicate of a release with one document */
   'duplicate-dialog.confirm-duplicate-description_one':
     'Questo duplicherà la release e la versione di 1 documento.',
@@ -364,7 +368,8 @@ export default removeUndefinedLocaleResources({
   'publish-action.validation.no-documents': 'Non ci sono documenti da pubblicare',
 
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  'publish-dialog.confirm-publish-description_many': undefined, // 'The \'<strong>{{title}}</strong>\' release and its {{releaseDocumentsLength}} documents will be published.'
+  'publish-dialog.confirm-publish-description_many':
+    "La release '<strong>{{title}}</strong>' e i suoi {{releaseDocumentsLength}} di documenti verranno pubblicati.",
   /** Description for the dialog confirming the publish of a release with one document */
   'publish-dialog.confirm-publish-description_one':
     "La release '<strong>{{title}}</strong>' e il suo documento verranno pubblicati.",
@@ -377,7 +382,8 @@ export default removeUndefinedLocaleResources({
   /** Label for the checkbox in the publish confirmation dialog for also updating existing drafts to match the release */
   'publish-dialog.confirm-publish.update-drafts-checkbox': 'Aggiorna le bozze esistenti',
   /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
-  'publish-dialog.confirm-publish.update-drafts-description_many': undefined, // 'The existing drafts of {{draftDocumentsLength}} documents will be discarded so that drafts match the published release. Unpublished draft changes will be lost.'
+  'publish-dialog.confirm-publish.update-drafts-description_many':
+    'Le bozze esistenti di {{draftDocumentsLength}} di documenti verranno eliminate, in modo che le bozze corrispondano alla release pubblicata. Le modifiche non pubblicate delle bozze andranno perse.',
   /** Description for the update existing drafts checkbox when one document has an existing draft */
   'publish-dialog.confirm-publish.update-drafts-description_one':
     'La bozza esistente di {{draftDocumentsLength}} documento verrà eliminata in modo che le bozze corrispondano alla release pubblicata. Le modifiche alle bozze non pubblicate andranno perse.',
@@ -398,7 +404,8 @@ export default removeUndefinedLocaleResources({
   'release-placeholder.title': 'Senza titolo',
 
   /** Description for the dialog confirming the revert of a release with multiple documents */
-  'revert-dialog.confirm-revert-description_many': undefined, // 'This will revert {{releaseDocumentsLength}} document versions.'
+  'revert-dialog.confirm-revert-description_many':
+    'Verranno ripristinate {{releaseDocumentsLength}} di versioni di documenti.',
   /** Description for the dialog confirming the revert of a release with multiple documents */
   'revert-dialog.confirm-revert-description_one':
     'Questa operazione ripristinerà {{releaseDocumentsLength}} versione del documento.',
@@ -406,7 +413,8 @@ export default removeUndefinedLocaleResources({
   'revert-dialog.confirm-revert-description_other':
     'Questa operazione ripristinerà {{releaseDocumentsLength}} versioni dei documenti.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_many': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_many':
+    'Lo stato precedente di {{count}} di documenti non è più disponibile nella cronologia dei documenti, quindi non è possibile ripristinare la release.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_one':
     'Lo stato precedente di {{count}} documento non è più disponibile nella cronologia del documento, quindi non è possibile ripristinare la release.',
@@ -419,7 +427,8 @@ export default removeUndefinedLocaleResources({
   'revert-dialog.confirm-revert.stage-revert-checkbox-label':
     'Ripristina immediatamente la release',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_many': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_many':
+    "{{count}} di documenti verranno ripristinati all'ultima revisione pubblicata prima di questa release.",
   /** Revert dialog summary line for documents that will be restored to a previous revision */
   'revert-dialog.confirm-revert.summary-restore_one':
     "{{count}} documento verrà ripristinato all'ultima revisione pubblicata precedente a questa release.",
@@ -427,7 +436,8 @@ export default removeUndefinedLocaleResources({
   'revert-dialog.confirm-revert.summary-restore_other':
     "{{count}} documenti verranno ripristinati all'ultima revisione pubblicata precedente a questa release.",
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_many': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_many':
+    'La pubblicazione di {{count}} di documenti verrà annullata perché non erano pubblicati prima di questa release.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
   'revert-dialog.confirm-revert.summary-unpublish_one':
     '{{count}} documento verrà depubblicato perché non era pubblicato prima di questa release.',
@@ -437,7 +447,8 @@ export default removeUndefinedLocaleResources({
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': "Sei sicuro di voler ripristinare la release '{{title}}'?",
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_many': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_many':
+    'Non è stato possibile determinare lo stato precedente di {{count}} di documenti, quindi non è possibile ripristinare la release.',
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
   'revert-dialog.confirm-revert.unresolved-card_one':
     'Non è stato possibile determinare lo stato precedente di {{count}} documento, quindi non è possibile ripristinare la release.',
@@ -477,7 +488,8 @@ export default removeUndefinedLocaleResources({
   /** Description for the confirm button for scheduling a release */
   'schedule-dialog.confirm-button': 'Sì, pianifica',
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  'schedule-dialog.confirm-description_many': undefined, // 'The <strong>{{title}}</strong> release and its {{count}} document versions will be scheduled.'
+  'schedule-dialog.confirm-description_many':
+    'La release <strong>{{title}}</strong> e le sue {{count}} di versioni di documenti verranno programmate.',
   /** Description shown in unschedule relaease dialog */
   'schedule-dialog.confirm-description_one':
     "La release '<strong>{{title}}</strong>' e il suo documento verranno pubblicati nella data selezionata.",
@@ -509,7 +521,7 @@ export default removeUndefinedLocaleResources({
   /** Text for when the release was created */
   'summary.created': 'Creato <RelativeTime/>',
   /** Text for when the release is composed of multiple documents */
-  'summary.document-count_many': undefined, // '{{count}} documents'
+  'summary.document-count_many': '{{count}} di documenti',
   /** Text for when the release is composed of one document */
   'summary.document-count_one': '{{count}} documento',
   /** Text for when the release is composed of multiple documents */
