@@ -6,7 +6,7 @@ This is the [Sanity Studio Locales](https://github.com/sanity-io/locales) monore
 
 ### Runtime
 
-- Requires **Node `>=24.18.0`** (`package.json` `engines`) and **pnpm** (`packageManager`: `pnpm@10.29.2`). Prefer a login shell so nvm’s default Node 24 is on `PATH` ahead of any older system Node shim.
+- Requires **Node `>=24.18.0`** (`package.json` `engines`) and **pnpm** (`packageManager`: `pnpm@12.31.0`). Prefer a login shell so nvm’s default Node 24 is on `PATH` ahead of any older system Node shim.
 - Standard commands are in root `package.json` / `CONTRIBUTING.md`: `pnpm install`, `pnpm check:lint`, `pnpm test`, `pnpm build`, `pnpm dev`.
 
 ### Services

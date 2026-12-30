@@ -901,7 +901,7 @@ export default removeUndefinedLocaleResources({
    */
   'document-group.select.blocked.scheduled-release-note': 'Programat, així que no es pot canviar',
   /** The number of variants currently selected in the document group inventory */
-  'document-group.selected-count': 'Seleccionades: {{count}}',
+  'document-group.selected-count': 'Selecció: {{count}}',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
   'document-group.status.more_many': 'i {{count}} de versions més',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
@@ -1963,7 +1963,7 @@ export default removeUndefinedLocaleResources({
   /** Compact relative time in the past, in minutes, eg "5 min ago" */
   'relative-time.compact.minutes-ago': 'fa {{count}} min',
   /** Compact relative time in the past, in months, eg "2 mo ago" */
-  'relative-time.compact.months-ago': 'fa {{count}} m.',
+  'relative-time.compact.months-ago': 'fa {{count}} mes(os)',
   /** Compact relative time in the past, in weeks, eg "2 wk ago" */
   'relative-time.compact.weeks-ago': 'fa {{count}} setm.',
   /** Compact relative time in the past, in years, eg "1 yr ago" */
