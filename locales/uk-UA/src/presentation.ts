@@ -33,13 +33,13 @@ export default removeUndefinedLocaleResources({
   'error-card.title': 'Сталася помилка',
 
   /** The text shown when the document is used in multiple locations */
-  'locations-banner.locations-count_few': undefined, // 'Used on {{count}} pages'
+  'locations-banner.locations-count_few': 'Використовується на {{count}} сторінках',
   /** The text shown when the document is used in multiple locations */
-  'locations-banner.locations-count_many': undefined, // 'Used on {{count}} pages'
+  'locations-banner.locations-count_many': 'Використовується на {{count}} сторінках',
   /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_one': 'Використовується на одній сторінці',
   /** The text shown when the document is used in multiple locations */
-  'locations-banner.locations-count_other': undefined, // 'Used on {{count}} pages'
+  'locations-banner.locations-count_other': 'Використовується на {{count}} сторінки',
   /** The text shown when a resolver exists but the document is not used in any locations */
   'locations-banner.locations-count_zero': 'Не використовується на жодній сторінці',
   /** The text shown whilst the locations resolver is executing */
