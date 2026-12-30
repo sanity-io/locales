@@ -182,7 +182,8 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': 'Slika je obrisana',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': 'Prenesene slike',
-  'asset-source.usage-list.documents-using-file_named_few': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
+  'asset-source.usage-list.documents-using-file_named_few':
+    '{{count}} dokumenta koriste datoteku <code>{{filename}}</code>',
   /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_one':
     'Jedan dokument koristi datoteku <code>{{filename}}</code>',
@@ -191,14 +192,16 @@ export default removeUndefinedLocaleResources({
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
   'asset-source.usage-list.documents-using-file_named_zero':
     'Niti jedan dokument ne koristi datoteku <code>{{filename}}</code>',
-  'asset-source.usage-list.documents-using-file_unnamed_few': undefined, // '{{count}} documents are using this file'
+  'asset-source.usage-list.documents-using-file_unnamed_few':
+    '{{count}} dokumenta koriste ovu datoteku',
   'asset-source.usage-list.documents-using-file_unnamed_one': 'Jedan dokument koristi ovu datoteku',
   'asset-source.usage-list.documents-using-file_unnamed_other':
     '{{count}} dokumenata koristi ovu datoteku',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *unnamed* file **/
   'asset-source.usage-list.documents-using-file_unnamed_zero':
     'Niti jedan dokument ne koristi ovu datoteku',
-  'asset-source.usage-list.documents-using-image_named_few': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
+  'asset-source.usage-list.documents-using-image_named_few':
+    '{{count}} dokumenta koriste sliku <code>{{filename}}</code>',
   'asset-source.usage-list.documents-using-image_named_one':
     'Jedan dokument koristi sliku <code>{{filename}}</code>',
   'asset-source.usage-list.documents-using-image_named_other':
@@ -206,7 +209,8 @@ export default removeUndefinedLocaleResources({
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *named* image **/
   'asset-source.usage-list.documents-using-image_named_zero':
     'Niti jedan dokument ne koristi sliku <code>{{filename}}</code>',
-  'asset-source.usage-list.documents-using-image_unnamed_few': undefined, // '{{count}} documents are using this image'
+  'asset-source.usage-list.documents-using-image_unnamed_few':
+    '{{count}} dokumenta koriste ovu sliku',
   'asset-source.usage-list.documents-using-image_unnamed_one': 'Jedan dokument koristi ovu sliku',
   'asset-source.usage-list.documents-using-image_unnamed_other':
     '{{count}} dokumenta koriste ovu sliku',
@@ -334,9 +338,10 @@ export default removeUndefinedLocaleResources({
   /** Revert all confirm label for revert button action - used on prompt button + review changes pane */
   'changes.action.revert-all-confirm': 'Vrati sve promjene',
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
-  'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
+  'changes.action.revert-all-description':
+    'Jeste li sigurni da želite poništiti sve promjene ({{count}})?',
   /** Revert for confirming revert (plural) label for field change action */
-  'changes.action.revert-changes-confirm-change_few': undefined, // 'Revert changes'
+  'changes.action.revert-changes-confirm-change_few': 'Poništi promjene',
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'Vrati promjenu',
   /** Revert for confirming revert (plural) label for field change action */
@@ -344,17 +349,17 @@ export default removeUndefinedLocaleResources({
   /** Prompt for reverting changes for a field change */
   'changes.action.revert-changes-description': 'Jeste li sigurni da želite vratiti promjene?',
   /** Prompt for reverting changes for a field change */
-  'changes.action.revert-changes-description_few': undefined, // 'Are you sure you want to revert the changes?'
+  'changes.action.revert-changes-description_few': 'Jeste li sigurni da želite poništiti promjene?',
   /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description_one': 'Jeste li sigurni da želite vratiti promjenu?',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': 'Dodano',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': 'Dodano na poziciju {{position}}',
-  'changes.array.item-moved_down_few': undefined, // 'Moved {{count}} positions down'
+  'changes.array.item-moved_down_few': 'Pomaknuto {{count}} mjesta prema dolje',
   'changes.array.item-moved_down_one': 'Pomaknuto {{count}} poziciju dolje',
   'changes.array.item-moved_down_other': 'Pomaknuto {{count}} pozicija dolje',
-  'changes.array.item-moved_up_few': undefined, // 'Moved {{count}} positions up'
+  'changes.array.item-moved_up_few': 'Pomaknuto {{count}} mjesta prema gore',
   /**
    * Array diff: An item was moved within the array.
    * Receives `{{count}}` representing number of positions it moved.
@@ -568,9 +573,9 @@ export default removeUndefinedLocaleResources({
   /** Summary of the change that occurred */
   'divergence.effect.summary': '{{title}} {{effect}} u verziji {{versionName}}',
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
-  'divergence.pagination': undefined, // '{{position}} of {{count}}'
+  'divergence.pagination': '{{position}} od {{count}}',
   /** Label for divergences in multiple nodes */
-  'divergence.unresolved-divergence_few': undefined, // '{{count}} unresolved changes in {{versionName}} version'
+  'divergence.unresolved-divergence_few': '{{count}} neriješene promjene u verziji {{versionName}}',
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one': 'Neriješena promjena u verziji {{versionName}}',
   /** Label for divergences in multiple nodes */
@@ -597,9 +602,9 @@ export default removeUndefinedLocaleResources({
   /** The title of the document group inventory panel, in its header */
   'document-group-inventory.panel-title': 'Inventar dokumenata',
   /** The document inventory title (singular) */
-  'document-group-inventory.title': undefined, // '{{count}} {{subject}}'
+  'document-group-inventory.title': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
-  'document-group-inventory.title_few': undefined, // '{{count}} {{subject}}'
+  'document-group-inventory.title_few': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -697,25 +702,25 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action */
   'document-group.delete.cancel-button.text': 'Odustani',
   /** Used in `document-group.delete.cdr-summary.title` */
-  'document-group.delete.cdr-summary.document-count_few': undefined, // '{{count}} documents'
+  'document-group.delete.cdr-summary.document-count_few': '{{count}} dokumenta',
   /** Used in `document-group.delete.cdr-summary.title` */
   'document-group.delete.cdr-summary.document-count_one': '1 dokument',
   /** Used in `document-group.delete.cdr-summary.title` */
   'document-group.delete.cdr-summary.document-count_other': '{{count}} dokumenata',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'document-group.delete.cdr-summary.subtitle_few': undefined, // 'Datasets: {{datasets}}'
+  'document-group.delete.cdr-summary.subtitle_few': 'Dataseti: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_one': 'Dataset: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_other': 'Dataseti: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'document-group.delete.cdr-summary.subtitle_unavailable_few': undefined, // 'Unavailable datasets'
+  'document-group.delete.cdr-summary.subtitle_unavailable_few': 'Nedostupni dataseti',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_one': 'Nedostupan dataset',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_other': 'Nedostupni dataseti',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'document-group.delete.cdr-summary.title_few': undefined, // '{{documentCount}} in {{count}} datasets'
+  'document-group.delete.cdr-summary.title_few': '{{documentCount}} u {{count}} dataseta',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_one': '{{documentCount}} u drugom datasetu',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
@@ -737,7 +742,8 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.error.message':
     'Došlo je do pogreške prilikom pokušaja brisanja ovog dokumenta. To obično znači da postoje drugi dokumenti koji se na njega referiraju.',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'document-group.delete.other-reference-count.title_few': undefined, // '{{count}} other references not shown'
+  'document-group.delete.other-reference-count.title_few':
+    '{{count}} druge reference nisu prikazane',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'document-group.delete.other-reference-count.title_one': '1 druga referenca nije prikazana',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
@@ -751,7 +757,8 @@ export default removeUndefinedLocaleResources({
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': 'Pregled nije dostupan',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'document-group.delete.referring-document-count.text_few': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'document-group.delete.referring-document-count.text_few':
+    '{{count}} dokumenta upućuju na „<DocumentTitle/>”',
   /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_one':
     '1 dokument se referira na „<DocumentTitle/>"',
@@ -762,7 +769,7 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.referring-documents-descriptor.text':
     'Možda nećete moći izbrisati „<DocumentTitle/>" jer se sljedeći dokumenti referiraju na njega:',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
-  'document-group.delete.title_few': undefined, // 'Delete {{count}} {{subject}}'
+  'document-group.delete.title_few': 'Izbriši {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_one': 'Izbriši {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
@@ -774,7 +781,7 @@ export default removeUndefinedLocaleResources({
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
   'document-group.flyout.audience.detail.in-release': 'u {{releaseTitle}}',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  'document-group.flyout.audience.detail.more-releases_few': undefined, // '+{{count}} releases'
+  'document-group.flyout.audience.detail.more-releases_few': '+{{count}} izdanja',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
   'document-group.flyout.audience.detail.more-releases_one': '+{{count}} izdanje',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
@@ -800,15 +807,15 @@ export default removeUndefinedLocaleResources({
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
   'document-group.flyout.avatars.one': '{{displayName}} uređuje',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  'document-group.flyout.avatars.other_few': undefined, // '{{displayName}} and {{count}} others are editing'
+  'document-group.flyout.avatars.other_few': '{{displayName}} i još {{count}} osobe uređuju',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
   'document-group.flyout.avatars.other_one': '{{displayName}} i još {{count}} osoba uređuju',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
   'document-group.flyout.avatars.other_other': '{{displayName}} i još {{count}} osoba uređuju',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
-  'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
+  'document-group.flyout.footer.hidden-count': '+{{count}}',
   /** The accessible name of that count (plural) */
-  'document-group.flyout.footer.hidden-count.aria-label_few': undefined, // '{{count}} more'
+  'document-group.flyout.footer.hidden-count.aria-label_few': 'Još {{count}}',
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': 'još {{count}}',
   /** The accessible name of that count (plural) */
@@ -818,7 +825,7 @@ export default removeUndefinedLocaleResources({
   /** Accessible name of the versions flyout on a document list row */
   'document-group.flyout.title': 'Verzije',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  'document-group.marks.label_few': undefined, // '{{count}} versions'
+  'document-group.marks.label_few': '{{count}} verzije',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
   'document-group.marks.label_one': '{{count}} verzija',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
@@ -884,21 +891,21 @@ export default removeUndefinedLocaleResources({
    */
   'document-group.select.blocked.scheduled-release-note': 'Zakazano, pa se ne može mijenjati',
   /** The number of variants currently selected in the document group inventory */
-  'document-group.selected-count': undefined, // '{{count}} selected'
+  'document-group.selected-count': 'Odabrano: {{count}}',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
-  'document-group.status.more_few': undefined, // 'and {{count}} more versions'
+  'document-group.status.more_few': 'i još {{count}} verzije',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'i još {{count}} verzija',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
   'document-group.status.more_other': 'i još {{count}} verzija',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  'document-group.subject.variant_few': undefined, // 'variants'
+  'document-group.subject.variant_few': 'varijante',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_one': 'varijantu',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.variant_other': 'varijante',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  'document-group.subject.version_few': undefined, // 'versions'
+  'document-group.subject.version_few': 'verzije',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_one': 'verziju',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
@@ -913,7 +920,7 @@ export default removeUndefinedLocaleResources({
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
   'document-group.version.pending-draft.tooltip': 'Uredite obrazac da biste izradili ovaj nacrt',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  'document-group.version.presence_few': undefined, // '{{names}} have this version open'
+  'document-group.version.presence_few': '{{names}} imaju otvorenu ovu verziju',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
   'document-group.version.presence_one': '{{names}} ima otvorenu ovu verziju',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
@@ -1039,16 +1046,16 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': 'Ima informaciju',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': 'Ima upozorenje',
-  'form.validation.summary.errors-count_few': undefined, // '{{count}} errors'
+  'form.validation.summary.errors-count_few': '{{count}} pogreške',
   /** Text shown when summarizing validation information, when the field has one or more errors */
   'form.validation.summary.errors-count_one': '{{count}} greška',
   'form.validation.summary.errors-count_other': '{{count}} greške',
-  'form.validation.summary.warnings-count_few': undefined, // '{{count}} warnings'
+  'form.validation.summary.warnings-count_few': '{{count}} upozorenja',
   /** Text shown when summarizing validation information, when the field has one or more warnings */
   'form.validation.summary.warnings-count_one': '{{count}} upozorenje',
   'form.validation.summary.warnings-count_other': '{{count}} upozorenja',
 
-  'free-trial.tooltip.days-count_few': undefined, // '{{count}} days left in trial'
+  'free-trial.tooltip.days-count_few': 'Još {{count}} dana probnog razdoblja',
   /** Tooltip for free trial navbar button indicating remaining days */
   'free-trial.tooltip.days-count_one': '{{count}} dan preostao u probnom razdoblju',
   'free-trial.tooltip.days-count_other': '{{count}} dana preostalo u probnom razdoblju',
@@ -1141,7 +1148,7 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Ukloni',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_few': undefined, // 'Show all {{count}} items'
+  'inputs.array.action.show-all-items_few': 'Prikaži sve {{count}} stavke',
   /** Label for expanding a collapsed array to show every item */
   'inputs.array.action.show-all-items_one': 'Prikaži {{count}} stavku',
   /** Label for expanding a collapsed array to show every item */
@@ -1160,7 +1167,8 @@ export default removeUndefinedLocaleResources({
   'inputs.array.error.cannot-resolve-initial-value-title':
     'Nije moguće riješiti početnu vrijednost za tip: {{schemaTypeTitle}}: {{errorMessage}}.',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
-  'inputs.array.error.cannot-upload-unable-to-convert_few': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
+  'inputs.array.error.cannot-upload-unable-to-convert_few':
+    'Sljedeće stavke nije moguće prenijeti jer nije poznata pretvorba iz vrsta sadržaja u stavku niza:',
   /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_one':
     'Sljedeću stavku nije moguće učitati jer ne postoji poznata konverzija iz tipa sadržaja u stavku niza:',
@@ -1238,7 +1246,8 @@ export default removeUndefinedLocaleResources({
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'Ispusti za prijenos',
   /** Drop to upload `{{count}}` files */
-  'inputs.files.common.drop-message.drop-to-upload-multi_few': undefined, // 'Drop to upload {{count}} files'
+  'inputs.files.common.drop-message.drop-to-upload-multi_few':
+    'Ispustite za prijenos {{count}} datoteke',
   /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_one':
     'Ispusti za prijenos {{count}} datoteke',
@@ -1246,7 +1255,8 @@ export default removeUndefinedLocaleResources({
   'inputs.files.common.drop-message.drop-to-upload-multi_other':
     'Ispusti za prijenos {{count}} datoteka',
   /** Can't upload any of these files here */
-  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_few': undefined, // 'Can\'t upload any of these files here'
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_few':
+    'Nijednu od ovih datoteka nije moguće prenijeti ovdje',
   /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_one':
     'Ovdje nije moguće prenijeti ovu datoteku',
@@ -1254,14 +1264,16 @@ export default removeUndefinedLocaleResources({
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     'Ovdje nije moguće prenijeti niti jednu od ovih datoteka',
   /** `{{count}}` files can't be uploaded here */
-  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_few': undefined, // '{{count}} files can\'t be uploaded here'
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_few':
+    '{{count}} datoteke nije moguće prenijeti ovdje',
   /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_one':
     '{{count}} datoteka se ne može prenijeti ovdje',
   /** `{{count}}` files can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}} datoteka se ne može prenijeti ovdje',
-  'inputs.files.common.placeholder.cannot-upload-some-files_few': undefined, // 'Cannot upload {{count}} files'
+  'inputs.files.common.placeholder.cannot-upload-some-files_few':
+    'Nije moguće prenijeti {{count}} datoteke',
   /** Cannot upload `{{count}}` files */
   'inputs.files.common.placeholder.cannot-upload-some-files_one': 'Nije moguće prenijeti datoteku',
   'inputs.files.common.placeholder.cannot-upload-some-files_other':
@@ -1381,13 +1393,15 @@ export default removeUndefinedLocaleResources({
     'Nije moguće učitati pregled za referencu „{{documentId}}".',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': 'Ukloni polje',
-  'inputs.object.unknown-fields.warning.description_few': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
+  'inputs.object.unknown-fields.warning.description_few':
+    'Pronađena su {{count}} polja koja nisu definirana u shemi.',
   /** Encountered `{{count}}` fields that are not defined in the schema. */
   'inputs.object.unknown-fields.warning.description_one':
     'Naišlo se na polje koje nije definirano u shemi.',
   'inputs.object.unknown-fields.warning.description_other':
     'Naišlo se na {{count}} polja koja nisu definirana u shemi.',
-  'inputs.object.unknown-fields.warning.details.description_few': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
+  'inputs.object.unknown-fields.warning.details.description_few':
+    'Ova polja nisu definirana u shemi dokumenta, što može značiti da su definicije polja uklonjene ili da ih je netko drugi dodao u vlastiti lokalni projekt i još nije implementirao svoje promjene.',
   /** Detailed description of unknown field warning */
   'inputs.object.unknown-fields.warning.details.description_one':
     'Ovo polje nije definirano u shemi, što bi moglo značiti da je definicija polja uklonjena ili da je netko drugi dodao u svoj lokalni projekt i još nije primijenio svoje promjene.',
@@ -1395,7 +1409,7 @@ export default removeUndefinedLocaleResources({
     'Ova polja nisu definirana u shemi dokumenta, što bi moglo značiti da su definicije polja uklonjene ili da je netko drugi dodao u svoj lokalni projekt i još nije primijenio svoje promjene.',
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': 'Informacije za developere',
-  'inputs.object.unknown-fields.warning.title_few': undefined, // 'Unknown fields found'
+  'inputs.object.unknown-fields.warning.title_few': 'Pronađena su nepoznata polja',
   /** Unknown field found */
   'inputs.object.unknown-fields.warning.title_one': 'Nepoznato polje pronađeno',
   'inputs.object.unknown-fields.warning.title_other': 'Nepoznata polja pronađena',
@@ -1914,7 +1928,7 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release': '{{displayName}} trenutačno uređuje ovaj dokument',
   /** Tooltip text for document previews when multiple users are editing the document */
-  'presence.tooltip.other': undefined, // '{{count}} people are editing this document right now'
+  'presence.tooltip.other': 'Broj osoba koje upravo uređuju ovaj dokument: {{count}}',
   /** Release title used in the document preview presence tooltip when the release has no title */
   'presence.tooltip.untitled-release': 'Bez naslova',
 
@@ -1926,21 +1940,21 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': 'Slika se trenutno učitava',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
-  'relative-time.compact.days-ago_few': undefined, // '{{count}} days ago'
+  'relative-time.compact.days-ago_few': 'prije {{count}} dana',
   /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
   'relative-time.compact.days-ago_one': 'prije {{count}} dana',
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
   'relative-time.compact.days-ago_other': 'prije {{count}} dana',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
-  'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
+  'relative-time.compact.hours-ago': 'prije {{count}} h',
   /** Compact relative time in the past, in minutes, eg "5 min ago" */
-  'relative-time.compact.minutes-ago': undefined, // '{{count}} min ago'
+  'relative-time.compact.minutes-ago': 'prije {{count}} min',
   /** Compact relative time in the past, in months, eg "2 mo ago" */
-  'relative-time.compact.months-ago': undefined, // '{{count}} mo ago'
+  'relative-time.compact.months-ago': 'prije {{count}} mj.',
   /** Compact relative time in the past, in weeks, eg "2 wk ago" */
-  'relative-time.compact.weeks-ago': undefined, // '{{count}} wk ago'
+  'relative-time.compact.weeks-ago': 'prije {{count}} tj.',
   /** Compact relative time in the past, in years, eg "1 yr ago" */
-  'relative-time.compact.years-ago': undefined, // '{{count}} yr ago'
+  'relative-time.compact.years-ago': 'prije {{count}} god.',
   'relative-time.just-now': 'upravo sada',
 
   /** Action message to add document to new release */
@@ -1970,8 +1984,10 @@ export default removeUndefinedLocaleResources({
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'Novo Izdanje',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
-  'release.action.new-release.limit-reached': undefined, // 'This workspace is limited to {{count}} release'
-  'release.action.new-release.limit-reached_few': undefined, // 'This workspace is limited to {{count}} releases'
+  'release.action.new-release.limit-reached':
+    'Ograničenje broja izdanja za ovaj radni prostor: {{count}}',
+  'release.action.new-release.limit-reached_few':
+    'Ovaj je radni prostor ograničen na {{count}} izdanja',
   'release.action.new-release.limit-reached_other':
     'Ovaj radni prostor je ograničen na {{count}} izdanja',
   /** Action message for pausing a scheduled draft so it can be edited */
@@ -2007,13 +2023,13 @@ export default removeUndefinedLocaleResources({
   /** Label for banner when release is scheduled */
   'release.banner.scheduled-for-publishing-on': 'Zakazano za objavljivanje na {{date}}',
   /** Label for button to show other variants in the document perspective list */
-  'release.chip.button.other-variants_few': undefined, // '+{{count}} variants'
+  'release.chip.button.other-variants_few': '+{{count}} varijante',
   /** Label for button to show other variants in the document perspective list */
   'release.chip.button.other-variants_one': '+{{count}} varijanta',
   /** Label for button to show other variants in the document perspective list */
   'release.chip.button.other-variants_other': '+{{count}} varijante',
   /** Label for button to show other versions in the document perspective list */
-  'release.chip.button.other-versions_few': undefined, // '+{{count}} versions'
+  'release.chip.button.other-versions_few': '+{{count}} verzije',
   /** Label for button to show other versions in the document perspective list*/
   'release.chip.button.other-versions_one': '+{{count}} verzija',
   /** Label for button to show other versions in the document perspective list */
@@ -2039,10 +2055,10 @@ export default removeUndefinedLocaleResources({
   'release.chip.tooltip.no-edits': 'Nema uređivanja',
   /** Label for tooltip in chip when document isn't published */
   'release.chip.tooltip.not-published': 'Nije objavljeno',
-  'release.chip.tooltip.other-variants_few': undefined, // '{{count}} variants'
+  'release.chip.tooltip.other-variants_few': '{{count}} varijante',
   'release.chip.tooltip.other-variants_one': 'Jedna varijanta',
   'release.chip.tooltip.other-variants_other': '{{count}} varijante',
-  'release.chip.tooltip.other-versions_few': undefined, // '{{count}} additional versions outside of releases'
+  'release.chip.tooltip.other-versions_few': '{{count}} dodatne verzije izvan izdanja',
   'release.chip.tooltip.other-versions_one': 'Jedna dodatna verzija izvan izdanja',
   'release.chip.tooltip.other-versions_other': '{{count}} dodatnih verzija izvan izdanja',
   /** Label for tooltip in chip with the published date */
@@ -2279,7 +2295,7 @@ export default removeUndefinedLocaleResources({
    * searching, but cannot list them all within the space assigned by the design, so we need an
    * additional "and X more" suffix. Allows using pluralization suffixes, eg `_one`, `_other` etc.
    */
-  'search.action.search-specific-types-truncated': undefined, // 'Search for {{types, list}} +{{count}} more'
+  'search.action.search-specific-types-truncated': 'Pretraži {{types, list}} +{{count}} više',
   /** Dialog title for action to select an asset of unknown type */
   'search.action.select-asset': 'Odaberi datoteku',
   /** Dialog title for action to select a file asset */
@@ -2310,7 +2326,7 @@ export default removeUndefinedLocaleResources({
    * thus we need to indicate that there are more. Allows using pluralization suffixes,
    * eg `_one`, `_other` etc.
    */
-  'search.document-type-list-truncated': undefined, // '{{types, list}} +{{count}} more'
+  'search.document-type-list-truncated': '{{types, list}} +{{count}} više',
   /** Accessibility label for list displaying the available document types */
   'search.document-types-aria-label': 'Tipovi dokumenata',
   /** Label for when no document types matching the filter are found */
@@ -2401,7 +2417,7 @@ export default removeUndefinedLocaleResources({
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': 'Odaberite…',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
-  'search.filters-aria-label_few': undefined, // 'Filters'
+  'search.filters-aria-label_few': 'Filtri',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_one': 'Filter',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
@@ -2413,7 +2429,8 @@ export default removeUndefinedLocaleResources({
     'Pokušajte s drugom ključnom riječi ili prilagodite svoje filtere',
   /** Title label for when no search results are found */
   'search.no-results-title': 'Nema rezultata',
-  'search.operator.array-count-equal.description_few': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-equal.description_few':
+    '<Field/> <Operator>ima</Operator> <Value>{{count}} stavke</Value>',
   /**
    * Individual search operators.
    *
@@ -2443,31 +2460,36 @@ export default removeUndefinedLocaleResources({
   'search.operator.array-count-equal.description_other':
     '<Field/> <Operator>ima</Operator> <Value>{{count}} stavki</Value>',
   'search.operator.array-count-equal.name': 'količina je',
-  'search.operator.array-count-gt.description_few': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-gt.description_few':
+    '<Field/> <Operator>ima ></Operator> <Value>{{count}} stavke</Value>',
   'search.operator.array-count-gt.description_one':
     '<Field/> <Operator>ima ></Operator> <Value>{{count}} stavku</Value>',
   'search.operator.array-count-gt.description_other':
     '<Field/> <Operator>ima ></Operator> <Value>{{count}} stavki</Value>',
   'search.operator.array-count-gt.name': 'količina veća od',
-  'search.operator.array-count-gte.description_few': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-gte.description_few':
+    '<Field/> <Operator>ima ≥</Operator> <Value>{{count}} stavke</Value>',
   'search.operator.array-count-gte.description_one':
     '<Field/> <Operator>ima ≥</Operator> <Value>{{count}} stavku</Value>',
   'search.operator.array-count-gte.description_other':
     '<Field/> <Operator>ima ≥</Operator> <Value>{{count}} stavki</Value>',
   'search.operator.array-count-gte.name': 'količina veća ili jednaka',
-  'search.operator.array-count-lt.description_few': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-lt.description_few':
+    '<Field/> <Operator>ima <</Operator> <Value>{{count}} stavke</Value>',
   'search.operator.array-count-lt.description_one':
     '<Field/> <Operator>ima <</Operator> <Value>{{count}} stavku</Value>',
   'search.operator.array-count-lt.description_other':
     '<Field/> <Operator>ima <</Operator> <Value>{{count}} stavki</Value>',
   'search.operator.array-count-lt.name': 'količina manja od',
-  'search.operator.array-count-lte.description_few': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-lte.description_few':
+    '<Field/> <Operator>ima ≤</Operator> <Value>{{count}} stavke</Value>',
   'search.operator.array-count-lte.description_one':
     '<Field/> <Operator>ima ≤</Operator> <Value>{{count}} stavku</Value>',
   'search.operator.array-count-lte.description_other':
     '<Field/> <Operator>ima ≤</Operator> <Value>{{count}} stavki</Value>',
   'search.operator.array-count-lte.name': 'količina manja ili jednaka',
-  'search.operator.array-count-not-equal.description_few': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-not-equal.description_few':
+    '<Field/> <Operator>nema</Operator> <Value>{{count}} stavke</Value>',
   'search.operator.array-count-not-equal.description_one':
     '<Field/> <Operator>nema</Operator> <Value>{{count}} stavku</Value>',
   'search.operator.array-count-not-equal.description_other':
@@ -2791,7 +2813,7 @@ export default removeUndefinedLocaleResources({
 
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': 'Preuzmi ovaj projekt',
-  'user-menu.action.free-trial_few': undefined, // '{{count}} days left in trial'
+  'user-menu.action.free-trial_few': 'Još {{count}} dana probnog razdoblja',
   /** Label for button showing the free trial days left */
   'user-menu.action.free-trial_one': 'Preostao {{count}} dan probnog roka',
   'user-menu.action.free-trial_other': 'Preostalo {{count}} dana probnog roka',
@@ -2839,7 +2861,7 @@ export default removeUndefinedLocaleResources({
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
   'variants.definitions.search.placeholder': 'Pretraži definicije varijanti…',
   /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
-  'variants.definitions.section.of-document': undefined, // 'Variants of this document ({{count}})'
+  'variants.definitions.section.of-document': 'Varijante ovog dokumenta ({{count}})',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
   'variants.definitions.section.other': 'Ostale varijante',
 

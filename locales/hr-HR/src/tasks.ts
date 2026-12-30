@@ -31,13 +31,13 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Izbrisati ovaj zadatak?',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_few': undefined, // 'Open tasks'
+  'document.footer.open-tasks.placeholder_few': 'Otvoreni zadaci',
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Otvori zadatak',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
   'document.footer.open-tasks.placeholder_other': 'Otvori zadatke',
   /** The label used in the button in the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.text_few': undefined, // '{{count}} open tasks'
+  'document.footer.open-tasks.text_few': '{{count}} otvorena zadatka',
   /** The label used in the button in the footer action in a document with a single task */
   'document.footer.open-tasks.text_one': '{{count}} otvoren zadatak',
   /** The label used in the button in the footer action in a document with multiple tasks */
