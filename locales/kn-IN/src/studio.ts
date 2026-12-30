@@ -325,7 +325,8 @@ export default removeUndefinedLocaleResources({
   /** Revert all confirm label for revert button action - used on prompt button + review changes pane */
   'changes.action.revert-all-confirm': 'ಎಲ್ಲವನ್ನು ಹಿಂದಿರುಗಿಸಿ',
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
-  'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
+  'changes.action.revert-all-description':
+    'ಎಲ್ಲಾ {{count}} ಬದಲಾವಣೆಗಳನ್ನು ಹಿಂತಿರುಗಿಸಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?',
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'ಬದಲಾವಣೆಯನ್ನು ಹಿಂದಿರುಗಿಸಿ',
   /** Revert for confirming revert (plural) label for field change action */
@@ -549,7 +550,7 @@ export default removeUndefinedLocaleResources({
   /** Summary of the change that occurred */
   'divergence.effect.summary': '{{versionName}} ಆವೃತ್ತಿಯಲ್ಲಿ {{title}} {{effect}}',
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
-  'divergence.pagination': undefined, // '{{position}} of {{count}}'
+  'divergence.pagination': '{{count}} ರಲ್ಲಿ {{position}}',
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one': '{{versionName}} ಆವೃತ್ತಿಯಲ್ಲಿ ಪರಿಹರಿಸದ ಬದಲಾವಣೆ',
   /** Label for divergences in multiple nodes */
@@ -574,7 +575,7 @@ export default removeUndefinedLocaleResources({
   /** The title of the document group inventory panel, in its header */
   'document-group-inventory.panel-title': 'ಡಾಕ್ಯುಮೆಂಟ್ ಪಟ್ಟಿ',
   /** The document inventory title (singular) */
-  'document-group-inventory.title': undefined, // '{{count}} {{subject}}'
+  'document-group-inventory.title': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -758,7 +759,7 @@ export default removeUndefinedLocaleResources({
   'document-group.flyout.avatars.other_other':
     '{{displayName}} ಮತ್ತು ಇತರ {{count}} ಜನರು ಸಂಪಾದಿಸುತ್ತಿದ್ದಾರೆ',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
-  'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
+  'document-group.flyout.footer.hidden-count': '+{{count}}',
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': 'ಇನ್ನೂ {{count}}',
   /** The accessible name of that count (plural) */
@@ -829,7 +830,7 @@ export default removeUndefinedLocaleResources({
    */
   'document-group.select.blocked.scheduled-release-note': 'ನಿಗದಿಪಡಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ',
   /** The number of variants currently selected in the document group inventory */
-  'document-group.selected-count': undefined, // '{{count}} selected'
+  'document-group.selected-count': '{{count}} ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 'ಮತ್ತು ಇನ್ನೂ {{count}} ಆವೃತ್ತಿ',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
@@ -1821,7 +1822,7 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release': '{{displayName}} ಅವರು ಇದೀಗ ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಸಂಪಾದಿಸುತ್ತಿದ್ದಾರೆ',
   /** Tooltip text for document previews when multiple users are editing the document */
-  'presence.tooltip.other': undefined, // '{{count}} people are editing this document right now'
+  'presence.tooltip.other': '{{count}} ಜನರು ಇದೀಗ ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಸಂಪಾದಿಸುತ್ತಿದ್ದಾರೆ',
   /** Release title used in the document preview presence tooltip when the release has no title */
   'presence.tooltip.untitled-release': 'ಶೀರ್ಷಿಕೆರಹಿತ',
 
@@ -1837,15 +1838,15 @@ export default removeUndefinedLocaleResources({
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
   'relative-time.compact.days-ago_other': '{{count}} ದಿನಗಳ ಹಿಂದೆ',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
-  'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
+  'relative-time.compact.hours-ago': '{{count}} ಗಂ. ಹಿಂದೆ',
   /** Compact relative time in the past, in minutes, eg "5 min ago" */
-  'relative-time.compact.minutes-ago': undefined, // '{{count}} min ago'
+  'relative-time.compact.minutes-ago': '{{count}} ನಿಮಿ. ಹಿಂದೆ',
   /** Compact relative time in the past, in months, eg "2 mo ago" */
-  'relative-time.compact.months-ago': undefined, // '{{count}} mo ago'
+  'relative-time.compact.months-ago': '{{count}} ತಿಂ. ಹಿಂದೆ',
   /** Compact relative time in the past, in weeks, eg "2 wk ago" */
-  'relative-time.compact.weeks-ago': undefined, // '{{count}} wk ago'
+  'relative-time.compact.weeks-ago': '{{count}} ವಾ. ಹಿಂದೆ',
   /** Compact relative time in the past, in years, eg "1 yr ago" */
-  'relative-time.compact.years-ago': undefined, // '{{count}} yr ago'
+  'relative-time.compact.years-ago': '{{count}} ವರ್ಷ ಹಿಂದೆ',
   'relative-time.just-now': 'ಈಗ ಮಾತ್ರ',
 
   /** Action message to add document to new release */
@@ -1875,7 +1876,7 @@ export default removeUndefinedLocaleResources({
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'ಹೊಸ ಬಿಡುಗಡೆ',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
-  'release.action.new-release.limit-reached': undefined, // 'This workspace is limited to {{count}} release'
+  'release.action.new-release.limit-reached': 'ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್ {{count}} ಬಿಡುಗಡೆಗೆ ಸೀಮಿತವಾಗಿದೆ',
   'release.action.new-release.limit-reached_other': 'ಈ ಕಾರ್ಯಾಲಯವು {{count}} ಬಿಡುಗಡೆಗಳಿಗೆ ಸೀಮಿತವಾಗಿದೆ',
   /** Action message for pausing a scheduled draft so it can be edited */
   'release.action.pause-to-edit': 'ಸಂಪಾದಿಸಲು ವಿರಾಮಗೊಳಿಸಿ',
@@ -2172,7 +2173,7 @@ export default removeUndefinedLocaleResources({
    * searching, but cannot list them all within the space assigned by the design, so we need an
    * additional "and X more" suffix. Allows using pluralization suffixes, eg `_one`, `_other` etc.
    */
-  'search.action.search-specific-types-truncated': undefined, // 'Search for {{types, list}} +{{count}} more'
+  'search.action.search-specific-types-truncated': '{{types, list}} +{{count}} ಇನ್ನಷ್ಟಕ್ಕಾಗಿ ಹುಡುಕಿ',
   /** Dialog title for action to select an asset of unknown type */
   'search.action.select-asset': 'ಆಸ್ತಿ ಆಯ್ಕೆಮಾಡಿ',
   /** Dialog title for action to select a file asset */
@@ -2203,7 +2204,7 @@ export default removeUndefinedLocaleResources({
    * thus we need to indicate that there are more. Allows using pluralization suffixes,
    * eg `_one`, `_other` etc.
    */
-  'search.document-type-list-truncated': undefined, // '{{types, list}} +{{count}} more'
+  'search.document-type-list-truncated': '{{types, list}} +{{count}} ಇನ್ನಷ್ಟು',
   /** Accessibility label for list displaying the available document types */
   'search.document-types-aria-label': 'ದಾಖಲೆ ಪ್ರಕಾರಗಳು',
   /** Label for when no document types matching the filter are found */
@@ -2717,7 +2718,7 @@ export default removeUndefinedLocaleResources({
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
   'variants.definitions.search.placeholder': 'ವೇರಿಯಂಟ್ ವ್ಯಾಖ್ಯಾನಗಳನ್ನು ಹುಡುಕಿ…',
   /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
-  'variants.definitions.section.of-document': undefined, // 'Variants of this document ({{count}})'
+  'variants.definitions.section.of-document': 'ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ನ ರೂಪಾಂತರಗಳು ({{count}})',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
   'variants.definitions.section.other': 'ಇತರ ವೇರಿಯಂಟ್‌ಗಳು',
 
