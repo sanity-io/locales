@@ -331,7 +331,8 @@ export default removeUndefinedLocaleResources({
   /** Revert all confirm label for revert button action - used on prompt button + review changes pane */
   'changes.action.revert-all-confirm': 'Tümünü geri al',
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
-  'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
+  'changes.action.revert-all-description':
+    '{{count}} değişikliğin tümünü geri almak istediğinizden emin misiniz?',
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'Değişikliği geri al',
   /** Revert for confirming revert (plural) label for field change action */
@@ -377,11 +378,11 @@ export default removeUndefinedLocaleResources({
   /** File diff: Fallback title for the meta info section when there is no original filename to use  */
   'changes.file.meta-info-fallback-title': 'Başlıksız',
   /** The base-variant mark's tooltip, before the chips naming the base variant and the compared version: "Differs from [Default] [Draft]" */
-  'changes.from-base-variant.differs-from': undefined, // 'Differs from'
+  'changes.from-base-variant.differs-from': 'Şundan farklı:',
   /** The label displayed to indicate a document's value is different to its base variant. */
   'changes.from-base-variant.label': 'Temel varyanttan değiştirildi',
   /** In the comparison view, the field mark's tooltip chip naming the version the field is compared with: "Differs from [Reference]" */
-  'changes.from-reference.reference': undefined, // 'Reference'
+  'changes.from-reference.reference': 'Referans',
   /** Image diff: Text shown in tooltip when hovering hotspot that has changed in diff view */
   'changes.image.crop-changed': 'Kırpma değişti',
   /** Image diff: Text shown if the previous image asset was deleted (shouldn't theoretically happen) */
@@ -507,11 +508,13 @@ export default removeUndefinedLocaleResources({
 
   /** --- Content Variants open beta feedback --- */
   /** The label and tooltip for the icons that open the Content Variants feedback dialog */
-  'content-variants.feedback.action': undefined, // 'Send feedback to Sanity'
+  'content-variants.feedback.action': "Sanity'ye geri bildirim gönder",
   /** The question in the Content Variants feedback dialog that asks how easy the feature is to use */
-  'content-variants.feedback.sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions and variants?'
+  'content-variants.feedback.sentiment-label':
+    'Belge sürümlerini ve varyantlarını oluşturmak ve yönetmek ne kadar kolay veya zor?',
   /** The title of the Content Variants feedback dialog */
-  'content-variants.feedback.title': undefined, // 'Share feedback with Sanity on versions and variants'
+  'content-variants.feedback.title':
+    'Sürümler ve varyantlar hakkında Sanity ile geri bildirim paylaşın',
 
   /** The fallback title for an ordering menu item if no localized titles are provided. */
   'default-menu-item.fallback-title': 'Sırala {{title}}',
@@ -532,13 +535,13 @@ export default removeUndefinedLocaleResources({
   'default-orderings.title': 'Başlığa Göre Sırala',
 
   /** Toast shown when the command that registers a self-hosted studio is copied */
-  'deploy-studio-command.copied': undefined, // 'Command copied'
+  'deploy-studio-command.copied': 'Komut kopyalandı',
   /** Button that copies the command that registers a self-hosted studio */
-  'deploy-studio-command.copy': undefined, // 'Copy command'
+  'deploy-studio-command.copy': 'Komutu kopyala',
   /** Toast shown when the command that registers a self-hosted studio fails to copy */
-  'deploy-studio-command.copy-failed': undefined, // 'Couldn\'t copy the command'
+  'deploy-studio-command.copy-failed': 'Komut kopyalanamadı',
   /** Description of the toast shown when the command that registers a self-hosted studio fails to copy */
-  'deploy-studio-command.copy-failed.description': undefined, // 'Select the command and copy it yourself.'
+  'deploy-studio-command.copy-failed.description': 'Komutu seçip kendiniz kopyalayın.',
 
   /** Menu item that opens Studio diagnostics */
   'diagnostics.menu-item': 'Tanılama',
@@ -558,7 +561,7 @@ export default removeUndefinedLocaleResources({
   /** Summary of the change that occurred */
   'divergence.effect.summary': '{{title}} {{versionName}} sürümünde {{effect}}',
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
-  'divergence.pagination': undefined, // '{{position}} of {{count}}'
+  'divergence.pagination': '{{position}} / {{count}}',
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one': '{{versionName}} sürümünde çözümlenmemiş bir değişiklik',
   /** Label for divergences in multiple nodes */
@@ -575,15 +578,17 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.feedback.sentiment-label':
     'Yeni sürüm envanterini kullanmak ne kadar kolay veya zor?',
   /** The question in the version inventory's feedback dialog in a studio without Content Variants */
-  'document-group-inventory.feedback.versions-sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions?'
+  'document-group-inventory.feedback.versions-sentiment-label':
+    'Belge sürümlerini oluşturmak ve yönetmek ne kadar kolay veya zor?',
   /** The title of the version inventory's feedback dialog in a studio without Content Variants */
-  'document-group-inventory.feedback.versions-title': undefined, // 'Share feedback with Sanity on versions'
+  'document-group-inventory.feedback.versions-title':
+    'Sürümler hakkında Sanity ile geri bildirim paylaşın',
   /** The label for the input that filters the variants in the document group inventory */
   'document-group-inventory.filter-string.label': '{{subject}} filtrele',
   /** The title of the document group inventory panel, in its header */
-  'document-group-inventory.panel-title': undefined, // 'Document inventory'
+  'document-group-inventory.panel-title': 'Belge envanteri',
   /** The document inventory title (singular) */
-  'document-group-inventory.title': undefined, // '{{count}} {{subject}}'
+  'document-group-inventory.title': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
@@ -595,7 +600,7 @@ export default removeUndefinedLocaleResources({
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Tüm kullanıcılar (Varsayılan)',
   /** The button in the inventory's action bar that clears the selection */
-  'document-group.clear-selection': undefined, // 'Clear'
+  'document-group.clear-selection': 'Temizle',
   /** The text of the actions that open the variant creation form and confirm the creation */
   'document-group.create-variant': 'Varyant oluştur',
   /**
@@ -627,35 +632,37 @@ export default removeUndefinedLocaleResources({
   /** Placeholder of the filter input in the variant creation form's pickers */
   'document-group.create-variant.filter-placeholder': 'Ara…',
   /** The tooltip of the info button after the "Start from" title in the variant creation form: what the new version copies */
-  'document-group.create-variant.form.base-info': undefined, // 'Pick a version to copy, then change only what should differ'
+  'document-group.create-variant.form.base-info':
+    'Kopyalanacak bir sürüm seçin, ardından yalnızca farklı olması gerekenleri değiştirin',
   /** The accessible name of the info button after the "Start from" title in the variant creation form */
-  'document-group.create-variant.form.base-info-label': undefined, // 'About Start from'
+  'document-group.create-variant.form.base-info-label': 'Başlangıç noktası hakkında',
   /** The title of the variant creation form's picker for the version the new variant starts from */
-  'document-group.create-variant.form.base-label': undefined, // 'Start from'
+  'document-group.create-variant.form.base-label': 'Başlangıç noktası',
   /** The second line of the Drafts row in the variant creation form's "Add to" picker when the picked variant already has a draft, so Drafts cannot be picked */
-  'document-group.create-variant.form.drafts-taken': undefined, // 'Already has a draft'
+  'document-group.create-variant.form.drafts-taken': 'Zaten bir taslağı var',
   /** The second line of the Published row in the variant creation form's "Add to" picker (a workspace with drafts off) when the picked variant is already published, so Published cannot be picked */
-  'document-group.create-variant.form.published-taken': undefined, // 'Already published'
+  'document-group.create-variant.form.published-taken': 'Zaten yayınlanmış',
   /** The hint of the variant creation form's picker for the draft or release, shown while nothing is picked */
-  'document-group.create-variant.form.target-hint': undefined, // 'Choose where it goes'
+  'document-group.create-variant.form.target-hint': 'Nereye ekleneceğini seçin',
   /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */
-  'document-group.create-variant.form.target-info': undefined, // 'The draft or release this version joins'
+  'document-group.create-variant.form.target-info': 'Bu sürümün katılacağı taslak veya yayın',
   /** The accessible name of the info button after the "Add to" title in the variant creation form */
-  'document-group.create-variant.form.target-info-label': undefined, // 'About Add to'
+  'document-group.create-variant.form.target-info-label': 'Ekleme hedefi hakkında',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
-  'document-group.create-variant.form.target-info-no-releases': undefined, // 'The draft this version joins'
+  'document-group.create-variant.form.target-info-no-releases': 'Bu sürümün katılacağı taslak',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
-  'document-group.create-variant.form.target-info-published': undefined, // 'Published, or the release this version joins'
+  'document-group.create-variant.form.target-info-published':
+    'Yayınlanmış belge veya bu sürümün katılacağı yayın paketi',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
-  'document-group.create-variant.form.target-info-published-no-releases': undefined, // 'This version is published'
+  'document-group.create-variant.form.target-info-published-no-releases': 'Bu sürüm yayınlanır',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
-  'document-group.create-variant.form.target-label': undefined, // 'Add to'
+  'document-group.create-variant.form.target-label': 'Ekleneceği yer',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
-  'document-group.create-variant.form.variant-hint': undefined, // 'Choose who sees it'
+  'document-group.create-variant.form.variant-hint': 'Kimin göreceğini seçin',
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
-  'document-group.create-variant.form.variant-info': undefined, // 'The audience this version is for'
+  'document-group.create-variant.form.variant-info': 'Bu sürümün hedeflediği kitle',
   /** The accessible name of the info button after the "Variant" title in the variant creation form */
-  'document-group.create-variant.form.variant-info-label': undefined, // 'About Variant'
+  'document-group.create-variant.form.variant-info-label': 'Varyant hakkında',
   /**
    * Describes the variant creation form's picker for the draft or release to create the variant in
    * @deprecated no longer in use
@@ -768,7 +775,7 @@ export default removeUndefinedLocaleResources({
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
   'document-group.flyout.avatars.other_other': '{{displayName}} ve {{count}} kişi daha düzenliyor',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
-  'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
+  'document-group.flyout.footer.hidden-count': '+{{count}}',
   /** The accessible name of that count (singular) */
   'document-group.flyout.footer.hidden-count.aria-label_one': '{{count}} tane daha',
   /** The accessible name of that count (plural) */
@@ -782,57 +789,67 @@ export default removeUndefinedLocaleResources({
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
   'document-group.marks.label_other': '{{count}} sürüm',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
-  'document-group.release.unschedule.action': undefined, // 'Unschedule'
+  'document-group.release.unschedule.action': 'Zamanlamayı kaldır',
   /** The confirm button of that dialog */
-  'document-group.release.unschedule.confirm': undefined, // 'Unschedule release'
+  'document-group.release.unschedule.confirm': 'Yayın paketinin zamanlamasını kaldır',
   /** The text of that dialog: unscheduling acts on every document in the release */
-  'document-group.release.unschedule.description': undefined, // 'Every document in this release stops being scheduled, not only this one. You can schedule the release again from Releases.'
+  'document-group.release.unschedule.description':
+    'Yalnızca bu belgenin değil, bu yayın paketindeki tüm belgelerin zamanlaması kaldırılır. Yayın paketini Yayın Paketleri bölümünden yeniden zamanlayabilirsiniz.',
   /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
-  'document-group.release.unschedule.error': undefined, // 'Could not unschedule {{title}}'
+  'document-group.release.unschedule.error': '{{title}} için zamanlama kaldırılamadı',
   /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
-  'document-group.release.unschedule.title': undefined, // 'Unschedule {{title}}?'
+  'document-group.release.unschedule.title': '{{title}} için zamanlama kaldırılsın mı?',
   /** The tooltip of that action */
-  'document-group.release.unschedule.tooltip': undefined, // 'Unschedule the release so its versions can be changed'
+  'document-group.release.unschedule.tooltip':
+    'Sürümlerinin değiştirilebilmesi için yayın paketinin zamanlamasını kaldırın',
   /** The action in the header of a scheduled draft's set in the inventory: opens a dialog that pauses its schedule, as Studio calls unscheduling a scheduled draft */
-  'document-group.scheduled-draft.pause.action': undefined, // 'Pause'
+  'document-group.scheduled-draft.pause.action': 'Duraklat',
   /** The confirm button of that dialog */
-  'document-group.scheduled-draft.pause.confirm': undefined, // 'Pause schedule'
+  'document-group.scheduled-draft.pause.confirm': 'Zamanlamayı duraklat',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
-  'document-group.scheduled-draft.pause.description': undefined, // 'This document stops being scheduled. Its publish date is kept, so you can schedule it again from Scheduled drafts.'
+  'document-group.scheduled-draft.pause.description':
+    'Bu belgenin zamanlaması durdurulur. Yayınlanma tarihi korunur, böylece Zamanlanmış taslaklar bölümünden yeniden zamanlayabilirsiniz.',
   /** The toast when pausing a scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.pause.error': undefined, // 'Could not pause the scheduled publish'
+  'document-group.scheduled-draft.pause.error': 'Zamanlanmış yayınlama duraklatılamadı',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
-  'document-group.scheduled-draft.pause.title': undefined, // 'Pause the scheduled publish?'
+  'document-group.scheduled-draft.pause.title': 'Zamanlanmış yayınlama duraklatılsın mı?',
   /** The tooltip of that action */
-  'document-group.scheduled-draft.pause.tooltip': undefined, // 'Pause the schedule so this document can be changed'
+  'document-group.scheduled-draft.pause.tooltip':
+    'Bu belgenin değiştirilebilmesi için zamanlamayı duraklatın',
   /** The action in the header of a paused scheduled draft's set in the inventory: opens the schedule dialog to schedule it again */
-  'document-group.scheduled-draft.schedule.action': undefined, // 'Schedule'
+  'document-group.scheduled-draft.schedule.action': 'Zamanla',
   /** The toast when scheduling a paused scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.schedule.error': undefined, // 'Could not schedule the publish'
+  'document-group.scheduled-draft.schedule.error': 'Yayınlama zamanlanamadı',
   /** The tooltip of that action */
-  'document-group.scheduled-draft.schedule.tooltip': undefined, // 'Schedule this document to publish again'
+  'document-group.scheduled-draft.schedule.tooltip':
+    'Bu belgeyi yeniden yayınlanmak üzere zamanlayın',
   /** The tooltip of that action while the version has validation errors, which keep it from being scheduled */
-  'document-group.scheduled-draft.schedule.validation-errors': undefined, // 'Fix the validation errors in this version before you schedule it'
+  'document-group.scheduled-draft.schedule.validation-errors':
+    'Zamanlamadan önce bu sürümdeki doğrulama hatalarını düzeltin',
   /** The number of variants currently selected in the document group inventory */
   /** Accessible name of a group checkbox in the document group inventory, which selects every version in the group */
-  'document-group.select-group': undefined, // 'Select all in {{name}}'
+  'document-group.select-group': '{{name}} içindeki tümünü seç',
   /** Accessible name of a version's checkbox in the document group inventory */
-  'document-group.select-version': undefined, // 'Select {{name}}'
+  'document-group.select-version': '{{name}} öğesini seç',
   /** Why a version in a scheduled draft (a release of one document) cannot be selected for deletion in the document group inventory */
-  'document-group.select.blocked.scheduled-draft': undefined, // 'Scheduled to publish · pause the schedule to change this version'
+  'document-group.select.blocked.scheduled-draft':
+    'Yayınlanmak üzere zamanlandı · bu sürümü değiştirmek için zamanlamayı duraklatın',
   /** The tooltip on the lock of a set header whose scheduled draft is scheduled, so none of its versions can be selected */
-  'document-group.select.blocked.scheduled-draft-group': undefined, // 'Scheduled to publish · pause the schedule to change these versions'
+  'document-group.select.blocked.scheduled-draft-group':
+    'Yayınlanmak üzere zamanlandı · bu sürümleri değiştirmek için zamanlamayı duraklatın',
   /** Why a version in a scheduled release cannot be selected for deletion in the document group inventory */
-  'document-group.select.blocked.scheduled-release': undefined, // 'Scheduled · unschedule the release to change this version'
+  'document-group.select.blocked.scheduled-release':
+    'Zamanlandı · bu sürümü değiştirmek için yayın paketinin zamanlamasını kaldırın',
   /** The tooltip on the lock of a set header whose release is scheduled, so none of its versions can be selected */
-  'document-group.select.blocked.scheduled-release-group': undefined, // 'Scheduled · unschedule the release to change these versions'
+  'document-group.select.blocked.scheduled-release-group':
+    'Zamanlandı · bu sürümleri değiştirmek için yayın paketinin zamanlamasını kaldırın',
   /**
    * The second line of a set header in the document group inventory when none of its versions can be selected because its release is scheduled. Short, so it fits the narrow panel; the checkbox's tooltip has the full reason
    * @deprecated no longer in use
    */
-  'document-group.select.blocked.scheduled-release-note': undefined, // 'Scheduled, so it can\'t be changed'
+  'document-group.select.blocked.scheduled-release-note': 'Zamanlandığı için değiştirilemez',
   /** The number of variants currently selected in the document group inventory */
-  'document-group.selected-count': undefined, // '{{count}} selected'
+  'document-group.selected-count': '{{count}} seçildi',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
   'document-group.status.more_one': 've {{count}} sürüm daha',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
@@ -846,18 +863,18 @@ export default removeUndefinedLocaleResources({
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
   'document-group.subject.version_other': 'sürüm',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
-  'document-group.version.not-published-yet': undefined, // '{{status}} · not published yet'
+  'document-group.version.not-published-yet': '{{status}} · henüz yayınlanmadı',
   /**
    * The second line of the inventory's ghost row: in Drafts, the open audience has no draft yet, and
    * the first edit in the form creates it
    */
-  'document-group.version.pending-draft': undefined, // 'Not created yet'
+  'document-group.version.pending-draft': 'Henüz oluşturulmadı',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
-  'document-group.version.pending-draft.tooltip': undefined, // 'Edit the form to create this draft'
+  'document-group.version.pending-draft.tooltip': 'Bu taslağı oluşturmak için formu düzenleyin',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
-  'document-group.version.presence_one': undefined, // '{{names}} has this version open'
+  'document-group.version.presence_one': '{{names}} bu sürümü açık tutuyor',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  'document-group.version.presence_other': undefined, // '{{names}} have this version open'
+  'document-group.version.presence_other': '{{names}} bu sürümü açık tutuyor',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
   'document-group.version.served': 'Sunuluyor',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
@@ -1011,11 +1028,12 @@ export default removeUndefinedLocaleResources({
   /** Text for link to register a studio */
   'help-resources.register-studio': 'Stüdyo kaydı',
   /** Explains the command in the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.description': undefined, // 'Run this command from the studio\'s project folder. It registers the studio with your project, adds it to Dashboard, and deploys its schema.'
+  'help-resources.register-studio-dialog.description':
+    "Bu komutu studio'nun proje klasöründen çalıştırın. Komut, studio'yu projenize kaydeder, Dashboard'a ekler ve şemasını dağıtır.",
   /** Link to the docs from the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.learn-more': undefined, // 'Learn about registering studios'
+  'help-resources.register-studio-dialog.learn-more': 'Studio kaydetme hakkında bilgi edinin',
   /** Title of the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.title': undefined, // 'Register this studio'
+  'help-resources.register-studio-dialog.title': "Bu studio'yu kaydedin",
   /** Name of the sanity studio */
   'help-resources.studio': 'Sanity Studio',
   /** Menu item for registered studios (i.e. copies app id) */
@@ -1835,7 +1853,7 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for document previews when one user is editing a published or draft document */
   'presence.tooltip.one-without-release': '{{displayName}} şu anda bu belgeyi düzenliyor',
   /** Tooltip text for document previews when multiple users are editing the document */
-  'presence.tooltip.other': undefined, // '{{count}} people are editing this document right now'
+  'presence.tooltip.other': 'Şu anda {{count}} kişi bu dokümanı düzenliyor',
   /** Release title used in the document preview presence tooltip when the release has no title */
   'presence.tooltip.untitled-release': 'Başlıksız',
 
@@ -1851,15 +1869,15 @@ export default removeUndefinedLocaleResources({
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
   'relative-time.compact.days-ago_other': '{{count}} gün önce',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
-  'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
+  'relative-time.compact.hours-ago': '{{count}} sa. önce',
   /** Compact relative time in the past, in minutes, eg "5 min ago" */
-  'relative-time.compact.minutes-ago': undefined, // '{{count}} min ago'
+  'relative-time.compact.minutes-ago': '{{count}} dk. önce',
   /** Compact relative time in the past, in months, eg "2 mo ago" */
-  'relative-time.compact.months-ago': undefined, // '{{count}} mo ago'
+  'relative-time.compact.months-ago': '{{count}} ay önce',
   /** Compact relative time in the past, in weeks, eg "2 wk ago" */
-  'relative-time.compact.weeks-ago': undefined, // '{{count}} wk ago'
+  'relative-time.compact.weeks-ago': '{{count}} hf. önce',
   /** Compact relative time in the past, in years, eg "1 yr ago" */
-  'relative-time.compact.years-ago': undefined, // '{{count}} yr ago'
+  'relative-time.compact.years-ago': '{{count}} yıl önce',
   'relative-time.just-now': 'az önce',
 
   /** Action message to add document to new release */
@@ -1889,7 +1907,8 @@ export default removeUndefinedLocaleResources({
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'Yeni Yayın',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
-  'release.action.new-release.limit-reached': undefined, // 'This workspace is limited to {{count}} release'
+  'release.action.new-release.limit-reached':
+    'Bu çalışma alanı {{count}} yayın paketiyle sınırlıdır',
   'release.action.new-release.limit-reached_other':
     'Bu çalışma alanı en fazla {{count}} sürümle sınırlıdır',
   /** Action message for pausing a scheduled draft so it can be edited */
@@ -2033,25 +2052,25 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for scheduled drafts */
   'release.menu.scheduled-drafts': 'Zamanlanmış Taslakları Görüntüle',
   /** Menu item label for scheduled drafts, in the releases menu of a studio with the variants beta */
-  'release.menu.scheduled-drafts-variants': undefined, // 'View scheduled drafts'
+  'release.menu.scheduled-drafts-variants': 'Zamanlanmış taslakları görüntüle',
   /** Tooltip for the release menu */
   'release.menu.tooltip': 'Eylemler',
   /** Menu item label for viewing content releases */
   'release.menu.view-releases': 'İçerik Yayınlarını Görüntüle',
   /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
-  'release.menu.view-releases-variants': undefined, // 'View content releases'
+  'release.menu.view-releases-variants': 'İçerik yayın paketlerini görüntüle',
   /** Label above a release's title in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.release': undefined, // 'Release'
+  'release.navbar.chip-label.release': 'Yayın paketi',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.version': undefined, // 'Version'
+  'release.navbar.chip-label.version': 'Sürüm',
   /** Label for draft perspective in navbar */
   'release.navbar.drafts': 'Taslaklar',
   /** Placeholder for the releases perspective filter. */
   'release.navbar.filter-placeholder': 'Bir sürüm veya release bulun',
   /** Placeholder for the perspective filter in a studio with content releases off, where the menu lists no releases. */
-  'release.navbar.filter-placeholder-no-releases': undefined, // 'Search versions…'
+  'release.navbar.filter-placeholder-no-releases': 'Sürümlerde ara…',
   /** Placeholder for the releases perspective filter in a studio with the variants beta. */
-  'release.navbar.filter-placeholder-variants': undefined, // 'Search versions and releases…'
+  'release.navbar.filter-placeholder-variants': 'Sürümlerde ve yayınlarda ara…',
   /** Accessible name for the chevron that opens the releases menu */
   'release.navbar.open-releases': "Release'leri aç",
   /** Label for published releases in navbar */
@@ -2193,7 +2212,7 @@ export default removeUndefinedLocaleResources({
    * searching, but cannot list them all within the space assigned by the design, so we need an
    * additional "and X more" suffix. Allows using pluralization suffixes, eg `_one`, `_other` etc.
    */
-  'search.action.search-specific-types-truncated': undefined, // 'Search for {{types, list}} +{{count}} more'
+  'search.action.search-specific-types-truncated': '{{types, list}} +{{count}} tür daha için ara',
   /** Dialog title for action to select an asset of unknown type */
   'search.action.select-asset': 'Varlık seç',
   /** Dialog title for action to select a file asset */
@@ -2224,7 +2243,7 @@ export default removeUndefinedLocaleResources({
    * thus we need to indicate that there are more. Allows using pluralization suffixes,
    * eg `_one`, `_other` etc.
    */
-  'search.document-type-list-truncated': undefined, // '{{types, list}} +{{count}} more'
+  'search.document-type-list-truncated': '{{types, list}} +{{count}} tane daha',
   /** Accessibility label for list displaying the available document types */
   'search.document-types-aria-label': 'Belge türleri',
   /** Label for when no document types matching the filter are found */
@@ -2738,11 +2757,11 @@ export default removeUndefinedLocaleResources({
   'user-menu.open-menu': 'Menüyü aç',
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
-  'variants.definitions.search.placeholder': undefined, // 'Search variant definitions…'
+  'variants.definitions.search.placeholder': 'Varyant tanımlarında ara…',
   /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
-  'variants.definitions.section.of-document': undefined, // 'Variants of this document ({{count}})'
+  'variants.definitions.section.of-document': 'Bu belgenin varyantları ({{count}})',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
-  'variants.definitions.section.other': undefined, // 'Other variants'
+  'variants.definitions.section.other': 'Diğer varyantlar',
 
   /** Label for other users' agent bundle versions */
   'version.agent-bundle.agent-changes': 'Agent değişiklikleri',
