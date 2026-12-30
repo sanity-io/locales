@@ -47,7 +47,7 @@ export default removeUndefinedLocaleResources({
     'Hodnota typu "{{type}}" není povolena v tomto poli',
   /** The validation message for skipped read-only fields when truncated */
   'copy-paste.on-paste.validation.read-only-fields-skipped-truncated.description':
-    'Přeskočená pole jen pro čtení: {{fieldNames}} a další (celkem {{count}})',
+    'Přeskočená pole jen pro čtení: {{fieldNames}} a další (počet dalších: {{count}})',
   /** The validation message that is shown when read-only fields are skipped during document paste */
   'copy-paste.on-paste.validation.read-only-fields-skipped.description':
     'Přeskočená pole pouze pro čtení: {{fieldNames}}',

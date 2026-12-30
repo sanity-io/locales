@@ -82,6 +82,26 @@ export const AUTO_TRANSLATE_BRANCH_PREFIX = 'fix/auto'
 
 const GITHUB_REPO = 'sanity-io/locales'
 const GITHUB_OWNER = 'sanity-io'
+const TRANSLATION_GUIDELINES_FILENAME = 'TRANSLATION_GUIDELINES.md'
+
+/**
+ * Loads optional per-locale translation guidelines from `TRANSLATION_GUIDELINES.md`
+ * in the locale's root directory. Returns `undefined` if the file does not exist or is empty.
+ *
+ * @internal
+ */
+export async function loadLocaleGuidelines(localePath: string): Promise<string | undefined> {
+  try {
+    const content = await readFile(joinPath(localePath, TRANSLATION_GUIDELINES_FILENAME), 'utf8')
+    const trimmed = content.trim()
+    return trimmed.length > 0 ? trimmed : undefined
+  } catch (err: unknown) {
+    if (err && typeof err === 'object' && 'code' in err && err.code === 'ENOENT') {
+      return undefined
+    }
+    throw err
+  }
+}
 
 /**
  * Memoized getter for the Anthropic API client
@@ -220,6 +240,7 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
   let numTotalTranslated = 0
   for (const locale of filteredLocales) {
     const localeName = locale.englishName || locale.name
+    const localeGuidelines = await loadLocaleGuidelines(locale.path)
     const openPR = openPRContexts?.get(locale.id)
     let reviewFeedback: PRReviewFeedback | null = null
 
@@ -312,7 +333,7 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
           const startTime = Date.now()
           let translation: Record<string, string> = {}
           for (let attempt = 1; attempt <= MAX_BATCH_ATTEMPTS; attempt++) {
-            translation = await translateText(tpl, localeName, generalGuidance)
+            translation = await translateText(tpl, localeName, generalGuidance, localeGuidelines)
             if (Object.keys(translation).length > 0) {
               break
             }
@@ -380,6 +401,7 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
       numTotalTranslated += await applyReviewFeedbackToLocale({
         locale,
         localeName,
+        localeGuidelines,
         openPR,
         feedback: reviewFeedback,
         namespaces,
@@ -394,12 +416,13 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
 async function applyReviewFeedbackToLocale(params: {
   locale: LocaleWithResources
   localeName: string
+  localeGuidelines?: string
   openPR: OpenLocalePRContext
   feedback: PRReviewFeedback
   namespaces?: string[]
   logger: (message: string) => void
 }): Promise<number> {
-  const {locale, localeName, openPR, feedback, namespaces, logger} = params
+  const {locale, localeName, localeGuidelines, openPR, feedback, namespaces, logger} = params
 
   const inlineByNamespace = new Map<string, InlineFeedbackItem[]>()
   for (const item of feedback.inline) {
@@ -469,6 +492,7 @@ async function applyReviewFeedbackToLocale(params: {
                 generalFeedback: feedback.general,
               }),
               localeName,
+              localeGuidelines,
             )
           } catch (err: unknown) {
             logger(
@@ -824,6 +848,7 @@ export async function translateText(
   text: string,
   targetLanguage: string,
   generalGuidance: GeneralFeedbackItem[] = [],
+  localeGuidelines?: string,
 ): Promise<Record<string, string>> {
   if (text.trim() === '') {
     return {}
@@ -837,7 +862,7 @@ export async function translateText(
 
   try {
     return await callTranslationModel({
-      system: getSystemPrompt(),
+      system: getSystemPrompt(localeGuidelines),
       userContent,
       minItems: 1,
       effort: ANTHROPIC_EFFORT,
@@ -859,6 +884,7 @@ export async function translateText(
 export async function applyReviewFeedbackText(
   prompt: string,
   targetLanguage: string,
+  localeGuidelines?: string,
 ): Promise<Record<string, string>> {
   if (prompt.trim() === '') {
     return {}
@@ -867,7 +893,7 @@ export async function applyReviewFeedbackText(
   for (let attempt = 1; ; attempt++) {
     try {
       return await callTranslationModel({
-        system: getReviewSystemPrompt(),
+        system: getReviewSystemPrompt(localeGuidelines),
         userContent: `Apply the trusted review feedback for ${targetLanguage}:\n\n${prompt}`,
         minItems: 0,
         effort: ANTHROPIC_REVIEW_EFFORT,
@@ -880,8 +906,17 @@ export async function applyReviewFeedbackText(
   }
 }
 
-function getSystemPrompt(): string {
-  return `You are a translation assistant. You receive i18next resource bundle keys and their English values. Translate the values into the requested target language and submit them using the submit_translations tool, as an array of {key, value} entries. Always respond by calling the submit_translations tool exactly once; never reply with plain text.
+function appendLocaleGuidelines(basePrompt: string, localeGuidelines?: string): string {
+  const trimmed = localeGuidelines?.trim()
+  if (!trimmed) {
+    return basePrompt
+  }
+  return `${basePrompt}\n\nLocale-specific translation guidelines (apply these on top of the global rules above; global rules about preserving branded Sanity.io terms still take precedence):\n\n${trimmed}`
+}
+
+function getSystemPrompt(localeGuidelines?: string): string {
+  return appendLocaleGuidelines(
+    `You are a translation assistant. You receive i18next resource bundle keys and their English values. Translate the values into the requested target language and submit them using the submit_translations tool, as an array of {key, value} entries. Always respond by calling the submit_translations tool exactly once; never reply with plain text.
 
 Rules:
 - Submit one entry per resource, copying each key exactly as given - including any dots, underscores and plural suffixes (like "_one" or "_other").
@@ -889,11 +924,14 @@ Rules:
 - Translate every resource, including ones whose comment marks them as deprecated.
 - Keys ending in "_zero", "_one", "_two", "_few", "_many" or "_other" are plural forms, chosen by the value of {{count}}. A comment says which counts use the form in the target language. Write the grammatically correct target language text for those counts, even when the English value is the generic English plural.
 - If there is nothing to translate, submit the input values as-is.
-- The values may contain branded feature names of the Sanity.io platform, such as "dataset", "webhook", "GROQ", "perspective", "Content Lake" etc. Do not translate these branded terms.`
+- The values may contain branded feature names of the Sanity.io platform, such as "dataset", "webhook", "GROQ", "perspective", "Content Lake" etc. Do not translate these branded terms.`,
+    localeGuidelines,
+  )
 }
 
-function getReviewSystemPrompt(): string {
-  return `You are a translation assistant applying trusted pull request review feedback to existing i18next resource bundle translations. Always respond by calling the submit_translations tool exactly once; never reply with plain text.
+function getReviewSystemPrompt(localeGuidelines?: string): string {
+  return appendLocaleGuidelines(
+    `You are a translation assistant applying trusted pull request review feedback to existing i18next resource bundle translations. Always respond by calling the submit_translations tool exactly once; never reply with plain text.
 
 Rules:
 - Apply every actionable correction, terminology change, or suggestion in the review feedback to the affected keys.
@@ -901,7 +939,9 @@ Rules:
 - When feedback contains a GitHub suggestion block for a key, use the suggested value exactly.
 - Copy each key exactly as given - including any dots, underscores, and plural suffixes.
 - Only include keys whose translation actually needs to change. If a key's current translation already satisfies the review feedback, omit it. If all feedback is already addressed, submit an empty translations array.
-- Preserve placeholders like {{mimeType}} or {{count}} and branded Sanity.io terms ("dataset", "webhook", "GROQ", "perspective", "Content Lake", etc.).`
+- Preserve placeholders like {{mimeType}} or {{count}} and branded Sanity.io terms ("dataset", "webhook", "GROQ", "perspective", "Content Lake", etc.).`,
+    localeGuidelines,
+  )
 }
 
 const gitCompareSchema = z.object({

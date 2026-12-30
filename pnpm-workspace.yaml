@@ -40,6 +40,17 @@ minimumReleaseAgeExclude:
   - '@oxlint-tsgolint/win32-arm64@7.1.2000'
   - '@oxlint-tsgolint/win32-x64@7.1.2000'
   - 'oxlint-tsgolint@7.1.2000'
+  - '@microsoft/api-extractor-model@7.33.21'
+  - '@microsoft/api-extractor@7.61.3'
+  - '@rushstack/node-core-library@5.26.1'
+  - '@rushstack/terminal@0.24.13'
+  - '@rushstack/ts-command-line@5.3.23'
+  - framer-motion@15.0.4
+  - motion-dom@15.0.4
+  - motion-utils@15.0.4
+  - motion@15.0.4
+  - package-manager-detector@1.11.0
+  - tsx@4.23.18
 
 overrides:
   '@sanity/vision': 'catalog:'

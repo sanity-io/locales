@@ -377,7 +377,7 @@ export default removeUndefinedLocaleResources({
     'Vydání „<strong>{{title}}</strong>“ a jeho {{releaseDocumentsLength}} dokumenty budou publikovány.',
   /** Description for the dialog confirming the publish of a release with multiple documents */
   'publish-dialog.confirm-publish-description_many':
-    'Vydání „<strong>{{title}}</strong>“ a jeho {{releaseDocumentsLength}} dokumentu budou publikovány.',
+    'Release „<strong>{{title}}</strong>“ a jeho {{releaseDocumentsLength}} dokumentu budou publikovány.',
   /** Description for the dialog confirming the publish of a release with one document */
   'publish-dialog.confirm-publish-description_one':
     "Release '<strong>{{title}}</strong>' a jeho dokument budou publikovány.",
