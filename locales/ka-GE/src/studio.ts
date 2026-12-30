@@ -328,7 +328,7 @@ export default removeUndefinedLocaleResources({
   /** Revert all confirm label for revert button action - used on prompt button + review changes pane */
   'changes.action.revert-all-confirm': 'ყველას დაბრუნება',
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
-  'changes.action.revert-all-description': 'ნამდვილად გსურთ ყველა ცვლილების ({{count}}) გაუქმება?',
+  'changes.action.revert-all-description': 'ნამდვილად გსურთ ყველა ცვლილების ({{count}}) დაბრუნება?',
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'ცვლილების დაბრუნება',
   /** Revert for confirming revert (plural) label for field change action */
