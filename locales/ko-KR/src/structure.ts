@@ -444,19 +444,11 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action and closes the dialog */
   'confirm-delete-dialog.cancel-button.text': '취소',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_one': '1개의 문서',
-  /** Used in `confirm-delete-dialog.cdr-summary.title` */
   'confirm-delete-dialog.cdr-summary.document-count_other': '{{count}}개의 문서',
-  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_one': '데이터셋: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_other': '데이터셋: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_one': '사용할 수 없는 데이터셋',
-  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': '사용할 수 없는 데이터셋들',
-  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
-  'confirm-delete-dialog.cdr-summary.title_one': '다른 데이터셋에 있는 {{documentCount}}',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
   'confirm-delete-dialog.cdr-summary.title_other':
     '{{count}}개의 데이터셋에 있는 {{documentCount}}',
@@ -503,8 +495,6 @@ export default removeUndefinedLocaleResources({
   /** The text that appears while the referring documents are queried */
   'confirm-delete-dialog.loading.text': '참조 중인 문서를 검색하는 중…',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_one': '표시되지 않는 1개의 다른 참조',
-  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'confirm-delete-dialog.other-reference-count.title_other':
     '표시되지 않는 {{count}}개의 다른 참조들',
   /** Text in the tooltip of this component if hovering over the info icon */
@@ -520,9 +510,6 @@ export default removeUndefinedLocaleResources({
   /** Warns the user of affects to other documents if the action is confirmed (unpublish) */
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     '이 문서의 발행을 취소하면, 이 문서를 참조하는 다른 문서들은 더 이상 접근할 수 없게 됩니다.',
-  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
-  'confirm-delete-dialog.referring-document-count.text_one':
-    '1개의 문서가 “<DocumentTitle/>”을(를) 참조하고 있습니다',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
   'confirm-delete-dialog.referring-document-count.text_other':
     '{{count}}개의 문서가 “<DocumentTitle/>”을(를) 참조하고 있습니다',

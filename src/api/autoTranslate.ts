@@ -13,6 +13,7 @@ import {buildResourceBundle} from '../api/builders/buildResourceBundle'
 import type {Locale, LocaleWithResources, Resource} from '../types'
 import {getOrderedResources} from '../util/getOrderedResources'
 import {getRootPath} from '../util/getRootPath'
+import {describePluralForm} from '../util/pluralization'
 import {writeFormattedFile} from '../util/writeFormattedFile'
 import {
   collectInlineSuggestions,
@@ -306,7 +307,7 @@ export async function autoTranslate(options: AutoTranslateOptions): Promise<numb
       const numTranslatedInBatches = await pMap(
         batches,
         async function translateBatch(currentBatch, index) {
-          const tpl = templateMissingResources(ns.indexedResources, currentBatch)
+          const tpl = templateMissingResources(ns.indexedResources, currentBatch, locale.id)
           const batchLabel = `batch ${index + 1} of namespace ${ns.namespace}`
           const startTime = Date.now()
           let translation: Record<string, string> = {}
@@ -629,12 +630,14 @@ export function planNamespaceReview(params: {
  *
  * @param indexedResources - Base resources, eg english variants
  * @param missingKeys - The keys that are missing from the target locale
+ * @param localeId - The target locale, used to describe which counts select each plural form
  * @returns A template string that can be translated
  * @internal
  */
 export function templateMissingResources(
   indexedResources: Record<string, Resource | undefined>,
   missingKeys: {key: string; pluralizable: boolean}[],
+  localeId?: string,
 ): string {
   let tpl = `// English base translation\n`
   tpl += `const i18nextKeys = {\n`
@@ -642,6 +645,10 @@ export function templateMissingResources(
     const val = indexedResources[entry.key]
     if (val) {
       tpl += `  // ${(val.comments ?? []).map(flattenBlockComment).join(' ')}\n`
+      const pluralForm = localeId ? describePluralForm(entry.key, localeId) : ''
+      if (pluralForm) {
+        tpl += `  // ${pluralForm}\n`
+      }
       tpl += `  ${JSON.stringify(entry.key)}: ${JSON.stringify(val.baseValue)},\n`
     }
   })
@@ -880,6 +887,7 @@ Rules:
 - Submit one entry per resource, copying each key exactly as given - including any dots, underscores and plural suffixes (like "_one" or "_other").
 - Translate only the values.
 - Translate every resource, including ones whose comment marks them as deprecated.
+- Keys ending in "_zero", "_one", "_two", "_few", "_many" or "_other" are plural forms, chosen by the value of {{count}}. A comment says which counts use the form in the target language. Write the grammatically correct target language text for those counts, even when the English value is the generic English plural.
 - If there is nothing to translate, submit the input values as-is.
 - The values may contain branded feature names of the Sanity.io platform, such as "dataset", "webhook", "GROQ", "perspective", "Content Lake" etc. Do not translate these branded terms.`
 }

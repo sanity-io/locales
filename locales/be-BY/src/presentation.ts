@@ -32,8 +32,14 @@ export default removeUndefinedLocaleResources({
   /** The title on the card shown after a connection has failed */
   'error-card.title': 'Адбылася памылка',
 
+  /** The text shown when the document is used in multiple locations */
+  'locations-banner.locations-count_few': undefined, // 'Used on {{count}} pages'
+  /** The text shown when the document is used in multiple locations */
+  'locations-banner.locations-count_many': undefined, // 'Used on {{count}} pages'
   /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_one': 'Выкарыстоўваецца на адной старонцы',
+  /** The text shown when the document is used in multiple locations */
+  'locations-banner.locations-count_other': undefined, // 'Used on {{count}} pages'
   /** The text shown when a resolver exists but the document is not used in any locations */
   'locations-banner.locations-count_zero': 'Не выкарыстоўваецца ні на адной старонцы',
   /** The text shown whilst the locations resolver is executing */

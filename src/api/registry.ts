@@ -8,6 +8,7 @@ import type {Locale, LocaleEntry, LocaleRegistry} from '../types'
 import {getLocalesPath} from '../util/getLocalesPath'
 import {getRootPath} from '../util/getRootPath'
 import {memoizeAsyncFunction} from '../util/memoizeAsyncFunction'
+import {getCardinalPluralCategories} from '../util/pluralization'
 import {writeFormattedFile} from '../util/writeFormattedFile'
 import {buildRegistry} from './builders/buildRegistry'
 
@@ -30,8 +31,7 @@ export const getLocaleRegistry = memoizeAsyncFunction(async () => {
         exportName: getExportName(locale),
         packageName: getPackageName(locale),
         path: joinPath(localesPath, locale.id),
-        cardinalSuffixes: getPluralSuffixes(locale, 'cardinal'),
-        ordinalSuffixes: getPluralSuffixes(locale, 'ordinal'),
+        cardinalSuffixes: getCardinalPluralCategories(locale.id),
       }),
     )
 })
@@ -66,20 +66,6 @@ export function getPackageName(locale: LocaleEntry): string {
  */
 function getExportName(locale: LocaleEntry): string {
   return `${locale.id.replace(/-/g, '')}Locale`
-}
-
-function getPluralSuffixes(locale: LocaleEntry, type: Intl.PluralRuleType): string[] {
-  const rules = new Intl.PluralRules(locale.id, {type})
-
-  // While not technically true for all locales, we want to support `zero` as a suffix for all
-  // locales anyway, since it is supported by the underlying framework and is often used for
-  // more natural "empty states".
-  const suffixes = new Set<string>(['zero'])
-  for (let i = 0; i < 15; i++) {
-    suffixes.add(rules.select(i))
-  }
-
-  return Array.from(suffixes)
 }
 
 async function loadRegistry(): Promise<LocaleRegistry> {

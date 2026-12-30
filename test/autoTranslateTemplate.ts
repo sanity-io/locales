@@ -38,4 +38,35 @@ void describe('templateMissingResources', () => {
       ].join('\n'),
     )
   })
+
+  void test('says which counts use each plural form in the target locale', () => {
+    const resources = {
+      items_few: resource('items_few', '{{count}} items', ['* Number of items ']),
+      items_one: resource('items_one', '{{count}} item', []),
+    }
+
+    const tpl = templateMissingResources(
+      resources,
+      [
+        {key: 'items_few', pluralizable: true},
+        {key: 'items_one', pluralizable: true},
+      ],
+      'pl-PL',
+    )
+
+    expect(tpl).toBe(
+      [
+        '// English base translation',
+        'const i18nextKeys = {',
+        '  // Number of items',
+        '  // Plural form "few", used when count is 2, 3, 4, 22',
+        '  "items_few": "{{count}} items",',
+        '  // ',
+        '  // Plural form "one", used when count is 1',
+        '  "items_one": "{{count}} item",',
+        '};',
+        '',
+      ].join('\n'),
+    )
+  })
 })

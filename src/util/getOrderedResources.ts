@@ -15,6 +15,7 @@ import type {
 import {getBaseBundles} from './getBaseBundles'
 import {getNamespacePath} from './getLocalesPath'
 import {
+  addLocalePluralForms,
   getCanonicalResourceKey,
   hasUnsupportedPluralSuffix,
   isPluralizableEnglishResource,
@@ -68,7 +69,7 @@ export async function getOrderedResources(): Promise<OrderedResources> {
       const bundle =
         locale.bundles.find((candidate) => candidate.namespace === namespace)?.resources || {}
 
-      for (const baseResource of resources) {
+      for (const baseResource of addLocalePluralForms(resources, locale.cardinalSuffixes)) {
         const resource: Resource = {
           key: baseResource.key,
           value: bundle[baseResource.key] || null,
@@ -78,12 +79,9 @@ export async function getOrderedResources(): Promise<OrderedResources> {
           isPluralizable: isPluralizableEnglishResource(baseResource),
         }
 
-        // If the resource does not have a value, and the suffix used in English (eg `one`) is not
-        // supported by the locale, do not count it as missing, and skip including it in the output
-        if (
-          resource.value === null &&
-          hasUnsupportedPluralSuffix(resource.key, locale.cardinalSuffixes)
-        ) {
+        // If the suffix used in English (eg `one`) is not used by the locale, leave it out of the
+        // output, translated or not: i18next never looks it up, and every string adds to the bundle
+        if (hasUnsupportedPluralSuffix(resource.key, locale.cardinalSuffixes)) {
           continue
         }
 

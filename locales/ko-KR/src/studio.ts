@@ -181,29 +181,20 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': '이미지가 삭제되었습니다',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': '업로드된 이미지들',
-  /** Built in asset source usage texts */
-  'asset-source.usage-list.documents-using-file_named_one':
-    '하나의 문서가 파일 <code>{{filename}}</code>을 사용하고 있습니다',
   'asset-source.usage-list.documents-using-file_named_other':
     '{{count}}개의 문서들이 파일 <code>{{filename}}</code>을 사용하고 있습니다',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
   'asset-source.usage-list.documents-using-file_named_zero':
     '파일 <code>{{filename}}</code>을 사용하는 문서가 없습니다',
-  'asset-source.usage-list.documents-using-file_unnamed_one':
-    '한 문서가 이 파일을 사용하고 있습니다',
   'asset-source.usage-list.documents-using-file_unnamed_other':
     '{{count}}개의 문서가 이 파일을 사용하고 있습니다',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *unnamed* file **/
   'asset-source.usage-list.documents-using-file_unnamed_zero': '이 파일을 사용하는 문서가 없습니다',
-  'asset-source.usage-list.documents-using-image_named_one':
-    '하나의 문서가 이미지 <code>{{filename}}</code>를 사용하고 있습니다',
   'asset-source.usage-list.documents-using-image_named_other':
     '{{count}}개의 문서들이 이미지 <code>{{filename}}</code>를 사용하고 있습니다',
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *named* image **/
   'asset-source.usage-list.documents-using-image_named_zero':
     '이미지 <code>{{filename}}</code>를 사용하는 문서가 없습니다',
-  'asset-source.usage-list.documents-using-image_unnamed_one':
-    '하나의 문서가 이 이미지를 사용하고 있습니다',
   'asset-source.usage-list.documents-using-image_unnamed_other':
     '{{count}}개의 문서들이 이 이미지를 사용하고 있습니다',
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *unnamed* image **/
@@ -331,26 +322,15 @@ export default removeUndefinedLocaleResources({
   'changes.action.revert-all-confirm': '모두 되돌리기',
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
   'changes.action.revert-all-description': '모든 {{count}} 변경사항을 되돌리시겠습니까?',
-  /** Prompt for confirming revert change (singular) label for field change action */
-  'changes.action.revert-changes-confirm-change_one': '변경 사항 되돌리기',
   /** Revert for confirming revert (plural) label for field change action */
   'changes.action.revert-changes-confirm-change_other': '변경 사항들 되돌리기',
   /** Prompt for reverting changes for a field change */
   'changes.action.revert-changes-description': '변경 사항을 되돌리시겠습니까?',
-  /** Prompt for reverting changes for a group change, eg multiple changes */
-  'changes.action.revert-changes-description_one': '변경 사항을 되돌리시겠습니까?',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': '추가됨',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': '{{position}} 위치에 추가됨',
-  'changes.array.item-moved_down_one': '{{count}} 위치 아래로 이동함',
   'changes.array.item-moved_down_other': '{{count}} 위치 아래로 이동함',
-  /**
-   * Array diff: An item was moved within the array.
-   * Receives `{{count}}` representing number of positions it moved.
-   * Context is the direction of the move, either `up` or `down`.
-   */
-  'changes.array.item-moved_up_one': '{{count}} 위치 위로 이동함',
   'changes.array.item-moved_up_other': '{{count}} 위치 위로 이동함',
   /** Array diff: An item was removed from a given position (`{{position}}`) */
   'changes.array.item-removed-from-position': '{{position}} 위치에서 제거됨',
@@ -949,11 +929,7 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': '정보가 있음',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': '경고가 있음',
-  /** Text shown when summarizing validation information, when the field has one or more errors */
-  'form.validation.summary.errors-count_one': '{{count}}개의 오류',
   'form.validation.summary.errors-count_other': '{{count}}개의 오류',
-  /** Text shown when summarizing validation information, when the field has one or more warnings */
-  'form.validation.summary.warnings-count_one': '{{count}}개의 경고',
   'form.validation.summary.warnings-count_other': '{{count}}개의 경고들',
 
   'free-trial.tooltip.days-count_other': '{{count}}일의 시험 사용 기간이 남았습니다',
@@ -1060,9 +1036,6 @@ export default removeUndefinedLocaleResources({
   /** Error label for toast when array could not resolve the initial value */
   'inputs.array.error.cannot-resolve-initial-value-title':
     '유형에 대한 초기 값을 해결할 수 없습니다: {{schemaTypeTitle}}: {{errorMessage}}.',
-  /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
-  'inputs.array.error.cannot-upload-unable-to-convert_one':
-    '다음 항목은 내용 유형에서 배열 항목으로 알려진 변환이 없어 업로드할 수 없습니다:',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_other':
     '다음 항목들은 내용 유형에서 배열 항목으로 알려진 변환이 없어 업로드할 수 없습니다:',
@@ -1135,26 +1108,15 @@ export default removeUndefinedLocaleResources({
   'inputs.files.common.actions-menu.upload.label': '업로드',
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': '업로드를 위해 놓기',
-  /** Drop to upload `{{count}}` file */
-  'inputs.files.common.drop-message.drop-to-upload-multi_one':
-    '{{count}}개 파일을 업로드하려면 놓으세요',
   /** Drop to upload `{{count}}` files */
   'inputs.files.common.drop-message.drop-to-upload-multi_other':
     '{{count}}개 파일을 업로드하려면 놓으세요',
-  /** Can't upload this file here */
-  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_one':
-    '이 파일은 여기에 업로드할 수 없습니다',
   /** Can't upload any of these files here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
     '이 파일들 중 어떤 것도 여기에 업로드할 수 없습니다',
-  /** `{{count}}` file can't be uploaded here */
-  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_one':
-    '{{count}}개 파일은 여기에 업로드할 수 없습니다',
   /** `{{count}}` files can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
     '{{count}}개 파일은 여기에 업로드할 수 없습니다',
-  /** Cannot upload `{{count}}` files */
-  'inputs.files.common.placeholder.cannot-upload-some-files_one': '파일을 업로드할 수 없습니다',
   'inputs.files.common.placeholder.cannot-upload-some-files_other':
     '{{count}}개의 파일을 업로드할 수 없습니다',
   /** Drag or paste type here */
@@ -1272,20 +1234,12 @@ export default removeUndefinedLocaleResources({
     '"{{documentId}}"에 대한 미리보기를 불러올 수 없습니다.',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': '필드 제거',
-  /** Encountered `{{count}}` fields that are not defined in the schema. */
-  'inputs.object.unknown-fields.warning.description_one':
-    '스키마에 정의되지 않은 필드를 발견했습니다.',
   'inputs.object.unknown-fields.warning.description_other':
     '스키마에 정의되지 않은 {{count}}개의 필드를 발견했습니다.',
-  /** Detailed description of unknown field warning */
-  'inputs.object.unknown-fields.warning.details.description_one':
-    '이 필드는 스키마에 정의되어 있지 않아, 필드 정의가 제거되었거나 누군가가 자신의 로컬 프로젝트에 추가하고 아직 변경 사항을 배포하지 않았을 수 있습니다.',
   'inputs.object.unknown-fields.warning.details.description_other':
     '이 필드들은 문서의 스키마에 정의되어 있지 않아, 필드 정의가 제거되었거나 누군가가 자신의 로컬 프로젝트에 추가하고 아직 변경 사항을 배포하지 않았을 수 있습니다.',
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': '개발자 정보',
-  /** Unknown field found */
-  'inputs.object.unknown-fields.warning.title_one': '알 수 없는 필드 발견',
   'inputs.object.unknown-fields.warning.title_other': '알 수 없는 필드들 발견',
   /** Collapse the editor to save screen space  */
   'inputs.portable-text.action.collapse-editor': '에디터 접기',
@@ -2268,8 +2222,6 @@ export default removeUndefinedLocaleResources({
   'search.filter-string-value-placeholder': '값',
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': '선택…',
-  /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
-  'search.filters-aria-label_one': '필터',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
   'search.filters-aria-label_other': '필터들',
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
@@ -2278,57 +2230,21 @@ export default removeUndefinedLocaleResources({
   'search.no-results-help-description': '다른 키워드를 시도하거나 필터를 조정해보세요',
   /** Title label for when no search results are found */
   'search.no-results-title': '검색 결과가 없습니다',
-  /**
-   * Individual search operators.
-   *
-   * The `name` variant is the form we use when the user is building a query, and selecting from a
-   * list of available operators for a field. Keep in mind that since the user knows what the field
-   * represents, we do not need to contextualize too much, and that the user may not be a developer
-   * eg prefer "quantity is" over "array has length". Additionally, (if applicable in language) use
-   * lowercased names.
-   *
-   * The `description` variant is the form shown once the filter has enough information to apply,
-   * and is shown in the list of applied filters. It is passed components that _should_ be used to
-   * compose the filter string, and to format them correctly:
-   *
-   * `<Field/>` - eg "Bird species", "Category", "Date of birth"
-   * `<Operator>operator text</Operator>` - eg "has ≤", "includes", "is"
-   * `<Value>{{value}}</Value>` - eg "Hawk", "Sparrow", "Eagle"
-   *
-   * Where applicable, a `count` is passed, allowing you to pluralize where needed, by using
-   * suffixes such as `_zero`, `_one`, `_other` etc.
-   *
-   * Prefer (reasonable) brevity since many filters may be applied. For instance:
-   * `<Field/> has ≤ <Value/>` may be better than
-   * `<Field/> has less than or equal to <Value/>`
-   **/
-  'search.operator.array-count-equal.description_one':
-    '<Field/> <Operator>는</Operator> <Value>{{count}}개 항목</Value>',
   'search.operator.array-count-equal.description_other':
     '<Field/> <Operator>는</Operator> <Value>{{count}}개 항목들</Value>',
   'search.operator.array-count-equal.name': '수량이',
-  'search.operator.array-count-gt.description_one':
-    '<Field/> <Operator>는 ></Operator> <Value>{{count}}개 항목</Value>',
   'search.operator.array-count-gt.description_other':
     '<Field/> <Operator>는 ></Operator> <Value>{{count}}개 항목들</Value>',
   'search.operator.array-count-gt.name': '수량이 더 많음',
-  'search.operator.array-count-gte.description_one':
-    '<Field/> <Operator>는 ≥</Operator> <Value>{{count}}개 항목</Value>',
   'search.operator.array-count-gte.description_other':
     '<Field/> <Operator>는 ≥</Operator> <Value>{{count}}개 항목들</Value>',
   'search.operator.array-count-gte.name': '수량이 더 많거나 같음',
-  'search.operator.array-count-lt.description_one':
-    '<Field/> <Operator>는 <</Operator> <Value>{{count}}개 항목</Value>',
   'search.operator.array-count-lt.description_other':
     '<Field/> <Operator>는 <</Operator> <Value>{{count}}개 항목들</Value>',
   'search.operator.array-count-lt.name': '수량이 더 적음',
-  'search.operator.array-count-lte.description_one':
-    '<Field/> <Operator>는 ≤</Operator> <Value>{{count}}개 항목</Value>',
   'search.operator.array-count-lte.description_other':
     '<Field/> <Operator>는 ≤</Operator> <Value>{{count}}개 항목들</Value>',
   'search.operator.array-count-lte.name': '수량이 더 적거나 같음',
-  'search.operator.array-count-not-equal.description_one':
-    '<Field/> <Operator>는 가지고 있지 않음</Operator> <Value>{{count}}개 항목</Value>',
   'search.operator.array-count-not-equal.description_other':
     '<Field/> <Operator>는 가지고 있지 않음</Operator> <Value>{{count}}개 항목들</Value>',
   'search.operator.array-count-not-equal.name': '수량이 아님',

@@ -32,6 +32,8 @@ export default removeUndefinedLocaleResources({
   /** The title on the card shown after a connection has failed */
   'error-card.title': "Une erreur s'est produite",
 
+  /** The text shown when the document is used in multiple locations */
+  'locations-banner.locations-count_many': undefined, // 'Used on {{count}} pages'
   /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_one': 'Utilisé sur une page',
   /** The text shown when the document is used in multiple locations */

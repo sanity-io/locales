@@ -52,14 +52,11 @@ export interface Locale extends LocaleEntry {
   path: string
 
   /**
-   * The different suffixes that can be used for cardinal pluralization
+   * The CLDR plural categories the locale uses for cardinal numbers, eg `one`, `few`, `many` and
+   * `other` for Polish. Every plural key needs one form per category. `_zero` comes on top, since
+   * i18next looks it up for a count of 0 in every locale.
    */
   cardinalSuffixes: string[]
-
-  /**
-   * The different suffixes that can be used for ordinal pluralization
-   */
-  ordinalSuffixes: string[]
 }
 
 /**

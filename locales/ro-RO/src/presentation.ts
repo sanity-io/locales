@@ -32,8 +32,12 @@ export default removeUndefinedLocaleResources({
   /** The title on the card shown after a connection has failed */
   'error-card.title': 'A apărut o eroare',
 
+  /** The text shown when the document is used in multiple locations */
+  'locations-banner.locations-count_few': undefined, // 'Used on {{count}} pages'
   /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_one': 'Utilizat pe o pagină',
+  /** The text shown when the document is used in multiple locations */
+  'locations-banner.locations-count_other': undefined, // 'Used on {{count}} pages'
   /** The text shown when a resolver exists but the document is not used in any locations */
   'locations-banner.locations-count_zero': 'Neutilizat pe nicio pagină',
   /** The text shown whilst the locations resolver is executing */

@@ -89,8 +89,14 @@ export default removeUndefinedLocaleResources({
 
   /** Label for the button to proceed with archiving a release */
   'archive-dialog.confirm-archive-button': 'Так, архівувати випуск',
+  /** Description for the dialog confirming the archive of a release with more than one document */
+  'archive-dialog.confirm-archive-description_few': undefined, // 'This will archive {{count}} document versions.'
+  /** Description for the dialog confirming the archive of a release with more than one document */
+  'archive-dialog.confirm-archive-description_many': undefined, // 'This will archive {{count}} document versions.'
   /** Description for the dialog confirming the archive of a release with one document */
   'archive-dialog.confirm-archive-description_one': 'Це архівує 1 версію документа.',
+  /** Description for the dialog confirming the archive of a release with more than one document */
+  'archive-dialog.confirm-archive-description_other': undefined, // 'This will archive {{count}} document versions.'
   /** Header for the dialog confirming the archive of a release */
   'archive-dialog.confirm-archive-header': 'Ви впевнені, що хочете архівувати цей випуск?',
   /** Title for the dialog confirming the archive of a release */
@@ -103,9 +109,15 @@ export default removeUndefinedLocaleResources({
   /** Title for information card on a archived release */
   'archive-info.title': 'Цей випуск архівовано',
 
+  /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
+  'banner.confirm-active-scheduled-drafts_few': undefined, // 'There are {{count}} Scheduled Drafts that require scheduling confirmation'
+  /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
+  'banner.confirm-active-scheduled-drafts_many': undefined, // 'There are {{count}} Scheduled Drafts that require scheduling confirmation'
   /** Banner text showing count of active scheduled drafts requiring confirmation with one draft */
   'banner.confirm-active-scheduled-drafts_one':
     'Є {{count}} Запланований чернетковий документ, що потребує підтвердження планування',
+  /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
+  'banner.confirm-active-scheduled-drafts_other': undefined, // 'There are {{count}} Scheduled Drafts that require scheduling confirmation'
   /** Button text for confirming scheduling of active drafts */
   'banner.confirm-active-scheduled-drafts.button': 'Відновити планування',
   /** Button text when confirming schedules from paused mode */
@@ -178,8 +190,14 @@ export default removeUndefinedLocaleResources({
 
   /** Label for the button to proceed deleting a release */
   'delete-dialog.confirm-delete-button': 'Так, видалити реліз',
+  /** Description for the dialog confirming the deleting of a release with more than one document */
+  'delete-dialog.confirm-delete-description_few': undefined, // 'This will delete {{count}} document versions.'
+  /** Description for the dialog confirming the deleting of a release with more than one document */
+  'delete-dialog.confirm-delete-description_many': undefined, // 'This will delete {{count}} document versions.'
   /** Description for the dialog confirming the deleting of a release with one document */
   'delete-dialog.confirm-delete-description_one': 'Це видалить 1 версію документа.',
+  /** Description for the dialog confirming the deleting of a release with more than one document */
+  'delete-dialog.confirm-delete-description_other': undefined, // 'This will delete {{count}} document versions.'
   /** Header for deleting a release dialog */
   'delete-dialog.confirm-delete.header': 'Ви впевнені, що хочете видалити цей реліз?',
 
@@ -220,15 +238,27 @@ export default removeUndefinedLocaleResources({
   /** Preview title for a published or archived scheduled draft whose document history has been removed and that has no published document to show instead */
   'document-preview.no-published-document': 'Немає опублікованого документа',
 
+  /** Label for when a document in a release has multiple validation warnings */
+  'document-validation.error_few': undefined, // '{{count}} validation errors'
+  /** Label for when a document in a release has multiple validation warnings */
+  'document-validation.error_many': undefined, // '{{count}} validation errors'
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} помилка валідації',
+  /** Label for when a document in a release has multiple validation warnings */
+  'document-validation.error_other': undefined, // '{{count}} validation errors'
   /** Tooltip for the validation status when a document has no errors (the "ready" state) */
   'document-validation.valid': 'Немає помилок перевірки',
 
   /** Label for the button to proceed with duplicating a release */
   'duplicate-dialog.confirm-duplicate-button': 'Так, дублювати реліз',
+  /** Description for the dialog confirming the duplicate of a release with more than one document */
+  'duplicate-dialog.confirm-duplicate-description_few': undefined, // 'This will duplicate the release and the {{count}} document versions.'
+  /** Description for the dialog confirming the duplicate of a release with more than one document */
+  'duplicate-dialog.confirm-duplicate-description_many': undefined, // 'This will duplicate the release and the {{count}} document versions.'
   /** Description for the dialog confirming the duplicate of a release with one document */
   'duplicate-dialog.confirm-duplicate-description_one': 'Це продублює реліз і 1 версію документа.',
+  /** Description for the dialog confirming the duplicate of a release with more than one document */
+  'duplicate-dialog.confirm-duplicate-description_other': undefined, // 'This will duplicate the release and the {{count}} document versions.'
   /** Header for the dialog confirming the duplicate of a release */
   'duplicate-dialog.confirm-duplicate-header': 'Ви впевнені, що хочете дублювати цей реліз?',
 
@@ -334,17 +364,29 @@ export default removeUndefinedLocaleResources({
   /** Tooltip text for publish release action when there are no documents */
   'publish-action.validation.no-documents': 'Немає документів для публікації',
 
+  /** Description for the dialog confirming the publish of a release with multiple documents */
+  'publish-dialog.confirm-publish-description_few': undefined, // 'The \'<strong>{{title}}</strong>\' release and its {{releaseDocumentsLength}} documents will be published.'
+  /** Description for the dialog confirming the publish of a release with multiple documents */
+  'publish-dialog.confirm-publish-description_many': undefined, // 'The \'<strong>{{title}}</strong>\' release and its {{releaseDocumentsLength}} documents will be published.'
   /** Description for the dialog confirming the publish of a release with one document */
   'publish-dialog.confirm-publish-description_one':
     "Реліз '<strong>{{title}}</strong>' та його документ буде опубліковано.",
+  /** Description for the dialog confirming the publish of a release with multiple documents */
+  'publish-dialog.confirm-publish-description_other': undefined, // 'The \'<strong>{{title}}</strong>\' release and its {{releaseDocumentsLength}} documents will be published.'
   /** Title for the dialog confirming the publish of a release */
   'publish-dialog.confirm-publish.title':
     'Ви впевнені, що хочете опублікувати реліз та всі версії документів?',
   /** Label for the checkbox in the publish confirmation dialog for also updating existing drafts to match the release */
   'publish-dialog.confirm-publish.update-drafts-checkbox': 'Оновити наявні чернетки',
+  /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
+  'publish-dialog.confirm-publish.update-drafts-description_few': undefined, // 'The existing drafts of {{draftDocumentsLength}} documents will be discarded so that drafts match the published release. Unpublished draft changes will be lost.'
+  /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
+  'publish-dialog.confirm-publish.update-drafts-description_many': undefined, // 'The existing drafts of {{draftDocumentsLength}} documents will be discarded so that drafts match the published release. Unpublished draft changes will be lost.'
   /** Description for the update existing drafts checkbox when one document has an existing draft */
   'publish-dialog.confirm-publish.update-drafts-description_one':
     'Наявна чернетка {{draftDocumentsLength}} документа буде відхилена, щоб чернетки відповідали опублікованому release. Неопубліковані зміни в чернетках буде втрачено.',
+  /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
+  'publish-dialog.confirm-publish.update-drafts-description_other': undefined, // 'The existing drafts of {{draftDocumentsLength}} documents will be discarded so that drafts match the published release. Unpublished draft changes will be lost.'
   /** Label for when documents in release have validation errors */
   'publish-dialog.validation.error': 'Деякі документи мають помилки валідації',
   /** Label for when documents are being validated */
@@ -359,26 +401,56 @@ export default removeUndefinedLocaleResources({
   'release-placeholder.title': 'Без назви',
 
   /** Description for the dialog confirming the revert of a release with multiple documents */
+  'revert-dialog.confirm-revert-description_few': undefined, // 'This will revert {{releaseDocumentsLength}} document versions.'
+  /** Description for the dialog confirming the revert of a release with multiple documents */
+  'revert-dialog.confirm-revert-description_many': undefined, // 'This will revert {{releaseDocumentsLength}} document versions.'
+  /** Description for the dialog confirming the revert of a release with multiple documents */
   'revert-dialog.confirm-revert-description_one':
     'Це відновить {{releaseDocumentsLength}} версію документа.',
+  /** Description for the dialog confirming the revert of a release with multiple documents */
+  'revert-dialog.confirm-revert-description_other': undefined, // 'This will revert {{releaseDocumentsLength}} document versions.'
+  /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
+  'revert-dialog.confirm-revert.history-unavailable-card_few': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
+  /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
+  'revert-dialog.confirm-revert.history-unavailable-card_many': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_one':
     'Попередній стан {{count}} документа більше недоступний в історії документа, тому реліз не можна відкотити.',
+  /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
+  'revert-dialog.confirm-revert.history-unavailable-card_other': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
   /** Shown in the revert dialog while the previous state of each document is being looked up */
   'revert-dialog.confirm-revert.resolving': 'Перевірка історії документів…',
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'Негайно відновити реліз',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
+  'revert-dialog.confirm-revert.summary-restore_few': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  /** Revert dialog summary line for documents that will be restored to a previous revision */
+  'revert-dialog.confirm-revert.summary-restore_many': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  /** Revert dialog summary line for documents that will be restored to a previous revision */
   'revert-dialog.confirm-revert.summary-restore_one':
     '{{count}} документ буде відновлено до його останньої опублікованої ревізії до цього релізу.',
+  /** Revert dialog summary line for documents that will be restored to a previous revision */
+  'revert-dialog.confirm-revert.summary-restore_other': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
+  'revert-dialog.confirm-revert.summary-unpublish_few': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
+  /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
+  'revert-dialog.confirm-revert.summary-unpublish_many': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
   'revert-dialog.confirm-revert.summary-unpublish_one':
     '{{count}} документ буде скасовано з публікації, оскільки він не був опублікований до цього релізу.',
+  /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
+  'revert-dialog.confirm-revert.summary-unpublish_other': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': "Ви впевнені, що хочете відновити реліз '{{title}}'?",
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
+  'revert-dialog.confirm-revert.unresolved-card_few': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
+  /** Error card in the revert dialog when the previous state of some documents could not be determined */
+  'revert-dialog.confirm-revert.unresolved-card_many': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
+  /** Error card in the revert dialog when the previous state of some documents could not be determined */
   'revert-dialog.confirm-revert.unresolved-card_one':
     'Не вдалося визначити попередній стан {{count}} документа, тому реліз не можна відкотити.',
+  /** Error card in the revert dialog when the previous state of some documents could not be determined */
+  'revert-dialog.confirm-revert.unresolved-card_other': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
   /** Warning card text for when immediately revert a release with history */
   'revert-dialog.confirm-revert.warning-card':
     'Після публікації до документів у цьому релізі були внесені зміни. Відновлення перезапише ці зміни.',
@@ -410,9 +482,15 @@ export default removeUndefinedLocaleResources({
 
   /** Description for the confirm button for scheduling a release */
   'schedule-dialog.confirm-button': 'Так, запланувати',
+  /** Description for the dialog confirming the publish of a release with multiple documents */
+  'schedule-dialog.confirm-description_few': undefined, // 'The <strong>{{title}}</strong> release and its {{count}} document versions will be scheduled.'
+  /** Description for the dialog confirming the publish of a release with multiple documents */
+  'schedule-dialog.confirm-description_many': undefined, // 'The <strong>{{title}}</strong> release and its {{count}} document versions will be scheduled.'
   /** Description shown in unschedule relaease dialog */
   'schedule-dialog.confirm-description_one':
     "Реліз '<strong>{{title}}</strong>' та його документ буде опубліковано у вибрану дату.",
+  /** Description for the dialog confirming the publish of a release with multiple documents */
+  'schedule-dialog.confirm-description_other': undefined, // 'The <strong>{{title}}</strong> release and its {{count}} document versions will be scheduled.'
   /** Title for unschedule release dialog */
   'schedule-dialog.confirm-title': 'Запланувати реліз',
   /** Description for warning that the published schedule time is in the past */
@@ -437,8 +515,14 @@ export default removeUndefinedLocaleResources({
   'summary.all-documents-validated': 'Усі документи перевірено, проблем не знайдено',
   /** Text for when the release was created */
   'summary.created': 'Створено <RelativeTime/>',
+  /** Text for when the release is composed of multiple documents */
+  'summary.document-count_few': undefined, // '{{count}} documents'
+  /** Text for when the release is composed of multiple documents */
+  'summary.document-count_many': undefined, // '{{count}} documents'
   /** Text for when the release is composed of one document */
   'summary.document-count_one': '{{count}} документ',
+  /** Text for when the release is composed of multiple documents */
+  'summary.document-count_other': undefined, // '{{count}} documents'
   /** Text for when the release has some errors found */
   'summary.errors-found':
     'Щоб опублікувати або запланувати реліз, будь ласка, вирішіть проблеми, знайдені в документах',

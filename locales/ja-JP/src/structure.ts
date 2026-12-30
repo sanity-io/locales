@@ -166,15 +166,9 @@ export default removeUndefinedLocaleResources({
   /** The text content for the paused scheduled draft banner */
   'banners.paused-scheduled-draft.text':
     '編集中にスケジュールが一時停止されました。スケジュールを再開するか、新しい日付を選択してください。',
-  /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
-  'banners.permission-check-banner.missing-permission_create_one':
-    'あなたのロール<Roles/>にはこのドキュメントを公開する権限がありません。',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
   'banners.permission-check-banner.missing-permission_create_other':
     'あなたのロール<Roles/>にはこのドキュメントを公開する権限がありません。',
-  /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
-  'banners.permission-check-banner.missing-permission_update_one':
-    'あなたのロール<Roles/>にはこのドキュメントを編集する権限がありません。',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
   'banners.permission-check-banner.missing-permission_update_other':
     'あなたのロール<Roles/>にはこのドキュメントを編集する権限がありません。',
@@ -458,19 +452,11 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action and closes the dialog */
   'confirm-delete-dialog.cancel-button.text': 'キャンセル',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_one': '1つのドキュメント',
-  /** Used in `confirm-delete-dialog.cdr-summary.title` */
   'confirm-delete-dialog.cdr-summary.document-count_other': '{{count}}ドキュメント',
-  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_one': 'データセット: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_other': 'データセット: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_one': '利用不可のデータセット',
-  /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': '利用不可のデータセット',
-  /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
-  'confirm-delete-dialog.cdr-summary.title_one': '別のデータセットに{{documentCount}}',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
   'confirm-delete-dialog.cdr-summary.title_other': '{{count}}のデータセットに{{documentCount}}',
   /** Appears when hovering over the copy button to copy */
@@ -519,8 +505,6 @@ export default removeUndefinedLocaleResources({
   /** The text that appears while the referring documents are queried */
   'confirm-delete-dialog.loading.text': '参照しているドキュメントを探しています…',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_one': '表示されない1つのその他の参照',
-  /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'confirm-delete-dialog.other-reference-count.title_other': '表示されない{{count}}のその他の参照',
   /** Text in the tooltip of this component if hovering over the info icon */
   'confirm-delete-dialog.other-reference-count.tooltip':
@@ -535,9 +519,6 @@ export default removeUndefinedLocaleResources({
   /** Warns the user of affects to other documents if the action is confirmed (unpublish) */
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     'このドキュメントの公開を取り消すと、それを参照しているドキュメントはアクセスできなくなります。',
-  /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
-  'confirm-delete-dialog.referring-document-count.text_one':
-    '1つのドキュメントが“<DocumentTitle/>”を参照しています',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
   'confirm-delete-dialog.referring-document-count.text_other':
     '{{count}}つのドキュメントが“<DocumentTitle/>”を参照しています',
