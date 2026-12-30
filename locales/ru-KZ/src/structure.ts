@@ -236,9 +236,9 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Документ существует только в',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_few': 'релиза',
+  'banners.release.navigate-to-edit-description-end_few': 'релизах',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_many': 'релизов',
+  'banners.release.navigate-to-edit-description-end_many': 'релизах',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_one': 'релизе',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
@@ -290,7 +290,7 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Создать вариант',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': 'Вернуться к версии по умолчанию',
+  'banners.variant.action.back-to-default': 'Вернуться к контенту по умолчанию',
   /**
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
@@ -345,7 +345,7 @@ export default removeUndefinedLocaleResources({
     'У этого документа пока нет опубликованной версии под <VariantBadge>{{variantTitle}}</VariantBadge>. Создайте версию в разделе <DraftsBadge>{{draftsTitle}}</DraftsBadge>, чтобы начать редактирование.',
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
   'banners.variant.not-in-variant-published-switch-to-drafts':
-    'У этого документа пока нет опубликованной версии для варианта <VariantBadge>{{variantTitle}}</VariantBadge>. Его черновик находится в <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
+    'У этого документа пока нет опубликованной версии для <VariantBadge>{{variantTitle}}</VariantBadge>. Его черновик находится в <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
   /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
   'banners.variant.not-in-variant-release':
     'У этого документа пока нет версии для варианта <VariantBadge>{{variantTitle}}</VariantBadge> в релизе <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>. Создайте ее, чтобы начать редактирование.',
@@ -495,7 +495,7 @@ export default removeUndefinedLocaleResources({
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_few': 'Datasets: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_many': 'Datasets: {{datasets}}',
+  'confirm-delete-dialog.cdr-summary.subtitle_many': 'Наборы данных: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_one': 'Набор данных: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
