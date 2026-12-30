@@ -402,7 +402,7 @@ export default removeUndefinedLocaleResources({
 
   /** Description for the dialog confirming the revert of a release with multiple documents */
   'revert-dialog.confirm-revert-description_few':
-    'Ovime će se poništiti {{releaseDocumentsLength}} verzije dokumenata.',
+    'Ovime će se vratiti {{releaseDocumentsLength}} verzije dokumenata.',
   /** Description for the dialog confirming the revert of a release with multiple documents */
   'revert-dialog.confirm-revert-description_one':
     'Ovo će vratiti {{releaseDocumentsLength}} verziju dokumenta.',

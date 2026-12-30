@@ -31,7 +31,7 @@ export default removeUndefinedLocaleResources({
   'dialog.remove-task.title': 'Izbrisati ovaj zadatak?',
 
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
-  'document.footer.open-tasks.placeholder_few': 'Otvoreni zadaci',
+  'document.footer.open-tasks.placeholder_few': 'Otvori zadatke',
   /** The text used as a placeholder for the footer action in a document with a single task */
   'document.footer.open-tasks.placeholder_one': 'Otvori zadatak',
   /** The text used as a placeholder for the footer action in a document with multiple tasks */
