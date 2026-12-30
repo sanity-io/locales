@@ -61,14 +61,15 @@ jobs:
 
       # pnpm/update has no outputs, so look the PR up by the action's default branch.
       # Forks can reuse the branch name, so only consider PRs from this repository.
-      - name: Find the update Pull Request
+      # Skip a PR left open by an earlier run that already has auto-merge enabled.
+      - name: Find the update Pull Request without automerge
         id: pr
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
           BRANCH: chore/update-dependencies
         run: |
-          number=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
+          number=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository,autoMergeRequest --jq 'map(select((.isCrossRepository | not) and .autoMergeRequest == null)) | .[0].number // empty')
           echo "number=$number" >> "$GITHUB_OUTPUT"
 
       - name: Enable automerge on Pull Request
