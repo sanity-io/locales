@@ -57,15 +57,15 @@ void describe('plural forms', async () => {
       const missing: string[] = []
       for (const {namespace, resources} of base) {
         const keys = await readResourceKeys(await getNamespacePath(locale, namespace))
-        // A plural key the file has no form of yet is new in English, and `pnpm reconcile` adds
-        // all of its forms at once
+        // A plural key the file has no key of yet, with or without a suffix, is new in English,
+        // and `pnpm reconcile` adds all of its forms at once
         const localeBases = new Set(getPluralBaseKeys(keys))
         const required = getRequiredPluralForms(
           resources.map(({key}) => key),
           locale.cardinalSuffixes,
         )
         for (const [baseKey, forms] of required) {
-          if (!localeBases.has(baseKey)) {
+          if (!localeBases.has(baseKey) && !keys.has(baseKey)) {
             continue
           }
           for (const key of forms) {
