@@ -58,8 +58,10 @@ void describe('templateMissingResources', () => {
       [
         '// English base translation',
         'const i18nextKeys = {',
-        '  // Number of items Plural form "few", used when count is 2, 3, 4, 22',
+        '  // Number of items',
+        '  // Plural form "few", used when count is 2, 3, 4, 22',
         '  "items_few": "{{count}} items",',
+        '  // ',
         '  // Plural form "one", used when count is 1',
         '  "items_one": "{{count}} item",',
         '};',

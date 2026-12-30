@@ -644,11 +644,11 @@ export function templateMissingResources(
   missingKeys.forEach((entry) => {
     const val = indexedResources[entry.key]
     if (val) {
+      tpl += `  // ${(val.comments ?? []).map(flattenBlockComment).join(' ')}\n`
       const pluralForm = localeId ? describePluralForm(entry.key, localeId) : ''
-      const comment = [...(val.comments ?? []).map(flattenBlockComment), pluralForm]
-        .filter(Boolean)
-        .join(' ')
-      tpl += `  // ${comment}\n`
+      if (pluralForm) {
+        tpl += `  // ${pluralForm}\n`
+      }
       tpl += `  ${JSON.stringify(entry.key)}: ${JSON.stringify(val.baseValue)},\n`
     }
   })
@@ -887,7 +887,7 @@ Rules:
 - Submit one entry per resource, copying each key exactly as given - including any dots, underscores and plural suffixes (like "_one" or "_other").
 - Translate only the values.
 - Translate every resource, including ones whose comment marks them as deprecated.
-- Keys ending in "_zero", "_one", "_two", "_few", "_many" or "_other" are plural forms, chosen by the value of {{count}}. Their comment says which counts use the form in the target language. Write the grammatically correct target language text for those counts, even when the English value is the generic English plural.
+- Keys ending in "_zero", "_one", "_two", "_few", "_many" or "_other" are plural forms, chosen by the value of {{count}}. A comment says which counts use the form in the target language. Write the grammatically correct target language text for those counts, even when the English value is the generic English plural.
 - If there is nothing to translate, submit the input values as-is.
 - The values may contain branded feature names of the Sanity.io platform, such as "dataset", "webhook", "GROQ", "perspective", "Content Lake" etc. Do not translate these branded terms.`
 }
