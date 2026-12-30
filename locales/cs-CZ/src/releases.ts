@@ -90,9 +90,10 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with archiving a release */
   'archive-dialog.confirm-archive-button': 'Ano, archivovat vydání',
   /** Description for the dialog confirming the archive of a release with more than one document */
-  'archive-dialog.confirm-archive-description_few': undefined, // 'This will archive {{count}} document versions.'
+  'archive-dialog.confirm-archive-description_few': 'Tímto se archivují {{count}} verze dokumentů.',
   /** Description for the dialog confirming the archive of a release with more than one document */
-  'archive-dialog.confirm-archive-description_many': undefined, // 'This will archive {{count}} document versions.'
+  'archive-dialog.confirm-archive-description_many':
+    'Tímto se archivuje {{count}} verze dokumentů.',
   /** Description for the dialog confirming the archive of a release with one document */
   'archive-dialog.confirm-archive-description_one': 'Tato akce archivuje 1 verzi dokumentu.',
   /** Description for the dialog confirming the archive of a release with more than one document */
@@ -111,9 +112,11 @@ export default removeUndefinedLocaleResources({
   'archive-info.title': 'Toto vydání je archivováno',
 
   /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
-  'banner.confirm-active-scheduled-drafts_few': undefined, // 'There are {{count}} Scheduled Drafts that require scheduling confirmation'
+  'banner.confirm-active-scheduled-drafts_few':
+    '{{count}} naplánované koncepty vyžadují potvrzení naplánování',
   /** Banner text showing count of active scheduled drafts requiring confirmation with multiple drafts */
-  'banner.confirm-active-scheduled-drafts_many': undefined, // 'There are {{count}} Scheduled Drafts that require scheduling confirmation'
+  'banner.confirm-active-scheduled-drafts_many':
+    '{{count}} naplánovaného konceptu vyžaduje potvrzení naplánování',
   /** Banner text showing count of active scheduled drafts requiring confirmation with one draft */
   'banner.confirm-active-scheduled-drafts_one':
     'Je {{count}} Scheduled Draft, který vyžaduje potvrzení plánování',
@@ -193,9 +196,9 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed deleting a release */
   'delete-dialog.confirm-delete-button': 'Ano, smazat vydání',
   /** Description for the dialog confirming the deleting of a release with more than one document */
-  'delete-dialog.confirm-delete-description_few': undefined, // 'This will delete {{count}} document versions.'
+  'delete-dialog.confirm-delete-description_few': 'Tímto se odstraní {{count}} verze dokumentů.',
   /** Description for the dialog confirming the deleting of a release with more than one document */
-  'delete-dialog.confirm-delete-description_many': undefined, // 'This will delete {{count}} document versions.'
+  'delete-dialog.confirm-delete-description_many': 'Tímto se odstraní {{count}} verze dokumentů.',
   /** Description for the dialog confirming the deleting of a release with one document */
   'delete-dialog.confirm-delete-description_one': 'Tímto smažete 1 verzi dokumentu.',
   /** Description for the dialog confirming the deleting of a release with more than one document */
@@ -241,9 +244,9 @@ export default removeUndefinedLocaleResources({
   'document-preview.no-published-document': 'Žádný publikovaný dokument',
 
   /** Label for when a document in a release has multiple validation warnings */
-  'document-validation.error_few': undefined, // '{{count}} validation errors'
+  'document-validation.error_few': '{{count}} chyby ověření',
   /** Label for when a document in a release has multiple validation warnings */
-  'document-validation.error_many': undefined, // '{{count}} validation errors'
+  'document-validation.error_many': '{{count}} chyby ověření',
   /** Label for when a document in a release has a single validation warning */
   'document-validation.error_one': '{{count}} chyba ověření',
   /** Label for when a document in a release has multiple validation warnings */
@@ -254,9 +257,11 @@ export default removeUndefinedLocaleResources({
   /** Label for the button to proceed with duplicating a release */
   'duplicate-dialog.confirm-duplicate-button': 'Ano, duplikovat vydání',
   /** Description for the dialog confirming the duplicate of a release with more than one document */
-  'duplicate-dialog.confirm-duplicate-description_few': undefined, // 'This will duplicate the release and the {{count}} document versions.'
+  'duplicate-dialog.confirm-duplicate-description_few':
+    'Tímto se zduplikuje vydání a {{count}} verze dokumentů.',
   /** Description for the dialog confirming the duplicate of a release with more than one document */
-  'duplicate-dialog.confirm-duplicate-description_many': undefined, // 'This will duplicate the release and the {{count}} document versions.'
+  'duplicate-dialog.confirm-duplicate-description_many':
+    'Tímto se zduplikuje vydání a {{count}} verze dokumentů.',
   /** Description for the dialog confirming the duplicate of a release with one document */
   'duplicate-dialog.confirm-duplicate-description_one':
     'Tímto se duplikuje vydání a 1 verze dokumentu.',
@@ -369,9 +374,11 @@ export default removeUndefinedLocaleResources({
   'publish-action.validation.no-documents': 'Nejsou žádné dokumenty k publikování',
 
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  'publish-dialog.confirm-publish-description_few': undefined, // 'The \'<strong>{{title}}</strong>\' release and its {{releaseDocumentsLength}} documents will be published.'
+  'publish-dialog.confirm-publish-description_few':
+    'Vydání „<strong>{{title}}</strong>“ a jeho {{releaseDocumentsLength}} dokumenty budou publikovány.',
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  'publish-dialog.confirm-publish-description_many': undefined, // 'The \'<strong>{{title}}</strong>\' release and its {{releaseDocumentsLength}} documents will be published.'
+  'publish-dialog.confirm-publish-description_many':
+    'Vydání „<strong>{{title}}</strong>“ a jeho {{releaseDocumentsLength}} dokumentu budou publikovány.',
   /** Description for the dialog confirming the publish of a release with one document */
   'publish-dialog.confirm-publish-description_one':
     "Release '<strong>{{title}}</strong>' a jeho dokument budou publikovány.",
@@ -384,9 +391,11 @@ export default removeUndefinedLocaleResources({
   /** Label for the checkbox in the publish confirmation dialog for also updating existing drafts to match the release */
   'publish-dialog.confirm-publish.update-drafts-checkbox': 'Aktualizovat existující koncepty',
   /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
-  'publish-dialog.confirm-publish.update-drafts-description_few': undefined, // 'The existing drafts of {{draftDocumentsLength}} documents will be discarded so that drafts match the published release. Unpublished draft changes will be lost.'
+  'publish-dialog.confirm-publish.update-drafts-description_few':
+    'Stávající koncepty {{draftDocumentsLength}} dokumentů budou zahozeny, aby koncepty odpovídaly publikovanému vydání. Nepublikované změny v konceptech budou ztraceny.',
   /** Description for the update existing drafts checkbox when multiple documents have existing drafts */
-  'publish-dialog.confirm-publish.update-drafts-description_many': undefined, // 'The existing drafts of {{draftDocumentsLength}} documents will be discarded so that drafts match the published release. Unpublished draft changes will be lost.'
+  'publish-dialog.confirm-publish.update-drafts-description_many':
+    'Stávající koncepty {{draftDocumentsLength}} dokumentu budou zahozeny, aby koncepty odpovídaly publikovanému vydání. Nepublikované změny v konceptech budou ztraceny.',
   /** Description for the update existing drafts checkbox when one document has an existing draft */
   'publish-dialog.confirm-publish.update-drafts-description_one':
     'Existující koncept {{draftDocumentsLength}} dokumentu bude zahozen, aby koncepty odpovídaly publikovanému vydání. Nepublikované změny konceptu budou ztraceny.',
@@ -407,9 +416,11 @@ export default removeUndefinedLocaleResources({
   'release-placeholder.title': 'Bez názvu',
 
   /** Description for the dialog confirming the revert of a release with multiple documents */
-  'revert-dialog.confirm-revert-description_few': undefined, // 'This will revert {{releaseDocumentsLength}} document versions.'
+  'revert-dialog.confirm-revert-description_few':
+    'Tímto se vrátí zpět {{releaseDocumentsLength}} verze dokumentů.',
   /** Description for the dialog confirming the revert of a release with multiple documents */
-  'revert-dialog.confirm-revert-description_many': undefined, // 'This will revert {{releaseDocumentsLength}} document versions.'
+  'revert-dialog.confirm-revert-description_many':
+    'Tímto se vrátí zpět {{releaseDocumentsLength}} verze dokumentů.',
   /** Description for the dialog confirming the revert of a release with multiple documents */
   'revert-dialog.confirm-revert-description_one':
     'Tato akce vrátí {{releaseDocumentsLength}} verzi dokumentu.',
@@ -417,9 +428,11 @@ export default removeUndefinedLocaleResources({
   'revert-dialog.confirm-revert-description_other':
     'Tato akce vrátí {{releaseDocumentsLength}} verzí dokumentů.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_few': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_few':
+    'Předchozí stav {{count}} dokumentů již není v historii dokumentů k dispozici, takže vydání nelze vrátit zpět.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
-  'revert-dialog.confirm-revert.history-unavailable-card_many': undefined, // 'The previous state of {{count}} documents is no longer available in the document history, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.history-unavailable-card_many':
+    'Předchozí stav {{count}} dokumentu již není v historii dokumentů k dispozici, takže vydání nelze vrátit zpět.',
   /** Error card in the revert dialog when the history needed to revert some documents is no longer available */
   'revert-dialog.confirm-revert.history-unavailable-card_one':
     'Předchozí stav {{count}} dokumentu již není v historii dokumentu k dispozici, proto nelze vydání vrátit zpět.',
@@ -431,9 +444,11 @@ export default removeUndefinedLocaleResources({
   /** Checkbox label to confirm whether to create a staged release for revert or immediately revert */
   'revert-dialog.confirm-revert.stage-revert-checkbox-label': 'Okamžitě vrátit release',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_few': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_few':
+    '{{count}} dokumenty budou obnoveny do své poslední publikované revize z doby před tímto vydáním.',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
-  'revert-dialog.confirm-revert.summary-restore_many': undefined, // '{{count}} documents will be restored to their last published revision from before this release.'
+  'revert-dialog.confirm-revert.summary-restore_many':
+    '{{count}} dokumentu bude obnoveno do poslední publikované revize z doby před tímto vydáním.',
   /** Revert dialog summary line for documents that will be restored to a previous revision */
   'revert-dialog.confirm-revert.summary-restore_one':
     '{{count}} dokument bude obnoven na poslední publikovanou revizi před tímto vydáním.',
@@ -441,9 +456,11 @@ export default removeUndefinedLocaleResources({
   'revert-dialog.confirm-revert.summary-restore_other':
     '{{count}} dokumentů bude obnoveno na poslední publikovanou revizi před tímto vydáním.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_few': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_few':
+    'U {{count}} dokumentů bude zrušeno publikování, protože před tímto vydáním nebyly publikovány.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
-  'revert-dialog.confirm-revert.summary-unpublish_many': undefined, // '{{count}} documents will be unpublished because they were not published before this release.'
+  'revert-dialog.confirm-revert.summary-unpublish_many':
+    'U {{count}} dokumentu bude zrušeno publikování, protože před tímto vydáním nebyly publikovány.',
   /** Revert dialog summary line for documents that will be unpublished because they were not published right before the release */
   'revert-dialog.confirm-revert.summary-unpublish_one':
     '{{count}} dokument bude zrušen z publikace, protože nebyl před tímto vydáním publikován.',
@@ -453,9 +470,11 @@ export default removeUndefinedLocaleResources({
   /** Title for the dialog confirming the revert of a release */
   'revert-dialog.confirm-revert.title': 'Opravdu chcete vrátit release „{{title}}"?',
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_few': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_few':
+    'Předchozí stav {{count}} dokumentů se nepodařilo zjistit, takže vydání nelze vrátit zpět.',
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
-  'revert-dialog.confirm-revert.unresolved-card_many': undefined, // 'The previous state of {{count}} documents could not be determined, so the release cannot be reverted.'
+  'revert-dialog.confirm-revert.unresolved-card_many':
+    'Předchozí stav {{count}} dokumentu se nepodařilo zjistit, takže vydání nelze vrátit zpět.',
   /** Error card in the revert dialog when the previous state of some documents could not be determined */
   'revert-dialog.confirm-revert.unresolved-card_one':
     'Předchozí stav {{count}} dokumentu se nepodařilo zjistit, proto nelze vydání vrátit zpět.',
@@ -494,9 +513,11 @@ export default removeUndefinedLocaleResources({
   /** Description for the confirm button for scheduling a release */
   'schedule-dialog.confirm-button': 'Ano, naplánovat',
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  'schedule-dialog.confirm-description_few': undefined, // 'The <strong>{{title}}</strong> release and its {{count}} document versions will be scheduled.'
+  'schedule-dialog.confirm-description_few':
+    'Vydání <strong>{{title}}</strong> a jeho {{count}} verze dokumentů budou naplánovány.',
   /** Description for the dialog confirming the publish of a release with multiple documents */
-  'schedule-dialog.confirm-description_many': undefined, // 'The <strong>{{title}}</strong> release and its {{count}} document versions will be scheduled.'
+  'schedule-dialog.confirm-description_many':
+    'Vydání <strong>{{title}}</strong> a {{count}} verze dokumentu budou naplánovány.',
   /** Description shown in unschedule relaease dialog */
   'schedule-dialog.confirm-description_one':
     "Vydání '<strong>{{title}}</strong>' a jeho dokument budou zveřejněny ve vybraný datum.",
@@ -527,9 +548,9 @@ export default removeUndefinedLocaleResources({
   /** Text for when the release was created */
   'summary.created': 'Vytvořeno <RelativeTime/>',
   /** Text for when the release is composed of multiple documents */
-  'summary.document-count_few': undefined, // '{{count}} documents'
+  'summary.document-count_few': '{{count}} dokumenty',
   /** Text for when the release is composed of multiple documents */
-  'summary.document-count_many': undefined, // '{{count}} documents'
+  'summary.document-count_many': '{{count}} dokumentu',
   /** Text for when the release is composed of one document */
   'summary.document-count_one': '{{count}} dokument',
   /** Text for when the release is composed of multiple documents */
