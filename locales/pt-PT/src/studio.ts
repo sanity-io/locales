@@ -776,7 +776,7 @@ export default removeUndefinedLocaleResources({
   'document-group.delete.referring-documents-descriptor.text':
     'Talvez não seja possível excluir "<DocumentTitle/>" porque os seguintes documentos fazem referência a ele:',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
-  'document-group.delete.title_many': 'Excluir {{count}} de {{subject}}',
+  'document-group.delete.title_many': 'Excluir {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_one': 'Excluir {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
