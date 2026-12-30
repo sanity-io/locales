@@ -33,9 +33,9 @@ export default removeUndefinedLocaleResources({
   'error-card.title': 'Došlo k chybě',
 
   /** The text shown when the document is used in multiple locations */
-  'locations-banner.locations-count_few': undefined, // 'Used on {{count}} pages'
+  'locations-banner.locations-count_few': 'Použito na {{count}} stránkách',
   /** The text shown when the document is used in multiple locations */
-  'locations-banner.locations-count_many': undefined, // 'Used on {{count}} pages'
+  'locations-banner.locations-count_many': 'Použito na {{count}} stránky',
   /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_one': 'Použito na jedné stránce',
   /** The text shown when the document is used in multiple locations */
