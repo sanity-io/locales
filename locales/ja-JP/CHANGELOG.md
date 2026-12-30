@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.44
+
+### Patch Changes
+
+- [#2352](https://github.com/sanity-io/locales/pull/2352) [`3322bc8`](https://github.com/sanity-io/locales/commit/3322bc8e481bc9c68cccf0a985657d19066ba1d7) Thanks [@stipsan](https://github.com/stipsan)! - Remove singular (`_one`) strings that the language never uses, which reduces the bundle size
+
 ## 1.1.43
 
 ### Patch Changes
