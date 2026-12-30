@@ -44,11 +44,10 @@ jobs:
           runtime: node@lts
           cache: true
 
-      - name: Allow immature versions (manual opt-in only)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true }}
-        run: echo 'PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT=false' >> "$GITHUB_ENV"
-
       - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
+        env:
+          # Without an explicit minimumReleaseAge, pnpm 12 treats unset as non-strict
+          PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true && 'false' || 'true' }}
         with:
           token: ${{ steps.app-token.outputs.token }}
           update-deps: ranges
@@ -59,3 +58,23 @@ jobs:
             pnpm reconcile || echo "::warning::pnpm reconcile failed"
             pnpm format || echo "::warning::pnpm format failed"
             git restore .cursor .github/workflows
+
+      # pnpm/update has no outputs, so look the PR up by the action's default branch.
+      # Forks can reuse the branch name, so only consider PRs from this repository.
+      - name: Find the update Pull Request
+        id: pr
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: chore/update-dependencies
+        run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Enable automerge on Pull Request
+        if: steps.pr.outputs.number != ''
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: gh pr merge --squash --auto "$PR_NUMBER"
