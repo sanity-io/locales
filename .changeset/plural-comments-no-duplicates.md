@@ -7,4 +7,4 @@
 '@sanity/locale-zh-hant': patch
 ---
 
-Remove comments describing the singular form from strings that only have a plural form in this language
+Remove duplicate comments from plural forms that already have their own
