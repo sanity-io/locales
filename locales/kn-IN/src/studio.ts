@@ -1876,7 +1876,7 @@ export default removeUndefinedLocaleResources({
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'ಹೊಸ ಬಿಡುಗಡೆ',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
-  'release.action.new-release.limit-reached': 'ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್ {{count}} ಬಿಡುಗಡೆಗೆ ಸೀಮಿತವಾಗಿದೆ',
+  'release.action.new-release.limit-reached': 'ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್ {{count}} release ಗೆ ಸೀಮಿತವಾಗಿದೆ',
   'release.action.new-release.limit-reached_other': 'ಈ ಕಾರ್ಯಾಲಯವು {{count}} ಬಿಡುಗಡೆಗಳಿಗೆ ಸೀಮಿತವಾಗಿದೆ',
   /** Action message for pausing a scheduled draft so it can be edited */
   'release.action.pause-to-edit': 'ಸಂಪಾದಿಸಲು ವಿರಾಮಗೊಳಿಸಿ',

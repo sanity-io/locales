@@ -620,7 +620,7 @@ export default removeUndefinedLocaleResources({
   'document-panel-navigation.releases.section.other': 'ಇತರ ರಿಲೀಸ್‌ಗಳು',
   /** Section header listing the releases the document has a version in, with how many */
   'document-panel-navigation.releases.section.with-document':
-    'ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಹೊಂದಿರುವ ಬಿಡುಗಡೆಗಳು ({{count}})',
+    'ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಹೊಂದಿರುವ ರಿಲೀಸ್‌ಗಳು ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'ನಿಗದಿತ ಡ್ರಾಫ್ಟ್‌ಗಳು',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
