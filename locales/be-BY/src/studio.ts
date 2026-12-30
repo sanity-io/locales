@@ -26,17 +26,20 @@ export default removeUndefinedLocaleResources({
   /** "Current version" header in version info dialog  */
   'about-dialog.version-info.current-version.header': 'Бягучая версія',
   /** Deprecation warning in About-dialog: the running (or pinned) version is deprecated */
-  'about-dialog.version-info.deprecated.current': undefined, // 'v{{version}} has been deprecated and should no longer be used.'
+  'about-dialog.version-info.deprecated.current':
+    'Версія v{{version}} састарэла, і яе больш не варта выкарыстоўваць.',
   /** Deprecation warning in About-dialog: header */
-  'about-dialog.version-info.deprecated.header': undefined, // 'Deprecated version'
+  'about-dialog.version-info.deprecated.header': 'Састарэлая версія',
   /** Deprecation warning in About-dialog: what to do when the studio is auto-updating but pinned to the deprecated version */
-  'about-dialog.version-info.deprecated.next-step.pinned': undefined, // 'This Studio is pinned to a deprecated version. Choose a different version in Manage.'
+  'about-dialog.version-info.deprecated.next-step.pinned':
+    'Гэта Studio замацавана за састарэлай версіяй. Выберыце іншую версію ў Manage.',
   /** Deprecation warning in About-dialog: what to do when the studio is not auto-updating */
-  'about-dialog.version-info.deprecated.next-step.upgrade': undefined, // 'Update the sanity package to a newer version and redeploy the Studio.'
+  'about-dialog.version-info.deprecated.next-step.upgrade':
+    'Абнавіце пакет sanity да навейшай версіі і зноў разгарніце Studio.',
   /** Deprecation warning in About-dialog: link to the upgrade guide for studios that are not auto-updating */
-  'about-dialog.version-info.deprecated.next-step.upgrade.learn-how': undefined, // 'Learn how to update'
+  'about-dialog.version-info.deprecated.next-step.upgrade.learn-how': 'Даведацца, як абнавіць',
   /** Deprecation warning in About-dialog: the reason given when the version was deprecated */
-  'about-dialog.version-info.deprecated.reason': undefined, // 'Reason: {{reason}}'
+  'about-dialog.version-info.deprecated.reason': 'Прычына: {{reason}}',
   /** @deprecated "How to upgrade" link text */
   'about-dialog.version-info.how-to-upgrade': 'Як абнавіць',
   /** "Latest version" header in version info dialog */
@@ -51,7 +54,7 @@ export default removeUndefinedLocaleResources({
   /** "Reload to update"-tooltip when auto updates is enabled and a new version is available */
   'about-dialog.version-info.reload-to-update': 'Перазагрузіце студыю для абнаўлення',
   /** "Deprecated" tooltip in About-dialog */
-  'about-dialog.version-info.tooltip.deprecated': undefined, // 'Deprecated'
+  'about-dialog.version-info.tooltip.deprecated': 'Састарэлая',
   /** "Development" tooltip in About-dialog */
   'about-dialog.version-info.tooltip.development': 'Распрацоўка',
   /** "New version available" tooltip in About-dialog */
@@ -138,11 +141,11 @@ export default removeUndefinedLocaleResources({
   /** Select asset dialog select-button */
   'asset-source.dialog.button.select': 'Выбраць',
   /** Fallback title of the select asset dialog for files, when the input provides none */
-  'asset-source.dialog.default-title_file': undefined, // 'Select file'
+  'asset-source.dialog.default-title_file': 'Выберыце файл',
   /** Fallback title of the select asset dialog for images, when the input provides none */
-  'asset-source.dialog.default-title_image': undefined, // 'Select image'
+  'asset-source.dialog.default-title_image': 'Выберыце відарыс',
   /** Fallback title of the select asset dialog for videos, when the input provides none */
-  'asset-source.dialog.default-title_video': undefined, // 'Select video'
+  'asset-source.dialog.default-title_video': 'Выберыце відэа',
   /** Keys shared between both image asset source and file asset source */
   /** Insert asset error */
   'asset-source.dialog.insert-asset-error':
@@ -179,36 +182,48 @@ export default removeUndefinedLocaleResources({
   'asset-source.image.asset-list.delete-successful': 'Малюнак быў выдалены',
   /** Text displayed on button or menu invoking the image asset source */
   'asset-source.image.title': 'Загружаныя малюнкі',
-  'asset-source.usage-list.documents-using-file_named_few': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
-  'asset-source.usage-list.documents-using-file_named_many': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
+  'asset-source.usage-list.documents-using-file_named_few':
+    '{{count}} дакументы выкарыстоўваюць файл <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-file_named_many':
+    '{{count}} дакументаў выкарыстоўваюць файл <code>{{filename}}</code>',
   /** Built in asset source usage texts */
   'asset-source.usage-list.documents-using-file_named_one':
     'Адзін дакумент выкарыстоўвае файл <code>{{filename}}</code>',
-  'asset-source.usage-list.documents-using-file_named_other': undefined, // '{{count}} documents are using file <code>{{filename}}</code>'
+  'asset-source.usage-list.documents-using-file_named_other':
+    '{{count}} дакумента выкарыстоўваюць файл <code>{{filename}}</code>',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *named* file **/
   'asset-source.usage-list.documents-using-file_named_zero':
     'Ні адзін дакумент не выкарыстоўвае файл <code>{{filename}}</code>',
-  'asset-source.usage-list.documents-using-file_unnamed_few': undefined, // '{{count}} documents are using this file'
-  'asset-source.usage-list.documents-using-file_unnamed_many': undefined, // '{{count}} documents are using this file'
+  'asset-source.usage-list.documents-using-file_unnamed_few':
+    '{{count}} дакументы выкарыстоўваюць гэты файл',
+  'asset-source.usage-list.documents-using-file_unnamed_many':
+    '{{count}} дакументаў выкарыстоўваюць гэты файл',
   'asset-source.usage-list.documents-using-file_unnamed_one':
     'Адзін дакумент выкарыстоўвае гэты файл',
-  'asset-source.usage-list.documents-using-file_unnamed_other': undefined, // '{{count}} documents are using this file'
+  'asset-source.usage-list.documents-using-file_unnamed_other':
+    '{{count}} дакумента выкарыстоўваюць гэты файл',
   /** Text shown in usage dialog for a file asset when there are zero, one or more documents using the *unnamed* file **/
   'asset-source.usage-list.documents-using-file_unnamed_zero':
     'Ні адзін дакумент не выкарыстоўвае гэты файл',
-  'asset-source.usage-list.documents-using-image_named_few': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
-  'asset-source.usage-list.documents-using-image_named_many': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
+  'asset-source.usage-list.documents-using-image_named_few':
+    '{{count}} дакументы выкарыстоўваюць відарыс <code>{{filename}}</code>',
+  'asset-source.usage-list.documents-using-image_named_many':
+    '{{count}} дакументаў выкарыстоўваюць відарыс <code>{{filename}}</code>',
   'asset-source.usage-list.documents-using-image_named_one':
     'Адзін дакумент выкарыстоўвае малюнак <code>{{filename}}</code>',
-  'asset-source.usage-list.documents-using-image_named_other': undefined, // '{{count}} documents are using image <code>{{filename}}</code>'
+  'asset-source.usage-list.documents-using-image_named_other':
+    '{{count}} дакумента выкарыстоўваюць відарыс <code>{{filename}}</code>',
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *named* image **/
   'asset-source.usage-list.documents-using-image_named_zero':
     'Ні адзін дакумент не выкарыстоўвае малюнак <code>{{filename}}</code>',
-  'asset-source.usage-list.documents-using-image_unnamed_few': undefined, // '{{count}} documents are using this image'
-  'asset-source.usage-list.documents-using-image_unnamed_many': undefined, // '{{count}} documents are using this image'
+  'asset-source.usage-list.documents-using-image_unnamed_few':
+    '{{count}} дакументы выкарыстоўваюць гэты відарыс',
+  'asset-source.usage-list.documents-using-image_unnamed_many':
+    '{{count}} дакументаў выкарыстоўваюць гэты відарыс',
   'asset-source.usage-list.documents-using-image_unnamed_one':
     'Адзін дакумент выкарыстоўвае гэты малюнак',
-  'asset-source.usage-list.documents-using-image_unnamed_other': undefined, // '{{count}} documents are using this image'
+  'asset-source.usage-list.documents-using-image_unnamed_other':
+    '{{count}} дакумента выкарыстоўваюць гэты відарыс',
   /** Text shown in usage dialog for an image asset when there are zero, one or more documents using the *unnamed* image **/
   'asset-source.usage-list.documents-using-image_unnamed_zero':
     'Ні адзін дакумент не выкарыстоўвае гэты малюнак',
@@ -218,15 +233,17 @@ export default removeUndefinedLocaleResources({
     'Глядзіце кансоль для атрымання дадатковай інфармацыі.',
   'asset-sources.common.uploader.upload-failed.title': 'Не атрымалася загрузіць',
   /** Warning shown when an uploaded file already exists in the selected asset source */
-  'asset-sources.common.warning.file-already-exist.description': undefined, // 'Using the existing file found in this source.'
-  'asset-sources.common.warning.file-already-exist.title': undefined, // 'File: \'{{filename}}\' already exists'
+  'asset-sources.common.warning.file-already-exist.description':
+    'Выкарыстоўваецца наяўны файл, знойдзены ў гэтай крыніцы.',
+  'asset-sources.common.warning.file-already-exist.title': 'Файл «{{filename}}» ужо існуе',
   /** Menu Items for Dataset Asset Source (will be replaced with workspace name by default) */
   'asset-sources.dataset.file.title': 'Файлы працоўнай прасторы',
   'asset-sources.dataset.image.title': 'Малюнкі працоўнай прасторы',
   /** Accessible label for the button that closes a federated (workbench-brokered) asset source dialog */
-  'asset-sources.federated.dialog.close-label': undefined, // 'Close dialog'
+  'asset-sources.federated.dialog.close-label': 'Закрыць дыялогавае акно',
   /** Error message shown when a federated (workbench-brokered) asset source view fails to load */
-  'asset-sources.federated.error.unavailable': undefined, // 'This asset source failed to load. Close the dialog and try again.'
+  'asset-sources.federated.error.unavailable':
+    'Не ўдалося загрузіць гэту крыніцу файлаў. Закрыйце дыялогавае акно і паспрабуйце яшчэ раз.',
   /** Error messages for the Media Library Asset Source  */
   'asset-sources.media-library.error.library-could-not-be-resolved':
     'Штосьці пайшло не так пры спробе вызначыць Медыябібліятэку для гэтага праекта.',
@@ -246,16 +263,16 @@ export default removeUndefinedLocaleResources({
   /** Title for the open in source dialog */
   'asset-sources.media-library.open-in-source-dialog.title': 'Рэдагаваць актыў',
   /** Fallback title of the Media Library select dialog for files, when the input provides none */
-  'asset-sources.media-library.select-dialog.title_file': undefined, // 'Selecting file for {{targetTitle}}'
+  'asset-sources.media-library.select-dialog.title_file': 'Выбар файла для {{targetTitle}}',
   /** Fallback title of the Media Library select dialog for images, when the input provides none */
-  'asset-sources.media-library.select-dialog.title_image': undefined, // 'Selecting image for {{targetTitle}}'
+  'asset-sources.media-library.select-dialog.title_image': 'Выбар відарыса для {{targetTitle}}',
   /** Fallback title of the Media Library select dialog for videos, when the input provides none */
-  'asset-sources.media-library.select-dialog.title_video': undefined, // 'Selecting video for {{targetTitle}}'
+  'asset-sources.media-library.select-dialog.title_video': 'Выбар відэа для {{targetTitle}}',
   /** Title for the upload dialog (component mode) */
   'asset-sources.media-library.upload-dialog.title': 'Загрузіць у Медыябібліятэку',
 
   /** Banner shown on a document when the selected release has been archived */
-  'banners.archived-release-banner.text': undefined, // 'The \'<strong>{{title}}</strong>\' release has been archived.'
+  'banners.archived-release-banner.text': 'Рэліз «<strong>{{title}}</strong>» быў заархіваваны.',
   /** Label when a release has been deleted by a different user */
   'banners.deleted-bundle-banner.text': "Рэліз '<strong>{{title}}</strong>' быў выдалены.",
 
@@ -331,40 +348,41 @@ export default removeUndefinedLocaleResources({
   /** Revert all confirm label for revert button action - used on prompt button + review changes pane */
   'changes.action.revert-all-confirm': 'Адкаціць усё',
   /** Prompt for reverting all changes in document in Review Changes pane. Includes a count of changes. */
-  'changes.action.revert-all-description': undefined, // 'Are you sure you want to revert all {{count}} changes?'
+  'changes.action.revert-all-description':
+    'Вы ўпэўнены, што хочаце адмяніць усе змены ({{count}})?',
   /** Revert for confirming revert (plural) label for field change action */
-  'changes.action.revert-changes-confirm-change_few': undefined, // 'Revert changes'
+  'changes.action.revert-changes-confirm-change_few': 'Адмяніць змены',
   /** Revert for confirming revert (plural) label for field change action */
-  'changes.action.revert-changes-confirm-change_many': undefined, // 'Revert changes'
+  'changes.action.revert-changes-confirm-change_many': 'Адмяніць змены',
   /** Prompt for confirming revert change (singular) label for field change action */
   'changes.action.revert-changes-confirm-change_one': 'Адкаціць змену',
   /** Revert for confirming revert (plural) label for field change action */
-  'changes.action.revert-changes-confirm-change_other': undefined, // 'Revert changes'
+  'changes.action.revert-changes-confirm-change_other': 'Адмяніць змены',
   /** Prompt for reverting changes for a field change */
   'changes.action.revert-changes-description': 'Вы ўпэўнены, што хочаце адкаціць змены?',
   /** Prompt for reverting changes for a field change */
-  'changes.action.revert-changes-description_few': undefined, // 'Are you sure you want to revert the changes?'
+  'changes.action.revert-changes-description_few': 'Вы ўпэўнены, што хочаце адмяніць змены?',
   /** Prompt for reverting changes for a field change */
-  'changes.action.revert-changes-description_many': undefined, // 'Are you sure you want to revert the changes?'
+  'changes.action.revert-changes-description_many': 'Вы ўпэўнены, што хочаце адмяніць змены?',
   /** Prompt for reverting changes for a group change, eg multiple changes */
   'changes.action.revert-changes-description_one': 'Вы ўпэўнены, што хочаце адкаціць змену?',
   /** Label for when the action of the change was to set something that was previously empty, eg a field was given a value, an array item was added, an asset was selected or similar */
   'changes.added-label': 'Дададзена',
   /** Array diff: An item was added in a given position (`{{position}}`) */
   'changes.array.item-added-in-position': 'Дададзена на пазіцыю {{position}}',
-  'changes.array.item-moved_down_few': undefined, // 'Moved {{count}} positions down'
-  'changes.array.item-moved_down_many': undefined, // 'Moved {{count}} positions down'
+  'changes.array.item-moved_down_few': 'Перамешчана на {{count}} пазіцыі ўніз',
+  'changes.array.item-moved_down_many': 'Перамешчана на {{count}} пазіцый уніз',
   'changes.array.item-moved_down_one': 'Перамешчана на {{count}} пазіцыю ўніз',
-  'changes.array.item-moved_down_other': undefined, // 'Moved {{count}} positions down'
-  'changes.array.item-moved_up_few': undefined, // 'Moved {{count}} positions up'
-  'changes.array.item-moved_up_many': undefined, // 'Moved {{count}} positions up'
+  'changes.array.item-moved_down_other': 'Перамешчана на {{count}} пазіцыі ўніз',
+  'changes.array.item-moved_up_few': 'Перамешчана на {{count}} пазіцыі ўверх',
+  'changes.array.item-moved_up_many': 'Перамешчана на {{count}} пазіцый уверх',
   /**
    * Array diff: An item was moved within the array.
    * Receives `{{count}}` representing number of positions it moved.
    * Context is the direction of the move, either `up` or `down`.
    */
   'changes.array.item-moved_up_one': 'Перамешчана на {{count}} пазіцыю ўверх',
-  'changes.array.item-moved_up_other': undefined, // 'Moved {{count}} positions up'
+  'changes.array.item-moved_up_other': 'Перамешчана на {{count}} пазіцыі ўверх',
   /** Array diff: An item was removed from a given position (`{{position}}`) */
   'changes.array.item-removed-from-position': 'Выдалена з пазіцыі {{position}}',
   /** Accessibility label for the "change bar" shown when there are edits on a field-level */
@@ -387,11 +405,11 @@ export default removeUndefinedLocaleResources({
   /** File diff: Fallback title for the meta info section when there is no original filename to use  */
   'changes.file.meta-info-fallback-title': 'Без назвы',
   /** The base-variant mark's tooltip, before the chips naming the base variant and the compared version: "Differs from [Default] [Draft]" */
-  'changes.from-base-variant.differs-from': undefined, // 'Differs from'
+  'changes.from-base-variant.differs-from': 'Адрозніваецца ад',
   /** The label displayed to indicate a document's value is different to its base variant. */
   'changes.from-base-variant.label': 'Зменена ад базавага варыянту',
   /** In the comparison view, the field mark's tooltip chip naming the version the field is compared with: "Differs from [Reference]" */
-  'changes.from-reference.reference': undefined, // 'Reference'
+  'changes.from-reference.reference': 'Эталон',
   /** Image diff: Text shown in tooltip when hovering hotspot that has changed in diff view */
   'changes.image.crop-changed': 'Кадраванне зменена',
   /** Image diff: Text shown if the previous image asset was deleted (shouldn't theoretically happen) */
@@ -492,16 +510,20 @@ export default removeUndefinedLocaleResources({
   /** Default text in shared loader text / spinner lockup */
   'common.loading': 'Загрузка',
   /** The description of the reconnecting toast, explaining why documents can't be edited */
-  'common.reconnecting.toast.description': undefined, // 'Documents are read-only until the connection is restored.'
+  'common.reconnecting.toast.description':
+    'Дакументы даступныя толькі для чытання, пакуль злучэнне не будзе адноўлена.',
   /** The title of the reconnecting toast */
   'common.reconnecting.toast.title': 'Спроба падключэння…',
 
   /** Tooltip when a variant has more than one condition that is not in the configured list. */
-  'conditions.mismatch.multiple': undefined, // 'This variant uses conditions that are no longer configured. Edit the variant to fix it.'
+  'conditions.mismatch.multiple':
+    'Гэты варыянт выкарыстоўвае ўмовы, якіх больш няма ў канфігурацыі. Адрэдагуйце варыянт, каб выправіць гэта.',
   /** Tooltip when a stored condition key is not in the configured list. */
-  'conditions.mismatch.unknown-key': undefined, // 'The condition "{{key}}" is not in the configured list. Edit the variant to fix it.'
+  'conditions.mismatch.unknown-key':
+    'Умовы «{{key}}» няма ў сканфігураваным спісе. Адрэдагуйце варыянт, каб выправіць гэта.',
   /** Tooltip when a stored condition value is not in the configured list for that key. */
-  'conditions.mismatch.unknown-value': undefined, // 'The value "{{value}}" is not valid for "{{key}}". Edit the variant to fix it.'
+  'conditions.mismatch.unknown-value':
+    'Значэнне «{{value}}» несапраўднае для «{{key}}». Адрэдагуйце варыянт, каб выправіць гэта.',
 
   /** --- Configuration issues --- */
   /** Default label text on configuration issues button */
@@ -514,11 +536,12 @@ export default removeUndefinedLocaleResources({
 
   /** --- Content Variants open beta feedback --- */
   /** The label and tooltip for the icons that open the Content Variants feedback dialog */
-  'content-variants.feedback.action': undefined, // 'Send feedback to Sanity'
+  'content-variants.feedback.action': 'Адправіць водгук у Sanity',
   /** The question in the Content Variants feedback dialog that asks how easy the feature is to use */
-  'content-variants.feedback.sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions and variants?'
+  'content-variants.feedback.sentiment-label':
+    'Наколькі лёгка ці складана ствараць версіі і варыянты дакументаў і кіраваць імі?',
   /** The title of the Content Variants feedback dialog */
-  'content-variants.feedback.title': undefined, // 'Share feedback with Sanity on versions and variants'
+  'content-variants.feedback.title': 'Падзяліцеся з Sanity водгукам пра версіі і варыянты',
 
   /** The fallback title for an ordering menu item if no localized titles are provided. */
   'default-menu-item.fallback-title': 'Сартаваць па {{title}}',
@@ -539,13 +562,13 @@ export default removeUndefinedLocaleResources({
   'default-orderings.title': 'Сартаваць па Назве',
 
   /** Toast shown when the command that registers a self-hosted studio is copied */
-  'deploy-studio-command.copied': undefined, // 'Command copied'
+  'deploy-studio-command.copied': 'Каманда скапіравана',
   /** Button that copies the command that registers a self-hosted studio */
-  'deploy-studio-command.copy': undefined, // 'Copy command'
+  'deploy-studio-command.copy': 'Капіраваць каманду',
   /** Toast shown when the command that registers a self-hosted studio fails to copy */
-  'deploy-studio-command.copy-failed': undefined, // 'Couldn\'t copy the command'
+  'deploy-studio-command.copy-failed': 'Не ўдалося скапіраваць каманду',
   /** Description of the toast shown when the command that registers a self-hosted studio fails to copy */
-  'deploy-studio-command.copy-failed.description': undefined, // 'Select the command and copy it yourself.'
+  'deploy-studio-command.copy-failed.description': 'Вылучыце каманду і скапіруйце яе самастойна.',
 
   /** Menu item that opens Studio diagnostics */
   'diagnostics.menu-item': 'Дыягностыка',
@@ -565,15 +588,15 @@ export default removeUndefinedLocaleResources({
   /** Summary of the change that occurred */
   'divergence.effect.summary': '{{title}} {{effect}} у версіі {{versionName}}',
   /** Description of the position of the current divergence being inspected, compared to the total count of divergences */
-  'divergence.pagination': undefined, // '{{position}} of {{count}}'
+  'divergence.pagination': '{{position}} з {{count}}',
   /** Label for divergences in multiple nodes */
-  'divergence.unresolved-divergence_few': undefined, // '{{count}} unresolved changes in {{versionName}} version'
+  'divergence.unresolved-divergence_few': '{{count}} невырашаныя змены ў версіі {{versionName}}',
   /** Label for divergences in multiple nodes */
-  'divergence.unresolved-divergence_many': undefined, // '{{count}} unresolved changes in {{versionName}} version'
+  'divergence.unresolved-divergence_many': '{{count}} невырашаных змен у версіі {{versionName}}',
   /** Label for divergence in a single node */
   'divergence.unresolved-divergence_one': 'Неразгледжаная змена ў версіі {{versionName}}',
   /** Label for divergences in multiple nodes */
-  'divergence.unresolved-divergence_other': undefined, // '{{count}} unresolved changes in {{versionName}} version'
+  'divergence.unresolved-divergence_other': '{{count}} невырашанай змены ў версіі {{versionName}}',
 
   /** --- Document inventory --- */
   /** The label for the button that opens the document group inventory */
@@ -585,23 +608,24 @@ export default removeUndefinedLocaleResources({
   'document-group-inventory.feedback.sentiment-label':
     'Наколькі лёгка або цяжка карыстацца новай версіяй інвентара?',
   /** The question in the version inventory's feedback dialog in a studio without Content Variants */
-  'document-group-inventory.feedback.versions-sentiment-label': undefined, // 'How easy or difficult is it to create and manage document versions?'
+  'document-group-inventory.feedback.versions-sentiment-label':
+    'Наколькі лёгка або складана ствараць версіі дакументаў і кіраваць імі?',
   /** The title of the version inventory's feedback dialog in a studio without Content Variants */
-  'document-group-inventory.feedback.versions-title': undefined, // 'Share feedback with Sanity on versions'
+  'document-group-inventory.feedback.versions-title': 'Падзяліцеся з Sanity водгукам пра версіі',
   /** The label for the input that filters the variants in the document group inventory */
   'document-group-inventory.filter-string.label': 'Фільтраваць {{subject}}',
   /** The title of the document group inventory panel, in its header */
-  'document-group-inventory.panel-title': undefined, // 'Document inventory'
+  'document-group-inventory.panel-title': 'Інвентар дакумента',
   /** The document inventory title (singular) */
-  'document-group-inventory.title': undefined, // '{{count}} {{subject}}'
+  'document-group-inventory.title': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
-  'document-group-inventory.title_few': undefined, // '{{count}} {{subject}}'
+  'document-group-inventory.title_few': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
-  'document-group-inventory.title_many': undefined, // '{{count}} {{subject}}'
+  'document-group-inventory.title_many': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
   'document-group-inventory.title_one': '{{count}} {{subject}}',
   /** The document inventory title (plural) */
-  'document-group-inventory.title_other': undefined, // '{{count}} {{subject}}'
+  'document-group-inventory.title_other': '{{count}} {{subject}}',
   /** The label text that indicates an item in the document group inventory is currently being viewed */
   'document-group-inventory.viewing-item-label': 'прагляд',
 
@@ -609,118 +633,121 @@ export default removeUndefinedLocaleResources({
   /** The label given to a document group's base variant */
   'document-group.base-variant': 'Усе карыстальнікі (па змаўчанні)',
   /** The button in the inventory's action bar that clears the selection */
-  'document-group.clear-selection': undefined, // 'Clear'
+  'document-group.clear-selection': 'Ачысціць',
   /** The text of the actions that open the variant creation form and confirm the creation */
   'document-group.create-variant': 'Стварыць варыянт',
   /**
    * Describes the variant creation form's picker for the version the new variant starts from
    * @deprecated no longer in use
    */
-  'document-group.create-variant.base-description': undefined, // 'What it starts from'
+  'document-group.create-variant.base-description': 'З чаго ён пачынаецца',
   /**
    * The label of the variant creation form's picker for the version the new variant starts from
    * @deprecated no longer in use
    */
-  'document-group.create-variant.base-label': undefined, // 'Document'
+  'document-group.create-variant.base-label': 'Дакумент',
   /** An option of the variant creation form's picker for the version to start from, while Content Variants is switched on: the version's variant and the draft, release or published bundle it is in */
-  'document-group.create-variant.base-option': undefined, // '{{variantName}} · {{bundleName}}'
+  'document-group.create-variant.base-option': '{{variantName}} · {{bundleName}}',
   /**
    * The default option of the variant creation form's picker for the version to start from, listed first: the version nearest to the picked variant and target, resolved when the version is created
    * @deprecated no longer in use
    */
-  'document-group.create-variant.base-option-nearest': undefined, // 'Nearest version'
+  'document-group.create-variant.base-option-nearest': 'Найбліжэйшая версія',
   /** The text of the button that closes the variant creation form without creating anything */
-  'document-group.create-variant.cancel-button.text': undefined, // 'Cancel'
+  'document-group.create-variant.cancel-button.text': 'Скасаваць',
   /**
    * The text of the button that creates the variant picked in the variant creation form
    * @deprecated no longer in use: the form's confirm button reads `document-group.create-variant`
    */
-  'document-group.create-variant.confirm': undefined, // 'Create variant'
+  'document-group.create-variant.confirm': 'Стварыць варыянт',
   /** The header of the variant creation form. `<DocumentTitle/>` is the title of the document the variant is created for */
-  'document-group.create-variant.description': undefined, // 'New variant of <DocumentTitle/>'
+  'document-group.create-variant.description': 'Новы варыянт дакумента <DocumentTitle/>',
   /** Placeholder of the filter input in the variant creation form's pickers */
-  'document-group.create-variant.filter-placeholder': undefined, // 'Search…'
+  'document-group.create-variant.filter-placeholder': 'Пошук…',
   /** The tooltip of the info button after the "Start from" title in the variant creation form: what the new version copies */
-  'document-group.create-variant.form.base-info': undefined, // 'Pick a version to copy, then change only what should differ'
+  'document-group.create-variant.form.base-info':
+    'Выберыце версію для капіравання, а потым змяніце толькі тое, што павінна адрознівацца',
   /** The accessible name of the info button after the "Start from" title in the variant creation form */
-  'document-group.create-variant.form.base-info-label': undefined, // 'About Start from'
+  'document-group.create-variant.form.base-info-label': 'Пра поле «Пачаць з»',
   /** The title of the variant creation form's picker for the version the new variant starts from */
-  'document-group.create-variant.form.base-label': undefined, // 'Start from'
+  'document-group.create-variant.form.base-label': 'Пачаць з',
   /** The second line of the Drafts row in the variant creation form's "Add to" picker when the picked variant already has a draft, so Drafts cannot be picked */
-  'document-group.create-variant.form.drafts-taken': undefined, // 'Already has a draft'
+  'document-group.create-variant.form.drafts-taken': 'Ужо мае чарнавік',
   /** The second line of the Published row in the variant creation form's "Add to" picker (a workspace with drafts off) when the picked variant is already published, so Published cannot be picked */
-  'document-group.create-variant.form.published-taken': undefined, // 'Already published'
+  'document-group.create-variant.form.published-taken': 'Ужо апублікавана',
   /** The hint of the variant creation form's picker for the draft or release, shown while nothing is picked */
-  'document-group.create-variant.form.target-hint': undefined, // 'Choose where it goes'
+  'document-group.create-variant.form.target-hint': 'Выберыце, куды дадаць',
   /** The tooltip of the info button after the "Add to" title in the variant creation form: where the new version goes and when it is published */
-  'document-group.create-variant.form.target-info': undefined, // 'The draft or release this version joins'
+  'document-group.create-variant.form.target-info': 'Чарнавік або рэліз, у які трапіць гэта версія',
   /** The accessible name of the info button after the "Add to" title in the variant creation form */
-  'document-group.create-variant.form.target-info-label': undefined, // 'About Add to'
+  'document-group.create-variant.form.target-info-label': 'Пра поле «Дадаць у»',
   /** The tooltip of the info button after the "Add to" title in a studio with content releases off */
-  'document-group.create-variant.form.target-info-no-releases': undefined, // 'The draft this version joins'
+  'document-group.create-variant.form.target-info-no-releases':
+    'Чарнавік, у які трапіць гэта версія',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts off, where the new version is published */
-  'document-group.create-variant.form.target-info-published': undefined, // 'Published, or the release this version joins'
+  'document-group.create-variant.form.target-info-published':
+    'Апублікаванае або рэліз, у які трапіць гэта версія',
   /** The tooltip of the info button after the "Add to" title in a studio with drafts and content releases off */
-  'document-group.create-variant.form.target-info-published-no-releases': undefined, // 'This version is published'
+  'document-group.create-variant.form.target-info-published-no-releases': 'Гэта версія публікуецца',
   /** The title of the variant creation form's picker for the draft or release to create the variant in */
-  'document-group.create-variant.form.target-label': undefined, // 'Add to'
+  'document-group.create-variant.form.target-label': 'Дадаць у',
   /** The hint of the variant creation form's picker for the variant definition, shown while nothing is picked */
-  'document-group.create-variant.form.variant-hint': undefined, // 'Choose who sees it'
+  'document-group.create-variant.form.variant-hint': 'Выберыце, хто гэта ўбачыць',
   /** The tooltip of the info button after the "Variant" title in the variant creation form: who sees the new version */
-  'document-group.create-variant.form.variant-info': undefined, // 'The audience this version is for'
+  'document-group.create-variant.form.variant-info': 'Аўдыторыя, для якой прызначана гэта версія',
   /** The accessible name of the info button after the "Variant" title in the variant creation form */
-  'document-group.create-variant.form.variant-info-label': undefined, // 'About Variant'
+  'document-group.create-variant.form.variant-info-label': 'Пра поле «Варыянт»',
   /**
    * Describes the variant creation form's picker for the draft or release to create the variant in
    * @deprecated no longer in use
    */
-  'document-group.create-variant.target-description': undefined, // 'Where it lives'
+  'document-group.create-variant.target-description': 'Дзе ён знаходзіцца',
   /**
    * The label of the variant creation form's picker for the draft or release to create the variant in
    * @deprecated no longer in use
    */
-  'document-group.create-variant.target-label': undefined, // 'Target'
+  'document-group.create-variant.target-label': 'Прызначэнне',
   /**
    * Describes the variant creation form's picker for the variant definition to create
    * @deprecated no longer in use
    */
-  'document-group.create-variant.variant-description': undefined, // 'Who sees this variant'
+  'document-group.create-variant.variant-description': 'Хто бачыць гэты варыянт',
   /** The label of the variant creation form's picker for the variant definition to create */
-  'document-group.create-variant.variant-label': undefined, // 'Variant'
+  'document-group.create-variant.variant-label': 'Варыянт',
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action */
   'document-group.delete.cancel-button.text': 'Адмяніць',
   /** Used in `document-group.delete.cdr-summary.title` */
-  'document-group.delete.cdr-summary.document-count_few': undefined, // '{{count}} documents'
+  'document-group.delete.cdr-summary.document-count_few': '{{count}} дакументы',
   /** Used in `document-group.delete.cdr-summary.title` */
-  'document-group.delete.cdr-summary.document-count_many': undefined, // '{{count}} documents'
+  'document-group.delete.cdr-summary.document-count_many': '{{count}} дакументаў',
   /** Used in `document-group.delete.cdr-summary.title` */
   'document-group.delete.cdr-summary.document-count_one': '1 дакумент',
   /** Used in `document-group.delete.cdr-summary.title` */
-  'document-group.delete.cdr-summary.document-count_other': undefined, // '{{count}} documents'
+  'document-group.delete.cdr-summary.document-count_other': '{{count}} дакумента',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'document-group.delete.cdr-summary.subtitle_few': undefined, // 'Datasets: {{datasets}}'
+  'document-group.delete.cdr-summary.subtitle_few': 'Datasets: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'document-group.delete.cdr-summary.subtitle_many': undefined, // 'Datasets: {{datasets}}'
+  'document-group.delete.cdr-summary.subtitle_many': 'Datasets: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_one': 'Dataset: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'document-group.delete.cdr-summary.subtitle_other': undefined, // 'Datasets: {{datasets}}'
+  'document-group.delete.cdr-summary.subtitle_other': 'Datasets: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'document-group.delete.cdr-summary.subtitle_unavailable_few': undefined, // 'Unavailable datasets'
+  'document-group.delete.cdr-summary.subtitle_unavailable_few': 'Недаступныя dataset',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'document-group.delete.cdr-summary.subtitle_unavailable_many': undefined, // 'Unavailable datasets'
+  'document-group.delete.cdr-summary.subtitle_unavailable_many': 'Недаступныя dataset',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'document-group.delete.cdr-summary.subtitle_unavailable_one': 'Недаступны dataset',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'document-group.delete.cdr-summary.subtitle_unavailable_other': undefined, // 'Unavailable datasets'
+  'document-group.delete.cdr-summary.subtitle_unavailable_other': 'Недаступныя dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'document-group.delete.cdr-summary.title_few': undefined, // '{{documentCount}} in {{count}} datasets'
+  'document-group.delete.cdr-summary.title_few': '{{documentCount}} у {{count}} dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'document-group.delete.cdr-summary.title_many': undefined, // '{{documentCount}} in {{count}} datasets'
+  'document-group.delete.cdr-summary.title_many': '{{documentCount}} у {{count}} dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'document-group.delete.cdr-summary.title_one': '{{documentCount}} у іншым dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'document-group.delete.cdr-summary.title_other': undefined, // '{{documentCount}} in {{count}} datasets'
+  'document-group.delete.cdr-summary.title_other': '{{documentCount}} у {{count}} dataset',
   /** Appears when hovering over the copy button to copy */
   'document-group.delete.cdr-table.copy-id-button.tooltip': 'Скапіяваць ID у буфер абмену',
   /** The header for the dataset column in the list of cross-dataset references found */
@@ -733,18 +760,18 @@ export default removeUndefinedLocaleResources({
   /** The header for the project ID column in the list of cross-dataset references found */
   'document-group.delete.cdr-table.project-id.label': 'ID праекта',
   /** The label given to the delete action */
-  'document-group.delete.confirm-button.text': undefined, // 'Delete'
+  'document-group.delete.confirm-button.text': 'Выдаліць',
   /** The message shown after deletion fails */
   'document-group.delete.error.message':
     'Падчас спробы выдаліць гэты дакумент узнікла памылка. Звычайна гэта азначае, што існуюць іншыя дакументы, якія спасылаюцца на яго.',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'document-group.delete.other-reference-count.title_few': undefined, // '{{count}} other references not shown'
+  'document-group.delete.other-reference-count.title_few': '{{count}} іншыя спасылкі не паказаны',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'document-group.delete.other-reference-count.title_many': undefined, // '{{count}} other references not shown'
+  'document-group.delete.other-reference-count.title_many': '{{count}} іншых спасылак не паказана',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'document-group.delete.other-reference-count.title_one': '1 іншая спасылка не паказана',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'document-group.delete.other-reference-count.title_other': undefined, // '{{count}} other references not shown'
+  'document-group.delete.other-reference-count.title_other': '{{count}} іншай спасылкі не паказана',
   /** Text in the tooltip of this component if hovering over the info icon */
   'document-group.delete.other-reference-count.tooltip':
     'Мы не можам адлюстраваць метаданыя для гэтых спасылак з-за адсутнасці токена доступу для звязаных dataset.',
@@ -753,188 +780,206 @@ export default removeUndefinedLocaleResources({
   /** Appears when unable to render a document preview in the referring document list */
   'document-group.delete.preview-item.preview-unavailable.title': 'Папярэдні прагляд недаступны',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'document-group.delete.referring-document-count.text_few': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'document-group.delete.referring-document-count.text_few':
+    '{{count}} дакументы спасылаюцца на «<DocumentTitle/>»',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'document-group.delete.referring-document-count.text_many': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'document-group.delete.referring-document-count.text_many':
+    '{{count}} дакументаў спасылаюцца на «<DocumentTitle/>»',
   /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'document-group.delete.referring-document-count.text_one':
     '1 дакумент спасылаецца на «<DocumentTitle/>»',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'document-group.delete.referring-document-count.text_other': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'document-group.delete.referring-document-count.text_other':
+    '{{count}} дакумента спасылаецца на «<DocumentTitle/>»',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'document-group.delete.referring-documents-descriptor.text':
     'Магчыма, вы не зможаце выдаліць «<DocumentTitle/>», таму што наступныя дакументы спасылаюцца на яго:',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
-  'document-group.delete.title_few': undefined, // 'Delete {{count}} {{subject}}'
+  'document-group.delete.title_few': 'Выдаліць {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
-  'document-group.delete.title_many': undefined, // 'Delete {{count}} {{subject}}'
+  'document-group.delete.title_many': 'Выдаліць {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (singular) */
   'document-group.delete.title_one': 'Выдаліць {{count}} {{subject}}',
   /** Header of the delete dialog. `count` controls pluralization; `subject` is a translated noun (see `document-group.subject.*`) (plural) */
-  'document-group.delete.title_other': undefined, // 'Delete {{count}} {{subject}}'
+  'document-group.delete.title_other': 'Выдаліць {{count}} {{subject}}',
   /** The label for the action that clears every selected variant in the document group inventory */
-  'document-group.deselect-all': undefined, // 'Deselect all'
+  'document-group.deselect-all': 'Зняць увесь выбар',
   /** An audience row in the versions flyout, detail: when the audience was last edited, for one that was never published ("edited 2 hr ago") */
-  'document-group.flyout.audience.detail.edited': undefined, // 'edited {{date}}'
+  'document-group.flyout.audience.detail.edited': 'зменена {{date}}',
   /** An audience row in the versions flyout, detail: the unscheduled release the audience is waiting in, for one that was never published */
-  'document-group.flyout.audience.detail.in-release': undefined, // 'in {{releaseTitle}}'
+  'document-group.flyout.audience.detail.in-release': 'у {{releaseTitle}}',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  'document-group.flyout.audience.detail.more-releases_few': undefined, // '+{{count}} releases'
+  'document-group.flyout.audience.detail.more-releases_few': '+{{count}} рэлізы',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  'document-group.flyout.audience.detail.more-releases_many': undefined, // '+{{count}} releases'
+  'document-group.flyout.audience.detail.more-releases_many': '+{{count}} рэлізаў',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (singular) */
-  'document-group.flyout.audience.detail.more-releases_one': undefined, // '+{{count}} release'
+  'document-group.flyout.audience.detail.more-releases_one': '+{{count}} рэліз',
   /** An audience row in the versions flyout, detail: how many other releases the audience is in (plural) */
-  'document-group.flyout.audience.detail.more-releases_other': undefined, // '+{{count}} releases'
+  'document-group.flyout.audience.detail.more-releases_other': '+{{count}} рэліза',
   /** An audience row in the versions flyout, detail: the release the audience is waiting in has no publish time */
-  'document-group.flyout.audience.detail.no-date-set': undefined, // 'no date set'
+  'document-group.flyout.audience.detail.no-date-set': 'дата не зададзена',
   /** An audience row in the versions flyout, detail: the audience also has a draft, which does not go out with the scheduled release */
-  'document-group.flyout.audience.detail.unpublished-edits': undefined, // 'unpublished edits'
+  'document-group.flyout.audience.detail.unpublished-edits': 'неапублікаваныя змены',
   /** An audience row in the versions flyout, lead: the audience was never published and goes live for the first time when a scheduled release publishes. `date` is the release's publish time */
-  'document-group.flyout.audience.lead.first-publish-scheduled': undefined, // 'First publish scheduled {{date}}'
+  'document-group.flyout.audience.lead.first-publish-scheduled':
+    'Першая публікацыя запланавана: {{date}}',
   /** An audience row in the versions flyout, lead: nothing is live for this audience yet */
-  'document-group.flyout.audience.lead.not-published-yet': undefined, // 'Not published yet'
+  'document-group.flyout.audience.lead.not-published-yet': 'Яшчэ не апублікавана',
   /** An audience row in the versions flyout, lead: published, nothing pending. `date` is a relative time ("3 wk ago") */
-  'document-group.flyout.audience.lead.published': undefined, // 'Published {{date}}'
+  'document-group.flyout.audience.lead.published': 'Апублікавана {{date}}',
   /** An audience row in the versions flyout, lead: a draft that is not published yet */
-  'document-group.flyout.audience.lead.unpublished-edits': undefined, // 'Unpublished edits'
+  'document-group.flyout.audience.lead.unpublished-edits': 'Неапублікаваныя змены',
   /** An audience row in the versions flyout, lead: what is published changes when a scheduled release publishes. `date` is the release's publish time */
-  'document-group.flyout.audience.lead.update-scheduled': undefined, // 'Update scheduled {{date}}'
+  'document-group.flyout.audience.lead.update-scheduled': 'Абнаўленне запланавана: {{date}}',
   /** An audience row in the versions flyout, lead: a published audience has an update in a release with no publish time */
-  'document-group.flyout.audience.lead.update-waiting': undefined, // 'Update waiting in {{releaseTitle}}'
+  'document-group.flyout.audience.lead.update-waiting': 'Абнаўленне чакае ў {{releaseTitle}}',
   /** An audience row in the versions flyout, lead: a scheduled release with this audience in it has gone out. `date` is a relative time ("2 hr ago") */
-  'document-group.flyout.audience.lead.updated': undefined, // 'Updated {{date}}'
+  'document-group.flyout.audience.lead.updated': 'Абноўлена {{date}}',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: one person is editing that audience */
-  'document-group.flyout.avatars.one': undefined, // '{{displayName}} is editing'
+  'document-group.flyout.avatars.one': '{{displayName}} рэдагуе',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  'document-group.flyout.avatars.other_few': undefined, // '{{displayName}} and {{count}} others are editing'
+  'document-group.flyout.avatars.other_few':
+    '{{displayName}} і яшчэ {{count}} карыстальнікі рэдагуюць',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  'document-group.flyout.avatars.other_many': undefined, // '{{displayName}} and {{count}} others are editing'
+  'document-group.flyout.avatars.other_many':
+    '{{displayName}} і яшчэ {{count}} карыстальнікаў рэдагуюць',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (singular) */
-  'document-group.flyout.avatars.other_one': undefined, // '{{displayName}} and {{count}} other are editing'
+  'document-group.flyout.avatars.other_one':
+    '{{displayName}} і яшчэ {{count}} карыстальнік рэдагуюць',
   /** Tooltip and accessible name of the avatars on a row of the versions flyout: more than one person is editing that audience. `count` is the number of other people (plural) */
-  'document-group.flyout.avatars.other_other': undefined, // '{{displayName}} and {{count}} others are editing'
+  'document-group.flyout.avatars.other_other':
+    '{{displayName}} і яшчэ {{count}} карыстальніка рэдагуюць',
   /** The count at the end of the versions flyout's last row, when the flyout lists only its first audiences: how many it does not show */
-  'document-group.flyout.footer.hidden-count': undefined, // '+{{count}}'
+  'document-group.flyout.footer.hidden-count': '+{{count}}',
   /** The accessible name of that count (plural) */
-  'document-group.flyout.footer.hidden-count.aria-label_few': undefined, // '{{count}} more'
+  'document-group.flyout.footer.hidden-count.aria-label_few': 'Яшчэ {{count}}',
   /** The accessible name of that count (plural) */
-  'document-group.flyout.footer.hidden-count.aria-label_many': undefined, // '{{count}} more'
+  'document-group.flyout.footer.hidden-count.aria-label_many': 'Яшчэ {{count}}',
   /** The accessible name of that count (singular) */
-  'document-group.flyout.footer.hidden-count.aria-label_one': undefined, // '{{count}} more'
+  'document-group.flyout.footer.hidden-count.aria-label_one': 'Яшчэ {{count}}',
   /** The accessible name of that count (plural) */
-  'document-group.flyout.footer.hidden-count.aria-label_other': undefined, // '{{count}} more'
+  'document-group.flyout.footer.hidden-count.aria-label_other': 'Яшчэ {{count}}',
   /** The last row of the versions flyout on a document list row, when the inventory has more than the flyout shows: opens the document group inventory */
-  'document-group.flyout.manage-all-versions': undefined, // 'Manage all versions'
+  'document-group.flyout.manage-all-versions': 'Кіраваць усімі версіямі',
   /** Accessible name of the versions flyout on a document list row */
-  'document-group.flyout.title': undefined, // 'Versions'
+  'document-group.flyout.title': 'Версіі',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  'document-group.marks.label_few': undefined, // '{{count}} versions'
+  'document-group.marks.label_few': '{{count}} версіі',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  'document-group.marks.label_many': undefined, // '{{count}} versions'
+  'document-group.marks.label_many': '{{count}} версій',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (one version) */
-  'document-group.marks.label_one': undefined, // '{{count}} version'
+  'document-group.marks.label_one': '{{count}} версія',
   /** Accessible summary of a search result's or reference preview's status marks, while the document group inventory is enabled (several versions) */
-  'document-group.marks.label_other': undefined, // '{{count}} versions'
+  'document-group.marks.label_other': '{{count}} версіі',
   /** The action in the header of a scheduled release's set in the inventory: opens a dialog that unschedules the release */
-  'document-group.release.unschedule.action': undefined, // 'Unschedule'
+  'document-group.release.unschedule.action': 'Скасаваць планаванне',
   /** The confirm button of that dialog */
-  'document-group.release.unschedule.confirm': undefined, // 'Unschedule release'
+  'document-group.release.unschedule.confirm': 'Скасаваць планаванне рэлізу',
   /** The text of that dialog: unscheduling acts on every document in the release */
-  'document-group.release.unschedule.description': undefined, // 'Every document in this release stops being scheduled, not only this one. You can schedule the release again from Releases.'
+  'document-group.release.unschedule.description':
+    'Планаванне здымаецца з усіх дакументаў у гэтым рэлізе, а не толькі з гэтага. Вы можаце зноў запланаваць рэліз у раздзеле «Рэлізы».',
   /** The toast when unscheduling a release from the inventory fails. `title` is the release's title */
-  'document-group.release.unschedule.error': undefined, // 'Could not unschedule {{title}}'
+  'document-group.release.unschedule.error': 'Не ўдалося скасаваць планаванне {{title}}',
   /** The title of the dialog that unschedules a release from the inventory. `title` is the release's title */
-  'document-group.release.unschedule.title': undefined, // 'Unschedule {{title}}?'
+  'document-group.release.unschedule.title': 'Скасаваць планаванне {{title}}?',
   /** The tooltip of that action */
-  'document-group.release.unschedule.tooltip': undefined, // 'Unschedule the release so its versions can be changed'
+  'document-group.release.unschedule.tooltip':
+    'Скасуйце планаванне рэлізу, каб можна было змяняць яго версіі',
   /** The action in the header of a scheduled draft's set in the inventory: opens a dialog that pauses its schedule, as Studio calls unscheduling a scheduled draft */
-  'document-group.scheduled-draft.pause.action': undefined, // 'Pause'
+  'document-group.scheduled-draft.pause.action': 'Прыпыніць',
   /** The confirm button of that dialog */
-  'document-group.scheduled-draft.pause.confirm': undefined, // 'Pause schedule'
+  'document-group.scheduled-draft.pause.confirm': 'Прыпыніць расклад',
   /** The text of that dialog: only this document is affected, and the publish date is kept */
-  'document-group.scheduled-draft.pause.description': undefined, // 'This document stops being scheduled. Its publish date is kept, so you can schedule it again from Scheduled drafts.'
+  'document-group.scheduled-draft.pause.description':
+    'Планаванне гэтага дакумента здымаецца. Дата публікацыі захоўваецца, таму вы можаце зноў запланаваць яго ў раздзеле «Запланаваныя чарнавікі».',
   /** The toast when pausing a scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.pause.error': undefined, // 'Could not pause the scheduled publish'
+  'document-group.scheduled-draft.pause.error': 'Не ўдалося прыпыніць запланаваную публікацыю',
   /** The title of the dialog that pauses a scheduled draft from the inventory */
-  'document-group.scheduled-draft.pause.title': undefined, // 'Pause the scheduled publish?'
+  'document-group.scheduled-draft.pause.title': 'Прыпыніць запланаваную публікацыю?',
   /** The tooltip of that action */
-  'document-group.scheduled-draft.pause.tooltip': undefined, // 'Pause the schedule so this document can be changed'
+  'document-group.scheduled-draft.pause.tooltip':
+    'Прыпыніце расклад, каб можна было змяняць гэты дакумент',
   /** The action in the header of a paused scheduled draft's set in the inventory: opens the schedule dialog to schedule it again */
-  'document-group.scheduled-draft.schedule.action': undefined, // 'Schedule'
+  'document-group.scheduled-draft.schedule.action': 'Запланаваць',
   /** The toast when scheduling a paused scheduled draft from the inventory fails */
-  'document-group.scheduled-draft.schedule.error': undefined, // 'Could not schedule the publish'
+  'document-group.scheduled-draft.schedule.error': 'Не ўдалося запланаваць публікацыю',
   /** The tooltip of that action */
-  'document-group.scheduled-draft.schedule.tooltip': undefined, // 'Schedule this document to publish again'
+  'document-group.scheduled-draft.schedule.tooltip': 'Зноў запланаваць публікацыю гэтага дакумента',
   /** The tooltip of that action while the version has validation errors, which keep it from being scheduled */
-  'document-group.scheduled-draft.schedule.validation-errors': undefined, // 'Fix the validation errors in this version before you schedule it'
+  'document-group.scheduled-draft.schedule.validation-errors':
+    'Выпраўце памылкі праверкі ў гэтай версіі, перш чым планаваць яе',
   /** The number of variants currently selected in the document group inventory */
   /** Accessible name of a group checkbox in the document group inventory, which selects every version in the group */
-  'document-group.select-group': undefined, // 'Select all in {{name}}'
+  'document-group.select-group': 'Выбраць усё ў {{name}}',
   /** Accessible name of a version's checkbox in the document group inventory */
-  'document-group.select-version': undefined, // 'Select {{name}}'
+  'document-group.select-version': 'Выбраць {{name}}',
   /** Why a version in a scheduled draft (a release of one document) cannot be selected for deletion in the document group inventory */
-  'document-group.select.blocked.scheduled-draft': undefined, // 'Scheduled to publish · pause the schedule to change this version'
+  'document-group.select.blocked.scheduled-draft':
+    'Публікацыя запланавана · прыпыніце расклад, каб змяніць гэту версію',
   /** The tooltip on the lock of a set header whose scheduled draft is scheduled, so none of its versions can be selected */
-  'document-group.select.blocked.scheduled-draft-group': undefined, // 'Scheduled to publish · pause the schedule to change these versions'
+  'document-group.select.blocked.scheduled-draft-group':
+    'Публікацыя запланавана · прыпыніце расклад, каб змяніць гэтыя версіі',
   /** Why a version in a scheduled release cannot be selected for deletion in the document group inventory */
-  'document-group.select.blocked.scheduled-release': undefined, // 'Scheduled · unschedule the release to change this version'
+  'document-group.select.blocked.scheduled-release':
+    'Запланавана · скасуйце планаванне рэлізу, каб змяніць гэту версію',
   /** The tooltip on the lock of a set header whose release is scheduled, so none of its versions can be selected */
-  'document-group.select.blocked.scheduled-release-group': undefined, // 'Scheduled · unschedule the release to change these versions'
+  'document-group.select.blocked.scheduled-release-group':
+    'Запланавана · скасуйце планаванне рэлізу, каб змяніць гэтыя версіі',
   /**
    * The second line of a set header in the document group inventory when none of its versions can be selected because its release is scheduled. Short, so it fits the narrow panel; the checkbox's tooltip has the full reason
    * @deprecated no longer in use
    */
-  'document-group.select.blocked.scheduled-release-note': undefined, // 'Scheduled, so it can\'t be changed'
+  'document-group.select.blocked.scheduled-release-note': 'Запланавана, змяніць нельга',
   /** The number of variants currently selected in the document group inventory */
-  'document-group.selected-count': undefined, // '{{count}} selected'
+  'document-group.selected-count': 'Выбрана: {{count}}',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
-  'document-group.status.more_few': undefined, // 'and {{count}} more versions'
+  'document-group.status.more_few': 'і яшчэ {{count}} версіі',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
-  'document-group.status.more_many': undefined, // 'and {{count}} more versions'
+  'document-group.status.more_many': 'і яшчэ {{count}} версій',
   /** Last line of the document versions popover, counting the versions it does not list (singular) */
-  'document-group.status.more_one': undefined, // 'and {{count}} more version'
+  'document-group.status.more_one': 'і яшчэ {{count}} версія',
   /** Last line of the document versions popover, counting the versions it does not list (plural) */
-  'document-group.status.more_other': undefined, // 'and {{count}} more versions'
+  'document-group.status.more_other': 'і яшчэ {{count}} версіі',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  'document-group.subject.variant_few': undefined, // 'variants'
+  'document-group.subject.variant_few': 'варыянты',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  'document-group.subject.variant_many': undefined, // 'variants'
+  'document-group.subject.variant_many': 'варыянтаў',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.variant_one': 'варыянт',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  'document-group.subject.variant_other': undefined, // 'variants'
+  'document-group.subject.variant_other': 'варыянта',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  'document-group.subject.version_few': undefined, // 'versions'
+  'document-group.subject.version_few': 'версіі',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  'document-group.subject.version_many': undefined, // 'versions'
+  'document-group.subject.version_many': 'версій',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (singular) */
   'document-group.subject.version_one': 'версія',
   /** Translated noun used as the `{{subject}}` value in document group strings such as `document-group.delete.title` (plural) */
-  'document-group.subject.version_other': undefined, // 'versions'
+  'document-group.subject.version_other': 'версіі',
   /** A version that was never published: its status line, with `status` the usual edited text, followed by a note */
-  'document-group.version.not-published-yet': undefined, // '{{status}} · not published yet'
+  'document-group.version.not-published-yet': '{{status}} · яшчэ не апублікавана',
   /**
    * The second line of the inventory's ghost row: in Drafts, the open audience has no draft yet, and
    * the first edit in the form creates it
    */
-  'document-group.version.pending-draft': undefined, // 'Not created yet'
+  'document-group.version.pending-draft': 'Яшчэ не створаны',
   /** The tooltip on the inventory's ghost row, which says how its draft gets created */
-  'document-group.version.pending-draft.tooltip': undefined, // 'Edit the form to create this draft'
+  'document-group.version.pending-draft.tooltip': 'Адрэдагуйце форму, каб стварыць гэты чарнавік',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  'document-group.version.presence_few': undefined, // '{{names}} have this version open'
+  'document-group.version.presence_few': 'Гэтую версію зараз адкрылі {{names}}',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  'document-group.version.presence_many': undefined, // '{{names}} have this version open'
+  'document-group.version.presence_many': 'Гэтую версію зараз адкрылі {{names}}',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (singular) */
-  'document-group.version.presence_one': undefined, // '{{names}} has this version open'
+  'document-group.version.presence_one': 'Гэтую версію зараз праглядае {{names}}',
   /** Accessible name of the avatars on a version row in the document group inventory, naming the people who have that version open (plural) */
-  'document-group.version.presence_other': undefined, // '{{names}} have this version open'
+  'document-group.version.presence_other': 'Гэтую версію зараз адкрылі {{names}}',
   /** The label text that indicates a version in the document group is served for the selected perspective and variant */
-  'document-group.version.served': undefined, // 'Served'
+  'document-group.version.served': 'Паказваецца',
   /** The label text that indicates a base version in the document group is served because the selected variant has no version */
-  'document-group.version.served-instead': undefined, // 'Served instead'
+  'document-group.version.served-instead': 'Паказваецца замест яе',
   /** The tooltip for the badges that indicate which version in the document group is served for the selected perspective and variant */
-  'document-group.version.served.tooltip': undefined, // 'A visitor matching the selected perspective will see this version.'
+  'document-group.version.served.tooltip':
+    'Наведвальнік, які адпавядае выбранай perspective, убачыць гэтую версію.',
 
   /** Label to show in the document footer indicating the creation date of the document */
   'document-status.created': 'Створана {{date}}',
@@ -955,9 +1000,10 @@ export default removeUndefinedLocaleResources({
   /** Label to show in the document footer indicating that the revision was not found */
   'document-status.revision-not-found': 'Рэвізія не знойдзена',
   /** Accessible label of the outline diamond on a document list row: the document has no version for the selected variant, so its status marks describe the Default version. `variant` is the variant's title */
-  'document-status.variant-mark.no-version': undefined, // 'No {{variant}} version, showing Default'
+  'document-status.variant-mark.no-version':
+    'Няма версіі «{{variant}}», паказваецца версія па змаўчанні',
   /** Accessible label of the filled diamond on a document list row: the status marks describe the document's version for the selected variant. `variant` is the variant's title */
-  'document-status.variant-mark.version': undefined, // '{{variant}} version'
+  'document-status.variant-mark.version': 'Версія «{{variant}}»',
 
   /** Toast description shown when saving changes is taking longer than expected */
   'document-store.slow-commit.description': 'Вашы змены ўсё яшчэ захоўваюцца.',
@@ -1049,22 +1095,22 @@ export default removeUndefinedLocaleResources({
   'form.validation.has-info-aria-label': 'Ёсць інфармацыя',
   /** Accessibility label for the icon that indicates the field has a validation warning */
   'form.validation.has-warning-aria-label': 'Ёсць папярэджанне',
-  'form.validation.summary.errors-count_few': undefined, // '{{count}} errors'
-  'form.validation.summary.errors-count_many': undefined, // '{{count}} errors'
+  'form.validation.summary.errors-count_few': '{{count}} памылкі',
+  'form.validation.summary.errors-count_many': '{{count}} памылак',
   /** Text shown when summarizing validation information, when the field has one or more errors */
   'form.validation.summary.errors-count_one': '{{count}} памылка',
-  'form.validation.summary.errors-count_other': undefined, // '{{count}} errors'
-  'form.validation.summary.warnings-count_few': undefined, // '{{count}} warnings'
-  'form.validation.summary.warnings-count_many': undefined, // '{{count}} warnings'
+  'form.validation.summary.errors-count_other': '{{count}} памылкі',
+  'form.validation.summary.warnings-count_few': '{{count}} папярэджанні',
+  'form.validation.summary.warnings-count_many': '{{count}} папярэджанняў',
   /** Text shown when summarizing validation information, when the field has one or more warnings */
   'form.validation.summary.warnings-count_one': '{{count}} папярэджанне',
-  'form.validation.summary.warnings-count_other': undefined, // '{{count}} warnings'
+  'form.validation.summary.warnings-count_other': '{{count}} папярэджання',
 
-  'free-trial.tooltip.days-count_few': undefined, // '{{count}} days left in trial'
-  'free-trial.tooltip.days-count_many': undefined, // '{{count}} days left in trial'
+  'free-trial.tooltip.days-count_few': 'Засталося {{count}} дні пробнага перыяду',
+  'free-trial.tooltip.days-count_many': 'Засталося {{count}} дзён пробнага перыяду',
   /** Tooltip for free trial navbar button indicating remaining days */
   'free-trial.tooltip.days-count_one': '{{count}} дзён засталося ў пробным перыядзе',
-  'free-trial.tooltip.days-count_other': undefined, // '{{count}} days left in trial'
+  'free-trial.tooltip.days-count_other': 'Засталося {{count}} дня пробнага перыяду',
   /** Tooltip for free trial navbar button, once trial has ended */
   'free-trial.tooltip.trial-finished': 'Абнавіце ваш праект',
 
@@ -1088,11 +1134,12 @@ export default removeUndefinedLocaleResources({
   /** Text for link to register a studio */
   'help-resources.register-studio': 'Зарэгістраваць студыю',
   /** Explains the command in the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.description': undefined, // 'Run this command from the studio\'s project folder. It registers the studio with your project, adds it to Dashboard, and deploys its schema.'
+  'help-resources.register-studio-dialog.description':
+    'Выканайце гэту каманду з папкі праекта студыі. Яна зарэгіструе студыю ў вашым праекце, дадасць яе ў Dashboard і разгорне яе схему.',
   /** Link to the docs from the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.learn-more': undefined, // 'Learn about registering studios'
+  'help-resources.register-studio-dialog.learn-more': 'Даведацца пра рэгістрацыю студый',
   /** Title of the dialog that "Register studio" opens */
-  'help-resources.register-studio-dialog.title': undefined, // 'Register this studio'
+  'help-resources.register-studio-dialog.title': 'Зарэгіструйце гэту студыю',
   /** Name of the sanity studio */
   'help-resources.studio': 'Sanity Studio',
   /** Menu item for registered studios (i.e. copies app id) */
@@ -1102,7 +1149,7 @@ export default removeUndefinedLocaleResources({
   /** Information for what studio version the current studio is running */
   'help-resources.studio-version': 'Версія Sanity Studio {{studioVersion}}',
   /** Subtitle for the studio version menu item when the running or pinned version is deprecated */
-  'help-resources.studio-version-deprecated': undefined, // 'v{{version}} is deprecated'
+  'help-resources.studio-version-deprecated': 'v{{version}} састарэла',
   /** Title for help and resources menus */
   'help-resources.title': 'Дапамога і рэсурсы',
   /** Label for studio's which are up to date */
@@ -1111,7 +1158,7 @@ export default removeUndefinedLocaleResources({
   'help-resources.version': 'v{{version}}',
 
   /** Accessibility label for the close button of the incoming references inspector */
-  'incoming-references.close-button-aria-label': undefined, // 'Close incoming references'
+  'incoming-references.close-button-aria-label': 'Закрыць уваходныя спасылкі',
   /**Incoming references inspector title */
   'incoming-references.title': 'Уваходныя спасылкі',
 
@@ -1153,34 +1200,38 @@ export default removeUndefinedLocaleResources({
   /** Label for removing action when an array item has an error  */
   'inputs.array.action.remove-invalid-item': 'Выдаліць',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_few': undefined, // 'Show all {{count}} items'
+  'inputs.array.action.show-all-items_few': 'Паказаць усе {{count}} элементы',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_many': undefined, // 'Show all {{count}} items'
+  'inputs.array.action.show-all-items_many': 'Паказаць усе {{count}} элементаў',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_one': undefined, // 'Show 1 item'
+  'inputs.array.action.show-all-items_one': 'Паказаць {{count}} элемент',
   /** Label for expanding a collapsed array to show every item */
-  'inputs.array.action.show-all-items_other': undefined, // 'Show all {{count}} items'
+  'inputs.array.action.show-all-items_other': 'Паказаць усе {{count}} элемента',
   /** Label for collapsing an expanded array back to a limited number of items */
-  'inputs.array.action.show-fewer-items': undefined, // 'Show fewer items'
+  'inputs.array.action.show-fewer-items': 'Паказаць менш элементаў',
   /** Label for viewing the item of a specific type, eg "View Person" */
   'inputs.array.action.view': 'Праглядзець {{itemTypeTitle}}',
   /** Error description for the array item tooltip that explains that the current item can still be moved or deleted but not edited since the schema definition is not found */
   'inputs.array.error.can-delete-but-no-edit-description':
     'Вы можаце перамяшчаць або выдаляць гэты элемент, але яго немагчыма рэдагаваць, паколькі апісанне схемы для яго тыпу нідзе не знойдзена.',
   /** Error description for toast when array could not resolve the initial value */
-  'inputs.array.error.cannot-resolve-initial-value-description': undefined, // 'Unable to resolve initial value for type: {{schemaTypeTitle}}: {{errorMessage}}.'
+  'inputs.array.error.cannot-resolve-initial-value-description':
+    'Не ўдалося вызначыць пачатковае значэнне для тыпу: {{schemaTypeTitle}}: {{errorMessage}}.',
   /** Error label for toast when array could not resolve the initial value */
   'inputs.array.error.cannot-resolve-initial-value-title':
     'Немагчыма вызначыць пачатковае значэнне для тыпу: {{schemaTypeTitle}}: {{errorMessage}}.',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
-  'inputs.array.error.cannot-upload-unable-to-convert_few': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
+  'inputs.array.error.cannot-upload-unable-to-convert_few':
+    'Наступныя элементы нельга запампаваць, бо няма вядомага спосабу пераўтварыць тыпы змесціва ў элемент масіву:',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
-  'inputs.array.error.cannot-upload-unable-to-convert_many': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
+  'inputs.array.error.cannot-upload-unable-to-convert_many':
+    'Наступныя элементы нельга запампаваць, бо няма вядомага спосабу пераўтварыць тыпы змесціва ў элемент масіву:',
   /** Error label for toast when trying to upload one array item of a type that cannot be converted to array */
   'inputs.array.error.cannot-upload-unable-to-convert_one':
     'Наступны элемент нельга загрузіць, таму што няма вядомага пераўтварэння з тыпу кантэнту ў элемент масіва:',
   /** Error label for toast when trying to upload multiple array items of a type that cannot be converted to array */
-  'inputs.array.error.cannot-upload-unable-to-convert_other': undefined, // 'The following items can\'t be uploaded because there\'s no known conversion from content types to array item:'
+  'inputs.array.error.cannot-upload-unable-to-convert_other':
+    'Наступныя элементы нельга запампаваць, бо няма вядомага спосабу пераўтварыць тыпы змесціва ў элемент масіву:',
   /** Error description for the array item tooltip that explains that the current type item is not valid for the list  */
   'inputs.array.error.current-schema-not-declare-description':
     'Бягучая схема не дэкларуе элементы тыпу <code>{{typeName}}</code> як дапушчальныя для гэтага спісу. Гэта можа азначаць, што тып быў выдалены як дапушчальны тып элемента, альбо хтосьці іншы дадаў яго да сваёй лакальнай схемы, якая яшчэ не разгорнута.',
@@ -1251,37 +1302,49 @@ export default removeUndefinedLocaleResources({
   /** Drop to upload */
   'inputs.files.common.drop-message.drop-to-upload': 'Пакіньце, каб загрузіць',
   /** Drop to upload `{{count}}` files */
-  'inputs.files.common.drop-message.drop-to-upload-multi_few': undefined, // 'Drop to upload {{count}} files'
+  'inputs.files.common.drop-message.drop-to-upload-multi_few':
+    'Перацягніце сюды, каб запампаваць {{count}} файлы',
   /** Drop to upload `{{count}}` files */
-  'inputs.files.common.drop-message.drop-to-upload-multi_many': undefined, // 'Drop to upload {{count}} files'
+  'inputs.files.common.drop-message.drop-to-upload-multi_many':
+    'Перацягніце сюды, каб запампаваць {{count}} файлаў',
   /** Drop to upload `{{count}}` file */
   'inputs.files.common.drop-message.drop-to-upload-multi_one':
     'Пакіньце, каб загрузіць {{count}} файл',
   /** Drop to upload `{{count}}` files */
-  'inputs.files.common.drop-message.drop-to-upload-multi_other': undefined, // 'Drop to upload {{count}} files'
+  'inputs.files.common.drop-message.drop-to-upload-multi_other':
+    'Перацягніце сюды, каб запампаваць {{count}} файла',
   /** Can't upload any of these files here */
-  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_few': undefined, // 'Can\'t upload any of these files here'
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_few':
+    'Ніводзін з гэтых файлаў нельга запампаваць сюды',
   /** Can't upload any of these files here */
-  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_many': undefined, // 'Can\'t upload any of these files here'
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_many':
+    'Ніводзін з гэтых файлаў нельга запампаваць сюды',
   /** Can't upload this file here */
   'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_one':
     'Немагчыма загрузіць гэты файл тут',
   /** Can't upload any of these files here */
-  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other': undefined, // 'Can\'t upload any of these files here'
+  'inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message_other':
+    'Ніводзін з гэтых файлаў нельга запампаваць сюды',
   /** `{{count}}` files can't be uploaded here */
-  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_few': undefined, // '{{count}} files can\'t be uploaded here'
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_few':
+    '{{count}} файлы нельга запампаваць сюды',
   /** `{{count}}` files can't be uploaded here */
-  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_many': undefined, // '{{count}} files can\'t be uploaded here'
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_many':
+    '{{count}} файлаў нельга запампаваць сюды',
   /** `{{count}}` file can't be uploaded here */
   'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_one':
     '{{count}} файл нельга загрузіць тут',
   /** `{{count}}` files can't be uploaded here */
-  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other': undefined, // '{{count}} files can\'t be uploaded here'
-  'inputs.files.common.placeholder.cannot-upload-some-files_few': undefined, // 'Cannot upload {{count}} files'
-  'inputs.files.common.placeholder.cannot-upload-some-files_many': undefined, // 'Cannot upload {{count}} files'
+  'inputs.files.common.drop-message.drop-to-upload.rejected-file-message_other':
+    '{{count}} файла нельга запампаваць сюды',
+  'inputs.files.common.placeholder.cannot-upload-some-files_few':
+    'Немагчыма запампаваць {{count}} файлы',
+  'inputs.files.common.placeholder.cannot-upload-some-files_many':
+    'Немагчыма запампаваць {{count}} файлаў',
   /** Cannot upload `{{count}}` files */
   'inputs.files.common.placeholder.cannot-upload-some-files_one': 'Немагчыма загрузіць файл',
-  'inputs.files.common.placeholder.cannot-upload-some-files_other': undefined, // 'Cannot upload {{count}} files'
+  'inputs.files.common.placeholder.cannot-upload-some-files_other':
+    'Немагчыма запампаваць {{count}} файла',
   /** Drag or paste type here */
   'inputs.files.common.placeholder.drag-or-paste-to-upload_file':
     'Перацягніце або ўстаўце файл тут',
@@ -1398,25 +1461,31 @@ export default removeUndefinedLocaleResources({
     'Не ўдалося загрузіць папярэдні прагляд для спасылкі «{{documentId}}».',
   /** Remove field */
   'inputs.object.unknown-fields.remove-field-button.text': 'Выдаліць поле',
-  'inputs.object.unknown-fields.warning.description_few': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
-  'inputs.object.unknown-fields.warning.description_many': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
+  'inputs.object.unknown-fields.warning.description_few':
+    'Выяўлены {{count}} палі, не вызначаныя ў схеме.',
+  'inputs.object.unknown-fields.warning.description_many':
+    'Выяўлена {{count}} палёў, не вызначаных у схеме.',
   /** Encountered `{{count}}` fields that are not defined in the schema. */
   'inputs.object.unknown-fields.warning.description_one':
     'Выяўлена поле, якое не вызначана ў схеме.',
-  'inputs.object.unknown-fields.warning.description_other': undefined, // 'Encountered {{count}} fields that are not defined in the schema.'
-  'inputs.object.unknown-fields.warning.details.description_few': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
-  'inputs.object.unknown-fields.warning.details.description_many': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
+  'inputs.object.unknown-fields.warning.description_other':
+    'Выяўлена {{count}} поля, не вызначанага ў схеме.',
+  'inputs.object.unknown-fields.warning.details.description_few':
+    'Гэтыя палі не вызначаны ў схеме дакумента. Гэта можа азначаць, што вызначэнні палёў былі выдалены або што хтосьці іншы дадаў іх у свой лакальны праект і яшчэ не разгарнуў свае змены.',
+  'inputs.object.unknown-fields.warning.details.description_many':
+    'Гэтыя палі не вызначаны ў схеме дакумента. Гэта можа азначаць, што вызначэнні палёў былі выдалены або што хтосьці іншы дадаў іх у свой лакальны праект і яшчэ не разгарнуў свае змены.',
   /** Detailed description of unknown field warning */
   'inputs.object.unknown-fields.warning.details.description_one':
     'Гэта поле не вызначана ў схеме, што можа азначаць, што апісанне поля было выдаленае, альбо хтосьці іншы дадаў яго да свайго лакальнага праекта і яшчэ не разгарнуў свае змены.',
-  'inputs.object.unknown-fields.warning.details.description_other': undefined, // 'These fields are not defined in the document’s schema, which could mean that the field definitions have been removed or that someone else has added them to their own local project and have not deployed their changes yet.'
+  'inputs.object.unknown-fields.warning.details.description_other':
+    'Гэтыя палі не вызначаны ў схеме дакумента. Гэта можа азначаць, што вызначэнні палёў былі выдалены або што хтосьці іншы дадаў іх у свой лакальны праект і яшчэ не разгарнуў свае змены.',
   /** Developer info */
   'inputs.object.unknown-fields.warning.details.title': 'Інфармацыя для распрацоўшчыкаў',
-  'inputs.object.unknown-fields.warning.title_few': undefined, // 'Unknown fields found'
-  'inputs.object.unknown-fields.warning.title_many': undefined, // 'Unknown fields found'
+  'inputs.object.unknown-fields.warning.title_few': 'Знойдзены невядомыя палі',
+  'inputs.object.unknown-fields.warning.title_many': 'Знойдзены невядомыя палі',
   /** Unknown field found */
   'inputs.object.unknown-fields.warning.title_one': 'Знойдзена невядомае поле',
-  'inputs.object.unknown-fields.warning.title_other': undefined, // 'Unknown fields found'
+  'inputs.object.unknown-fields.warning.title_other': 'Знойдзены невядомыя палі',
   /** Collapse the editor to save screen space  */
   'inputs.portable-text.action.collapse-editor': 'Згарнуць рэдактар',
   /** Aria label for action to edit an existing annotation */
@@ -1617,13 +1686,13 @@ export default removeUndefinedLocaleResources({
   /** Label for the table menu item that selects the whole table */
   'inputs.portable-text.table.select-table': 'Выбраць табліцу',
   /** Tooltip on text whose annotation type is not defined in the schema */
-  'inputs.portable-text.unknown-value.annotation': undefined, // 'Annotation not defined in the schema: {{name}}'
+  'inputs.portable-text.unknown-value.annotation': 'Анатацыя не вызначана ў схеме: {{name}}',
   /** Tooltip on a block whose list type is not defined in the schema */
-  'inputs.portable-text.unknown-value.list-item': undefined, // 'List type not defined in the schema: {{name}}'
+  'inputs.portable-text.unknown-value.list-item': 'Тып спіса не вызначаны ў схеме: {{name}}',
   /** Tooltip on text carrying a mark that is not defined in the schema */
-  'inputs.portable-text.unknown-value.mark': undefined, // 'Mark not defined in the schema: {{name}}'
+  'inputs.portable-text.unknown-value.mark': 'Пазнака не вызначана ў схеме: {{name}}',
   /** Tooltip on a block whose style is not defined in the schema */
-  'inputs.portable-text.unknown-value.style': undefined, // 'Style not defined in the schema: {{name}}'
+  'inputs.portable-text.unknown-value.style': 'Стыль не вызначаны ў схеме: {{name}}',
   /** Label for action to clear the current value of the reference field */
   'inputs.reference.action.clear': 'Ачысціць',
   /** Label for action to copy the current item (used within arrays) */
@@ -1836,35 +1905,36 @@ export default removeUndefinedLocaleResources({
   /** Title of the banner shown above the login form after the studio logs the user out */
   'login.logged-out.title': 'Вы выйшлі з сістэмы',
   /** Shown above the authorization server's reason when it refused the sign-in */
-  'login.oauth.authorization-failed': undefined, // 'Couldn\'t sign in'
+  'login.oauth.authorization-failed': 'Не ўдалося ўвайсці',
   /** Reference below the reason the sign-in was refused, with the OAuth error code the authorization server returned (eg `invalid_target`) */
-  'login.oauth.error-code': undefined, // 'Error code: {{code}}'
+  'login.oauth.error-code': 'Код памылкі: {{code}}',
   /** Shown in place of the authorization server's reason when it refused to sign in to the workspace's project (`invalid_target`) */
-  'login.oauth.invalid-target-hint': undefined, // 'This account doesn\'t have access to this project, or the project doesn\'t allow signing in through this Studio. Sign in with another account, or contact your project admin.'
+  'login.oauth.invalid-target-hint':
+    'Гэты ўліковы запіс не мае доступу да гэтага праекта, або праект не дазваляе ўваход праз гэту Studio. Увайдзіце з іншым уліковым запісам або звярніцеся да адміністратара праекта.',
   /** Button on the login screen of a Studio that signs in with OAuth */
-  'login.oauth.sign-in': undefined, // 'Sign in with Sanity'
+  'login.oauth.sign-in': 'Увайсці праз Sanity',
   /** Shown above the reason when the Studio could not start signing in with OAuth */
-  'login.oauth.sign-in-failed': undefined, // 'Couldn\'t start signing in'
+  'login.oauth.sign-in-failed': 'Не ўдалося пачаць уваход',
   /** Heading on the login screen of a Studio that signs in with OAuth */
-  'login.oauth.title': undefined, // 'Sign in to continue'
+  'login.oauth.title': 'Увайдзіце, каб працягнуць',
 
   /** Unexpected error: `{{error}}` */
   'member-field-error.unexpected-error': 'Нечаканая памылка: {{error}}',
 
   /** Message shown in the releases and variants menus when the filter matches nothing. `{{filter}}` is the query. */
-  'navbar.filter.no-matches': undefined, // 'Nothing matches "{{filter}}"'
+  'navbar.filter.no-matches': 'Няма супадзенняў з «{{filter}}»',
   /** Default option label when no variant is selected. */
-  'navbar.variant.default': undefined, // 'Default'
+  'navbar.variant.default': 'Па змаўчанні',
   /** Placeholder for the variant filter input in the dropdown. */
-  'navbar.variant.filter-placeholder': undefined, // 'Search variant definitions…'
+  'navbar.variant.filter-placeholder': 'Пошук вызначэнняў варыянтаў…',
   /** New audience option label for the menu item dropdown in the variants selection menu. */
-  'navbar.variant.menu.new-audience': undefined, // 'New audience'
+  'navbar.variant.menu.new-audience': 'Новая аўдыторыя',
   /** View all option label for the menu item dropdown in the variants selection menu. */
-  'navbar.variant.menu.view-all': undefined, // 'View all variant definitions'
+  'navbar.variant.menu.view-all': 'Паглядзець усе вызначэнні варыянтаў',
   /** Tooltip for the link that opens an audience's page from the variants selection menu. */
-  'navbar.variant.menu.view-variant': undefined, // 'View audience'
+  'navbar.variant.menu.view-variant': 'Паглядзець аўдыторыю',
   /** Accessible label for the link that opens an audience's page from the variants selection menu. */
-  'navbar.variant.menu.view-variant-aria-label': undefined, // 'View audience {{title}}'
+  'navbar.variant.menu.view-variant-aria-label': 'Паглядзець аўдыторыю {{title}}',
 
   /** Text shown in warning when browser is using HTTP1 to communicate with the Sanity API */
   'network-check.slow-protocol-warning.description':
@@ -1872,7 +1942,8 @@ export default removeUndefinedLocaleResources({
   /** Text for link that takes the user to the Sanity documentation to learn more about the HTTP1 issue */
   'network-check.slow-protocol-warning.learn-more-button.text': 'Даведацца больш',
   /** Tooltip for the link that takes the user to the Sanity documentation about the HTTP1 issue */
-  'network-check.slow-protocol-warning.learn-more-button.tooltip': undefined, // 'Opens the Sanity documentation in a new tab'
+  'network-check.slow-protocol-warning.learn-more-button.tooltip':
+    'Адкрывае дакументацыю Sanity ў новай укладцы',
   /** Text for link that takes the user to the Sanity documentation to learn more about the HTTP1 issue */
   'network-check.slow-protocol-warning.snooze-button.text': 'Не паказваць зноў за гэтую сесію',
   /** Title text for the warning dialog when browser is using HTTP1 to communicate with the Sanity API */
@@ -1911,7 +1982,7 @@ export default removeUndefinedLocaleResources({
   'package-version.new-package-available.title': 'Sanity Studio гатова да абнаўлення!',
 
   /** Accessible name and tooltip for the button that clears the selected global perspective */
-  'perspective.action.clear': undefined, // 'Clear selection'
+  'perspective.action.clear': 'Ачысціць выбар',
 
   /** Label for action to invite members to the current studio project */
   'presence.action.manage-members': 'Кіраванне ўдзельнікамі',
@@ -1926,13 +1997,13 @@ export default removeUndefinedLocaleResources({
   /** Tooltip content text for presence menu button */
   'presence.tooltip-content': 'Хто тут',
   /** Tooltip text for document previews when one user is editing the document in a release */
-  'presence.tooltip.one': undefined, // '{{displayName}} is editing this document in the "{{releaseTitle}}" release right now'
+  'presence.tooltip.one': '{{displayName}} зараз рэдагуе гэты дакумент у рэлізе "{{releaseTitle}}"',
   /** Tooltip text for document previews when one user is editing a published or draft document */
-  'presence.tooltip.one-without-release': undefined, // '{{displayName}} is editing this document right now'
+  'presence.tooltip.one-without-release': '{{displayName}} зараз рэдагуе гэты дакумент',
   /** Tooltip text for document previews when multiple users are editing the document */
-  'presence.tooltip.other': undefined, // '{{count}} people are editing this document right now'
+  'presence.tooltip.other': 'Колькасць людзей, якія зараз рэдагуюць гэты дакумент: {{count}}',
   /** Release title used in the document preview presence tooltip when the release has no title */
-  'presence.tooltip.untitled-release': undefined, // 'Untitled'
+  'presence.tooltip.untitled-release': 'Без назвы',
 
   /** Fallback title shown when a preview does not provide a title */
   'preview.default.title-fallback': 'Без назвы',
@@ -1942,23 +2013,23 @@ export default removeUndefinedLocaleResources({
   'preview.image.file-is-being-uploaded.alt-text': 'Малюнак, які зараз загружаецца',
 
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
-  'relative-time.compact.days-ago_few': undefined, // '{{count}} days ago'
+  'relative-time.compact.days-ago_few': '{{count}} дні таму',
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
-  'relative-time.compact.days-ago_many': undefined, // '{{count}} days ago'
+  'relative-time.compact.days-ago_many': '{{count}} дзён таму',
   /** Compact relative time in the past, in days, eg "3 days ago" (singular) */
-  'relative-time.compact.days-ago_one': undefined, // '{{count}} day ago'
+  'relative-time.compact.days-ago_one': '{{count}} дзень таму',
   /** Compact relative time in the past, in days, eg "3 days ago" (plural) */
-  'relative-time.compact.days-ago_other': undefined, // '{{count}} days ago'
+  'relative-time.compact.days-ago_other': '{{count}} дня таму',
   /** Compact relative time in the past, in hours, eg "3 hr ago" */
-  'relative-time.compact.hours-ago': undefined, // '{{count}} hr ago'
+  'relative-time.compact.hours-ago': '{{count}} гадз таму',
   /** Compact relative time in the past, in minutes, eg "5 min ago" */
-  'relative-time.compact.minutes-ago': undefined, // '{{count}} min ago'
+  'relative-time.compact.minutes-ago': '{{count}} хв таму',
   /** Compact relative time in the past, in months, eg "2 mo ago" */
-  'relative-time.compact.months-ago': undefined, // '{{count}} mo ago'
+  'relative-time.compact.months-ago': '{{count}} мес. таму',
   /** Compact relative time in the past, in weeks, eg "2 wk ago" */
-  'relative-time.compact.weeks-ago': undefined, // '{{count}} wk ago'
+  'relative-time.compact.weeks-ago': '{{count}} тыд. таму',
   /** Compact relative time in the past, in years, eg "1 yr ago" */
-  'relative-time.compact.years-ago': undefined, // '{{count}} yr ago'
+  'relative-time.compact.years-ago': '{{count}} г. таму',
   'relative-time.just-now': 'толькі што',
 
   /** Action message to add document to new release */
@@ -1988,12 +2059,15 @@ export default removeUndefinedLocaleResources({
   /** Action message for when a new release is created off an existing version, draft or published document */
   'release.action.new-release': 'Новы Рэліз',
   /** Explanation provided when releases can't be created because the workspace release limit has been reached */
-  'release.action.new-release.limit-reached': undefined, // 'This workspace is limited to {{count}} release'
-  'release.action.new-release.limit-reached_few': undefined, // 'This workspace is limited to {{count}} releases'
-  'release.action.new-release.limit-reached_many': undefined, // 'This workspace is limited to {{count}} releases'
-  'release.action.new-release.limit-reached_other': undefined, // 'This workspace is limited to {{count}} releases'
+  'release.action.new-release.limit-reached': 'Ліміт рэлізаў для гэтай рабочай прасторы: {{count}}',
+  'release.action.new-release.limit-reached_few':
+    'У гэтай рабочай прасторы можа быць не больш за {{count}} рэлізы',
+  'release.action.new-release.limit-reached_many':
+    'У гэтай рабочай прасторы можа быць не больш за {{count}} рэлізаў',
+  'release.action.new-release.limit-reached_other':
+    'У гэтай рабочай прасторы можа быць не больш за {{count}} рэліза',
   /** Action message for pausing a scheduled draft so it can be edited */
-  'release.action.pause-to-edit': undefined, // 'Pause to edit'
+  'release.action.pause-to-edit': 'Прыпыніць для рэдагавання',
   /** Tooltip message for not having permissions for creating new releases */
   'release.action.permission.error': 'У вас няма дазволу на выкананне гэтай дзеяння',
   /** Action message for running a scheduled draft immediately */
@@ -2025,21 +2099,21 @@ export default removeUndefinedLocaleResources({
   /** Label for banner when release is scheduled */
   'release.banner.scheduled-for-publishing-on': 'Запланавана да публікацыі на {{date}}',
   /** Label for button to show other variants in the document perspective list */
-  'release.chip.button.other-variants_few': undefined, // '+{{count}} variants'
+  'release.chip.button.other-variants_few': '+{{count}} варыянты',
   /** Label for button to show other variants in the document perspective list */
-  'release.chip.button.other-variants_many': undefined, // '+{{count}} variants'
+  'release.chip.button.other-variants_many': '+{{count}} варыянтаў',
   /** Label for button to show other variants in the document perspective list */
   'release.chip.button.other-variants_one': '+{{count}} варыянт',
   /** Label for button to show other variants in the document perspective list */
-  'release.chip.button.other-variants_other': undefined, // '+{{count}} variants'
+  'release.chip.button.other-variants_other': '+{{count}} варыянта',
   /** Label for button to show other versions in the document perspective list */
-  'release.chip.button.other-versions_few': undefined, // '+{{count}} versions'
+  'release.chip.button.other-versions_few': '+{{count}} версіі',
   /** Label for button to show other versions in the document perspective list */
-  'release.chip.button.other-versions_many': undefined, // '+{{count}} versions'
+  'release.chip.button.other-versions_many': '+{{count}} версій',
   /** Label for button to show other versions in the document perspective list*/
   'release.chip.button.other-versions_one': '+{{count}} версія',
   /** Label for button to show other versions in the document perspective list */
-  'release.chip.button.other-versions_other': undefined, // '+{{count}} versions'
+  'release.chip.button.other-versions_other': '+{{count}} версіі',
   /** Label for Draft chip in document header */
   'release.chip.draft': 'Чарнавік',
   /** Label for Draft chip in global header */
@@ -2061,14 +2135,14 @@ export default removeUndefinedLocaleResources({
   'release.chip.tooltip.no-edits': 'Няма рэдагаванняў',
   /** Label for tooltip in chip when document isn't published */
   'release.chip.tooltip.not-published': 'Не апублікавана',
-  'release.chip.tooltip.other-variants_few': undefined, // '{{count}} variants'
-  'release.chip.tooltip.other-variants_many': undefined, // '{{count}} variants'
+  'release.chip.tooltip.other-variants_few': '{{count}} варыянты',
+  'release.chip.tooltip.other-variants_many': '{{count}} варыянтаў',
   'release.chip.tooltip.other-variants_one': 'Адзін варыянт',
-  'release.chip.tooltip.other-variants_other': undefined, // '{{count}} variants'
-  'release.chip.tooltip.other-versions_few': undefined, // '{{count}} additional versions outside of releases'
-  'release.chip.tooltip.other-versions_many': undefined, // '{{count}} additional versions outside of releases'
+  'release.chip.tooltip.other-variants_other': '{{count}} варыянта',
+  'release.chip.tooltip.other-versions_few': '{{count}} дадатковыя версіі па-за рэлізамі',
+  'release.chip.tooltip.other-versions_many': '{{count}} дадатковых версій па-за рэлізамі',
   'release.chip.tooltip.other-versions_one': 'Адна дадатковая версія па-за рэлізамі',
-  'release.chip.tooltip.other-versions_other': undefined, // '{{count}} additional versions outside of releases'
+  'release.chip.tooltip.other-versions_other': '{{count}} дадатковай версіі па-за рэлізамі',
   /** Label for tooltip in chip with the published date */
   'release.chip.tooltip.published-date': 'Апублікавана {{date}}',
   /** Label for tooltip in chip when document is in a release that has been scheduled */
@@ -2102,9 +2176,11 @@ export default removeUndefinedLocaleResources({
   /** Header for the dialog confirming deletion of a scheduled draft */
   'release.dialog.delete-schedule-draft.header': 'Выдаліць запланаваны чарнавік',
   /** Explanation text shown when the current draft could not be read */
-  'release.dialog.delete-schedule-draft.unresolved-draft-explanation': undefined, // 'Your current draft could not be loaded. Copying your scheduled changes will overwrite it.'
+  'release.dialog.delete-schedule-draft.unresolved-draft-explanation':
+    'Не ўдалося загрузіць ваш бягучы чарнавік. Капіраванне запланаваных змен перазапіша яго.',
   /** Explanation text shown when the scheduled draft could not be read */
-  'release.dialog.delete-schedule-draft.unresolved-scheduled-draft-explanation': undefined, // 'Your scheduled draft could not be loaded. Copying it could overwrite your draft with the wrong content.'
+  'release.dialog.delete-schedule-draft.unresolved-scheduled-draft-explanation':
+    'Не ўдалося загрузіць ваш запланаваны чарнавік. Яго капіраванне можа перазапісаць ваш чарнавік няправільным змесцівам.',
   /** Body text for change schedule dialog */
   'release.dialog.edit-schedule.body': 'Выберыце новую дату і час для запланаванай публікацыі.',
   /** Confirm button text for change schedule dialog */
@@ -2142,33 +2218,33 @@ export default removeUndefinedLocaleResources({
   /** Menu item label for scheduled drafts */
   'release.menu.scheduled-drafts': 'Прагляд запланаваных чарнавікоў',
   /** Menu item label for scheduled drafts, in the releases menu of a studio with the variants beta */
-  'release.menu.scheduled-drafts-variants': undefined, // 'View scheduled drafts'
+  'release.menu.scheduled-drafts-variants': 'Прагледзець запланаваныя чарнавікі',
   /** Tooltip for the release menu */
   'release.menu.tooltip': 'Дзеянні',
   /** Menu item label for viewing content releases */
   'release.menu.view-releases': 'Прагляд выпускаў кантэнту',
   /** Menu item label for viewing content releases, in the releases menu of a studio with the variants beta */
-  'release.menu.view-releases-variants': undefined, // 'View content releases'
+  'release.menu.view-releases-variants': 'Прагледзець рэлізы кантэнту',
   /** Label above a release's title in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.release': undefined, // 'Release'
+  'release.navbar.chip-label.release': 'Рэліз',
   /** Label above "Drafts" or "Published" in the navbar perspective chip's tooltip */
-  'release.navbar.chip-label.version': undefined, // 'Version'
+  'release.navbar.chip-label.version': 'Версія',
   /** Label for draft perspective in navbar */
   'release.navbar.drafts': 'Чарнавікі',
   /** Placeholder for the releases perspective filter. */
-  'release.navbar.filter-placeholder': undefined, // 'Find a version or release'
+  'release.navbar.filter-placeholder': 'Знайсці версію або рэліз',
   /** Placeholder for the perspective filter in a studio with content releases off, where the menu lists no releases. */
-  'release.navbar.filter-placeholder-no-releases': undefined, // 'Search versions…'
+  'release.navbar.filter-placeholder-no-releases': 'Пошук версій…',
   /** Placeholder for the releases perspective filter in a studio with the variants beta. */
-  'release.navbar.filter-placeholder-variants': undefined, // 'Search versions and releases…'
+  'release.navbar.filter-placeholder-variants': 'Пошук версій і рэлізаў…',
   /** Accessible name for the chevron that opens the releases menu */
-  'release.navbar.open-releases': undefined, // 'Open releases'
+  'release.navbar.open-releases': 'Адкрыць рэлізы',
   /** Label for published releases in navbar */
   'release.navbar.published': 'Апублікаваныя',
   /** Tooltip for releases navigation in navbar */
   'release.navbar.tooltip': 'Рэлізы',
   /** Accessible label for the link that opens a release's page from the global perspective menu */
-  'release.navbar.view-release-aria-label': undefined, // 'View release {{title}}'
+  'release.navbar.view-release-aria-label': 'Прагледзець рэліз {{title}}',
   /** The placeholder text when the release doesn't have a title */
   'release.placeholder-untitled-release': 'Рэліз без назвы',
   /** Description for warning that the published schedule time is in the past */
@@ -2207,7 +2283,8 @@ export default removeUndefinedLocaleResources({
   /** The toast title that will be shown when the user has a release perspective which is now published */
   'release.toast.published-release.title': "Рэліз '{{title}}' быў апублікаваны",
   /** The toast title shown when a link selects a release in a studio with content releases off. `{{name}}` is the release id from the link */
-  'release.toast.releases-off-perspective.title': undefined, // 'Releases are off in this studio, so this link opens without its release'
+  'release.toast.releases-off-perspective.title':
+    'Рэлізы ў гэтай студыі выключаны, таму гэтая спасылка адкрываецца без свайго рэлізу',
   /** Error toast for rescheduling a draft */
   'release.toast.reschedule-scheduled-draft.error':
     'Не ўдалося перапланаваць дакумент запланаванага чарнавіка <strong>{{title}}</strong>: {{error}}',
@@ -2253,19 +2330,19 @@ export default removeUndefinedLocaleResources({
   'scheduled-drafts.release.title': 'Запланаваная публікацыя',
 
   /** Label for the dataset of the workspace whose schema failed to compile */
-  'schema-errors.location.dataset': undefined, // 'Dataset'
+  'schema-errors.location.dataset': 'Dataset',
   /** Label for the project ID of the workspace whose schema failed to compile */
-  'schema-errors.location.project-id': undefined, // 'Project ID'
+  'schema-errors.location.project-id': 'ID праекта',
   /** Label for the source within the workspace whose schema failed to compile
    * @deprecated no longer in use
    */
-  'schema-errors.location.source': undefined, // 'Source'
+  'schema-errors.location.source': 'Крыніца',
   /** Title for the section naming the workspace whose schema failed to compile */
-  'schema-errors.location.title': undefined, // 'Error location'
+  'schema-errors.location.title': 'Месцазнаходжанне памылкі',
   /** Label for the workspace whose schema failed to compile */
-  'schema-errors.location.workspace': undefined, // 'Workspace'
+  'schema-errors.location.workspace': 'Працоўная прастора',
   /** Title for the schema errors screen */
-  'schema-errors.title': undefined, // 'Schema errors'
+  'schema-errors.title': 'Памылкі схемы',
 
   /** Accessibility label to open search action when the search would go fullscreen (eg on narrower screens) */
   'search.action-open-aria-label': 'Адкрыць пошук',
@@ -2300,7 +2377,7 @@ export default removeUndefinedLocaleResources({
    * searching, but cannot list them all within the space assigned by the design, so we need an
    * additional "and X more" suffix. Allows using pluralization suffixes, eg `_one`, `_other` etc.
    */
-  'search.action.search-specific-types-truncated': undefined, // 'Search for {{types, list}} +{{count}} more'
+  'search.action.search-specific-types-truncated': 'Шукаць {{types, list}} +{{count}} яшчэ',
   /** Dialog title for action to select an asset of unknown type */
   'search.action.select-asset': 'Выбраць рэсурс',
   /** Dialog title for action to select a file asset */
@@ -2331,7 +2408,7 @@ export default removeUndefinedLocaleResources({
    * thus we need to indicate that there are more. Allows using pluralization suffixes,
    * eg `_one`, `_other` etc.
    */
-  'search.document-type-list-truncated': undefined, // '{{types, list}} +{{count}} more'
+  'search.document-type-list-truncated': '{{types, list}} +{{count}} яшчэ',
   /** Accessibility label for list displaying the available document types */
   'search.document-types-aria-label': 'Тыпы дакументаў',
   /** Label for when no document types matching the filter are found */
@@ -2422,21 +2499,23 @@ export default removeUndefinedLocaleResources({
   /** Label/placeholder prompting user to select one of the predefined, allowed values for a string field */
   'search.filter-string-value-select-predefined-value': 'Выбраць…',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
-  'search.filters-aria-label_few': undefined, // 'Filters'
+  'search.filters-aria-label_few': 'Фільтры',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
-  'search.filters-aria-label_many': undefined, // 'Filters'
+  'search.filters-aria-label_many': 'Фільтры',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (singular) */
   'search.filters-aria-label_one': 'Фільтр',
   /** Accessibility label for the "Filters" list, that is shown when using "Add filter" in search (plural) */
-  'search.filters-aria-label_other': undefined, // 'Filters'
+  'search.filters-aria-label_other': 'Фільтры',
   /** Label for instructions on how to use the search - displayed when no recent searches are available */
   'search.instructions': 'Выкарыстоўвайце <ControlsIcon/>, каб удакладніць пошук',
   /** Helpful description for when no search results are found */
   'search.no-results-help-description': 'Паспрабуйце іншае ключавое слова або наладзьце фільтры',
   /** Title label for when no search results are found */
   'search.no-results-title': 'Вынікаў не знойдзена',
-  'search.operator.array-count-equal.description_few': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
-  'search.operator.array-count-equal.description_many': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-equal.description_few':
+    '<Field/> <Operator>мае</Operator> <Value>{{count}} элементы</Value>',
+  'search.operator.array-count-equal.description_many':
+    '<Field/> <Operator>мае</Operator> <Value>{{count}} элементаў</Value>',
   /**
    * Individual search operators.
    *
@@ -2463,37 +2542,53 @@ export default removeUndefinedLocaleResources({
    **/
   'search.operator.array-count-equal.description_one':
     '<Field/> <Operator>мае</Operator> <Value>{{count}} элемент</Value>',
-  'search.operator.array-count-equal.description_other': undefined, // '<Field/> <Operator>has</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-equal.description_other':
+    '<Field/> <Operator>мае</Operator> <Value>{{count}} элемента</Value>',
   'search.operator.array-count-equal.name': 'колькасць роўная',
-  'search.operator.array-count-gt.description_few': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
-  'search.operator.array-count-gt.description_many': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-gt.description_few':
+    '<Field/> <Operator>мае ></Operator> <Value>{{count}} элементы</Value>',
+  'search.operator.array-count-gt.description_many':
+    '<Field/> <Operator>мае ></Operator> <Value>{{count}} элементаў</Value>',
   'search.operator.array-count-gt.description_one':
     '<Field/> <Operator>мае ></Operator> <Value>{{count}} элемент</Value>',
-  'search.operator.array-count-gt.description_other': undefined, // '<Field/> <Operator>has ></Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-gt.description_other':
+    '<Field/> <Operator>мае ></Operator> <Value>{{count}} элемента</Value>',
   'search.operator.array-count-gt.name': 'колькасць большая за',
-  'search.operator.array-count-gte.description_few': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
-  'search.operator.array-count-gte.description_many': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-gte.description_few':
+    '<Field/> <Operator>мае ≥</Operator> <Value>{{count}} элементы</Value>',
+  'search.operator.array-count-gte.description_many':
+    '<Field/> <Operator>мае ≥</Operator> <Value>{{count}} элементаў</Value>',
   'search.operator.array-count-gte.description_one':
     '<Field/> <Operator>мае ≥</Operator> <Value>{{count}} элемент</Value>',
-  'search.operator.array-count-gte.description_other': undefined, // '<Field/> <Operator>has ≥</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-gte.description_other':
+    '<Field/> <Operator>мае ≥</Operator> <Value>{{count}} элемента</Value>',
   'search.operator.array-count-gte.name': 'колькасць большая або роўная',
-  'search.operator.array-count-lt.description_few': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
-  'search.operator.array-count-lt.description_many': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-lt.description_few':
+    '<Field/> <Operator>мае <</Operator> <Value>{{count}} элементы</Value>',
+  'search.operator.array-count-lt.description_many':
+    '<Field/> <Operator>мае <</Operator> <Value>{{count}} элементаў</Value>',
   'search.operator.array-count-lt.description_one':
     '<Field/> <Operator>мае <</Operator> <Value>{{count}} элемент</Value>',
-  'search.operator.array-count-lt.description_other': undefined, // '<Field/> <Operator>has <</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-lt.description_other':
+    '<Field/> <Operator>мае <</Operator> <Value>{{count}} элемента</Value>',
   'search.operator.array-count-lt.name': 'колькасць меншая за',
-  'search.operator.array-count-lte.description_few': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
-  'search.operator.array-count-lte.description_many': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-lte.description_few':
+    '<Field/> <Operator>мае ≤</Operator> <Value>{{count}} элементы</Value>',
+  'search.operator.array-count-lte.description_many':
+    '<Field/> <Operator>мае ≤</Operator> <Value>{{count}} элементаў</Value>',
   'search.operator.array-count-lte.description_one':
     '<Field/> <Operator>мае ≤</Operator> <Value>{{count}} элемент</Value>',
-  'search.operator.array-count-lte.description_other': undefined, // '<Field/> <Operator>has ≤</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-lte.description_other':
+    '<Field/> <Operator>мае ≤</Operator> <Value>{{count}} элемента</Value>',
   'search.operator.array-count-lte.name': 'колькасць меншая або роўная',
-  'search.operator.array-count-not-equal.description_few': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
-  'search.operator.array-count-not-equal.description_many': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-not-equal.description_few':
+    '<Field/> <Operator>не мае</Operator> <Value>{{count}} элементы</Value>',
+  'search.operator.array-count-not-equal.description_many':
+    '<Field/> <Operator>не мае</Operator> <Value>{{count}} элементаў</Value>',
   'search.operator.array-count-not-equal.description_one':
     '<Field/> <Operator>не мае</Operator> <Value>{{count}} элемент</Value>',
-  'search.operator.array-count-not-equal.description_other': undefined, // '<Field/> <Operator>does not have</Operator> <Value>{{count}} items</Value>'
+  'search.operator.array-count-not-equal.description_other':
+    '<Field/> <Operator>не мае</Operator> <Value>{{count}} элемента</Value>',
   'search.operator.array-count-not-equal.name': 'колькасць не роўная',
   /**
    * Array should have a count within the range of given filter values.
@@ -2815,11 +2910,11 @@ export default removeUndefinedLocaleResources({
 
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': 'Прэтэндаваць на гэты праект',
-  'user-menu.action.free-trial_few': undefined, // '{{count}} days left in trial'
-  'user-menu.action.free-trial_many': undefined, // '{{count}} days left in trial'
+  'user-menu.action.free-trial_few': 'Засталося {{count}} дні пробнага перыяду',
+  'user-menu.action.free-trial_many': 'Засталося {{count}} дзён пробнага перыяду',
   /** Label for button showing the free trial days left */
   'user-menu.action.free-trial_one': '{{count}} дзень засталося ў пробным перыядзе',
-  'user-menu.action.free-trial_other': undefined, // '{{count}} days left in trial'
+  'user-menu.action.free-trial_other': 'Засталося {{count}} дня пробнага перыяду',
   /** Label for the button showed after trial ended */
   'user-menu.action.free-trial-finished': 'Перайсці з бясплатнай версіі',
   /** Label for action to invite members to the current sanity project */
@@ -2862,11 +2957,11 @@ export default removeUndefinedLocaleResources({
   'user-menu.open-menu': 'Адкрыць меню',
 
   /** Placeholder of every search field that filters variant definitions: the Variants overview and the variant creation form's picker */
-  'variants.definitions.search.placeholder': undefined, // 'Search variant definitions…'
+  'variants.definitions.search.placeholder': 'Пошук азначэнняў варыянтаў…',
   /** In a list of variant definitions, the heading above the ones the document has a version in, with how many */
-  'variants.definitions.section.of-document': undefined, // 'Variants of this document ({{count}})'
+  'variants.definitions.section.of-document': 'Варыянты гэтага дакумента ({{count}})',
   /** In a list of variant definitions, the heading above the ones the document has no version in yet */
-  'variants.definitions.section.other': undefined, // 'Other variants'
+  'variants.definitions.section.other': 'Іншыя варыянты',
 
   /** Label for other users' agent bundle versions */
   'version.agent-bundle.agent-changes': 'Змены агента',

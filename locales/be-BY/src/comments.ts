@@ -68,13 +68,13 @@ export default removeUndefinedLocaleResources({
   /** Aria label for button above fields that opens the comments for this field, when there are existing comments */
   'field-button.aria-label-open': 'Адкрыць каментарыі',
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
-  'field-button.content_few': undefined, // 'View comments'
+  'field-button.content_few': 'Праглядзець каментарыі',
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
-  'field-button.content_many': undefined, // 'View comments'
+  'field-button.content_many': 'Праглядзець каментарыі',
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there is a single comment present */
   'field-button.content_one': 'Праглядзець каментарый',
   /** Text shown in popover when hovering the button above fields that opens the comments panel, when there are more than one comment present */
-  'field-button.content_other': undefined, // 'View comments'
+  'field-button.content_other': 'Праглядзець каментарыі',
   /** Text shown in popover when hovering the button above fields to add a comment, when the field currently do not have any comments */
   'field-button.title': 'Дадаць каментарый',
 
@@ -86,7 +86,7 @@ export default removeUndefinedLocaleResources({
   'inspector-error.title': 'Нешта пайшло не так пры загрузцы каментарыяў',
 
   /** The text shown in the comments inspector when the feature check failed, so comments cannot be used */
-  'inspector.unavailable.text': undefined, // 'Comments are unavailable right now. Try again later.'
+  'inspector.unavailable.text': 'Каментарыі зараз недаступныя. Паспрабуйце пазней.',
 
   /** Aria label for the breadcrumb button showing the field path. `{{field}}` is the last (most specific) field. */
   'list-item.breadcrumb-button-go-to-field-aria-label': 'Перайсці да поля {{field}}',
