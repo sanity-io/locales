@@ -168,23 +168,29 @@ export default removeUndefinedLocaleResources({
   'banners.paused-scheduled-draft.text':
     'Розклад зупинено під час редагування. Натисніть Розклад, щоб активувати знову або вибрати нову дату.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  'banners.permission-check-banner.missing-permission_create_few': undefined, // 'Your roles <Roles/> do not have permission to publish this document.'
+  'banners.permission-check-banner.missing-permission_create_few':
+    'Ваші ролі <Roles/> не мають дозволу на публікацію цього документа.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  'banners.permission-check-banner.missing-permission_create_many': undefined, // 'Your roles <Roles/> do not have permission to publish this document.'
+  'banners.permission-check-banner.missing-permission_create_many':
+    'Ваші ролі <Roles/> не мають дозволу на публікацію цього документа.',
   /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
   'banners.permission-check-banner.missing-permission_create_one':
     'Ваша роль <Roles/> не має дозволів на створення цього документа.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  'banners.permission-check-banner.missing-permission_create_other': undefined, // 'Your roles <Roles/> do not have permission to publish this document.'
+  'banners.permission-check-banner.missing-permission_create_other':
+    'Ваші ролі <Roles/> не мають дозволу на публікацію цього документа.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  'banners.permission-check-banner.missing-permission_update_few': undefined, // 'Your roles <Roles/> do not have permission to edit this document.'
+  'banners.permission-check-banner.missing-permission_update_few':
+    'Ваші ролі <Roles/> не мають дозволу на редагування цього документа.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  'banners.permission-check-banner.missing-permission_update_many': undefined, // 'Your roles <Roles/> do not have permission to edit this document.'
+  'banners.permission-check-banner.missing-permission_update_many':
+    'Ваші ролі <Roles/> не мають дозволу на редагування цього документа.',
   /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
   'banners.permission-check-banner.missing-permission_update_one':
     'Ваша роль <Roles/> не має дозволів на оновлення цього документа.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  'banners.permission-check-banner.missing-permission_update_other': undefined, // 'Your roles <Roles/> do not have permission to edit this document.'
+  'banners.permission-check-banner.missing-permission_update_other':
+    'Ваші ролі <Roles/> не мають дозволу на редагування цього документа.',
   /** The pending text for the request permission button that appears for viewer roles */
   'banners.permission-check-banner.request-permission-button.sent': 'Запит редактора відправлено',
   /** The text for the request permission button that appears for viewer roles */
@@ -229,22 +235,25 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Документ існує тільки в',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_few': undefined, // 'releases'
+  'banners.release.navigate-to-edit-description-end_few': 'релізи',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_many': undefined, // 'releases'
+  'banners.release.navigate-to-edit-description-end_many': 'релізах',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_one': 'релізі',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_other': undefined, // 'releases'
+  'banners.release.navigate-to-edit-description-end_other': 'релізах',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  'banners.release.navigate-to-edit-description-multiple_few': undefined, // 'This document is part of the <VersionBadge/> release and {{count}} more releases'
+  'banners.release.navigate-to-edit-description-multiple_few':
+    'Цей документ належить до релізу <VersionBadge/> та ще {{count}} релізи',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  'banners.release.navigate-to-edit-description-multiple_many': undefined, // 'This document is part of the <VersionBadge/> release and {{count}} more releases'
+  'banners.release.navigate-to-edit-description-multiple_many':
+    'Цей документ належить до релізу <VersionBadge/> та ще {{count}} релізів',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
   'banners.release.navigate-to-edit-description-multiple_one':
     'Цей документ є частиною <VersionBadge/> релізу та {{count}} іншого релізу.',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  'banners.release.navigate-to-edit-description-multiple_other': undefined, // 'This document is part of the <VersionBadge/> release and {{count}} more releases'
+  'banners.release.navigate-to-edit-description-multiple_other':
+    'Цей документ належить до релізу <VersionBadge/> та ще {{count}} релізу',
   /** The text for the banner that appears when a document is not part of any release
    * @deprecated – no longer in use
    * */
@@ -477,37 +486,37 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action and closes the dialog */
   'confirm-delete-dialog.cancel-button.text': 'Скасувати',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_few': undefined, // '{{count}} documents'
+  'confirm-delete-dialog.cdr-summary.document-count_few': '{{count}} документи',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_many': undefined, // '{{count}} documents'
+  'confirm-delete-dialog.cdr-summary.document-count_many': '{{count}} документів',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
   'confirm-delete-dialog.cdr-summary.document-count_one': '1 документ',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_other': undefined, // '{{count}} documents'
+  'confirm-delete-dialog.cdr-summary.document-count_other': '{{count}} документа',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_few': undefined, // 'Datasets: {{datasets}}'
+  'confirm-delete-dialog.cdr-summary.subtitle_few': 'Набори даних: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_many': undefined, // 'Datasets: {{datasets}}'
+  'confirm-delete-dialog.cdr-summary.subtitle_many': 'Dataset: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_one': 'Набір даних: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_other': undefined, // 'Datasets: {{datasets}}'
+  'confirm-delete-dialog.cdr-summary.subtitle_other': 'Dataset: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_few': undefined, // 'Unavailable datasets'
+  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_few': 'Недоступні dataset',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_many': undefined, // 'Unavailable datasets'
+  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_many': 'Недоступні dataset',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_one': 'Недоступний dataset',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': undefined, // 'Unavailable datasets'
+  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': 'Недоступні dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'confirm-delete-dialog.cdr-summary.title_few': undefined, // '{{documentCount}} in {{count}} datasets'
+  'confirm-delete-dialog.cdr-summary.title_few': '{{documentCount}} у {{count}} dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'confirm-delete-dialog.cdr-summary.title_many': undefined, // '{{documentCount}} in {{count}} datasets'
+  'confirm-delete-dialog.cdr-summary.title_many': '{{documentCount}} у {{count}} dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'confirm-delete-dialog.cdr-summary.title_one': '{{documentCount}} в іншому dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'confirm-delete-dialog.cdr-summary.title_other': undefined, // '{{documentCount}} in {{count}} datasets'
+  'confirm-delete-dialog.cdr-summary.title_other': '{{documentCount}} у {{count}} dataset',
   /** Appears when hovering over the copy button to copy */
   'confirm-delete-dialog.cdr-table.copy-id-button.tooltip': 'Скопіювати ID до буфера обміну',
   /** The header for the dataset column in the list of cross-dataset references found */
@@ -522,39 +531,42 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_delete': 'Видалити все одно',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-anyway-button.text_delete_few': undefined, // 'Delete all versions anyway'
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_few': 'Усе одно видалити всі версії',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-anyway-button.text_delete_many': undefined, // 'Delete all versions anyway'
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_many': 'Усе одно видалити всі версії',
   /** The text in the "Delete anyway" button when the document only has a single version */
   'confirm-delete-dialog.confirm-anyway-button.text_delete_one': 'Все одно видалити',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-anyway-button.text_delete_other': undefined, // 'Delete all versions anyway'
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_other': 'Усе одно видалити всі версії',
   /** The text in the "Unpublish anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_unpublish': 'Зняти з публікації все одно',
   /** The text in the "Delete now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_delete': 'Видалити зараз',
   /** The text in the "Delete now" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-button.text_delete_few': undefined, // 'Delete all versions'
+  'confirm-delete-dialog.confirm-button.text_delete_few': 'Видалити всі версії',
   /** The text in the "Delete now" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-button.text_delete_many': undefined, // 'Delete all versions'
+  'confirm-delete-dialog.confirm-button.text_delete_many': 'Видалити всі версії',
   /** The text in the "Delete now" button when the document only has a single version */
   'confirm-delete-dialog.confirm-button.text_delete_one': 'Видалити документ',
   /** The text in the "Delete now" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-button.text_delete_other': undefined, // 'Delete all versions'
+  'confirm-delete-dialog.confirm-button.text_delete_other': 'Видалити всі версії',
   /** The text in the "Unpublish now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_unpublish': 'Зняти з публікації зараз',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_delete':
     'Ви впевнені, що хочете видалити “<DocumentTitle/>”?',
   /** The confirmation text when the document has multiple versions */
-  'confirm-delete-dialog.confirmation.text_delete_few': undefined, // 'Are you sure you want to delete all the versions of this document?'
+  'confirm-delete-dialog.confirmation.text_delete_few':
+    'Ви впевнені, що хочете видалити всі версії цього документа?',
   /** The confirmation text when the document has multiple versions */
-  'confirm-delete-dialog.confirmation.text_delete_many': undefined, // 'Are you sure you want to delete all the versions of this document?'
+  'confirm-delete-dialog.confirmation.text_delete_many':
+    'Ви впевнені, що хочете видалити всі версії цього документа?',
   /** The confirmation text when the document only has a single version */
   'confirm-delete-dialog.confirmation.text_delete_one':
     'Ви впевнені, що хочете видалити цей документ?',
   /** The confirmation text when the document has multiple versions */
-  'confirm-delete-dialog.confirmation.text_delete_other': undefined, // 'Are you sure you want to delete all the versions of this document?'
+  'confirm-delete-dialog.confirmation.text_delete_other':
+    'Ви впевнені, що хочете видалити всі версії цього документа?',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_unpublish':
     'Ви впевнені, що хочете зняти з публікації “<DocumentTitle/>”?',
@@ -572,13 +584,14 @@ export default removeUndefinedLocaleResources({
   /** The text that appears while the referring documents are queried */
   'confirm-delete-dialog.loading.text': 'Пошук документів, що посилаються…',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_few': undefined, // '{{count}} other references not shown'
+  'confirm-delete-dialog.other-reference-count.title_few': '{{count}} інші посилання не показано',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_many': undefined, // '{{count}} other references not shown'
+  'confirm-delete-dialog.other-reference-count.title_many': '{{count}} інших посилань не показано',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'confirm-delete-dialog.other-reference-count.title_one': '1 інше посилання не показано',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_other': undefined, // '{{count}} other references not shown'
+  'confirm-delete-dialog.other-reference-count.title_other':
+    '{{count}} іншого посилання не показано',
   /** Text in the tooltip of this component if hovering over the info icon */
   'confirm-delete-dialog.other-reference-count.tooltip':
     'Ми не можемо відобразити метадані цих посилань через відсутність токена доступу для відповідних datasets.',
@@ -593,14 +606,17 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     'Якщо ви знімете цей документ з публікації, документи, які на нього посилаються, більше не зможуть отримати до нього доступ.',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'confirm-delete-dialog.referring-document-count.text_few': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'confirm-delete-dialog.referring-document-count.text_few':
+    '{{count}} документи посилаються на «<DocumentTitle/>»',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'confirm-delete-dialog.referring-document-count.text_many': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'confirm-delete-dialog.referring-document-count.text_many':
+    '{{count}} документів посилаються на «<DocumentTitle/>»',
   /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'confirm-delete-dialog.referring-document-count.text_one':
     '1 документ посилається на “<DocumentTitle/>”',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'confirm-delete-dialog.referring-document-count.text_other': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'confirm-delete-dialog.referring-document-count.text_other':
+    '{{count}} документа посилаються на «<DocumentTitle/>»',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'confirm-delete-dialog.referring-documents-descriptor.text_delete':
     'Ви не зможете видалити “<DocumentTitle/>”, оскільки на нього посилаються наступні документи:',
@@ -678,12 +694,12 @@ export default removeUndefinedLocaleResources({
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_few': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_few': 'У {{count}} релізах',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_many': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_many': 'У {{count}} релізах',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
@@ -693,7 +709,7 @@ export default removeUndefinedLocaleResources({
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_other': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_other': 'У {{count}} релізу',
   /**
    * Tooltip on the "In 0 releases" section header of the releases menu in the document header
    * @deprecated no longer in use
@@ -706,7 +722,7 @@ export default removeUndefinedLocaleResources({
    */
   'document-panel-navigation.releases.section.other': 'Інші релізи',
   /** Section header listing the releases the document has a version in, with how many */
-  'document-panel-navigation.releases.section.with-document': undefined, // 'Releases with this document ({{count}})'
+  'document-panel-navigation.releases.section.with-document': 'Релізи з цим документом ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
   'document-panel-navigation.scheduled-drafts.button.text': 'Заплановані чернетки',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
@@ -721,12 +737,12 @@ export default removeUndefinedLocaleResources({
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_few': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_few': 'Має {{count}} варіанти',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_many': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_many': 'Має {{count}} варіантів',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
@@ -736,7 +752,7 @@ export default removeUndefinedLocaleResources({
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_other': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_other': 'Має {{count}} варіанта',
   /**
    * Tooltip on the "Has no variants" section header of the variants menu in the document header
    * @deprecated no longer in use
@@ -744,17 +760,17 @@ export default removeUndefinedLocaleResources({
   'document-panel-navigation.variants.section.no-variants-tooltip':
     'Цей документ ще не має варіантів. Виберіть один нижче, щоб створити варіант',
   /** Section header listing the variants the document has versions in, with how many */
-  'document-panel-navigation.variants.section.of-document': undefined, // 'Variants of this document ({{count}})'
+  'document-panel-navigation.variants.section.of-document': 'Варіанти цього документа ({{count}})',
   /** Section header listing the variants the document has no version in */
   'document-panel-navigation.variants.section.other': 'Інші варіанти',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_few': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_few': '{{count}} версії: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_many': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_many': '{{count}} версій: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
   'document-panel-navigation.variants.versions-tooltip_one': '{{count}} версія: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_other': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_other': '{{count}} версії: {{bundles}}',
 
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'Ця форма прихована',
@@ -900,7 +916,8 @@ export default removeUndefinedLocaleResources({
   /** The text used in the document header title if no other title can be determined */
   'panes.document-header-title.untitled.text': 'Без назви',
   /** The help text saying that we have given up on automatic retry */
-  'panes.document-list-pane.error.max-retries-attempted': undefined, // 'Not automatically retrying after {{count}} unsuccessful attempts.'
+  'panes.document-list-pane.error.max-retries-attempted':
+    'Автоматичні повторні спроби припинено. Кількість невдалих спроб: {{count}}.',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': 'Повторна спроба…',
   /** The error text on the document list pane */
@@ -911,11 +928,11 @@ export default removeUndefinedLocaleResources({
   'panes.document-list-pane.error.text.offline': "Здається, інтернет-з'єднання відсутнє.",
   /** The error title on the document list pane */
   'panes.document-list-pane.error.title': 'Не вдалося отримати список елементів',
-  'panes.document-list-pane.error.will-retry-automatically_few': undefined, // 'Retrying… (#{{count}}).'
-  'panes.document-list-pane.error.will-retry-automatically_many': undefined, // 'Retrying… (#{{count}}).'
+  'panes.document-list-pane.error.will-retry-automatically_few': 'Повторна спроба… (№{{count}}).',
+  'panes.document-list-pane.error.will-retry-automatically_many': 'Повторна спроба… (№{{count}}).',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Повторна спроба…',
-  'panes.document-list-pane.error.will-retry-automatically_other': undefined, // 'Retrying… (#{{count}}).'
+  'panes.document-list-pane.error.will-retry-automatically_other': 'Повторна спроба… (№{{count}}).',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': 'Показано максимум {{limit}} документів',
   /** The text of the document list pane if no documents are found for a specified type */
