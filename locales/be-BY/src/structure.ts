@@ -164,23 +164,29 @@ export default removeUndefinedLocaleResources({
   'banners.paused-scheduled-draft.text':
     'Расклад зупынены падчас рэдагавання. Націсніце Расклад, каб актываваць зноў ці выбраць новую дату.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  'banners.permission-check-banner.missing-permission_create_few': undefined, // 'Your roles <Roles/> do not have permission to publish this document.'
+  'banners.permission-check-banner.missing-permission_create_few':
+    'Вашы ролі <Roles/> не маюць дазволу на публікацыю гэтага дакумента.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  'banners.permission-check-banner.missing-permission_create_many': undefined, // 'Your roles <Roles/> do not have permission to publish this document.'
+  'banners.permission-check-banner.missing-permission_create_many':
+    'Вашы ролі <Roles/> не маюць дазволу на публікацыю гэтага дакумента.',
   /** The text for the permission check banner if the user only has one role, and it does not allow publishing this document */
   'banners.permission-check-banner.missing-permission_create_one':
     'Ваша роля <Roles/> не мае дазволу на стварэнне гэтага дакумента.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow publishing this document */
-  'banners.permission-check-banner.missing-permission_create_other': undefined, // 'Your roles <Roles/> do not have permission to publish this document.'
+  'banners.permission-check-banner.missing-permission_create_other':
+    'Вашы ролі <Roles/> не маюць дазволу на публікацыю гэтага дакумента.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  'banners.permission-check-banner.missing-permission_update_few': undefined, // 'Your roles <Roles/> do not have permission to edit this document.'
+  'banners.permission-check-banner.missing-permission_update_few':
+    'Вашы ролі <Roles/> не маюць дазволу на рэдагаванне гэтага дакумента.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  'banners.permission-check-banner.missing-permission_update_many': undefined, // 'Your roles <Roles/> do not have permission to edit this document.'
+  'banners.permission-check-banner.missing-permission_update_many':
+    'Вашы ролі <Roles/> не маюць дазволу на рэдагаванне гэтага дакумента.',
   /** The text for the permission check banner if the user only has one role, and it does not allow editing this document */
   'banners.permission-check-banner.missing-permission_update_one':
     'Ваша роля <Roles/> не мае дазволу на абнаўленне гэтага дакумента.',
   /** The text for the permission check banner if the user only has multiple roles, but they do not allow editing this document */
-  'banners.permission-check-banner.missing-permission_update_other': undefined, // 'Your roles <Roles/> do not have permission to edit this document.'
+  'banners.permission-check-banner.missing-permission_update_other':
+    'Вашы ролі <Roles/> не маюць дазволу на рэдагаванне гэтага дакумента.',
   /** The pending text for the request permission button that appears for viewer roles */
   'banners.permission-check-banner.request-permission-button.sent': 'Запыт рэдактара адпраўлены',
   /** The text for the request permission button that appears for viewer roles */
@@ -190,9 +196,10 @@ export default removeUndefinedLocaleResources({
   'banners.published-release.description':
     'Вы глядзіце на дакумент толькі для чытання, які быў апублікаваны як частка <VersionBadge>{{title}}</VersionBadge>. Яго нельга рэдагаваць',
   /** Action that switches from the published perspective to drafts */
-  'banners.published.see-draft.action': undefined, // 'View draft'
+  'banners.published.see-draft.action': 'Прагледзець чарнавік',
   /** Banner shown for non-live-edit documents with a published sibling in the published perspective */
-  'banners.published.see-draft.text': undefined, // 'This is a published document. Switch to drafts to edit it.'
+  'banners.published.see-draft.text':
+    'Гэта апублікаваны дакумент. Пераключыцеся на чарнавікі, каб рэдагаваць яго.',
   /** The text for the reload button */
   'banners.reference-changed-banner.reason-changed.reload-button.text': 'Перазагрузіць спасылку',
   /** The text for the reference change banner if the reason is that the reference has been changed */
@@ -215,31 +222,34 @@ export default removeUndefinedLocaleResources({
   /** Toast title in case an error occurs when adding a document to a release  */
   'banners.release.error.title': 'Памылка дадання дакумента ў выпуск',
   /** The kind of an agent bundle, before its chip in the not-in-release banner */
-  'banners.release.lead.bundle': undefined, // 'bundle'
+  'banners.release.lead.bundle': 'набор',
   /**
    * The word before a release's chip in the release banners ("the release [Winter sale]"). The chip renders it on one line
    * with the name, so the sentences leave it out.
    */
-  'banners.release.lead.release': undefined, // 'release'
+  'banners.release.lead.release': 'рэліз',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description': 'Дакумент існуе толькі ў',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_few': undefined, // 'releases'
+  'banners.release.navigate-to-edit-description-end_few': 'рэлізы',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_many': undefined, // 'releases'
+  'banners.release.navigate-to-edit-description-end_many': 'рэлізаў',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
   'banners.release.navigate-to-edit-description-end_one': 'выпуску',
   /** The text for the banner that appears when a document only has versions but is in a draft or published pinned release */
-  'banners.release.navigate-to-edit-description-end_other': undefined, // 'releases'
+  'banners.release.navigate-to-edit-description-end_other': 'выпусках',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  'banners.release.navigate-to-edit-description-multiple_few': undefined, // 'This document is part of the <VersionBadge/> release and {{count}} more releases'
+  'banners.release.navigate-to-edit-description-multiple_few':
+    'Гэты дакумент уваходзіць у рэліз <VersionBadge/> і яшчэ ў {{count}} рэлізы',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  'banners.release.navigate-to-edit-description-multiple_many': undefined, // 'This document is part of the <VersionBadge/> release and {{count}} more releases'
+  'banners.release.navigate-to-edit-description-multiple_many':
+    'Гэты дакумент уваходзіць у рэліз <VersionBadge/> і яшчэ ў {{count}} рэлізаў',
   /** The text for the banner that appears when there are multiple versions but no drafts or published, only one extra releases */
   'banners.release.navigate-to-edit-description-multiple_one':
     "Гэты дакумент з'яўляецца часткай <VersionBadge/> выпуску і яшчэ {{count}} выпуску.",
   /** The text for the banner that appears when there are multiple versions but no drafts or published, more than one extra releases */
-  'banners.release.navigate-to-edit-description-multiple_other': undefined, // 'This document is part of the <VersionBadge/> release and {{count}} more releases'
+  'banners.release.navigate-to-edit-description-multiple_other':
+    'Гэты дакумент уваходзіць у рэліз <VersionBadge/> і яшчэ ў {{count}} рэліза',
   /** The text for the banner that appears when a document is not part of any release
    * @deprecated – no longer in use
    * */
@@ -251,9 +261,11 @@ export default removeUndefinedLocaleResources({
   /** The text for the banner that appears when a document is not in the current global release */
   'banners.release.not-in-release': 'Не ў <VersionBadge>{{title}}</VersionBadge> выпуску.',
   /** The not-in-release banner with Variants on, for a scheduled release: it can't take new documents, so there is no "yet" */
-  'banners.release.not-in-release-scheduled': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge>.'
+  'banners.release.not-in-release-scheduled':
+    'Гэты дакумент не ўваходзіць у <VersionBadge>{{title}}</VersionBadge>.',
   /** The not-in-release banner with Variants on: the chip carries the kind ("release") before the name */
-  'banners.release.not-in-release-yet': undefined, // 'This document isn\'t in the <VersionBadge>{{title}}</VersionBadge> yet.'
+  'banners.release.not-in-release-yet':
+    'Гэты дакумент яшчэ не ўваходзіць у <VersionBadge>{{title}}</VersionBadge>.',
   /** Description of toast that will appear in case of latency between the user adding a document to a release and the UI reflecting it */
   'banners.release.waiting.description':
     'Калі ласка, пачакайце, пакуль дакумент будзе дададзены ў выпуск. Гэта не павінна заняць больш за некалькі секунд.',
@@ -274,16 +286,16 @@ export default removeUndefinedLocaleResources({
   /** The text that appears for the action button to add the current document to the selected variant */
   'banners.variant.action.add-to-variant': 'Стварыць варыянт',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
-  'banners.variant.action.back-to-default': undefined, // 'Back to Default'
+  'banners.variant.action.back-to-default': 'Вярнуцца да версіі па змаўчанні',
   /**
    * The variant banner's action while the document inventory is open: a link at the end of the
    * banner's sentence that opens the inventory's Create variant form, filled in for the variant
    */
-  'banners.variant.action.create-in-document-inventory': undefined, // 'Create it in the document inventory.'
+  'banners.variant.action.create-in-document-inventory': 'Стварыце яго ў інвентары дакумента.',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
-  'banners.variant.action.open-release': undefined, // 'Open release'
+  'banners.variant.action.open-release': 'Адкрыць рэліз',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
-  'banners.variant.action.switch-to-drafts': undefined, // 'Switch to Drafts'
+  'banners.variant.action.switch-to-drafts': 'Пераключыцца на чарнавікі',
   /**
    * The text for the banner that appears when the selected variant matches no variant definition
    * @deprecated no longer in use
@@ -291,7 +303,7 @@ export default removeUndefinedLocaleResources({
   'banners.variant.definition-not-found':
     'Абраны варыянт <VariantName>{{name}}</VariantName> не знойдзены.',
   /** The text for the banner that appears when the selected variant matches no variant definition (it was deleted, or the URL names one that never existed) */
-  'banners.variant.definition-not-found-unknown': undefined, // 'The selected variant no longer exists.'
+  'banners.variant.definition-not-found-unknown': 'Выбраны варыянт больш не існуе.',
   /** Toast description in case an error occurs when adding a document to a variant */
   'banners.variant.error.description':
     'Пры даданні дакумента ў варыянт узнікла памылка: {{message}}',
@@ -302,9 +314,9 @@ export default removeUndefinedLocaleResources({
    * inventory is open for the variant: the banner drops its own Create action and points to the
    * form instead
    */
-  'banners.variant.finish-in-document-inventory': undefined, // 'Finish creating it in the document inventory.'
+  'banners.variant.finish-in-document-inventory': 'Завяршыце яго стварэнне ў інвентары дакумента.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
-  'banners.variant.lead.variant': undefined, // 'variant'
+  'banners.variant.lead.variant': 'варыянт',
   /**
    * The text for the banner that appears when a document is not in the selected variant
    * @deprecated no longer in use. Kept with its original tags: published translations still carry
@@ -316,34 +328,47 @@ export default removeUndefinedLocaleResources({
    * The text for the banner that appears in Drafts when the document has no draft for the selected variant.
    * `VariantBadge` renders the word "variant" and the variant's chip.
    */
-  'banners.variant.not-in-variant-drafts': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-drafts':
+    'У гэтага дакумента яшчэ няма чарнавіка (<VariantBadge>{{variantTitle}}</VariantBadge>). Стварыце яго, каб пачаць рэдагаванне.',
   /** The variant banner in a scheduled release, which is locked. `ReleaseBadge` renders the word "release" and the release's chip */
-  'banners.variant.not-in-variant-locked-release': undefined, // 'The scheduled <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> is locked. Unschedule it to add a version for the <VariantBadge>{{variantTitle}}</VariantBadge>.'
+  'banners.variant.not-in-variant-locked-release':
+    'Запланаваны <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> заблакіраваны. Скасуйце планаванне, каб дадаць версію (<VariantBadge>{{variantTitle}}</VariantBadge>).',
   /** The variant banner in Published, for a document without Drafts (live edit, or drafts off): the variant is created in place */
-  'banners.variant.not-in-variant-published': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-published':
+    'У гэтага дакумента яшчэ няма апублікаванай версіі (<VariantBadge>{{variantTitle}}</VariantBadge>). Стварыце яе, каб пачаць рэдагаванне.',
   /** The variant banner in Published when the variant has no draft either: the action creates the draft and switches to Drafts */
-  'banners.variant.not-in-variant-published-create-in-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Create one in <DraftsBadge>{{draftsTitle}}</DraftsBadge> to start editing.'
+  'banners.variant.not-in-variant-published-create-in-drafts':
+    'У гэтага дакумента яшчэ няма апублікаванай версіі (<VariantBadge>{{variantTitle}}</VariantBadge>). Стварыце версію ў <DraftsBadge>{{draftsTitle}}</DraftsBadge>, каб пачаць рэдагаванне.',
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
-  'banners.variant.not-in-variant-published-switch-to-drafts': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.'
+  'banners.variant.not-in-variant-published-switch-to-drafts':
+    'У гэтага дакумента яшчэ няма апублікаванай версіі (<VariantBadge>{{variantTitle}}</VariantBadge>). Яго чарнавік знаходзіцца ў <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
   /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
-  'banners.variant.not-in-variant-release': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release':
+    'У гэтага дакумента яшчэ няма версіі (<VariantBadge>{{variantTitle}}</VariantBadge>, <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>). Стварыце яе, каб пачаць рэдагаванне.',
   /** The variant banner in an ASAP release */
-  'banners.variant.not-in-variant-release-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-asap':
+    'У гэтага дакумента яшчэ няма версіі (<VariantBadge>{{variantTitle}}</VariantBadge>, <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> – як мага хутчэй). Стварыце яе, каб пачаць рэдагаванне.',
   /** The variant banner in an undecided release */
-  'banners.variant.not-in-variant-release-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.'
+  'banners.variant.not-in-variant-release-undecided':
+    'У гэтага дакумента яшчэ няма версіі (<VariantBadge>{{variantTitle}}</VariantBadge>, <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> – без вызначанай даты). Стварыце яе, каб пачаць рэдагаванне.',
   /**
    * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
    */
-  'banners.variant.statement.no-draft': undefined, // 'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-draft':
+    'У гэтага дакумента яшчэ няма чарнавіка (<VariantBadge>{{variantTitle}}</VariantBadge>).',
   /** The variant banner's sentence in Published without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-published-version': undefined, // 'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.'
+  'banners.variant.statement.no-published-version':
+    'У гэтага дакумента яшчэ няма апублікаванай версіі (<VariantBadge>{{variantTitle}}</VariantBadge>).',
   /** The variant banner's sentence in an open release without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-release-version': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version':
+    'У гэтага дакумента яшчэ няма версіі (<VariantBadge>{{variantTitle}}</VariantBadge>, <ReleaseBadge>{{releaseTitle}}</ReleaseBadge>).',
   /** The variant banner's sentence in an ASAP release without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-release-version-asap': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-asap':
+    'У гэтага дакумента яшчэ няма версіі (<VariantBadge>{{variantTitle}}</VariantBadge>, <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> – як мага хутчэй).',
   /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
-  'banners.variant.statement.no-release-version-undecided': undefined, // 'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.'
+  'banners.variant.statement.no-release-version-undecided':
+    'У гэтага дакумента яшчэ няма версіі (<VariantBadge>{{variantTitle}}</VariantBadge>, <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> – без вызначанай даты).',
   /** Description of toast that will appear while the document is added to the variant */
   'banners.variant.waiting.description':
     'Калі ласка, пачакайце, пакуль дакумент дадаецца ў варыянт. Гэта не зойме больш за некалькі секунд.',
@@ -428,24 +453,24 @@ export default removeUndefinedLocaleResources({
   'compare-version.error.loadVersions.title': 'Не ўдалося загрузіць версіі',
 
   /** The title used when comparing versions of a document, with Content Variants on */
-  'compare-versions.comparison-view.title': undefined, // 'Comparison view'
+  'compare-versions.comparison-view.title': 'Прагляд параўнання',
   /** The next side of Compare versions before a version is picked to compare with */
-  'compare-versions.empty.description': undefined, // 'Pick a version above to compare with'
+  'compare-versions.empty.description': 'Выберыце вышэй версію для параўнання',
   /** The text for the tooltip when the "Compare versions" action for a document is disabled */
   'compare-versions.menu-item.disabled-reason':
     'Няма іншых версій гэтага дакумента для параўнання.',
   /** The text for the "Compare versions" action for a document */
   'compare-versions.menu-item.title': 'Параўнаць версіі',
   /** A side of Compare versions whose version no longer exists */
-  'compare-versions.missing-version': undefined, // 'This version no longer exists. Pick another one above.'
+  'compare-versions.missing-version': 'Гэтай версіі больш не існуе. Выберыце іншую вышэй.',
   /** A side's picker in Compare versions when the URL names a version that does not exist */
-  'compare-versions.picker.missing': undefined, // 'Missing version'
+  'compare-versions.picker.missing': 'Версія адсутнічае',
   /** The next side's picker in Compare versions before a version is picked */
-  'compare-versions.picker.placeholder': undefined, // 'Pick a version'
+  'compare-versions.picker.placeholder': 'Выберыце версію',
   /** The label before the right side's picker in Compare versions: the version whose changes are marked */
-  'compare-versions.side.compared': undefined, // 'Comparing with'
+  'compare-versions.side.compared': 'Параўноўваецца',
   /** The label before the left side's picker in Compare versions: the version the other side is compared against */
-  'compare-versions.side.reference': undefined, // 'Reference'
+  'compare-versions.side.reference': 'Эталон',
   /** The string used to label draft documents */
   'compare-versions.status.draft': 'Чарнавік',
   /** The string used to label published documents */
@@ -456,37 +481,37 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Cancel" button in the confirm delete dialog that cancels the action and closes the dialog */
   'confirm-delete-dialog.cancel-button.text': 'Адмяніць',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_few': undefined, // '{{count}} documents'
+  'confirm-delete-dialog.cdr-summary.document-count_few': '{{count}} дакументы',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_many': undefined, // '{{count}} documents'
+  'confirm-delete-dialog.cdr-summary.document-count_many': '{{count}} дакументаў',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
   'confirm-delete-dialog.cdr-summary.document-count_one': '1 дакумент',
   /** Used in `confirm-delete-dialog.cdr-summary.title` */
-  'confirm-delete-dialog.cdr-summary.document-count_other': undefined, // '{{count}} documents'
+  'confirm-delete-dialog.cdr-summary.document-count_other': '{{count}} дакумента',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_few': undefined, // 'Datasets: {{datasets}}'
+  'confirm-delete-dialog.cdr-summary.subtitle_few': 'Datasets: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_many': undefined, // 'Datasets: {{datasets}}'
+  'confirm-delete-dialog.cdr-summary.subtitle_many': 'Datasets: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_one': 'Набор дадзеных: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_other': undefined, // 'Datasets: {{datasets}}'
+  'confirm-delete-dialog.cdr-summary.subtitle_other': 'Datasets: {{datasets}}',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_few': undefined, // 'Unavailable datasets'
+  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_few': 'Недаступныя datasets',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_many': undefined, // 'Unavailable datasets'
+  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_many': 'Недаступныя datasets',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
   'confirm-delete-dialog.cdr-summary.subtitle_unavailable_one': 'Недаступны dataset',
   /** The text that appears in the subtitle `<summary>` that lists the datasets below the title */
-  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': undefined, // 'Unavailable datasets'
+  'confirm-delete-dialog.cdr-summary.subtitle_unavailable_other': 'Недаступныя datasets',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'confirm-delete-dialog.cdr-summary.title_few': undefined, // '{{documentCount}} in {{count}} datasets'
+  'confirm-delete-dialog.cdr-summary.title_few': '{{documentCount}} у {{count}} datasets',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'confirm-delete-dialog.cdr-summary.title_many': undefined, // '{{documentCount}} in {{count}} datasets'
+  'confirm-delete-dialog.cdr-summary.title_many': '{{documentCount}} у {{count}} datasets',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (singular) */
   'confirm-delete-dialog.cdr-summary.title_one': '{{documentCount}} ў іншым dataset',
   /** The text that appears in the title `<summary>` that includes the list of CDRs (plural) */
-  'confirm-delete-dialog.cdr-summary.title_other': undefined, // '{{documentCount}} in {{count}} datasets'
+  'confirm-delete-dialog.cdr-summary.title_other': '{{documentCount}} у {{count}} datasets',
   /** Appears when hovering over the copy button to copy */
   'confirm-delete-dialog.cdr-table.copy-id-button.tooltip': 'Скапіяваць ID ў буфер абмену',
   /** The header for the dataset column in the list of cross-dataset references found */
@@ -501,39 +526,42 @@ export default removeUndefinedLocaleResources({
   /** The text in the "Delete anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_delete': 'Выдаліць усё роўна',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-anyway-button.text_delete_few': undefined, // 'Delete all versions anyway'
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_few': 'Усё адно выдаліць усе версіі',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-anyway-button.text_delete_many': undefined, // 'Delete all versions anyway'
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_many': 'Усё адно выдаліць усе версіі',
   /** The text in the "Delete anyway" button when the document only has a single version */
   'confirm-delete-dialog.confirm-anyway-button.text_delete_one': 'Усё роўна выдаліць',
   /** The text in the "Delete anyway" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-anyway-button.text_delete_other': undefined, // 'Delete all versions anyway'
+  'confirm-delete-dialog.confirm-anyway-button.text_delete_other': 'Усё адно выдаліць усе версіі',
   /** The text in the "Unpublish anyway" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-anyway-button.text_unpublish': 'Зняць з публікацыі ўсё роўна',
   /** The text in the "Delete now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_delete': 'Выдаліць зараз',
   /** The text in the "Delete now" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-button.text_delete_few': undefined, // 'Delete all versions'
+  'confirm-delete-dialog.confirm-button.text_delete_few': 'Выдаліць усе версіі',
   /** The text in the "Delete now" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-button.text_delete_many': undefined, // 'Delete all versions'
+  'confirm-delete-dialog.confirm-button.text_delete_many': 'Выдаліць усе версіі',
   /** The text in the "Delete now" button when the document only has a single version */
   'confirm-delete-dialog.confirm-button.text_delete_one': 'Выдаліць дакумент',
   /** The text in the "Delete now" button when the document has multiple versions */
-  'confirm-delete-dialog.confirm-button.text_delete_other': undefined, // 'Delete all versions'
+  'confirm-delete-dialog.confirm-button.text_delete_other': 'Выдаліць усе версіі',
   /** The text in the "Unpublish now" button in the confirm delete dialog that confirms the action */
   'confirm-delete-dialog.confirm-button.text_unpublish': 'Зняць з публікацыі зараз',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_delete':
     'Вы ўпэўнены, што хочаце выдаліць “<DocumentTitle/>”?',
   /** The confirmation text when the document has multiple versions */
-  'confirm-delete-dialog.confirmation.text_delete_few': undefined, // 'Are you sure you want to delete all the versions of this document?'
+  'confirm-delete-dialog.confirmation.text_delete_few':
+    'Вы ўпэўнены, што хочаце выдаліць усе версіі гэтага дакумента?',
   /** The confirmation text when the document has multiple versions */
-  'confirm-delete-dialog.confirmation.text_delete_many': undefined, // 'Are you sure you want to delete all the versions of this document?'
+  'confirm-delete-dialog.confirmation.text_delete_many':
+    'Вы ўпэўнены, што хочаце выдаліць усе версіі гэтага дакумента?',
   /** The confirmation text when the document only has a single version */
   'confirm-delete-dialog.confirmation.text_delete_one':
     'Вы дакладна хочаце выдаліць гэты дакумент?',
   /** The confirmation text when the document has multiple versions */
-  'confirm-delete-dialog.confirmation.text_delete_other': undefined, // 'Are you sure you want to delete all the versions of this document?'
+  'confirm-delete-dialog.confirmation.text_delete_other':
+    'Вы ўпэўнены, што хочаце выдаліць усе версіі гэтага дакумента?',
   /** If no referring documents are found, this text appears above the cancel and confirmation buttons */
   'confirm-delete-dialog.confirmation.text_unpublish':
     'Вы ўпэўнены, што хочаце зняць з публікацыі “<DocumentTitle/>”?',
@@ -551,13 +579,13 @@ export default removeUndefinedLocaleResources({
   /** The text that appears while the referring documents are queried */
   'confirm-delete-dialog.loading.text': 'Пошук дакументаў, якія спасылаюцца…',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_few': undefined, // '{{count}} other references not shown'
+  'confirm-delete-dialog.other-reference-count.title_few': '{{count}} іншыя спасылкі не паказаны',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_many': undefined, // '{{count}} other references not shown'
+  'confirm-delete-dialog.other-reference-count.title_many': '{{count}} іншых спасылак не паказана',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
   'confirm-delete-dialog.other-reference-count.title_one': '1 іншая спасылка не паказана',
   /** Shown if there are references to other documents but the user does not have the permission to see the relevant document IDs */
-  'confirm-delete-dialog.other-reference-count.title_other': undefined, // '{{count}} other references not shown'
+  'confirm-delete-dialog.other-reference-count.title_other': '{{count}} іншай спасылкі не паказана',
   /** Text in the tooltip of this component if hovering over the info icon */
   'confirm-delete-dialog.other-reference-count.tooltip':
     'Мы не можам паказаць метададзеныя для гэтых спасылак з-за адсутнасці токена доступу для звязаных datasets.',
@@ -572,14 +600,17 @@ export default removeUndefinedLocaleResources({
   'confirm-delete-dialog.referential-integrity-disclaimer.text_unpublish':
     'Калі вы здымеце гэты дакумент з публікацыі, дакументы, якія на яго спасылаюцца, больш не змогуць атрымаць да яго доступ.',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'confirm-delete-dialog.referring-document-count.text_few': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'confirm-delete-dialog.referring-document-count.text_few':
+    '{{count}} дакументы спасылаюцца на «<DocumentTitle/>»',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'confirm-delete-dialog.referring-document-count.text_many': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'confirm-delete-dialog.referring-document-count.text_many':
+    '{{count}} дакументаў спасылаюцца на «<DocumentTitle/>»',
   /** Tells the user the count of how many other referring documents there are before listing them. (singular) */
   'confirm-delete-dialog.referring-document-count.text_one':
     '1 дакумент спасылаецца на «<DocumentTitle/>»',
   /** Tells the user the count of how many other referring documents there are before listing them. (plural) */
-  'confirm-delete-dialog.referring-document-count.text_other': undefined, // '{{count}} documents refer to “<DocumentTitle/>”'
+  'confirm-delete-dialog.referring-document-count.text_other':
+    '{{count}} дакумента спасылаюцца на «<DocumentTitle/>»',
   /** Describes the list of documents that refer to the one trying to be deleted (delete) */
   'confirm-delete-dialog.referring-documents-descriptor.text_delete':
     'Вы можаце не мець магчымасці выдаліць «<DocumentTitle/>», таму што наступныя дакументы спасылаюцца на яго:',
@@ -603,17 +634,17 @@ export default removeUndefinedLocaleResources({
   'doc-title.unknown-schema-type.text': 'Невядомы тып схемы: {{schemaType}}',
 
   /** Accessibility label for the close button of the "Inspect" inspector */
-  'document-inspector.close-button.aria-label': undefined, // 'Close inspector'
+  'document-inspector.close-button.aria-label': 'Закрыць інспектар',
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': 'Зачыніць',
   /** Accessibility label and tooltip of the button on the top line of the "Inspect" inspector, which copies the whole document */
-  'document-inspector.copy-document-button.label': undefined, // 'Copy document'
+  'document-inspector.copy-document-button.label': 'Скапіяваць дакумент',
   /** Accessibility label and tooltip of the button of a line in the "Inspect" inspector, right after it copied the line's value */
-  'document-inspector.copy-value-button.copied': undefined, // 'Copied'
+  'document-inspector.copy-value-button.copied': 'Скапіявана',
   /** Accessibility label and tooltip of the button that copies the value of a line in the "Inspect" inspector */
-  'document-inspector.copy-value-button.label': undefined, // 'Copy value'
+  'document-inspector.copy-value-button.label': 'Капіяваць значэнне',
   /** Title of the toast shown when the "Inspect" inspector could not copy a line's value */
-  'document-inspector.copy-value-toast.title-failed': undefined, // 'Failed to copy value'
+  'document-inspector.copy-value-toast.title-failed': 'Не ўдалося скапіяваць значэнне',
   /**
    * The title shown in the dialog header, when inspecting a valid document
    * @deprecated no longer in use
@@ -642,96 +673,99 @@ export default removeUndefinedLocaleResources({
   'document-inspector.view-mode.raw-json': 'Сыры JSON',
 
   /** Placeholder of the filter input in the variants and releases menus of the document header */
-  'document-panel-navigation.filter-placeholder': undefined, // 'Find'
+  'document-panel-navigation.filter-placeholder': 'Знайсці',
   /** Label of the releases menu trigger in the document header when no release is selected */
-  'document-panel-navigation.releases.button.text': undefined, // 'Releases'
+  'document-panel-navigation.releases.button.text': 'Рэлізы',
   /** Placeholder of the search field in the releases menu of the document header */
-  'document-panel-navigation.releases.filter-placeholder': undefined, // 'Search releases…'
+  'document-panel-navigation.releases.filter-placeholder': 'Пошук рэлізаў…',
   /** A scheduled release in the releases menu of the document header: its title and publish date */
-  'document-panel-navigation.releases.item.title-with-date': undefined, // '{{title}} · {{date}}'
+  'document-panel-navigation.releases.item.title-with-date': '{{title}} · {{date}}',
   /** Section header listing the releases the document can be added to, when it is in none yet */
-  'document-panel-navigation.releases.section.add-to': undefined, // 'Add this document to'
+  'document-panel-navigation.releases.section.add-to': 'Дадаць гэты дакумент у',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
-  'document-panel-navigation.releases.section.add-to-more': undefined, // 'Add to more releases'
+  'document-panel-navigation.releases.section.add-to-more': 'Дадаць у іншыя рэлізы',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_few': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_few': 'У {{count}} рэлізах',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_many': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_many': 'У {{count}} рэлізах',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_one': undefined, // 'In {{count}} release'
+  'document-panel-navigation.releases.section.in-releases_one': 'У {{count}} рэлізе',
   /**
    * Section header listing the releases the document has a version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.in-releases_other': undefined, // 'In {{count}} releases'
+  'document-panel-navigation.releases.section.in-releases_other': 'У {{count}} рэліза',
   /**
    * Tooltip on the "In 0 releases" section header of the releases menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.no-releases-tooltip': undefined, // 'This document isn\'t in any release yet. Pick one below to add it.'
+  'document-panel-navigation.releases.section.no-releases-tooltip':
+    'Гэты дакумент яшчэ не ўваходзіць ні ў адзін рэліз. Выберыце рэліз ніжэй, каб дадаць дакумент.',
   /**
    * Section header listing the releases the document has no version in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.releases.section.other': undefined, // 'Other releases'
+  'document-panel-navigation.releases.section.other': 'Іншыя рэлізы',
   /** Section header listing the releases the document has a version in, with how many */
-  'document-panel-navigation.releases.section.with-document': undefined, // 'Releases with this document ({{count}})'
+  'document-panel-navigation.releases.section.with-document':
+    'Рэлізы з гэтым дакументам ({{count}})',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
-  'document-panel-navigation.scheduled-drafts.button.text': undefined, // 'Scheduled drafts'
+  'document-panel-navigation.scheduled-drafts.button.text': 'Запланаваныя чарнавікі',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
-  'document-panel-navigation.scheduled-drafts.filter-placeholder': undefined, // 'Search scheduled drafts…'
+  'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Пошук запланаваных чарнавікоў…',
   /** Section header listing the dates the scheduled drafts of the document go out */
-  'document-panel-navigation.scheduled-drafts.section.scheduled-for': undefined, // 'Scheduled for'
+  'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Запланавана на',
   /** Label of the variants menu trigger in the document header when no variant is selected */
-  'document-panel-navigation.variants.button.text': undefined, // 'Variants'
+  'document-panel-navigation.variants.button.text': 'Варыянты',
   /** Placeholder of the search field in the variants menu of the document header */
-  'document-panel-navigation.variants.filter-placeholder': undefined, // 'Search variant definitions…'
+  'document-panel-navigation.variants.filter-placeholder': 'Пошук азначэнняў варыянтаў…',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_few': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_few': 'Мае {{count}} варыянты',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_many': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_many': 'Мае {{count}} варыянтаў',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_one': undefined, // 'Has {{count}} variant'
+  'document-panel-navigation.variants.section.has-variants_one': 'Мае {{count}} варыянт',
   /**
    * Section header listing the variants the document has versions in
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.has-variants_other': undefined, // 'Has {{count}} variants'
+  'document-panel-navigation.variants.section.has-variants_other': 'Мае {{count}} варыянта',
   /**
    * Tooltip on the "Has no variants" section header of the variants menu in the document header
    * @deprecated no longer in use
    */
-  'document-panel-navigation.variants.section.no-variants-tooltip': undefined, // 'This document doesn\'t have any variants yet. Pick one below to create a variant'
+  'document-panel-navigation.variants.section.no-variants-tooltip':
+    'У гэтага дакумента яшчэ няма варыянтаў. Выберыце адзін ніжэй, каб стварыць варыянт',
   /** Section header listing the variants the document has versions in, with how many */
-  'document-panel-navigation.variants.section.of-document': undefined, // 'Variants of this document ({{count}})'
+  'document-panel-navigation.variants.section.of-document': 'Варыянты гэтага дакумента ({{count}})',
   /** Section header listing the variants the document has no version in */
-  'document-panel-navigation.variants.section.other': undefined, // 'Other variants'
+  'document-panel-navigation.variants.section.other': 'Іншыя варыянты',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_few': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_few': '{{count}} версіі: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_many': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_many': '{{count}} версій: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_one': undefined, // '{{count}} version: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_one': '{{count}} версія: {{bundles}}',
   /** Tooltip on the version count of a variants menu item. `{{bundles}}` lists the bundle titles */
-  'document-panel-navigation.variants.versions-tooltip_other': undefined, // '{{count}} versions: {{bundles}}'
+  'document-panel-navigation.variants.versions-tooltip_other': '{{count}} версіі: {{bundles}}',
 
   /** The text for when a form is hidden */
   'document-view.form-view.form-hidden': 'Гэтая форма схаваная',
@@ -765,9 +799,9 @@ export default removeUndefinedLocaleResources({
   /** The description for the document unfavorite action */
   'document.favorites.remove-from-favorites': 'Выдаліць з абранага',
   /** Details about a singleton document */
-  'document.singleton.details': undefined, // 'This is a singleton document with id "{{documentGroupId}}"'
+  'document.singleton.details': 'Гэта дакумент-сінглтан з id "{{documentGroupId}}"',
   /** The label describing singleton documents */
-  'document.singleton.label': undefined, // 'Singleton'
+  'document.singleton.label': 'Сінглтан',
 
   /** The description for the events inspector when we can't load the document so we default to compare with published */
   'events.compare-with-published.description':
@@ -878,7 +912,8 @@ export default removeUndefinedLocaleResources({
   /** The text used in the document header title if no other title can be determined */
   'panes.document-header-title.untitled.text': 'Без назвы',
   /** The help text saying that we have given up on automatic retry */
-  'panes.document-list-pane.error.max-retries-attempted': undefined, // 'Not automatically retrying after {{count}} unsuccessful attempts.'
+  'panes.document-list-pane.error.max-retries-attempted':
+    'Аўтаматычныя паўторныя спробы спынены. Колькасць няўдалых спроб: {{count}}.',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.retrying': 'Паўторная спроба…',
   /** The error text on the document list pane */
@@ -889,11 +924,12 @@ export default removeUndefinedLocaleResources({
   'panes.document-list-pane.error.text.offline': 'Здаецца, інтэрнэт-злучэнне не працуе.',
   /** The error title on the document list pane */
   'panes.document-list-pane.error.title': 'Не ўдалося атрымаць элементы спісу',
-  'panes.document-list-pane.error.will-retry-automatically_few': undefined, // 'Retrying… (#{{count}}).'
-  'panes.document-list-pane.error.will-retry-automatically_many': undefined, // 'Retrying… (#{{count}}).'
+  'panes.document-list-pane.error.will-retry-automatically_few': 'Паўторная спроба… (№{{count}}).',
+  'panes.document-list-pane.error.will-retry-automatically_many': 'Паўторная спроба… (№{{count}}).',
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Паўторная спроба…',
-  'panes.document-list-pane.error.will-retry-automatically_other': undefined, // 'Retrying… (#{{count}}).'
+  'panes.document-list-pane.error.will-retry-automatically_other':
+    'Паўторная спроба… (№{{count}}).',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': 'Паказана максімум {{limit}} дакументаў',
   /** The text of the document list pane if no documents are found for a specified type */
@@ -986,7 +1022,7 @@ export default removeUndefinedLocaleResources({
   /** Default message shown while resolving the structure definition for an asynchronous node */
   'panes.resolving.default-message': 'Загрузка…',
   /** Message shown in place of the structure while a document opened from a link is being found in it */
-  'panes.resolving.finding-document-message': undefined, // 'Finding the document in the structure…'
+  'panes.resolving.finding-document-message': 'Пошук дакумента ў структуры…',
   /** Message shown while resolving the structure definition for an asynchronous node and it is taking a while (more than 5s) */
   'panes.resolving.slow-resolve-message': 'Яшчэ загружаецца…',
   /** The text to display when type is missing */
