@@ -33,7 +33,7 @@ export default removeUndefinedLocaleResources({
   'error-card.title': 'Ocorreu um erro',
 
   /** The text shown when the document is used in multiple locations */
-  'locations-banner.locations-count_many': undefined, // 'Used on {{count}} pages'
+  'locations-banner.locations-count_many': 'Usado em {{count}} de páginas',
   /** The text shown when the document is used in a single location */
   'locations-banner.locations-count_one': 'Usado em uma página',
   /** The text shown when the document is used in multiple locations */
